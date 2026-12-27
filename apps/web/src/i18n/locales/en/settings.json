@@ -1,76 +1,28 @@
 {
   "close": "Close",
-  "backToSettings": "Back to settings",
   "sidebar": {
     "settings": "Settings"
   },
   "page": {
-    "intro": "Manage your account, security, and how Tapiz works for you.",
-    "chooseSection": "Choose a settings category",
     "security": "Security",
-    "descriptions": {
-      "account": "Personal details, account status, and storage available to your role.",
-      "security": "Protect access with a password, two-step verification, passkeys, and sign-in review.",
-      "appearance": "Adjust the theme and display density without affecting your content.",
-      "notifications": "Choose useful email reports and reduce unnecessary messages.",
-      "accessibility": "Tune readability, text size, and the amount of motion in the interface.",
-      "language": "Choose the language used for navigation, messages, and controls.",
-      "guide": "Revisit the most important capabilities available to your role.",
-      "about": "Application version, system status, and important legal links."
-    },
-    "groups": {
-      "account": "Account",
-      "preferences": "Personalization",
-      "help": "Help and information"
-    },
+    "descriptions": {},
+    "groups": {},
     "back": "All settings",
-    "search": "Search settings",
-    "searchEmpty": "No setting matches your search."
+    "search": "Search settings"
   },
   "nav": {
-    "account": "Account",
-    "appearance": "Appearance",
     "notifications": "Notifications",
-    "language": "Language",
-    "guide": "Guide",
-    "about": "Info",
-    "accessibility": "Accessibility"
+    "about": "Info"
   },
-  "sections": {
-    "account": "Account",
-    "appearance": "Appearance",
-    "notifications": "Notifications",
-    "language": "Language",
-    "guide": "Guide",
-    "appInfo": "Application information",
-    "accessibility": "Accessibility"
-  },
+  "sections": {},
   "appearance": {
-    "title": "Appearance",
-    "subtitle": "Theme and display density",
-    "preferencesTitle": "Theme and display",
-    "themeTitle": "Theme",
-    "themeDesc": "Choose between light and dark mode.",
-    "light": "Light",
-    "dark": "Dark",
-    "auto": "Auto",
-    "densityTitle": "Display density",
     "densityDesc": "Compact tightens tables, the menu and page spacing so more rows fit on screen.",
-    "density": {
-      "comfortable": "Comfortable",
-      "compact": "Compact"
-    },
-    "homeTitle": "Home page",
-    "homeDesc": "Choose cards and shortcuts on the home page itself with the Customize button.",
-    "homeReset": "Reset to default",
+    "density": {},
     "pinsTitle": "Pinned pages",
-    "pinsDesc": "Pin a page from the menu with the pin icon. Pinned pages sit at the top of the menu.",
     "pinsCount": "Pinned: {{count}}",
     "pinsClear": "Unpin all"
   },
   "notifications": {
-    "title": "Email notifications",
-    "description": "Choose which automatic emails you want to receive.",
     "loadError": "Notification preferences could not be loaded.",
     "retry": "Try again",
     "sessionSummary": {
@@ -93,7 +45,6 @@
     },
     "categories": {
       "title": "What reaches you",
-      "description": "Choose categories and delivery channels. In-app notices appear in the bell. Email is used when available.",
       "loadError": "Notification categories could not be loaded.",
       "updateError": "That notification preference was not saved. The previous value has been restored.",
       "channels": {
@@ -130,8 +81,7 @@
       },
       "target": {
         "label": "Related item",
-        "placeholder": "Choose an item",
-        "focused": "Showing: {{item}}"
+        "placeholder": "Choose an item"
       }
     }
   },
@@ -141,14 +91,7 @@
     "assistant": "Teaching Staff",
     "student": "Student"
   },
-  "security": {
-    "signInTitle": "Sign-in methods",
-    "signInDesc": "Manage your password, two-step verification, and passkeys.",
-    "activityTitle": "Sessions and activity",
-    "activityDesc": "Review the devices and locations where your account has been used.",
-    "connectionsTitle": "Sign-in and connections",
-    "connectionsDesc": "Sign in on another device with a QR code and control connected app access."
-  },
+  "security": {},
   "sessions": {
     "current": "This device",
     "unknownClient": "Unknown device",
@@ -168,19 +111,13 @@
     "selectLabel": "Selected language",
     "current": "Currently selected: {{language}}."
   },
-  "guide": {
-    "overviewTitle": "Quick overview"
-  },
   "account": {
     "institutionTitle": "Institution",
-    "institutionDesc": "The faculty and university associated with your account.",
     "security": "Security",
     "changePassword": "Change password",
-    "changePasswordDesc": "Update your login password. A strong password is recommended.",
     "activeSession": "Active session",
     "activeSessionDesc": "View current login details.",
     "qrLogin": "QR login on another device",
-    "qrLoginDesc": "Scan the QR code on another device's screen to log in without a password.",
     "qrScanning": "Scan QR code",
     "qrScanInstruction": "Point your camera at the QR code displayed on the screen.",
     "qrScanError": "Camera access denied. Allow access in your browser settings.",
@@ -189,19 +126,14 @@
     "qrScanExpired": "QR code has expired. Refresh the page on the other device.",
     "qrScanFail": "Confirmation error. Please try again.",
     "qrScanClose": "Close scanner",
-    "personalData": "Personal data",
     "editData": "Edit data",
-    "editDataDescAssistant": "Change your first name, last name or email address.",
-    "editDataDescStudent": "Change your first name, last name or group number.",
-    "deactivate": "Deactivate account",
-    "deactivateDesc": "Permanently disables access. Data remains saved."
+    "deactivate": "Deactivate account"
   },
   "storage": {
     "title": "Storage",
     "byosLabel": "Bring your own storage",
     "byosDescEnabled": "Files are stored in your own bucket.",
     "byosDescDisabled": "Files are stored on Tapiz's shared storage.",
-    "enableCta": "Connect your own bucket",
     "disableCta": "Disconnect",
     "formTitle": "Connect your own S3-compatible storage",
     "formDesc": "Provide your bucket's connection details. Credentials are encrypted and never shown again.",
@@ -220,21 +152,11 @@
     "successDisabled": "Reverted to Tapiz's shared storage."
   },
   "profile": {
-    "title": "Edit account data",
     "descAssistant": "Update your first name, last name or email address.",
     "descStudent": "Update your first name, last name or group number.",
-    "identityTitle": "Basic details",
-    "identityDescription": "Your name is shown to teachers, students, and in attendance records.",
-    "contactTitle": "Contact details",
-    "contactDescription": "This email address is used for sign-in and important account notifications.",
-    "studyTitle": "Study details",
-    "studyDescription": "Your group number helps organize classes and may be left empty.",
     "firstName": "First name",
-    "firstNamePlaceholder": "Enter first name",
     "lastName": "Last name",
-    "lastNamePlaceholder": "Enter last name",
     "email": "Email",
-    "emailPlaceholder": "Enter email",
     "group": "Group (optional)",
     "groupPlaceholder": "e.g. 1",
     "save": "Save changes",
@@ -248,9 +170,7 @@
     "loadError": "Account details are unavailable right now. Please try again."
   },
   "deactivation": {
-    "title": "Deactivate account",
     "description": "This action is permanent and cannot be undone. Enter your current password to confirm deactivation.",
-    "confirmationTitle": "Identity confirmation",
     "confirmationDescription": "Enter your current password twice to prevent accidental account deactivation.",
     "currentPassword": "Current password",
     "confirmPassword": "Repeat current password",
@@ -265,8 +185,6 @@
   "password": {
     "title": "Change password",
     "description": "Enter your current password and choose a new one.",
-    "identityDescription": "Confirm that you own this account by entering the password you currently use.",
-    "newDescription": "Use at least 8 characters and avoid passwords you use for other services.",
     "currentPassword": "Current password",
     "newPassword": "New password",
     "minChars": "Minimum 8 characters",
@@ -295,5 +213,14 @@
     "underlineLinksDesc": "Always underline links so they stand out without color.",
     "highContrast": "High contrast",
     "highContrastDesc": "Stronger text and borders, solid surfaces and a bold focus outline. Decorative graphics are hidden."
+  },
+  "overview": {
+    "change": "Change",
+    "show": "Show",
+    "scan": "Scan",
+    "qrHint": "Scan the code on a computer to sign in.",
+    "display": "Display and reading",
+    "compact": "Compact layout",
+    "group": "Group"
   }
 }

@@ -1,16 +1,11 @@
 {
   "contentLibrary": {
     "title": "Biblioteka sadržaja",
-    "subtitle": "Organizujte nastavne sadržaje u zajedničke kolekcije.",
-    "collection": "Kolekcija",
-    "references": "Reference",
-    "empty": "Još nema kolekcija.",
-    "emptyDescription": "Kreirajte kolekciju koja objedinjuje dokumente, prezentacije, forme, materijale, kvizove i aktivnosti.",
+    "empty": "Nema kolekcija",
+    "emptyDescription": "Kolekcija okuplja dokumente, prezentacije, forme, materijale, kvizove i aktivnosti na jednom mestu.",
     "create": "Nova kolekcija",
     "createTitle": "Kreiraj kolekciju",
-    "createSubtitle": "Kreirajte strukturisanu kolekciju nastavnog sadržaja.",
     "editTitle": "Izmeni kolekciju",
-    "editSubtitle": "Uredite podatke, sadržaj i redosled dok je kolekcija u nacrtu.",
     "name": "Naziv",
     "description": "Opis",
     "created": "Kolekcija je kreirana.",
@@ -22,7 +17,6 @@
     "readOnly": "Studentima su dostupne samo objavljene kolekcije.",
     "searchPlaceholder": "Pretražite kolekcije",
     "noSearchResults": "Nema kolekcija za izabrane filtere.",
-    "noSearchResultsDescription": "Promenite pretragu ili uklonite neki filter.",
     "states": {
       "draft": "Nacrt",
       "published": "Objavljeno",
@@ -32,12 +26,7 @@
       "quiz": "Kviz",
       "practicalActivity": "Praktična aktivnost"
     },
-    "stats": {
-      "collections": "Kolekcije",
-      "draft": "Nacrti",
-      "published": "Objavljeno",
-      "references": "Reference"
-    },
+    "stats": {},
     "publishSuccess": "Kolekcija je objavljena.",
     "publishError": "Kolekcija nije mogla da se objavi.",
     "archiveConfirm": "Arhivirati ovu kolekciju? Biće uklonjena iz studentskog prikaza.",
@@ -45,7 +34,6 @@
     "archiveError": "Kolekcija nije mogla da se arhivira.",
     "archive": "Arhiviraj",
     "publish": "Objavi",
-    "view": "Otvori",
     "noContent": "Nema sadržaja za izabrane filtere.",
     "filterState": "Stanje",
     "allStates": "Sva stanja",
@@ -66,25 +54,31 @@
     "moveUp": "Pomeri nagore",
     "moveDown": "Pomeri nadole",
     "savePublish": "Sačuvaj i objavi",
-    "updatedAt": "Izmenjeno",
-    "loading": "Učitavanje biblioteke...",
     "loadError": "Biblioteka sadržaja nije mogla da se učita.",
     "filters": {
-      "clear": "Očisti filtere"
+      "clear": "Očisti filtere",
+      "title": "Filteri"
     },
     "taxonomy": {
       "title": "Oznake i kategorije",
-      "description": "Organizujte sadržaj oznakama i kategorijama koje se primenjuju na reference u kolekcijama.",
+      "description": "Njima označavate sadržaj u kolekcijama.",
       "name": "Naziv",
-      "kind": "Tip",
       "tag": "Oznaka",
       "category": "Kategorija",
       "rename": "Preimenuj",
       "archiveConfirm": "Arhivirati ovu oznaku ili kategoriju?",
-      "empty": "Još nema oznaka ni kategorija.",
-      "tagsHeading": "Oznake",
-      "categoriesHeading": "Kategorije",
-      "saveError": "Oznaka ili kategorija nije mogla da se sačuva."
-    }
+      "empty": "Nema oznaka ni kategorija.",
+      "saveError": "Oznaka ili kategorija nije mogla da se sačuva.",
+      "kind": "Vrsta"
+    },
+    "chooseSubject": "Izaberite predmet",
+    "addItem": "Dodaj",
+    "removeItem": "Ukloni iz kolekcije",
+    "emptyCollection": "Kolekcija je prazna.",
+    "itemCount_one": "{{count}} stavka",
+    "itemCount_few": "{{count}} stavke",
+    "itemCount_other": "{{count}} stavki",
+    "backToList": "Nazad na listu",
+    "emptyCollectionHint": "Dokumenti, prezentacije i forme koje dodate pojaviće se ovde redom kojim se čitaju."
   }
 }

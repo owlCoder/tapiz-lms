@@ -4,7 +4,7 @@
   "license": "AGPL-3.0-only",
   "author": "Stative Software Solutions <support@stative.nl>",
   "homepage": "https://stative.nl",
-  "version": "2.261226-w",
+  "version": "2.271226-w",
   "type": "module",
   "scripts": {
     "predev": "npm run build --workspace=@tapizlabs/ui",

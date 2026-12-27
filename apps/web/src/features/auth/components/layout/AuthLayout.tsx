@@ -1,12 +1,10 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Globe, Info, Mail } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { BRAND } from "../../../../config/brand";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
 import { LmsMark } from "../../../../shared/components/ui/LmsMark";
-import { PoweredBy } from "../../../../shared/components/ui/PoweredBy";
-import { SemesterAside } from "./SemesterAside";
+import { PublicFooter } from "../../../../shared/components/ui/PublicFooter";
+import { AuthAside } from "./AuthAside";
 import "./auth-layout.css";
 
 interface AuthLayoutProps {
@@ -17,9 +15,9 @@ interface AuthLayoutProps {
   wide?: boolean;
 }
 
-/** Frame of sign-in, registration and password pages: the form, and a lime panel beside it. */
+/** Frame of sign-in, registration and password pages: the form, and an accent panel beside it. */
 export function AuthLayout({ children, aside, wide = false }: AuthLayoutProps) {
-  const { t } = useNamespace(["auth", "common"]);
+  useNamespace(["auth", "common"]);
 
   return (
     <div className="auth-shell">
@@ -36,22 +34,10 @@ export function AuthLayout({ children, aside, wide = false }: AuthLayoutProps) {
           <div className="auth-card">{children}</div>
         </main>
 
-        <footer className="auth-legal">
-          <span>© {new Date().getFullYear()} {BRAND.company}</span>
-          <div>
-            <PoweredBy />
-            <a href={BRAND.websiteUrl} target="_blank" rel="noopener noreferrer"><Globe size={14} />{BRAND.websiteLabel}</a>
-            <a href={`mailto:${BRAND.supportEmail}`}><Mail size={14} />{BRAND.supportEmail}</a>
-          </div>
-          <div>
-            <Link to="/about"><Info size={14} />{t("layout.about")}</Link>
-            <Link to="/privacy-policy">{t("common:sidebar.privacy")}</Link>
-            <Link to="/terms-of-service">{t("common:sidebar.terms")}</Link>
-          </div>
-        </footer>
+        <PublicFooter />
       </div>
 
-      <aside className="auth-side">{aside ?? <SemesterAside />}</aside>
+      <aside className="auth-side">{aside ?? <AuthAside />}</aside>
     </div>
   );
 }

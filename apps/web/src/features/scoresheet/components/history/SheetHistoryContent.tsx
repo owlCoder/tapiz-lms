@@ -4,6 +4,7 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import type { SheetFull } from "../../../../shared/models/SheetFull";
 import { VersionHistoryContent } from "../VersionHistoryPanel";
 import { ScoreChangeList } from "./ScoreChangeList";
+import { History, Layers } from "@tapizlabs/ui";
 
 export function SheetHistoryContent({ sheet }: { sheet: SheetFull }) {
   const { t } = useNamespace("scoresheet");
@@ -13,8 +14,8 @@ export function SheetHistoryContent({ sheet }: { sheet: SheetFull }) {
     <div className="flex flex-col gap-4">
       <SegmentedTabs
         items={[
-          { id: "changes", label: t("history.tabs.changes") },
-          { id: "versions", label: t("history.tabs.versions") },
+          { id: "changes", icon: <History size={14} />, label: t("history.tabs.changes") },
+          { id: "versions", icon: <Layers size={14} />, label: t("history.tabs.versions") },
         ]}
         activeId={tab}
         onChange={setTab}

@@ -1,7 +1,7 @@
 // Panel for copying columns into the current sheet from another sheet the assistant can access.
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Check, Copy, InfoBanner, Select, SidePanel, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, Copy, InfoBanner, Select, X } from "@tapizlabs/ui";
 import { useMySubjects } from "../../../subjects";
 import { useSheets } from "../../hooks/useSheetQueries";
 
@@ -28,36 +28,30 @@ export function CopyColumnsDialog({ isOpen, currentSheetId, copying, onConfirm, 
   };
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen={isOpen}
       onClose={onClose}
       title={t("copyColumns.title")}
       subtitle={t("copyColumns.subtitle")}
-      icon={<Copy size={18} className="text-txt-3" />}
-      closeLabel={t("copyColumns.cancel")}
-      footer={
-        <div className="flex gap-2">
+      icon={<Copy size={18} />}
+      footer={(
+        <>
+          <Button variant="secondary" onClick={onClose} icon={<X size={15} />} disabled={copying}>{t("copyColumns.cancel")}</Button>
           <Button
-            variant="primary"
-            fullWidth
             disabled={sourceSheetId === null || copying}
             loading={copying}
-            icon={<Check size={14} />}
+            icon={<Check size={15} />}
             onClick={() => sourceSheetId !== null && onConfirm(sourceSheetId)}
           >
             {t("copyColumns.confirm")}
           </Button>
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />} disabled={copying}>
-            {t("copyColumns.cancel")}
-          </Button>
-        </div>
-      }
+        </>
+      )}
     >
-      <div className="space-y-5">
+      <div className="space-y-4 text-left">
         <label className="flex flex-col gap-1.5">
           <span className="text-xs font-semibold text-txt-2">{t("copyColumns.subjectLabel")}</span>
           <Select
-            className="input-field"
             value={sourceSubjectId !== null ? String(sourceSubjectId) : ""}
             onChange={(e) => handleSubjectChange(e.target.value)}
           >
@@ -75,8 +69,7 @@ export function CopyColumnsDialog({ isOpen, currentSheetId, copying, onConfirm, 
               <p className="text-xs text-txt-3">{t("copyColumns.noSheets")}</p>
             ) : (
               <Select
-                className="input-field"
-                value={sourceSheetId !== null ? String(sourceSheetId) : ""}
+                    value={sourceSheetId !== null ? String(sourceSheetId) : ""}
                 onChange={(e) => setSourceSheetId(e.target.value ? Number(e.target.value) : null)}
               >
                 <option value="">{t("copyColumns.sheetPlaceholder")}</option>
@@ -90,6 +83,6 @@ export function CopyColumnsDialog({ isOpen, currentSheetId, copying, onConfirm, 
 
         <InfoBanner text={t("copyColumns.dedupeHint")} />
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }

@@ -26,7 +26,7 @@ export function SearchInput({
   ...props
 }: SearchInputProps) {
   return (
-    <div className={`relative ${wrapperClassName}`.trim()} style={wrapperStyle}>
+    <div data-help="search" className={`relative ${wrapperClassName}`.trim()} style={wrapperStyle}>
       <span className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 ${iconClassName}`.trim()}>
         <Search size={15} />
       </span>

@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Input, Slider } from "@tapizlabs/ui";
 import type { DeckSaveStatus } from "../../../hooks";
@@ -60,99 +59,6 @@ export function DistributeGlyph({ axis, size = 15 }: { axis: "horizontal" | "ver
         </>
       )}
     </svg>
-  );
-}
-
-export function ToolButton({
-  onClick, title, disabled, active, children,
-}: {
-  onClick: () => void;
-  title: string;
-  disabled?: boolean;
-  active?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      title={title}
-      aria-label={title}
-      disabled={disabled}
-      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-txt-2 transition-colors disabled:pointer-events-none disabled:opacity-35 ${
-        active
-          ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
-          : "border-transparent hover:bg-ink-300 hover:text-txt-1"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
-
-export function RibbonAction({
-  icon, label, onClick, disabled, danger = false,
-}: {
-  icon: ReactNode;
-  label: string;
-  onClick: () => void;
-  disabled?: boolean;
-  danger?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className={`flex h-8 items-center gap-2 rounded-lg px-2.5 text-xs font-medium transition-colors disabled:pointer-events-none disabled:opacity-35 ${
-        danger
-          ? "text-warn hover:bg-warn/10"
-          : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
-      }`}
-    >
-      {icon}
-      <span>{label}</span>
-    </button>
-  );
-}
-
-export function RibbonGroup({
-  label, children, className = "",
-}: {
-  label: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <section className={`slides-ribbon-group ${className}`}>
-      <div className="slides-ribbon-group-content">{children}</div>
-      <span className="slides-ribbon-group-label">{label}</span>
-    </section>
-  );
-}
-
-export function ReviewCommand({
-  icon, label, description, onClick, disabled,
-}: {
-  icon: ReactNode;
-  label: string;
-  description: string;
-  onClick: () => void;
-  disabled?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="slides-review-command disabled:pointer-events-none disabled:opacity-50"
-    >
-      <span className="slides-review-command-icon">{icon}</span>
-      <span>
-        <strong>{label}</strong>
-        <small>{description}</small>
-      </span>
-    </button>
   );
 }
 

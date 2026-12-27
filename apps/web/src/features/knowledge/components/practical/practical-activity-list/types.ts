@@ -1,4 +1,3 @@
-import type { PracticalActivitySummaryDto } from "../../../models/PracticalActivity";
 
 export interface PracticalActivityListProps {
   subjectId: number;
@@ -18,15 +17,3 @@ export interface ActivityFormState {
 }
 
 export type ActivityFormMode = "create" | "edit";
-
-export interface PracticalActivityRowProps {
-  activity: PracticalActivitySummaryDto;
-  index: number;
-  isEditLoading: boolean;
-  /** Whether this row's detail is currently expanded inline below it. */
-  isOpen: boolean;
-  onOpen: () => void;
-  onGrade: () => void;
-  onEdit: () => void;
-  onDelete: () => void;
-}

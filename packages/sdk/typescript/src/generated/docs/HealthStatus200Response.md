@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**history** | [**Array&lt;HealthStatus200ResponseHistoryInner&gt;**](HealthStatus200ResponseHistoryInner.md) |  | [optional] [default to undefined]
 **overall** | **string** |  | [default to undefined]
 **checkedAt** | **string** |  | [default to undefined]
 **staleAfterSeconds** | **number** |  | [default to undefined]
@@ -16,6 +17,7 @@ Name | Type | Description | Notes
 import { HealthStatus200Response } from '@tapizlabs/sdk-generated-ts';
 
 const instance: HealthStatus200Response = {
+    history,
     overall,
     checkedAt,
     staleAfterSeconds,

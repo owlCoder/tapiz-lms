@@ -10,6 +10,9 @@ const FOCUSABLE_SELECTOR = [
   "[tabindex]:not([tabindex='-1'])",
 ].join(",");
 
+/** Open dialogs, the one on top last. Only that one answers the keyboard. */
+const openDialogs: object[] = [];
+
 /** Shared keyboard, focus, and scroll behavior for modal dialogs. */
 export function useModalLifecycle(
   isOpen: boolean,
@@ -19,6 +22,17 @@ export function useModalLifecycle(
 ) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+  const idRef = useRef({});
+
+  // Kept apart from the effect below, which runs again when `closeOnEscape` changes.
+  useEffect(() => {
+    if (!isOpen) return;
+    const id = idRef.current;
+    openDialogs.push(id);
+    return () => {
+      openDialogs.splice(openDialogs.indexOf(id), 1);
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -34,7 +48,9 @@ export function useModalLifecycle(
     });
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && closeOnEscape) {
+      if (openDialogs[openDialogs.length - 1] !== idRef.current) return;
+      // A list or menu inside the dialog that just closed itself marks the key as handled.
+      if (event.key === "Escape" && closeOnEscape && !event.defaultPrevented) {
         event.preventDefault();
         onCloseRef.current();
         return;

@@ -1,5 +1,2 @@
-// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export { TodoAddForm,  TodoList } from "./components";
+export { TodoList } from "./components/TodoList";
 export { useTodos, useTodoMutations } from "./hooks";
-;
-;

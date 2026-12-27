@@ -12,7 +12,7 @@ export interface ScoreColumnOption {
 }
 
 export function useScoreColumnOptions(subjectId: number | null) {
-  const { data: sheets = [] } = useSheets(subjectId);
+  const { data: sheets = [], isLoading: loading } = useSheets(subjectId);
 
   const scoreColumns = useMemo<ScoreColumnOption[]>(
     () =>
@@ -30,5 +30,5 @@ export function useScoreColumnOptions(subjectId: number | null) {
     [sheets]
   );
 
-  return { sheets, scoreColumns };
+  return { sheets, scoreColumns, loading };
 }

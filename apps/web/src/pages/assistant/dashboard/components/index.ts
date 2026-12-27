@@ -1,1 +1,0 @@
-export { SubjectOverviewCard } from "./SubjectOverviewCard";

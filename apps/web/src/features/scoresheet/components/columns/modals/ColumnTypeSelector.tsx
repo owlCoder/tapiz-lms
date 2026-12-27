@@ -1,4 +1,7 @@
 // Segmented control for choosing between numeric, formula, and text column types.
+import { FormulaIcon, NumberIcon, TextIcon, ToggleGroup } from "@tapizlabs/ui";
+import { useNamespace } from "../../../../../i18n/useNamespace";
+
 export type ColumnType = "number" | "text" | "formula";
 
 interface ColumnTypeSelectorProps {
@@ -6,29 +9,20 @@ interface ColumnTypeSelectorProps {
   onChange: (type: ColumnType) => void;
 }
 
+const ICONS = { number: <NumberIcon size={14} />, text: <TextIcon size={14} />, formula: <FormulaIcon size={14} /> };
+
 export function ColumnTypeSelector({ value, onChange }: ColumnTypeSelectorProps) {
-  const types: { id: ColumnType; badge: string; label: string }[] = [
-    { id: "number", badge: "#", label: "Broj" },
-    { id: "text", badge: "T", label: "Tekst" },
-    { id: "formula", badge: "fx", label: "Formula" },
-  ];
+  const { t } = useNamespace("scoresheet");
 
   return (
-    <div className="flex gap-2">
-      {types.map((t) => (
-        <button
-          key={t.id}
-          onClick={() => onChange(t.id)}
-          className={`flex-1 flex flex-col items-center gap-1 py-2.5 rounded-lg border text-xs font-medium transition-all ${
-            value === t.id
-              ? "border-(--tapiz-selected-border) bg-(--tapiz-bg-surface-muted) text-txt-2"
-              : "border-border text-txt-2 hover:border-border"
-          }`}
-        >
-          <span className="text-base font-bold">{t.badge}</span>
-          {t.label}
-        </button>
-      ))}
-    </div>
+    <ToggleGroup
+      fullWidth
+      value={value}
+      onChange={(next) => onChange(next as ColumnType)}
+      options={(["number", "text", "formula"] as const).map((type) => ({
+        value: type,
+        label: <span className="flex items-center justify-center gap-1.5">{ICONS[type]}{t(`colModal.types.${type}`)}</span>,
+      }))}
+    />
   );
 }

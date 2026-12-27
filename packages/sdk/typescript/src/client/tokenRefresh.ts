@@ -1,19 +1,15 @@
 import axios from "axios";
-import { jwtDecode } from "jwt-decode";
 import { getTapizSdkConfig } from "../config/sdkConfig";
-import { storedAuthUserSchema } from "../models/auth/authUserSchema";
+import { accessTokenSecondsLeft, getAccessToken, setAccessToken } from "./accessToken";
+import { authBaseUrl, COOKIE_SESSION_HEADERS } from "./sessionRequest";
 
-interface JwtClaims {
-  exp: number;
-  role?: string;
-}
+/** Keys of earlier releases, which kept both tokens in storage. */
+const LEGACY_TOKEN_KEY = "token";
+const LEGACY_REFRESH_KEY = "refreshToken";
+/** One refresh at a time across all tabs: a refresh token can be spent only once. */
+const REFRESH_LOCK = "tapiz-session-refresh";
 
 let refreshInFlight: Promise<string | null> | null = null;
-
-const getStoredToken = () => {
-  const { storage, auth } = getTapizSdkConfig();
-  return storage.getItem(auth.tokenStorageKey);
-};
 
 /**
  * Why a session ended without the user asking it to.
@@ -25,21 +21,24 @@ const getStoredToken = () => {
  */
 export type SessionEndReason = "expired" | "revoked";
 
-export const getStoredRefreshToken = () => {
+const cookieRequest = () => ({ headers: COOKIE_SESSION_HEADERS, withCredentials: true });
+
+/** The stored profile is the hint that a session cookie may exist. It holds no secret. */
+export const hasSessionHint = (): boolean => {
   const { storage, auth } = getTapizSdkConfig();
-  return storage.getItem(auth.refreshTokenStorageKey);
+  return storage.getItem(auth.userStorageKey) !== null;
 };
 
-export const storeRefreshToken = (refreshToken: string | null | undefined) => {
-  const { storage, auth } = getTapizSdkConfig();
-  if (refreshToken) storage.setItem(auth.refreshTokenStorageKey, refreshToken);
-  else storage.removeItem(auth.refreshTokenStorageKey);
+const forgetLegacyTokens = () => {
+  const { storage } = getTapizSdkConfig();
+  storage.removeItem(LEGACY_TOKEN_KEY);
+  storage.removeItem(LEGACY_REFRESH_KEY);
 };
 
-const removeStoredAuthState = (reason: SessionEndReason = "expired") => {
+const removeAuthState = (reason: SessionEndReason) => {
   const { storage, events, auth } = getTapizSdkConfig();
-  storage.removeItem(auth.tokenStorageKey);
-  storage.removeItem(auth.refreshTokenStorageKey);
+  setAccessToken(null);
+  forgetLegacyTokens();
   storage.removeItem(auth.userStorageKey);
   storage.removeItem(auth.facultyLogoUrlStorageKey);
   events.dispatch(auth.authUpdatedEventName);
@@ -49,69 +48,46 @@ const removeStoredAuthState = (reason: SessionEndReason = "expired") => {
 };
 
 /**
- * End the session only if the token that triggered the failure is STILL the
- * current stored token.
- *
- * - Bad/expired current token → it gets wiped → user is sent to /login and can
- *   re-authenticate (no "stuck logged-in but every request 401s" state).
- * - A stale in-flight request (or another tab) carrying an OLD token whose
- *   401 lands *after* a fresh login replaced the token → skipped, so it can't
- *   clobber the just-issued token (this was the intermittent "correct
- *   credentials bounce me back to /login" loop).
- * - A request with no token at all → never ends the session.
+ * End the session only if the token that triggered the failure is STILL the current one. A stale
+ * request carrying an old token whose 401 lands after a fresh login must not clobber it, and a
+ * request with no token never ends anything.
  */
 export const clearAuthStateForToken = (
   tokenUsed: string | null | undefined,
   reason: SessionEndReason = "expired",
 ) => {
   if (!tokenUsed) return;
-  if (getStoredToken() !== tokenUsed) return;
-  removeStoredAuthState(reason);
+  if (getAccessToken() !== tokenUsed) return;
+  removeAuthState(reason);
 };
 
 /**
  * Seconds of remaining validity a token needs for a `keepalive` unload write to be worth sending.
  * `beforeunload` handlers are synchronous, so such a write cannot await a refresh — it must reuse
- * whatever token is already stored. A token expiring within this window is treated as unusable so
- * callers keep a longer-lived one primed instead (see `unloadAuthHeaders`).
+ * whatever token is already held.
  */
 const UNLOAD_TOKEN_MIN_SECONDS_LEFT = 60;
 
-/** Seconds left on the stored token, or `null` when absent/unparseable. */
-function secondsLeftOnStoredToken(): { token: string; secondsLeft: number } | null {
-  const token = getStoredToken();
-  if (!token) return null;
-  try {
-    const { exp } = jwtDecode<JwtClaims>(token);
-    return { token, secondsLeft: exp - Date.now() / 1000 };
-  } catch {
-    return null;
-  }
-}
-
 /**
  * Auth headers for a best-effort `keepalive` write sent from a `beforeunload`/`pagehide` handler.
- *
- * Such a handler cannot await `tryRefreshToken()` (the page is going away), so this returns the
- * stored token only when it has enough life left to be accepted by the API. It returns `null` when
- * the token is missing, expired, or about to expire — the caller should skip the write rather than
- * fire one that is guaranteed to 401 silently. Pair with `keepTokenFreshForUnload()` so a token is
- * actually primed while the page is open.
+ * Returns `null` when there is no token or it is about to expire: the caller should skip the write
+ * rather than fire one that is guaranteed to 401. Pair with `keepTokenFreshForUnload()`.
  */
 export function unloadAuthHeaders(): Record<string, string> | null {
-  const stored = secondsLeftOnStoredToken();
-  if (!stored || stored.secondsLeft < UNLOAD_TOKEN_MIN_SECONDS_LEFT) return null;
-  return { Authorization: `Bearer ${stored.token}` };
+  const token = getAccessToken();
+  const secondsLeft = accessTokenSecondsLeft();
+  if (!token || secondsLeft === null || secondsLeft < UNLOAD_TOKEN_MIN_SECONDS_LEFT) return null;
+  return { Authorization: `Bearer ${token}` };
 }
 
 /**
- * Keeps the stored access token far enough from expiry that an unload-time `keepalive` write can
+ * Keeps the access token far enough from expiry that an unload-time `keepalive` write can
  * still use it (see `unloadAuthHeaders`).
  *
  * The request interceptor only refreshes on demand, so a page that sits idle with no API traffic
  * (an open quiz attempt, a document being typed into) can drift past expiry and lose its unload
- * write. This polls cheaply — a decode, no network — and only calls `tryRefreshToken()` once the
- * token is inside the configured refresh threshold. Also refreshes when the tab becomes visible
+ * write. This polls cheaply: `tryRefreshToken()` only goes to the network once the token is
+ * inside the configured refresh threshold. Also refreshes when the tab becomes visible
  * again, since timers are throttled in background tabs.
  *
  * Returns a teardown function; intended for a `useEffect` that is active only while the page holds
@@ -119,11 +95,7 @@ export function unloadAuthHeaders(): Record<string, string> | null {
  */
 export function keepTokenFreshForUnload(): () => void {
   const check = () => {
-    const stored = secondsLeftOnStoredToken();
-    if (!stored || stored.secondsLeft <= 0) return;
-    const { auth } = getTapizSdkConfig();
-    if (stored.secondsLeft > auth.refreshThresholdSeconds) return;
-    void tryRefreshToken();
+    if (getAccessToken()) void tryRefreshToken();
   };
 
   const onVisibilityChange = () => {
@@ -144,87 +116,71 @@ export function keepTokenFreshForUnload(): () => void {
   };
 }
 
+/** The access token to send, renewed first when it is missing or close to expiry. */
 export async function tryRefreshToken(): Promise<string | null> {
-  const { storage, events, auth, baseUrls } = getTapizSdkConfig();
-  const token = storage.getItem(auth.tokenStorageKey);
-  if (!token) return null;
-
-  try {
-    const { exp, role } = jwtDecode<JwtClaims>(token);
-    const secondsLeft = exp - Date.now() / 1000;
-
-    // The API is the authority on access-token expiry. A device clock can be wrong by hours
-    // (for example, a correct wall-clock value configured under the wrong time zone). Returning
-    // null here would then omit Authorization from every request even though the API still
-    // considers the token valid, producing an immediate post-login SESSION_EXPIRED loop.
-    //
-    // Send tokens that only the client clock considers expired and let the API's verified JWT
-    // check decide. A real expiry is still handled by the 401 response interceptor, which clears
-    // this exact stored token.
-    if (secondsLeft <= 0) return token;
-    if (role && !auth.refreshableRoles.includes(role)) return token;
-    if (secondsLeft > auth.refreshThresholdSeconds) return token;
-  } catch {
+  const token = getAccessToken();
+  if (token) {
+    const secondsLeft = accessTokenSecondsLeft();
+    if (secondsLeft === null || secondsLeft > getTapizSdkConfig().auth.refreshThresholdSeconds) return token;
+  } else if (!hasSessionHint()) {
     return null;
   }
+  return refreshSession();
+}
 
-  if (!refreshInFlight) {
-    const tokenUsed = token;
-    // Send the stored refresh token when there is one. That is what selects the rotating branch
-    // of `/auth/refresh`: the server spends this token, issues a replacement, and can therefore
-    // detect a replay. Posting an empty body falls back to the bearer branch, which renews the
-    // access token without rotating anything and so has no reuse detection at all.
-    const refreshTokenUsed = getStoredRefreshToken();
-    refreshInFlight = axios
-      .post<{
-        token: string; role: string; firstName: string; lastName: string;
-        facultyLogoUrl?: string | null; refreshToken?: string | null;
-      }>(
-        `${baseUrls.restApi}/auth/refresh`,
-        refreshTokenUsed ? { refreshToken: refreshTokenUsed } : {},
-        { headers: { Authorization: `Bearer ${tokenUsed}` } },
-      )
-      .then((res) => {
-        const newToken = res.data.token;
-        storage.setItem(auth.tokenStorageKey, newToken);
-        // Store the replacement immediately. The one just sent is now spent, so keeping it would
-        // make the next refresh look like a replay and revoke the whole family.
-        if (res.data.refreshToken) storage.setItem(auth.refreshTokenStorageKey, res.data.refreshToken);
-        if (res.data.facultyLogoUrl != null) {
-          storage.setItem(auth.facultyLogoUrlStorageKey, res.data.facultyLogoUrl);
-        }
-        const stored = storage.getItem(auth.userStorageKey);
-        if (stored) {
-          try {
-            const parsedUser = storedAuthUserSchema.safeParse(JSON.parse(stored));
-            if (parsedUser.success) {
-              storage.setItem(auth.userStorageKey, JSON.stringify({ ...parsedUser.data, token: newToken }));
-            } else {
-              storage.removeItem(auth.userStorageKey);
-            }
-          } catch {
-            storage.removeItem(auth.userStorageKey);
-          }
-        }
-        events.dispatch(auth.authUpdatedEventName);
-        return newToken;
-      })
-      .catch((err: unknown) => {
-        // A rejected refresh *token* means the server refused a credential it had issued: either
-        // it was already spent (a replay, which revoked the family) or it was revoked outright.
-        // Either way the user is being signed out for a security reason rather than by ordinary
-        // expiry, and the UI says so. Without a refresh token there is nothing to distinguish,
-        // so it stays the ordinary case.
-        const status = axios.isAxiosError(err) ? err.response?.status : undefined;
-        const reason: SessionEndReason =
-          refreshTokenUsed && (status === 401 || status === 403) ? "revoked" : "expired";
-        clearAuthStateForToken(tokenUsed, reason);
-        return null;
-      })
-      .finally(() => {
-        refreshInFlight = null;
-      });
-  }
-
+/** Trades the refresh cookie for a new access token, one caller at a time. */
+export function refreshSession(): Promise<string | null> {
+  refreshInFlight ??= withTabLock(exchange).finally(() => {
+    refreshInFlight = null;
+  });
   return refreshInFlight;
+}
+
+/** Closes the session on the server too, so its cookie and access tokens stop working. */
+export async function endSession(): Promise<void> {
+  await withTabLock(async () => {
+    try {
+      await axios.post(`${authBaseUrl()}/auth/logout`, {}, cookieRequest());
+    } catch {
+      // Offline or already gone: the local sign-out must still happen.
+    }
+    setAccessToken(null);
+    forgetLegacyTokens();
+    return null;
+  });
+}
+
+function withTabLock(run: () => Promise<string | null>): Promise<string | null> {
+  const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
+  return locks ? (locks.request(REFRESH_LOCK, run) as Promise<string | null>) : run();
+}
+
+async function exchange(): Promise<string | null> {
+  const { storage, events, auth } = getTapizSdkConfig();
+  const tokenUsed = getAccessToken();
+  // A session from before the cookie: handed over once, then removed from storage.
+  const legacy = storage.getItem(LEGACY_REFRESH_KEY);
+  try {
+    const res = await axios.post<{ token: string; facultyLogoUrl?: string | null }>(
+      `${authBaseUrl()}/auth/refresh`,
+      legacy ? { refreshToken: legacy } : {},
+      cookieRequest(),
+    );
+    forgetLegacyTokens();
+    setAccessToken(res.data.token);
+    if (res.data.facultyLogoUrl != null) storage.setItem(auth.facultyLogoUrlStorageKey, res.data.facultyLogoUrl);
+    events.dispatch(auth.authUpdatedEventName);
+    return res.data.token;
+  } catch (err: unknown) {
+    const response = axios.isAxiosError(err) ? err.response : undefined;
+    // Unreachable or failing server: the session may well be fine, so keep it.
+    if (response?.status !== 401 && response?.status !== 403) return getAccessToken();
+    // A newer sign-in replaced this session while the request was on its way.
+    if (getAccessToken() !== tokenUsed) return getAccessToken();
+    // `INVALID` means a credential the server had issued was refused: it was already spent (a
+    // replay, which revokes the family) or revoked. The UI says so instead of "expired".
+    const code = (response.data as { code?: string } | undefined)?.code;
+    removeAuthState(code === "REFRESH_TOKEN_INVALID" ? "revoked" : "expired");
+    return null;
+  }
 }

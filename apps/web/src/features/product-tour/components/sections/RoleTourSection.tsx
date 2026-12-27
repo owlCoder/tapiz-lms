@@ -1,6 +1,4 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Monitor } from "@tapizlabs/ui";
-import { SectionTitle } from "../../../landing";
 import { RoleDemoSwitcher } from "../RoleDemoSwitcher";
 import { RoleFeatureList } from "../RoleFeatureList";
 import type { ProductTourRoleId } from "../../models/productTourRoles";
@@ -11,15 +9,8 @@ export function RoleTourSection({ role }: { role: ProductTourRoleId }) {
 
   return (
     <article className="lp-tour-panel">
-      <SectionTitle
-        icon={<Monitor size={13} />}
-        eyebrow={t(`roles.${role}.label`)}
-        title={t(`roles.${role}.tabTitle`)}
-        text={t(`roles.${role}.description`)}
-      />
-
+      <p className="lp-tour-role-lead">{t(`roles.${role}.description`)}</p>
       <RoleDemoSwitcher role={role} />
-
       <RoleFeatureList items={groups} />
     </article>
   );

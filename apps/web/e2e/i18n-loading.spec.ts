@@ -33,14 +33,16 @@ test("switches all languages on demand and keeps translated routes after navigat
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/privacy-policy");
   let current = "sr";
-  for (const target of ["en", "fr", "hu", "sr-Cyrl", "sr"]) {
-    const common = copy(current, "common");
-    const currentName = common.language[current === "sr-Cyrl" ? "srCyrl" : current];
-    await page.getByRole("button", { name: `${common.language.label}: ${currentName}`, exact: true }).click();
-    const label = common.language[target === "sr-Cyrl" ? "srCyrl" : target];
-    await page.getByRole("button").filter({ hasText: label }).click();
+  const names = { sr: "Srpski", "sr-Cyrl": "Српски", en: "English", fr: "Français", hu: "Magyar" } as const;
+  for (const target of ["en", "fr", "hu", "sr-Cyrl", "sr"] as const) {
+    // Language sits in the header's preferences popup: open it, open the language page, pick.
+    await page.getByRole("button", { name: copy(current, "landing").navbar.preferences, exact: true }).click();
+    const popup = page.locator(".site-preferences");
+    await popup.getByRole("button", { name: new RegExp(`^${copy(current, "common").language.label}`) }).click();
+    await popup.getByRole("button", { name: names[target] }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", target === "sr" ? "sr-Latn" : target);
     await expect(page.getByRole("heading", { name: copy(target, "landing").footer.privacyTitle, exact: true })).toBeVisible();
+    await page.keyboard.press("Escape");
     current = target;
   }
   await page.getByRole("link", { name: copy(current, "landing").footer.links.changelog, exact: true }).first().click();

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Input } from "@tapizlabs/ui";
+import { BaseModal, Button } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 export interface DeckFolderNameDialogState {
@@ -35,49 +35,47 @@ export function DeckFolderNameDialog({ state, busy = false, onCancel, onSubmit }
   const renamingDeck = state.mode === "rename-deck";
   const trimmed = value.trim();
 
+  const submit = () => {
+    if (trimmed) onSubmit(trimmed);
+  };
+
   return (
     <BaseModal
       isOpen
       onClose={onCancel}
+      size="sm"
       title={creating ? t("folders.createTitle")
         : renamingDeck ? t("list.renameTitle") : t("folders.renameTitle")}
       subtitle={creating ? t("folders.createDescription")
         : renamingDeck ? t("list.renameDescription") : t("folders.renameDescription")}
       icon={creating ? <Icon.FolderPlus size={18} /> : <Icon.Edit size={18} />}
-    >
-      <form
-        className="flex flex-col gap-4 p-1"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (!trimmed) return;
-          onSubmit(trimmed);
-        }}
-      >
-        <label className="text-xs font-medium text-txt-3" htmlFor="deck-folder-name">
-          {renamingDeck ? t("list.nameLabel") : t("folders.nameLabel")}
-        </label>
-        <Input
-          id="deck-folder-name"
-          autoFocus
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
-          placeholder={renamingDeck ? t("list.namePlaceholder") : t("folders.namePlaceholder")}
-        />
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="ghost" size="sm" icon={<Icon.X size={14} />} onClick={onCancel}>
-            {t("folders.cancel")}
-          </Button>
-          <Button
-            type="submit"
-            variant="primary"
-            size="sm"
-            icon={creating ? <Icon.Plus size={14} /> : <Icon.Check size={14} />}
-            loading={busy}
-            disabled={!trimmed}
-          >
+      footer={(
+        <>
+          <Button variant="secondary" icon={<Icon.X size={15} />} onClick={onCancel}>{t("folders.cancel")}</Button>
+          <Button variant="primary" icon={creating ? <Icon.Plus size={15} /> : <Icon.Check size={15} />} loading={busy} disabled={!trimmed} onClick={submit}>
             {creating ? t("folders.createAction") : t("folders.save")}
           </Button>
-        </div>
+        </>
+      )}
+    >
+      <form
+        className="text-left"
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
+        }}
+      >
+        <label className="block">
+          <span className="label">{renamingDeck ? t("list.nameLabel") : t("folders.nameLabel")}</span>
+          <input
+            autoFocus
+            className="input-field"
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            placeholder={renamingDeck ? t("list.namePlaceholder") : t("folders.namePlaceholder")}
+          />
+        </label>
+        <button type="submit" className="hidden" tabIndex={-1} aria-hidden="true" />
       </form>
     </BaseModal>
   );

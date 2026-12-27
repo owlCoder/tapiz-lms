@@ -1,12 +1,8 @@
 {
   "page": {
     "title": "Űrlapok",
-    "subtitle": "{{count}} űrlap · Hozzon létre kérdőíveket és gyűjtsön válaszokat",
-    "subtitle_one": "{{count}} űrlap · Hozzon létre kérdőíveket és gyűjtsön válaszokat",
-    "subtitle_other": "{{count}} űrlap · Hozzon létre kérdőíveket és gyűjtsön válaszokat",
-    "info": "Hozzon létre kérdőíveket, amelyeket a hallgatók nyilvános linken keresztül tölthetnek ki. Az űrlapnak aktívnak kell lennie - az inaktív űrlapok nem fogadnak el új válaszokat.",
-    "backToForms": "Vissza az űrlapokhoz",
-    "close": "Bezárás",
+    "subtitle_one": "{{count}} űrlap",
+    "subtitle_other": "{{count}} űrlap",
     "newForm": "Új űrlap",
     "toastUpdated": "Űrlap frissítve!",
     "toastCreated": "Űrlap létrehozva!",
@@ -14,17 +10,18 @@
     "toastDeactivated": "Űrlap deaktiválva",
     "toastToggleError": "Hiba",
     "toastDeleted": "Űrlap törölve",
-    "toastDeleteError": "Hiba törléskor"
+    "toastDeleteError": "Hiba törléskor",
+    "search": "Űrlapok keresése…",
+    "noMatches": "Nincs ilyen nevű űrlap.",
+    "back": "Vissza a listához"
   },
   "builder": {
     "newTitle": "Új űrlap",
     "editTitle": "Űrlap szerkesztése",
-    "subtitle": "Adjon hozzá kérdéseket és ossza meg a nyilvános linket",
-    "titleLabel": "Űrlap címe *",
+    "titleLabel": "Űrlap címe",
     "titlePlaceholder": "pl. Oktatási minőségről szóló felmérés",
     "descLabel": "Leírás",
     "descPlaceholder": "Az űrlap céljának rövid magyarázata...",
-    "optional": "opcionális",
     "openAtLabel": "Megnyitás dátuma",
     "openAtHint": "Az űrlap ezen időpont előtt nem lesz elérhető.",
     "closeAtLabel": "Zárás dátuma",
@@ -38,10 +35,11 @@
     "errorOptions": "Az opciókat használó kérdésnek legalább egy opcióval kell rendelkeznie.",
     "errorToken": "Ez a nyilvános azonosító már foglalt. Kérjük válasszon másikat.",
     "subjectLabel": "Tárgy",
-    "subjectNone": "- nincs tárgy -",
+    "subjectNone": "Tantárgy nélkül",
     "subjectHint": "Válassz tárgyat, hogy megoszthasd az űrlapot az oktatóival.",
     "subjectLockedHint": "A tárgy a létrehozás után nem módosítható.",
-    "subjectLabelShort": "Tantárgy"
+    "noQuestionsTitle": "Nincs kérdés",
+    "noQuestionsBody": "Adja hozzá az első kérdést az alábbi gombbal."
   },
   "card": {
     "active": "Aktív",
@@ -50,16 +48,6 @@
     "responses_other": "{{count}} válasz",
     "from": "-tól",
     "to": "-ig",
-    "tooltipLink": "Nyilvános link másolása az űrlap hallgatókkal való megosztásához",
-    "tooltipResponses": "Az űrlap összes beküldött válaszának megtekintése",
-    "tooltipEdit": "Kérdések és űrlapbeállítások szerkesztése",
-    "tooltipEditDisabled": "Ez az űrlap csak megtekintési jogosultsággal lett megosztva",
-    "tooltipActivate": "Űrlap aktiválása - beküldések engedélyezése",
-    "tooltipDeactivate": "Űrlap deaktiválása - új válaszok leállítása",
-    "tooltipDeactivateDisabled": "Csak a tulajdonos vagy szerkesztési jogosultságú oktató módosíthatja az űrlap állapotát",
-    "tooltipDelete": "Az űrlap és összes válasza végleges törlése",
-    "btnLink": "Link",
-    "btnResponses": "Válaszok",
     "btnEdit": "Szerkesztés",
     "btnActivate": "Aktiválás",
     "btnDeactivate": "Deaktiválás",
@@ -78,7 +66,6 @@
     "lastResponse": "Utolsó válasz"
   },
   "statsView": {
-    "responses": "válasz",
     "noData": "Nincs válasz",
     "empty": "Nincs statisztikai adat ehhez az űrlaphoz.",
     "showMore": "Még {{count}} mutatása",
@@ -105,7 +92,6 @@
     "noAnswer": "Nincs válasz"
   },
   "responses": {
-    "subtitle": "Válaszok · {{count}} bejegyzés",
     "actions": "Műveletek",
     "toastUpdated": "Válasz módosítva",
     "toastDeleted": "Válasz törölve",
@@ -115,7 +101,9 @@
     "toastExcelError": "Hiba az Excel exportálásakor",
     "toastPdfOk": "PDF fájl létrehozva",
     "toastPdfError": "Hiba a PDF exportálásakor",
-    "loadError": "Hiba a válaszok betöltésekor."
+    "loadError": "Hiba a válaszok betöltésekor.",
+    "subtitle_one": "{{count}} válasz",
+    "subtitle_other": "{{count}} válasz"
   },
   "public": {
     "requiredField": "Ez a mező kötelező",
@@ -168,7 +156,11 @@
     "conditionShowIf": "Megjelenítés, ha",
     "conditionEquals": "egyenlő",
     "conditionNotEquals": "nem egyenlő",
-    "conditionValuePlaceholder": "Várt válasz"
+    "conditionValuePlaceholder": "Várt válasz",
+    "textPlaceholder": "A kérdés szövege",
+    "type": "Válasz típusa",
+    "removeOption": "Lehetőség eltávolítása",
+    "conditionOperator": "Összehasonlítás"
   },
   "publicResults": {
     "title": "Felmérés eredményei",
@@ -183,7 +175,6 @@
     "unshareToast": "Az eredmények megosztása visszavonva.",
     "toggleError": "Hiba az eredmények láthatóságának módosításakor.",
     "noResponses": "Még nincs válasz.",
-    "tabTable": "Táblázat",
     "tabStats": "Statisztika",
     "generatedBy": "Készítette"
   },
@@ -191,7 +182,7 @@
     "title": "Űrlap megosztása",
     "subtitle": "Oszd meg az űrlapot a tárgy oktatóival",
     "member": "Oktató",
-    "choose": "- válassz -",
+    "choose": "Válasszon tanársegédet",
     "permission": "Jogosultság",
     "view": "Megtekintés",
     "edit": "Szerkesztés",
@@ -205,9 +196,9 @@
     "error": "A megosztás sikertelen",
     "noSubject": "Az űrlap nincs tárgyhoz kötve, ezért nem osztható meg. Rendelj hozzá tárgyat a létrehozáskor.",
     "btn": "Megosztás",
-    "tooltip": "Űrlap megosztása a tárgy oktatóival",
     "badgeView": "Megtekintés",
-    "badgeEdit": "Szerkesztés"
+    "badgeEdit": "Szerkesztés",
+    "noSubjectTitle": "Az űrlaphoz nincs tantárgy"
   },
   "student": {
     "title": "Űrlapok",
@@ -227,6 +218,7 @@
     "textPlaceholder": "Az Ön válasza",
     "numberPlaceholder": "Adjon meg egy számot",
     "selectPlaceholder": "Válasszon egy lehetőséget",
-    "submittedThanks": "Köszönjük - válaszát rögzítettük."
+    "submittedThanks": "Köszönjük - válaszát rögzítettük.",
+    "emptyHint": "Az űrlap itt jelenik meg, amint az oktató megnyitja."
   }
 }

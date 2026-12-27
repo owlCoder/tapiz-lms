@@ -4,26 +4,6 @@
     "description": "Essayez Tapiz LMS en tant qu'étudiant, assistant, référent de faculté ou administrateur. Une démo en direct, sans compte."
   },
   "navLabel": "Visite du produit",
-  "hero": {
-    "pill": "Visite du produit",
-    "title": "Essayez Tapiz LMS en direct",
-    "description": "Voici la véritable interface de Tapiz LMS, remplie avec un semestre d’exemple. Modifiez une note, enregistrez une séance ou filtrez l’historique et voyez à quoi ressemblerait votre semaine.",
-    "note": "Sans inscription. Rien de ce que vous faites ici n’est enregistré ni envoyé.",
-    "stats": {
-      "roles": {
-        "value": "4",
-        "label": "Rôles à explorer"
-      },
-      "screens": {
-        "value": "14",
-        "label": "Écrans en direct"
-      },
-      "setup": {
-        "value": "0",
-        "label": "Minute de configuration"
-      }
-    }
-  },
   "demoLabels": {
     "demoNavAria": "Choisissez un écran à explorer",
     "passThreshold": "Seuil de réussite : {{points}} pts",
@@ -96,13 +76,13 @@
     "student": {
       "label": "Étudiant",
       "tabTitle": "Ce que voit un étudiant",
-      "description": "Une vue claire de chaque cours : ce qui est à rendre, comment il est noté, et ce qui s'est passé lors de la dernière séance.",
+      "description": "La suite du cours, vos points et vos absences.",
       "groups": [
-        "Tous les cours, supports et syllabus au même endroit",
-        "Des notes toujours identiques à celles de l'assistant",
-        "Enregistrement par QR code et historique complet",
-        "Quiz et tests d'entraînement avec résultats immédiats",
-        "Un créneau de permanence réservé en quelques clics"
+        "Matières, supports et programme",
+        "Points pour chaque partie de la note, avec le seuil",
+        "Présence en scannant un code QR",
+        "Quiz et cartes de révision",
+        "Inscription aux permanences"
       ],
       "preview": {
         "title": "Historique de présence, Développement web"
@@ -111,35 +91,35 @@
         "grades": {
           "tab": "Notes",
           "frameTitle": "Mes notes",
-          "caption": "Chaque point, détaillé par évaluation, avec le seuil de réussite tracé sur la barre. Ouvrez un cours pour voir où vous en êtes."
+          "caption": "Les points par activité, avec le seuil sur la barre. Ouvrez une matière."
         },
         "attendance": {
           "tab": "Présence",
           "frameTitle": "Historique de présence, Développement web",
-          "caption": "Le relevé complet de chaque cours et TP suivi, avec l'enseignant de la séance et la date d'enregistrement."
+          "caption": "Chaque séance, qui l’a assurée et quand la présence a été notée."
         },
         "officeHours": {
           "tab": "Permanences",
           "frameTitle": "Réserver une permanence",
-          "caption": "Voyez qui est disponible, combien de places restent, et réservez en un clic. L'annulation est tout aussi rapide."
+          "caption": "Qui propose un créneau et combien de places restent. Réserver et annuler en un clic."
         },
         "todos": {
           "tab": "Tâches",
           "frameTitle": "Mes tâches",
-          "caption": "Une liste personnelle à côté de vos cours. Ajoutez une tâche, cochez-la, gardez la semaine sous contrôle."
+          "caption": "Vos propres tâches. Ajoutez-en une et cochez-la une fois faite."
         }
       }
     },
     "assistant": {
       "label": "Assistant",
       "tabTitle": "Ce que voit un assistant",
-      "description": "L'outil quotidien d'enseignement : marquer la présence, noter rapidement et publier une annonce au même endroit.",
+      "description": "Présence, points et annonces pour vos matières.",
       "groups": [
-        "La présence de toute une séance marquée en secondes",
-        "Un seul cahier de notes avec formules, pas cinq tableurs",
-        "Import de notes en masse, visible aussitôt par la classe",
-        "Annonces, supports et quiz, planifiés ou immédiats",
-        "Des créneaux de permanence que les étudiants réservent seuls"
+        "Présence par scan ou saisie manuelle",
+        "Un tableau de points avec des formules",
+        "Import des points depuis un fichier Excel",
+        "Annonces, supports et quiz, tout de suite ou programmés",
+        "Des permanences auxquelles les étudiants s’inscrivent"
       ],
       "preview": {
         "title": "Feuille de notes, Développement web"
@@ -148,34 +128,34 @@
         "scoreSheet": {
           "tab": "Feuille de notes",
           "frameTitle": "Feuille de notes, Développement web",
-          "caption": "Un vrai cahier de notes avec colonnes de formules, filtres et statistiques en direct. Modifiez une cellule, les totaux se recalculent."
+          "caption": "Un tableau avec formules et filtres. Modifiez une cellule, le total est recalculé."
         },
         "roster": {
           "tab": "Présence",
           "frameTitle": "Marquer la présence",
-          "caption": "Touchez un nom pour basculer entre présent et absent, ou marquez tout le groupe d'un coup. Le compteur suit."
+          "caption": "Cliquez sur un nom pour changer le statut, ou marquez tout le groupe."
         },
         "officeHours": {
           "tab": "Permanences",
           "frameTitle": "Mes créneaux de permanence",
-          "caption": "Publiez vos disponibilités et laissez les étudiants les remplir. Vous voyez le taux de remplissage en un coup d'œil."
+          "caption": "Publiez vos créneaux et voyez combien d’étudiants se sont inscrits."
         }
       }
     },
     "facultyManager": {
       "label": "Référent de faculté",
       "tabTitle": "Ce que voit un référent de faculté",
-      "description": "Une vue à l'échelle de la faculté : qui enseigne quoi, comment la charge est répartie, et où l'attention est nécessaire.",
+      "description": "Les départements, matières et comptes d’une faculté.",
       "groups": [
-        "Toute la structure de la faculté dans une hiérarchie claire",
-        "Tableaux de bord d'utilisation et de coûts par département",
-        "Résumés hebdomadaires et mensuels générés automatiquement",
-        "Gestion des assistants et des programmes d'études",
-        "Rapports d'absences sans compilation manuelle"
+        "Les départements avec leurs matières et enseignants",
+        "Les comptes des étudiants et des enseignants",
+        "Les filières et le calendrier académique",
+        "La présence par département",
+        "Le journal d’activité"
       ],
       "demo": {
         "frameTitle": "Aperçu du département",
-        "assistants": "Assistants",
+        "assistants": "Enseignants",
         "subjects": "Cours actifs",
         "students": "Étudiants",
         "attendance": "Présence moyenne",
@@ -185,60 +165,53 @@
         "departments": {
           "tab": "Départements",
           "frameTitle": "Aperçu des départements",
-          "caption": "Passez d'un département à l'autre pour comparer effectifs, cours, inscriptions et présence côte à côte."
+          "caption": "Comparez les départements : enseignants, matières, étudiants et présence."
         },
         "workload": {
           "tab": "Charge",
           "frameTitle": "Charge des enseignants",
-          "caption": "Voyez d'un coup d'œil qui porte le semestre le plus lourd. Triez par cours, étudiants ou charge globale pour rééquilibrer tôt."
+          "caption": "Qui enseigne combien de matières et d’étudiants. Triez selon n’importe quelle colonne."
         },
         "trend": {
           "tab": "Tendances",
           "frameTitle": "Tendances de présence",
-          "caption": "Suivez la présence semaine après semaine et repérez un cours qui décroche bien avant les examens."
+          "caption": "La présence semaine après semaine, par matière."
         }
       }
     },
     "admin": {
       "label": "Administrateur",
       "tabTitle": "Ce que voit un administrateur",
-      "description": "Contrôle sur toute l'institution : facultés, comptes, stockage et chaque action sensible, journalisée et vérifiable.",
+      "description": "Établissements, comptes et stockage de toute l’installation.",
       "groups": [
-        "Universités, facultés et départements au même endroit",
-        "Structure et statut de chaque établissement, en un coup d'œil",
-        "Un historique d'audit complet pour chaque action sensible",
-        "Quotas de stockage et règles de types de fichiers",
-        "Gestion des comptes des référents et des assistants"
+        "Universités, facultés et départements",
+        "Comptes des responsables et des enseignants",
+        "Un journal de chaque changement important",
+        "Quotas de stockage et types de fichiers autorisés",
+        "Clés API pour relier d’autres systèmes"
       ],
       "demos": {
         "institutions": {
           "tab": "Établissements",
           "frameTitle": "Facultés et universités",
-          "caption": "Tous les établissements de la plateforme avec leur structure et leur statut. Commencez à taper pour en trouver un."
+          "caption": "Tous les établissements et leur structure. Recherchez par nom."
         },
         "audit": {
           "tab": "Journal d'audit",
           "frameTitle": "Journal d'audit",
-          "caption": "Chaque action sensible, son auteur et sa date. Filtrez par rôle pour répondre à la question qui compte."
+          "caption": "Qui a modifié quoi et quand. Filtrez par rôle."
         },
         "storage": {
           "tab": "Stockage",
           "frameTitle": "Stockage et quotas",
-          "caption": "Suivez la répartition du quota entre supports, rendus et documents avant d'arriver à saturation."
+          "caption": "L’espace occupé par les supports, les travaux et les documents."
         }
       }
     }
   },
-  "cta": {
-    "eyebrow": "Étape suivante",
-    "title": "Faites-le maintenant avec votre propre cours.",
-    "description": "Vous avez vu le semestre d'exemple. Le prochain peut être le vôtre : vos étudiants, votre formule de notation, votre première séance marquée avant la fin de la journée.",
-    "primary": "Créer un compte",
-    "secondary": "Contactez-nous",
-    "points": [
-      "Logiciel libre sous AGPL-3.0",
-      "Toutes les fonctionnalités sont ouvertes",
-      "Prêt en quelques minutes"
-    ]
+  "section": {
+    "eyebrow": "Démo",
+    "title": "Découvrez les écrans",
+    "text": "Les vrais écrans avec des données fictives. Modifiez ce que vous voulez, rien n’est enregistré."
   }
 }

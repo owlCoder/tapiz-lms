@@ -11,6 +11,7 @@ All URIs are relative to */api*
 |[**studentList**](#studentlist) | **GET** /students | |
 |[**studentMe**](#studentme) | **GET** /students/me | |
 |[**studentPending**](#studentpending) | **GET** /students/pending | |
+|[**studentTranscriptPdf**](#studenttranscriptpdf) | **GET** /students/me/transcript.pdf | |
 |[**studentUpdate**](#studentupdate) | **PUT** /students/{id} | |
 
 # **studentDelete**
@@ -388,6 +389,54 @@ This endpoint does not have any parameters.
 |**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **studentTranscriptPdf**
+> File studentTranscriptPdf()
+
+
+### Example
+
+```typescript
+import {
+    StudentsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new StudentsApi(configuration);
+
+const { status, data } = await apiInstance.studentTranscriptPdf();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/pdf, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Binary content |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**503** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

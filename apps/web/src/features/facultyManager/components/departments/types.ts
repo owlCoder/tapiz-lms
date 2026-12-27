@@ -19,3 +19,9 @@ export interface FMAssistantRow {
   departmentId?: number | null;
   chairId?: number | null;
 }
+
+export interface AssignItem {
+  id: number;
+  title: string;
+  meta: string;
+}

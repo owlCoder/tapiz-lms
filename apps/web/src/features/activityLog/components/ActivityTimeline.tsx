@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { EmptyState, History } from "@tapizlabs/ui";
 import type { ActivityLogDto } from "@tapizlabs/sdk/activity-log";
 import { ActivityTimelineSkeleton } from "./ActivityTimelineSkeleton";
 
@@ -33,7 +34,7 @@ export function ActivityTimeline({ items, loading }: ActivityTimelineProps) {
     return <ActivityTimelineSkeleton />;
   }
   if (!items.length) {
-    return <div className="text-sm text-txt-3">{t("activity.empty")}</div>;
+    return <EmptyState size="compact" surface={false} icon={<History size={20} />} title={t("activity.empty")} description={t("activity.emptyHint")} />;
   }
 
   const locale = localeByLanguage[i18n.language] ?? i18n.language;

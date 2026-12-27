@@ -1,0 +1,898 @@
+{
+  "ui": {
+    "open": "Aide",
+    "close": "Fermer l’aide",
+    "back": "Retour",
+    "next": "Suivant",
+    "done": "Compris",
+    "list": "Que voulez-vous savoir ?"
+  },
+  "pages": {
+    "overview": {
+      "page": {
+        "title": "Votre accueil",
+        "body": "Vous voyez ici ce qui arrive jour par jour, la suite et ce qui reste à faire."
+      },
+      "days": {
+        "title": "La bande des jours",
+        "body": "Choisissez un jour pour voir ce qui est prévu. Les flèches changent de semaine, Aujourd'hui vous y ramène."
+      },
+      "agenda": {
+        "title": "La suite",
+        "body": "Séances, échéances, examens et permanences à partir du jour choisi. Au-dessus : Tout, Cours ou Échéances."
+      },
+      "now": {
+        "title": "Présence",
+        "body": "Ouvrez le code QR de la dernière séance, scannez les étudiants ou saisissez-les."
+      },
+      "queue": {
+        "title": "En attente",
+        "body": "Rendus à noter, vos tâches et étudiants à risque. Un chiffre ouvre sa liste."
+      },
+      "subjects": {
+        "title": "Présence par matière",
+        "body": "La moyenne de chaque matière et les étudiants qui décrochent."
+      }
+    },
+    "studentHome": {
+      "page": {
+        "title": "Votre accueil",
+        "body": "Échéances, examens et permanences par jour, et où vous en êtes dans vos matières."
+      },
+      "days": {
+        "title": "La bande des jours",
+        "body": "Choisissez un jour pour voir ce qui est prévu."
+      },
+      "agenda": {
+        "title": "La suite",
+        "body": "Échéances, examens et permanences à partir du jour choisi."
+      },
+      "now": {
+        "title": "Maintenant",
+        "body": "Ce qui compte le plus en ce moment, avec un raccourci."
+      },
+      "waiting": {
+        "title": "En attente",
+        "body": "Échéances à tenir, examens à choisir et matières sous la condition. Un clic ouvre la page."
+      },
+      "subjects": {
+        "title": "Matières",
+        "body": "Points et présence par matière. Ouvrez une matière pour le détail."
+      },
+      "news": {
+        "title": "Annonces",
+        "body": "Les dernières publications de vos enseignants."
+      }
+    },
+    "studentSubject": {
+      "page": {
+        "title": "Matière",
+        "body": "Tout sur une matière : présence, points, supports et annonces."
+      },
+      "sections": {
+        "title": "Parties de la matière",
+        "body": "Choisissez une partie de la matière. Chacune s'ouvre sur sa propre page."
+      }
+    },
+    "students": {
+      "page": {
+        "title": "Étudiants",
+        "body": "Tous les étudiants que vous pouvez inscrire à des matières."
+      },
+      "search": {
+        "title": "Recherche",
+        "body": "Tapez un nom ou un matricule."
+      },
+      "tabs": {
+        "title": "Actifs et en attente",
+        "body": "Les étudiants en attente se sont inscrits eux-mêmes et attendent validation."
+      },
+      "add": {
+        "title": "Nouvel étudiant",
+        "body": "Ajoutez un étudiant à la main."
+      },
+      "table": {
+        "title": "La liste",
+        "body": "Modifiez les données ou envoyez un mot de passe depuis une ligne. Les en-têtes trient."
+      }
+    },
+    "activity": {
+      "page": {
+        "title": "Activité des étudiants",
+        "body": "La présence d'un étudiant dans toutes vos matières."
+      },
+      "find": {
+        "title": "Trouver un étudiant",
+        "body": "Tapez un matricule ou filtrez par filière, année et matière."
+      },
+      "list": {
+        "title": "Choisir un étudiant",
+        "body": "Cliquez sur un étudiant pour ouvrir son suivi."
+      },
+      "detail": {
+        "title": "Présence",
+        "body": "Chaque case est une séance. Sous une matière, ouvrez l'évolution au fil du semestre."
+      }
+    },
+    "courses": {
+      "page": {
+        "title": "Matières",
+        "body": "Vos matières, leurs étudiants et assistants."
+      },
+      "new": {
+        "title": "Nouvelle matière",
+        "body": "Ouvrez ici une matière pour une nouvelle année."
+      },
+      "subjects": {
+        "title": "Liste des matières",
+        "body": "Cliquez sur une matière pour l’ouvrir. Faites glisser pour changer l’ordre ; les matières archivées sont sous Inactives."
+      },
+      "subject": {
+        "title": "Matière choisie",
+        "body": "Modifiez ses données, activez l’inscription libre et inscrivez des étudiants ici. Une matière n’est jamais supprimée, seulement archivée."
+      }
+    },
+    "attendance": {
+      "page": {
+        "title": "Registre des présences",
+        "body": "Tout le registre d'une matière dans un tableau : étudiants en lignes, séances en colonnes."
+      },
+      "tabs": {
+        "title": "Deux vues",
+        "body": "Une seule liste ou un groupement par séance."
+      },
+      "search": {
+        "title": "Recherche",
+        "body": "Trouvez un étudiant ou filtrez par date et séance."
+      },
+      "table": {
+        "title": "Tableau",
+        "body": "Un clic sur une case enregistre ou supprime la présence. Un clic sur l'en-tête ouvre la saisie groupée, la comparaison et la suppression."
+      },
+      "export": {
+        "title": "Export",
+        "body": "Un PDF du registre ou une feuille d'émargement vierge."
+      }
+    },
+    "analytics": {
+      "page": {
+        "title": "Analyse de présence",
+        "body": "L'évolution de la présence et les absents."
+      },
+      "export": {
+        "title": "Export et rapports",
+        "body": "PDF, impression et rapport hebdomadaire ou mensuel pour toutes les matières."
+      },
+      "chart": {
+        "title": "Comparaison",
+        "body": "Choisissez une autre matière en haut et sa courbe se superpose à celle-ci."
+      }
+    },
+    "scoresheets": {
+      "page": {
+        "title": "Feuilles de notes",
+        "body": "Points et notes par matière, comme dans un tableur."
+      },
+      "ribbon": {
+        "title": "Outils",
+        "body": "Le ruban au-dessus du tableau : édition, nouvelle feuille, colonnes et étudiants, filtre, statistiques et export."
+      },
+      "table": {
+        "title": "Saisie des points",
+        "body": "Il fonctionne comme un tableur : les flèches déplacent la sélection, la saisie entre un nombre, Suppr efface. Les étudiants voient leurs points sur la page Mes points."
+      },
+      "save": {
+        "title": "Enregistrement et export",
+        "body": "Les modifications s'enregistrent seules. Annuler revient sur la dernière et Exporter crée un fichier Excel ou PDF."
+      }
+    },
+    "qr": {
+      "page": {
+        "title": "Faire l'appel",
+        "body": "Le code à projeter, les étudiants enregistrés et le scan de leurs codes sur une page."
+      },
+      "create": {
+        "title": "Séance",
+        "body": "Choisissez une séance, créez-en une ou scannez les codes des étudiants."
+      },
+      "code": {
+        "title": "Code à projeter",
+        "body": "Le code change tout seul : une photo ne sert à rien."
+      },
+      "arrived": {
+        "title": "Enregistrés",
+        "body": "La liste s'actualise pendant que les étudiants scannent."
+      }
+    },
+    "forms": {
+      "page": {
+        "title": "Formulaires",
+        "body": "Sondages et inscriptions à remplir via un lien."
+      },
+      "new": {
+        "title": "Nouveau formulaire",
+        "body": "Ajoutez des questions, publiez et partagez le lien. Les réponses arrivent ici."
+      },
+      "list": {
+        "title": "Vos formulaires",
+        "body": "Choisissez un formulaire. Chacun affiche son nombre de réponses."
+      },
+      "detail": {
+        "title": "Réponses",
+        "body": "Réponses et statistiques du formulaire choisi. Le menu Actions contient le lien, l'export et la suppression."
+      }
+    },
+    "courseHealth": {
+      "page": {
+        "title": "Aperçu de la matière",
+        "body": "Une vue de l'engagement."
+      },
+      "read": {
+        "title": "Lecture",
+        "body": "Achèvement des activités, participation aux quiz et échéances groupées."
+      }
+    },
+    "posts": {
+      "page": {
+        "title": "Annonces",
+        "body": "Messages aux étudiants par matière."
+      },
+      "new": {
+        "title": "Nouvelle annonce",
+        "body": "Rédigez et choisissez la matière. Visible tout de suite ou à l'heure prévue."
+      },
+      "list": {
+        "title": "Vos annonces",
+        "body": "Choisissez une annonce pour la lire."
+      },
+      "detail": {
+        "title": "Annonce choisie",
+        "body": "Modifiez-la, remettez-la en brouillon ou supprimez-la."
+      }
+    },
+    "materials": {
+      "page": {
+        "title": "Supports",
+        "body": "Fichiers et liens à télécharger, par matière."
+      },
+      "new": {
+        "title": "Ajout",
+        "body": "Un nouveau support reçoit un titre, un dossier et des fichiers. Tous les fichiers de la matière se téléchargent en ZIP."
+      },
+      "list": {
+        "title": "Liste",
+        "body": "Les supports sont groupés par dossier. Choisissez-en un pour l'ouvrir."
+      },
+      "detail": {
+        "title": "Support choisi",
+        "body": "Fichiers, état de publication, modification et lien public. L'ordre dans le dossier se change dans le menu à trois points."
+      }
+    },
+    "docs": {
+      "page": {
+        "title": "Documents",
+        "body": "Documents rédigés dans Tapiz et partagés avec les étudiants."
+      },
+      "new": {
+        "title": "Nouveau document",
+        "body": "Créez un document vierge ou à partir d'un modèle, ajoutez des dossiers et importez des fichiers."
+      },
+      "templates": {},
+      "insert": {
+        "title": "Insertion",
+        "body": "Sur le ruban au-dessus de la page : tableau, image, lien, ligne et saut de page s'insèrent au curseur."
+      },
+      "properties": {
+        "title": "Page",
+        "body": "Format du papier, marges, en-tête et pied de page. Les titres sont à gauche, dans la navigation."
+      }
+    },
+    "decks": {
+      "page": {
+        "title": "Présentations",
+        "body": "Des diapositives à projeter en plein écran."
+      },
+      "new": {
+        "title": "Nouvelle présentation",
+        "body": "Partez d'un thème ou importez un fichier. Les présentations se rangent en dossiers."
+      },
+      "insert": {
+        "title": "Insertion",
+        "body": "Dans le ruban au-dessus de la diapositive, groupe Insertion : texte, image, tableau et formes."
+      },
+      "properties": {
+        "title": "Propriétés",
+        "body": "Le panneau suit la sélection : fond et thème sans sélection, police, couleur et position pour un élément."
+      },
+      "present": {
+        "title": "Présentation",
+        "body": "Le bouton en haut à droite démarre à la diapositive ouverte. Pour partir de la première, utilisez Depuis le début dans le ruban."
+      }
+    },
+    "officeHours": {
+      "page": {
+        "title": "Permanences",
+        "body": "Créneaux réservés par les étudiants."
+      },
+      "new": {
+        "title": "Nouveau créneau",
+        "body": "Fixez date, heure et lieu."
+      },
+      "list": {
+        "title": "Créneaux",
+        "body": "Choisissez les créneaux à venir ou passés au-dessus de la liste."
+      },
+      "detail": {
+        "title": "Créneau choisi",
+        "body": "Voyez qui vient, modifiez le créneau ou supprimez-le."
+      }
+    },
+    "exams": {
+      "page": {
+        "title": "Sessions d’examen",
+        "body": "Choisissez une session pour voir les inscrits."
+      },
+      "new": {
+        "title": "Nouvelle session",
+        "body": "Fixez date et matière. Les étudiants s'inscrivent ensuite."
+      }
+    },
+    "teams": {
+      "page": {
+        "title": "Équipes",
+        "body": "Les équipes de la matière choisie dans la barre du haut."
+      },
+      "new": {
+        "title": "Créer des équipes",
+        "body": "Créez une équipe à la main ou répartissez au hasard les étudiants sans équipe."
+      },
+      "list": {
+        "title": "Liste des équipes",
+        "body": "Cliquez sur une équipe pour l’ouvrir. Sans équipe regroupe les étudiants non répartis."
+      },
+      "team": {
+        "title": "L’équipe choisie",
+        "body": "Modifiez ses membres et saisissez les points dans la colonne liée."
+      }
+    },
+    "syllabus": {
+      "page": {
+        "title": "Plan de cours",
+        "body": "Les thèmes par semaine avec les supports liés."
+      },
+      "new": {
+        "title": "Ajouter une semaine",
+        "body": "Ajoutez la semaine, son thème et un support."
+      }
+    },
+    "coursePreview": {
+      "page": {
+        "title": "Vue étudiant",
+        "body": "Vérifie ce qu'un étudiant voit, et quand."
+      },
+      "who": {
+        "title": "Quelle vue",
+        "body": "Choisissez un étudiant, un groupe, une filière ou tous."
+      },
+      "map": {
+        "title": "Disponibilité",
+        "body": "Supports, quiz et activités, avec la raison d'un verrouillage."
+      }
+    },
+    "courseDesign": {
+      "page": {
+        "title": "Parcours",
+        "body": "L'ordre d'apprentissage et les conditions."
+      },
+      "tabs": {
+        "title": "Trois vues",
+        "body": "La carte, les changements avant publication et la charge de travail."
+      },
+      "rules": {
+        "title": "Prérequis",
+        "body": "Ajoutez un lien pour qu'un élément s'ouvre après un autre."
+      }
+    },
+    "assessments": {
+      "page": {
+        "title": "Banques de questions",
+        "body": "Les questions dont sont faits les quiz, examens et cartes."
+      },
+      "new": {
+        "title": "Nouvelle banque",
+        "body": "Créez une banque, importez-la ou liez celle d’une autre matière."
+      },
+      "list": {
+        "title": "Banques",
+        "body": "Choisissez une banque pour voir ses questions."
+      },
+      "detail": {
+        "title": "Questions",
+        "body": "Ajoutez et modifiez des questions. L’export et les cartes sont dans le menu à trois points."
+      }
+    },
+    "grading": {
+      "page": {
+        "title": "File de notation",
+        "body": "Tous les rendus en attente de note."
+      },
+      "how": {
+        "title": "Noter",
+        "body": "Choisissez un rendu, saisissez les points et un commentaire. Il quitte alors la file."
+      }
+    },
+    "mail": {
+      "page": {
+        "title": "Courrier",
+        "body": "Les messages de votre compte e-mail. Les nouveaux arrivent tant que cette page est ouverte."
+      },
+      "add": {
+        "title": "Connexion",
+        "body": "Ajoutez Gmail, Outlook ou un compte IMAP."
+      },
+      "folders": {
+        "title": "Dossiers",
+        "body": "Choisissez le dossier à lire. Les messages cochés peuvent être supprimés ensemble."
+      }
+    },
+    "tasks": {
+      "page": {
+        "title": "Mes tâches",
+        "body": "Une liste personnelle visible par vous seul."
+      },
+      "add": {
+        "title": "Nouvelle tâche",
+        "body": "Tapez la tâche et appuyez sur Entrée."
+      }
+    },
+    "settings": {
+      "page": {
+        "title": "Paramètres",
+        "body": "Compte, sécurité, apparence et langue."
+      },
+      "sections": {},
+      "search": {},
+      "profile": {
+        "title": "Votre profil",
+        "body": "Nom, rôle et établissement. Le bouton de modification ouvre le formulaire."
+      },
+      "security": {
+        "title": "Sécurité",
+        "body": "Mot de passe, vérification en deux étapes, appareils connectés et connexion par code QR."
+      },
+      "display": {
+        "title": "Affichage et lecture",
+        "body": "Le thème, la langue et la taille du texte changent dès que vous les choisissez."
+      }
+    },
+    "calendar": {
+      "page": {
+        "title": "Calendrier universitaire",
+        "body": "Semestres, congés et sessions d'examen."
+      },
+      "export": {
+        "title": "Année et export",
+        "body": "Changez d'année universitaire et exportez en PDF."
+      },
+      "list": {
+        "title": "À venir",
+        "body": "Les dates en cours ou à venir. Cliquez pour la voir dans son mois."
+      },
+      "filters": {
+        "title": "Types de dates",
+        "body": "Cliquez sur un type pour n'afficher que ces dates."
+      }
+    },
+    "library": {
+      "page": {
+        "title": "Bibliothèque",
+        "body": "Des contenus réunis en collections réutilisables."
+      },
+      "new": {
+        "title": "Nouvelle collection",
+        "body": "Créez-la et ajoutez supports, questions ou documents."
+      },
+      "search": {},
+      "list": {
+        "title": "Collections",
+        "body": "Cherchez par nom ; sous Filtres, affinez par type, état, portée et étiquette."
+      },
+      "detail": {
+        "title": "Contenu de la collection",
+        "body": "Les éléments suivent l'ordre de lecture. Un brouillon se modifie et se publie ; les étudiants ne voient que les collections publiées."
+      }
+    },
+    "grades": {
+      "page": {
+        "title": "Mes points",
+        "body": "Vos points par matière et ce qu'il vous manque."
+      },
+      "table": {
+        "title": "Parties de l'examen",
+        "body": "Points obtenus, maximum et condition de réussite."
+      }
+    },
+    "transcript": {
+      "page": {
+        "title": "Relevé",
+        "body": "Une vue d'ensemble de vos résultats."
+      },
+      "export": {
+        "title": "Export",
+        "body": "Enregistrez-le en PDF."
+      }
+    },
+    "scan": {
+      "page": {
+        "title": "Présence par code QR",
+        "body": "Scannez le code à l'écran ou montrez le vôtre à l'enseignant."
+      },
+      "camera": {
+        "title": "Caméra",
+        "body": "Autorisez la caméra et visez le code."
+      },
+      "code": {
+        "title": "Mon code QR",
+        "body": "Ouvre votre code personnel. Montrez-le pour qu'il soit scanné et n'en envoyez pas de photo."
+      }
+    },
+    "agenda": {
+      "page": {
+        "title": "Agenda",
+        "body": "Séances, échéances, examens et jours fériés au même endroit."
+      },
+      "month": {
+        "title": "Mois",
+        "body": "Un point signale un événement ; un jour teinté est une période d'examens ou un jour férié."
+      },
+      "list": {
+        "title": "Liste",
+        "body": "Affiche la suite à partir du jour choisi."
+      },
+      "export": {
+        "title": "Calendrier",
+        "body": "Télécharge les événements du mois pour le calendrier du téléphone."
+      }
+    },
+    "flashcards": {
+      "page": {
+        "title": "Apprentissage",
+        "body": "Vos fiches, celles des enseignants et les recueils dans une seule liste."
+      },
+      "new": {
+        "title": "Nouveau paquet",
+        "body": "Créez vos questions et réponses."
+      },
+      "list": {
+        "title": "Liste",
+        "body": "Touchez une ligne pour réviser ou ouvrir un recueil."
+      }
+    },
+    "fmOverview": {
+      "page": {
+        "title": "Vue de la faculté",
+        "body": "Les chiffres clés et ce qui demande attention."
+      },
+      "numbers": {
+        "title": "Chiffres",
+        "body": "Étudiants, personnel enseignant et départements. Cliquez pour ouvrir la liste ; une note orange signale une demande en attente."
+      },
+      "health": {
+        "title": "Indice de santé",
+        "body": "Une note pour la faculté et les chiffres qui la composent."
+      },
+      "risk": {
+        "title": "Ce qui demande attention",
+        "body": "Étudiants souvent absents, charge des enseignants et activité par matière."
+      }
+    },
+    "fmAssistants": {
+      "page": {
+        "title": "Corps enseignant",
+        "body": "Comptes des enseignants et assistants."
+      },
+      "add": {
+        "title": "Nouveau compte",
+        "body": "Ajoutez un membre et rattachez-le à un département."
+      },
+      "search": {
+        "title": "Recherche",
+        "body": "Par nom ou e-mail."
+      },
+      "table": {
+        "title": "La liste",
+        "body": "Modifiez données, département et état."
+      }
+    },
+    "fmStudents": {
+      "page": {
+        "title": "Étudiants de la faculté",
+        "body": "Consultez et activez les comptes."
+      },
+      "search": {
+        "title": "Recherche",
+        "body": "Par nom ou matricule."
+      },
+      "activate": {
+        "title": "Validation",
+        "body": "Les inscriptions libres attendent votre accord."
+      },
+      "table": {
+        "title": "La liste",
+        "body": "Modifiez un étudiant depuis sa ligne."
+      }
+    },
+    "departments": {
+      "page": {
+        "title": "Départements",
+        "body": "Les départements de la faculté avec leurs chaires, matières, effectifs et quota de stockage."
+      },
+      "add": {
+        "title": "Nouveau département",
+        "body": "Ajoutez-le puis ses chaires."
+      },
+      "list": {
+        "title": "Départements",
+        "body": "Choisissez un département ; tout ce qui en dépend s'affiche à côté."
+      },
+      "summary": {
+        "title": "Étudiants et quota",
+        "body": "Étudiants actifs par filière et espace de fichiers réservé au département."
+      },
+      "chairs": {
+        "title": "Chaires",
+        "body": "Cliquez sur une chaire pour gérer son personnel."
+      },
+      "subjects": {
+        "title": "Matières",
+        "body": "Matières affectées au département ; Affecter modifie la liste."
+      }
+    },
+    "usage": {
+      "page": {},
+      "table": {}
+    },
+    "programs": {
+      "page": {
+        "title": "Filières",
+        "body": "Les programmes d'études."
+      },
+      "add": {
+        "title": "Nouvelle filière",
+        "body": "Ajoutez-la pour que les étudiants la choisissent."
+      },
+      "search": {
+        "title": "Recherche",
+        "body": "Par nom ou abréviation de la filière."
+      },
+      "table": {
+        "title": "Filières",
+        "body": "Nombre d'étudiants par filière. Modification et désactivation dans le menu de la ligne."
+      }
+    },
+    "fmCalendar": {
+      "page": {
+        "title": "Calendrier universitaire",
+        "body": "Le calendrier que vous tenez pour la faculté."
+      },
+      "edit": {
+        "title": "Modifier",
+        "body": "Ajoutez une année, saisissez semestres et congés, exportez en PDF."
+      },
+      "list": {
+        "title": "À venir",
+        "body": "Les dates en cours ou à venir. Le crayon ouvre la modification."
+      },
+      "filters": {
+        "title": "Types de dates",
+        "body": "Cliquez sur un type pour n'afficher que ces dates."
+      }
+    },
+    "audit": {
+      "page": {
+        "title": "Historique",
+        "body": "Qui a changé quoi et quand."
+      },
+      "filters": {
+        "title": "Filtrer",
+        "body": "Par utilisateur, action ou date."
+      },
+      "table": {
+        "title": "Entrées",
+        "body": "Elles ne se modifient ni ne se suppriment ici."
+      }
+    },
+    "apiKeys": {
+      "page": {
+        "title": "Clés API",
+        "body": "Accès pour d'autres systèmes."
+      },
+      "add": {
+        "title": "Nouvelle clé",
+        "body": "La clé n'est montrée qu'une fois. Gardez-la en lieu sûr."
+      },
+      "table": {
+        "title": "Clés",
+        "body": "Révoquez une clé inutilisée."
+      }
+    },
+    "dataQuality": {
+      "page": {
+        "title": "Qualité des données",
+        "body": "Repère les enregistrements incomplets ou incohérents."
+      },
+      "fix": {
+        "title": "Résoudre",
+        "body": "Ouvrez un constat, corrigez et vérifiez."
+      }
+    },
+    "integrations": {
+      "page": {
+        "title": "Services connectés",
+        "body": "Ce qui se connecte à Tapiz et son état."
+      },
+      "read": {
+        "title": "Lecture",
+        "body": "Chaque service indique s'il est intégré et configuré."
+      }
+    },
+    "adminOverview": {
+      "page": {
+        "title": "Vue du système",
+        "body": "Établissements, comptes et état du système."
+      },
+      "numbers": {
+        "title": "Chiffres",
+        "body": "Établissements, responsables, enseignants et étudiants. Cliquez pour ouvrir la liste."
+      },
+      "system": {
+        "title": "État du système",
+        "body": "État du serveur, de la base et de l'envoi des e-mails."
+      }
+    },
+    "institutions": {
+      "page": {
+        "title": "Établissements",
+        "body": "Universités, facultés, départements et chaires."
+      },
+      "add": {
+        "title": "Ajouter",
+        "body": "Ajoutez un établissement ou une unité."
+      },
+      "tree": {
+        "title": "Hiérarchie",
+        "body": "Ouvrez un établissement pour voir ses unités."
+      }
+    },
+    "adminAssistants": {
+      "page": {
+        "title": "Corps enseignant",
+        "body": "Comptes et rattachements."
+      },
+      "search": {
+        "title": "Recherche",
+        "body": "Par nom ou e-mail."
+      },
+      "table": {
+        "title": "La liste",
+        "body": "Activez un compte ou rattachez-le à une faculté."
+      }
+    },
+    "adminStudents": {
+      "page": {
+        "title": "Étudiants",
+        "body": "Les comptes de tous les établissements."
+      },
+      "search": {
+        "title": "Recherche",
+        "body": "Par nom ou matricule."
+      },
+      "table": {
+        "title": "La liste",
+        "body": "Activez un compte ou attribuez une faculté."
+      }
+    },
+    "managers": {
+      "page": {
+        "title": "Responsables de faculté",
+        "body": "Les comptes qui gèrent une faculté."
+      },
+      "add": {
+        "title": "Nouveau responsable",
+        "body": "Créez le compte et choisissez la faculté."
+      },
+      "table": {
+        "title": "La liste",
+        "body": "Modifiez l'accès depuis une ligne."
+      }
+    },
+    "quotas": {
+      "page": {
+        "title": "Règles de stockage",
+        "body": "Quotas d'espace et types de fichiers autorisés au même endroit."
+      },
+      "table": {},
+      "search": {
+        "title": "Chercher un quota",
+        "body": "Saisissez le début du nom du périmètre."
+      },
+      "quotas": {
+        "title": "Quotas",
+        "body": "Sans quota propre, la limite du niveau supérieur s'applique."
+      },
+      "types": {
+        "title": "Types de fichiers",
+        "body": "La règle générale vaut partout ; une règle particulière la modifie pour une faculté ou une matière."
+      },
+      "history": {
+        "title": "Historique",
+        "body": "Qui a modifié les règles et quand."
+      }
+    },
+    "fileTypes": {
+      "page": {},
+      "table": {}
+    },
+    "statistics": {
+      "page": {},
+      "read": {}
+    },
+    "storageAudit": {
+      "page": {},
+      "table": {}
+    },
+    "provider": {
+      "page": {
+        "title": "Utilisation du stockage",
+        "body": "Espace occupé, qui l'utilise et la marge restante."
+      },
+      "read": {},
+      "usage": {
+        "title": "Limites",
+        "body": "Consommation par rapport aux limites de la période."
+      },
+      "faculties": {
+        "title": "Par faculté",
+        "body": "La part de l'espace total de chaque faculté."
+      },
+      "scopes": {
+        "title": "Plus gros consommateurs",
+        "body": "Matières et utilisateurs avec le plus de données."
+      },
+      "trend": {
+        "title": "Jour par jour",
+        "body": "Survolez une barre pour la date, la taille et le nombre de fichiers."
+      }
+    },
+    "quizzes": {
+      "page": {
+        "title": "Quiz",
+        "body": "Choisissez un quiz pour voir les résultats."
+      }
+    },
+    "practical": {
+      "page": {
+        "title": "Travaux pratiques",
+        "body": "Choisissez un travail pour noter les rendus."
+      }
+    },
+    "examDraw": {
+      "page": {
+        "title": "Tirage de questions",
+        "body": "Des questions au hasard pour l’oral."
+      }
+    },
+    "flashcardSets": {
+      "page": {
+        "title": "Cartes mémoire",
+        "body": "Les jeux de cartes publiés aux étudiants."
+      }
+    },
+    "examPapers": {
+      "page": {
+        "title": "Composition d’examen",
+        "body": "Composez des variantes à partir d’une banque."
+      }
+    }
+  }
+}

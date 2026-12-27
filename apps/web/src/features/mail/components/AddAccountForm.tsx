@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, FormError, InfoBanner, Input, Select, SidePanel } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { BaseModal, Button, Check, FormError, InfoBanner, Input, Mail, Select, X, Zap } from "@tapizlabs/ui";
 import type { MailboxSecurity } from "@tapizlabs/sdk/mailbox";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useCreateMailAccount, useMailPresets, useTestMailConnection } from "../hooks/useMailbox";
@@ -142,130 +141,123 @@ export function AddAccountForm({ isOpen, onDone }: AddAccountFormProps) {
   };
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen={isOpen}
       onClose={() => onDone(false)}
+      size="2xl"
       title={t("addAccount.title")}
       subtitle={t("addAccount.subtitle")}
-      icon={<Icon.Mail size={18} className="text-txt-3" />}
-      closeLabel={t("addAccount.cancel")}
+      icon={<Mail size={20} />}
       footer={
-        <div className="flex flex-col gap-2">
-          <Button
-            type="button"
-            variant="secondary"
-            icon={<Icon.Zap size={14} />}
-            fullWidth
-            loading={isTesting}
-            onClick={handleTestConnection}
-          >
+        <>
+          <Button type="button" variant="ghost" icon={<X size={14} />} onClick={() => onDone(false)}>{t("addAccount.cancel")}</Button>
+          <Button type="button" variant="secondary" icon={<Zap size={14} />} loading={isTesting} onClick={handleTestConnection}>
             {isTesting ? t("addAccount.testing") : t("addAccount.testConnection")}
           </Button>
-          <div className="flex gap-2">
-            <Button type="button" icon={<Icon.Check size={14} />} fullWidth loading={isCreating} onClick={handleSubmit}>
-              {isCreating ? t("addAccount.saving") : t("addAccount.save")}
-            </Button>
-            <Button type="button" variant="secondary" icon={<Icon.X size={14} />} fullWidth onClick={() => onDone(false)}>
-              {t("addAccount.cancel")}
-            </Button>
-          </div>
-        </div>
+          <Button type="button" icon={<Check size={14} />} loading={isCreating} onClick={handleSubmit}>
+            {isCreating ? t("addAccount.saving") : t("addAccount.save")}
+          </Button>
+        </>
       }
     >
       <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
         <InfoBanner text={t("addAccount.privacyNotice")} />
 
-        <div>
-          <label className={labelCls}>{t("addAccount.presetLabel")}</label>
-          <Select value={form.presetId} onChange={(e) => applyPreset(e.target.value)}>
-            <option value="">{t("addAccount.presetPlaceholder")}</option>
-            {presets.map((preset) => (
-              <option key={preset.id} value={preset.id}>{preset.label}</option>
-            ))}
-          </Select>
-          {selectedPreset?.notes ? (
-            <p className="mt-1.5 text-xs text-txt-3">{selectedPreset.notes}</p>
-          ) : null}
-        </div>
+        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 md:gap-6">
+          <div className="space-y-4">
+            <div>
+              <label className={labelCls}>{t("addAccount.presetLabel")}</label>
+              <Select value={form.presetId} onChange={(e) => applyPreset(e.target.value)}>
+                <option value="">{t("addAccount.presetPlaceholder")}</option>
+                {presets.map((preset) => (
+                  <option key={preset.id} value={preset.id}>{preset.label}</option>
+                ))}
+              </Select>
+              {selectedPreset?.notes ? (
+                <p className="mt-1.5 text-xs text-txt-3">{selectedPreset.notes}</p>
+              ) : null}
+            </div>
 
-        <div>
-          <label className={labelCls}>{t("addAccount.emailLabel")}</label>
-          <Input
-            type="email"
-            value={form.email}
-            onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
-            required
-          />
-        </div>
+            <div>
+              <label className={labelCls}>{t("addAccount.emailLabel")}</label>
+              <Input
+                type="email"
+                value={form.email}
+                onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
+                required
+              />
+            </div>
 
-        <div>
-          <label className={labelCls}>{t("addAccount.displayNameLabel")}</label>
-          <Input
-            value={form.displayName}
-            onChange={(e) => setForm((prev) => ({ ...prev, displayName: e.target.value }))}
-          />
-        </div>
+            <div>
+              <label className={labelCls}>{t("addAccount.displayNameLabel")}</label>
+              <Input
+                value={form.displayName}
+                onChange={(e) => setForm((prev) => ({ ...prev, displayName: e.target.value }))}
+              />
+            </div>
 
-        <div>
-          <label className={labelCls}>{t("addAccount.usernameLabel")}</label>
-          <Input
-            value={form.username}
-            onChange={(e) => setForm((prev) => ({ ...prev, username: e.target.value }))}
-            required
-          />
-        </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label className={labelCls}>{t("addAccount.imapHostLabel")}</label>
-            <Input
-              value={form.imapHost}
-              onChange={(e) => setForm((prev) => ({ ...prev, imapHost: e.target.value }))}
-              disabled={!isCustom}
-              required
-            />
+            <div>
+              <label className={labelCls}>{t("addAccount.usernameLabel")}</label>
+              <Input
+                value={form.username}
+                onChange={(e) => setForm((prev) => ({ ...prev, username: e.target.value }))}
+                required
+              />
+            </div>
           </div>
-          <div>
-            <label className={labelCls}>{t("addAccount.imapPortLabel")}</label>
-            <Input
-              type="number"
-              value={form.imapPort}
-              onChange={(e) => setForm((prev) => ({ ...prev, imapPort: e.target.value }))}
-              disabled={!isCustom}
-            />
-          </div>
-        </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label className={labelCls}>{t("addAccount.smtpHostLabel")}</label>
-            <Input
-              value={form.smtpHost}
-              onChange={(e) => setForm((prev) => ({ ...prev, smtpHost: e.target.value }))}
-              disabled={!isCustom}
-              required
-            />
-          </div>
-          <div>
-            <label className={labelCls}>{t("addAccount.smtpPortLabel")}</label>
-            <Input
-              type="number"
-              value={form.smtpPort}
-              onChange={(e) => setForm((prev) => ({ ...prev, smtpPort: e.target.value }))}
-              disabled={!isCustom}
-            />
-          </div>
-        </div>
+          <div className="space-y-4">
+            {isCustom && (
+              <>
+                <div className="grid grid-cols-[minmax(0,1fr)_6rem] gap-3">
+                  <div>
+                    <label className={labelCls}>{t("addAccount.imapHostLabel")}</label>
+                    <Input
+                      value={form.imapHost}
+                      onChange={(e) => setForm((prev) => ({ ...prev, imapHost: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className={labelCls}>{t("addAccount.imapPortLabel")}</label>
+                    <Input
+                      type="number"
+                      value={form.imapPort}
+                      onChange={(e) => setForm((prev) => ({ ...prev, imapPort: e.target.value }))}
+                    />
+                  </div>
+                </div>
 
-        <div>
-          <label className={labelCls}>{t("addAccount.passwordLabel")}</label>
-          <Input
-            type="password"
-            value={form.imapPassword}
-            onChange={(e) => setForm((prev) => ({ ...prev, imapPassword: e.target.value }))}
-            required
-          />
-        </div>
+                <div className="grid grid-cols-[minmax(0,1fr)_6rem] gap-3">
+                  <div>
+                    <label className={labelCls}>{t("addAccount.smtpHostLabel")}</label>
+                    <Input
+                      value={form.smtpHost}
+                      onChange={(e) => setForm((prev) => ({ ...prev, smtpHost: e.target.value }))}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className={labelCls}>{t("addAccount.smtpPortLabel")}</label>
+                    <Input
+                      type="number"
+                      value={form.smtpPort}
+                      onChange={(e) => setForm((prev) => ({ ...prev, smtpPort: e.target.value }))}
+                    />
+                  </div>
+                </div>
+              </>
+            )}
+
+            <div>
+              <label className={labelCls}>{t("addAccount.passwordLabel")}</label>
+              <Input
+                type="password"
+                value={form.imapPassword}
+                onChange={(e) => setForm((prev) => ({ ...prev, imapPassword: e.target.value }))}
+                required
+              />
+          </div>
 
         <div>
           <label className={labelCls}>{t("addAccount.smtpPasswordLabel")}</label>
@@ -275,6 +267,9 @@ export function AddAccountForm({ isOpen, onDone }: AddAccountFormProps) {
             onChange={(e) => setForm((prev) => ({ ...prev, smtpPassword: e.target.value }))}
             placeholder={t("addAccount.smtpPasswordPlaceholder")}
           />
+        </div>
+
+          </div>
         </div>
 
         {testResult ? (
@@ -289,7 +284,8 @@ export function AddAccountForm({ isOpen, onDone }: AddAccountFormProps) {
         ) : null}
 
         <FormError message={error} />
+        <button type="submit" className="hidden" aria-hidden="true" tabIndex={-1} />
       </form>
-    </SidePanel>
+    </BaseModal>
   );
 }

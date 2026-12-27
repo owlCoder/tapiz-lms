@@ -1,6 +1,5 @@
 import { Bar } from "react-chartjs-2";
 import { useTranslation } from "react-i18next";
-import { BarChart, Surface } from "@tapizlabs/ui";
 import "../../../../../../lib/chartSetup";
 import { getPrimary, getCssVar } from "../../../../../../utils/theme";
 
@@ -17,13 +16,8 @@ export function DistributionChart({ distribution, title }: DistributionChartProp
   const maxCount = Math.max(...distribution.map((item) => item.count), 1);
 
   return (
-    <Surface radius="xl" padding="md" bordered>
-      <div className="mb-3 flex items-center gap-2">
-        <span className="tapiz-icon-tile grid h-7 w-7 shrink-0 place-items-center rounded-lg ring-1 ring-inset ring-primary-300/20">
-          <BarChart size={14} />
-        </span>
-        <p className="text-xs-plus font-semibold text-txt-2">{title}</p>
-      </div>
+    <div className="rounded-xl border border-border p-3">
+      <p className="mb-2 text-xs font-semibold text-txt-3">{title}</p>
 
       <div className="h-44">
         <Bar
@@ -67,6 +61,6 @@ export function DistributionChart({ distribution, title }: DistributionChartProp
           }}
         />
       </div>
-    </Surface>
+    </div>
   );
 }

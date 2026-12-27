@@ -1,4 +1,4 @@
-import { and, eq, gte, inArray, sql } from "drizzle-orm";
+import { and, eq, gte, inArray, or, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 
 /** Either the pooled handle or an open transaction — these readers are safe inside both. */
@@ -9,6 +9,7 @@ import {
   studentSubjects,
   students,
   subjectAssistants,
+  subjects,
 } from "../../db/schema";
 import type { BookingDto, SlotDto } from "../../../Domain/dto/officeHours/OfficeHoursDto";
 import type {
@@ -84,17 +85,22 @@ export function toSlotDto(
   return { ...row, bookingCount };
 }
 
+/** The subject owner lives on `subjects.assistant_id`; `subject_assistants` holds only co-teachers. */
 export async function ensureAssistantCanUseSubject(
   db: Db,
   subjectId: number,
   assistantId: number,
 ): Promise<boolean> {
   const subjectRows = await db
-    .select({ id: subjectAssistants.subject_id })
-    .from(subjectAssistants)
-    .where(and(
-      eq(subjectAssistants.subject_id, subjectId),
+    .select({ id: subjects.id })
+    .from(subjects)
+    .leftJoin(subjectAssistants, and(
+      eq(subjectAssistants.subject_id, subjects.id),
       eq(subjectAssistants.assistant_id, assistantId),
+    ))
+    .where(and(
+      eq(subjects.id, subjectId),
+      or(eq(subjects.assistant_id, assistantId), eq(subjectAssistants.assistant_id, assistantId)),
     ))
     .limit(1);
 

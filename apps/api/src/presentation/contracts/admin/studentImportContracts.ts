@@ -8,7 +8,7 @@ import { studentImportCommitSchema, studentImportPreviewSchema } from "./student
  * act over the whole faculty roster, unlike the single-student create an assistant may do for their
  * own group. super_admin is excluded because the target faculty is read from the JWT claim.
  */
-const studentImportSecurity = { type: "bearer" as const, roles: ["faculty_manager" as const] };
+const studentImportSecurity = { type: "bearer" as const, roles: ["faculty_manager" as const, "super_admin" as const], facultyScoped: true };
 
 export const studentImportPreviewContract = defineContract({
   operationId: "studentImportPreview",

@@ -1,8 +1,0 @@
-/* /news */
-.news-search { display: flex; min-height: 3rem; align-items: center; gap: 0.75rem; border-radius: 0.75rem; background: #fff; padding: 0 0.875rem; color: #101112; }
-.news-search:focus-within { box-shadow: 0 0 0 3px var(--tapiz-lime); }
-.news-search svg { flex: none; }
-.news-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 0.9375rem; color: inherit; }
-.news-search input::placeholder { color: #6b6e66; }
-.news-detail { max-width: 52rem; }
-.news-back { margin-bottom: 1.25rem; }

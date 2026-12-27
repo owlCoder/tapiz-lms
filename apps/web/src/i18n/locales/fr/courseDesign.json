@@ -1,17 +1,119 @@
 {
-  "page": { "title": "Plan du cours", "subtitle": "Structurez le parcours, vérifiez les changements avant publication et équilibrez la charge étudiante.", "emptyTitle": "Choisissez un cours", "emptyDescription": "Sélectionnez un cours pour examiner sa structure, préparer un brouillon et vérifier la charge hebdomadaire." },
-  "tabs": { "map": "Carte du cours", "mapCompact": "Carte", "changes": "Aperçu des changements", "changesCompact": "Changements", "workload": "Plan de charge", "workloadCompact": "Charge" },
-  "status": { "draft": "Brouillon", "published": "Publié", "changed": "Modifié" },
-  "kinds": { "syllabus": "Semaine du cours", "material": "Ressource", "quiz": "Quiz", "activity": "Devoir" },
-  "summary": { "content": "Unités de contenu", "contentDescription": "Semaines, ressources et évaluations", "connections": "Prérequis", "connectionsDescription": "Dépendances pédagogiques prévues", "workload": "Charge totale", "workloadDescription": "Effort étudiant estimé", "signals": "Points à vérifier", "signalsDescription": "Contrôles de structure et de calendrier", "hours": "{{value}} h" },
-  "workspace": { "draftBanner": "Un brouillon avec {{count}} modifications est actif. Le contenu publié reste inchangé jusqu’à sa publication.", "version": "Version {{value}}" },
-  "map": { "addTitle": "Ajouter un prérequis", "addDescription": "Reliez deux contenus lorsque l’un doit être terminé avant l’autre.", "from": "Contenu requis", "to": "Contenu déverrouillé", "chooseContent": "Choisir un contenu", "add": "Ajouter le lien", "title": "Parcours d’apprentissage", "description": "Les semaines suivent l’ordre du programme. Les évaluations sans semaine restent dans une section séparée.", "week": "Semaine {{value}}", "emptyWeek": "Cette semaine ne contient aucune ressource liée.", "independent": "Activités indépendantes", "assessments": "Évaluations et devoirs", "noIndependent": "Aucune évaluation ou devoir indépendant.", "connectionsTitle": "Règles de prérequis", "connectionsDescription": "Ces liens font partie du parcours prévu et sont contrôlés avant publication.", "noConnections": "Aucun prérequis n’est encore défini.", "unlocks": "Déverrouille : {{target}}", "remove": "Retirer", "minutes": "{{value}} min", "emptyTitle": "Aucun contenu cartographié", "emptyDescription": "Ajoutez des semaines, ressources, quiz ou devoirs pour les voir apparaître ici." },
-  "changes": { "draftInfo": "Cette vue compare le cours actif au brouillon. Les étudiants voient toujours la version publiée.", "publishedInfo": "Aucun brouillon actif. Modifiez une carte dans la carte ou le plan de charge pour en créer un.", "title": "Avant et après", "description": "Vérifiez toutes les dates et estimations prévues avant publication.", "emptyTitle": "Aucun changement en attente", "emptyDescription": "Le cours publié et le plan actuel correspondent.", "availableFrom": "Disponible à partir du", "availableUntil": "Disponible jusqu’au", "estimatedMinutes": "Effort estimé", "readinessTitle": "Prêt à publier", "readinessDescription": "Les problèmes critiques doivent être corrigés avant publication.", "ready": "Le brouillon est prêt à être publié." },
-  "workload": { "info": "Un avertissement apparaît au-delà de {{hours}} heures estimées pour une semaine de cours. Cette estimation guide la planification sans limiter les étudiants.", "title": "Charge hebdomadaire", "description": "Comparez le calendrier publié au brouillon et ouvrez un élément pour affiner son estimation.", "planned": "Prévu", "current": "Publié", "items": "{{count}} éléments", "hours": "{{value}} h", "minutes": "{{value}} min", "total": "Effort estimé", "limit": "Seuil de contrôle : {{value}} h", "distribution": "Répartition de l’effort", "overloaded": "Cette semaine dépasse le seuil. Envisagez de déplacer une échéance ou de réduire l’effort attendu.", "unscheduledTitle": "Contenu sans date", "unscheduledDescription": "Ces éléments comptent dans la charge totale mais ne peuvent pas encore être placés dans une semaine.", "emptyTitle": "Aucune charge datée", "emptyDescription": "Définissez des dates de disponibilité ou des échéances pour répartir le travail." },
-  "editor": { "info": "L’enregistrement crée ou met à jour un brouillon. Les dates actives ne changent qu’après publication.", "availableFrom": "Disponible à partir du", "availableUntil": "Disponible jusqu’au", "manualEstimate": "Définir une estimation manuelle", "manualEstimateDescription": "Activez cette option si la valeur par défaut ou la durée du quiz ne reflète pas l’effort réel.", "minutes": "Minutes estimées", "invalidWindow": "La fin doit être postérieure au début." },
-  "diagnostics": { "cycle": "Les prérequis forment une boucle.", "orphan_material": "Une ressource n’est liée à aucune semaine.", "empty_week": "La semaine {{value}} ne contient aucune ressource.", "missing_node": "Un prérequis vise un contenu supprimé.", "invalid_window": "Une période se termine avant son début.", "deadline_cluster": "{{value}} échéances sont regroupées sur 48 heures.", "weekly_overload": "La charge hebdomadaire atteint {{value}} minutes." },
-  "actions": { "edit": "Modifier", "publish": "Publier le brouillon", "discard": "Supprimer le brouillon", "cancel": "Annuler", "close": "Fermer", "saveDraft": "Enregistrer le brouillon" },
-  "confirm": { "publishTitle": "Publier les changements du cours ?", "publishDescription": "Cette action appliquera {{count}} changements au cours actif.", "discardTitle": "Supprimer ce brouillon ?", "discardDescription": "Toutes les dates, estimations et règles non publiées seront supprimées." },
-  "messages": { "saved": "Brouillon enregistré.", "published": "Changements publiés.", "discarded": "Brouillon supprimé." },
-  "errors": { "load": "Impossible de charger le plan du cours.", "save": "Impossible d’enregistrer le brouillon.", "publish": "Impossible de publier le brouillon.", "discard": "Impossible de supprimer le brouillon." }
+  "page": {
+    "title": "Plan du cours"
+  },
+  "tabs": {
+    "mapCompact": "Carte",
+    "changesCompact": "Changements",
+    "workloadCompact": "Charge"
+  },
+  "status": {
+    "draft": "Brouillon",
+    "published": "Publié",
+    "changed": "Modifié"
+  },
+  "kinds": {
+    "syllabus": "Semaine du cours",
+    "material": "Ressource",
+    "quiz": "Quiz",
+    "activity": "Devoir"
+  },
+  "summary": {
+    "content": "Unités de contenu",
+    "connections": "Prérequis",
+    "workload": "Charge totale",
+    "signals": "Points à vérifier",
+    "hours": "{{value}} h"
+  },
+  "workspace": {
+    "draftBanner": "Un brouillon avec {{count}} modifications est actif. Le contenu publié reste inchangé jusqu’à sa publication.",
+    "version": "Version {{value}}"
+  },
+  "map": {
+    "addTitle": "Ajouter un prérequis",
+    "addDescription": "Reliez deux contenus lorsque l’un doit être terminé avant l’autre.",
+    "from": "Contenu requis",
+    "to": "Contenu déverrouillé",
+    "chooseContent": "Choisir un contenu",
+    "add": "Ajouter le lien",
+    "title": "Parcours d’apprentissage",
+    "week": "Semaine {{value}}",
+    "emptyWeek": "Cette semaine ne contient aucune ressource liée.",
+    "independent": "Activités indépendantes",
+    "noIndependent": "Aucune évaluation ou devoir indépendant.",
+    "connectionsTitle": "Règles de prérequis",
+    "noConnections": "Aucun prérequis n’est encore défini.",
+    "unlocks": "Déverrouille : {{target}}",
+    "remove": "Retirer",
+    "minutes": "{{value}} min",
+    "emptyTitle": "Aucun contenu cartographié",
+    "emptyDescription": "Ajoutez des semaines, ressources, quiz ou devoirs pour les voir apparaître ici.",
+    "noWeeks": "Aucune semaine",
+    "noWeeksHint": "Ajoutez-les sur la page Plan de travail."
+  },
+  "changes": {
+    "title": "Avant et après",
+    "emptyTitle": "Aucun changement en attente",
+    "emptyDescription": "Le cours publié et le plan actuel correspondent.",
+    "availableFrom": "Disponible à partir du",
+    "availableUntil": "Disponible jusqu’au",
+    "estimatedMinutes": "Effort estimé",
+    "readinessTitle": "Prêt à publier",
+    "ready": "Le brouillon est prêt à être publié."
+  },
+  "workload": {
+    "info": "Un avertissement apparaît au-delà de {{hours}} heures estimées pour une semaine de cours. Cette estimation guide la planification sans limiter les étudiants.",
+    "title": "Charge hebdomadaire",
+    "planned": "Prévu",
+    "current": "Publié",
+    "hours": "{{value}} h",
+    "minutes": "{{value}} min",
+    "overloaded": "Cette semaine dépasse le seuil. Envisagez de déplacer une échéance ou de réduire l’effort attendu.",
+    "unscheduledTitle": "Contenu sans date",
+    "unscheduledDescription": "Ces éléments comptent dans la charge totale mais ne peuvent pas encore être placés dans une semaine.",
+    "emptyTitle": "Aucune charge datée",
+    "emptyDescription": "Définissez des dates de disponibilité ou des échéances pour répartir le travail."
+  },
+  "editor": {
+    "info": "L’enregistrement crée ou met à jour un brouillon. Les dates actives ne changent qu’après publication.",
+    "availableFrom": "Disponible à partir du",
+    "availableUntil": "Disponible jusqu’au",
+    "manualEstimate": "Définir une estimation manuelle",
+    "manualEstimateDescription": "Activez cette option si la valeur par défaut ou la durée du quiz ne reflète pas l’effort réel.",
+    "minutes": "Minutes estimées",
+    "invalidWindow": "La fin doit être postérieure au début."
+  },
+  "diagnostics": {
+    "cycle": "Les prérequis forment une boucle.",
+    "orphan_material": "Une ressource n’est liée à aucune semaine.",
+    "empty_week": "La semaine {{value}} ne contient aucune ressource.",
+    "missing_node": "Un prérequis vise un contenu supprimé.",
+    "invalid_window": "Une période se termine avant son début.",
+    "deadline_cluster": "{{value}} échéances sont regroupées sur 48 heures.",
+    "weekly_overload": "La charge hebdomadaire atteint {{value}} minutes."
+  },
+  "actions": {
+    "edit": "Modifier",
+    "publish": "Publier le brouillon",
+    "discard": "Supprimer le brouillon",
+    "cancel": "Annuler",
+    "saveDraft": "Enregistrer le brouillon"
+  },
+  "confirm": {
+    "publishTitle": "Publier les changements du cours ?",
+    "publishDescription": "Cette action appliquera {{count}} changements au cours actif.",
+    "discardTitle": "Supprimer ce brouillon ?",
+    "discardDescription": "Toutes les dates, estimations et règles non publiées seront supprimées."
+  },
+  "messages": {
+    "saved": "Brouillon enregistré.",
+    "published": "Changements publiés.",
+    "discarded": "Brouillon supprimé."
+  },
+  "errors": {
+    "load": "Impossible de charger le plan du cours.",
+    "save": "Impossible d’enregistrer le brouillon.",
+    "publish": "Impossible de publier le brouillon.",
+    "discard": "Impossible de supprimer le brouillon."
+  }
 }

@@ -14,7 +14,6 @@ Name | Type | Description | Notes
 **website** | **string** |  | [default to undefined]
 **plan** | **string** |  | [default to undefined]
 **licenseActive** | **boolean** |  | [default to undefined]
-**licenseId** | **number** |  | [optional] [default to undefined]
 **licenseExpiresAt** | **string** |  | [default to undefined]
 **licenseUpdatedAt** | **string** |  | [default to undefined]
 **isActive** | **boolean** |  | [default to undefined]
@@ -36,7 +35,6 @@ const instance: InstitutionListFacultiesByUniversity200ResponseInner = {
     website,
     plan,
     licenseActive,
-    licenseId,
     licenseExpiresAt,
     licenseUpdatedAt,
     isActive,

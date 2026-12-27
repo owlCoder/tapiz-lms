@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { mysqlTable, int, varchar, boolean, longtext, datetime, smallint, bigint, index, uniqueIndex } from "drizzle-orm/mysql-core";
+import { mysqlTable, int, varchar, boolean, longtext, datetime, smallint, index, uniqueIndex } from "drizzle-orm/mysql-core";
 import { IDLE_LOCK_DISABLED_MINUTES } from "../../../Domain/models/IdleLock";
 import { faculties, universities, departments, chairs } from "./institution.schema";
 
@@ -115,50 +115,9 @@ export const facultyManagers = mysqlTable("faculty_managers", {
 });
 
 /**
- * Passkeys / WebAuthn credentials (#155).
- *
- * Keyed by `(userId, role)` rather than a foreign key, because there is no single user table to
- * point at: an account lives in one of `students`, `assistants`, `super_admins` or
- * `faculty_managers`. This mirrors `TwoFaIdentity { id, role }`, which the existing 2FA code
- * already uses to address a user across those four tables.
- *
- * The cost of that choice is explicit: the database cannot cascade a delete, so removing an
- * account leaves its credentials behind. Passkeys are no longer offered; the table is kept. The
- * cleanup path and must be called from the account-deletion flows. An orphan row is inert (it can
- * never authenticate, since login resolves the account first), but it should still be swept.
- */
-export const webauthnCredentials = mysqlTable("webauthn_credentials", {
-  id:           int("id").autoincrement().primaryKey(),
-  userId:       int("user_id").notNull(),
-  role:         varchar("role", { length: 20 }).notNull(),
-  /** Base64URL credential ID from the authenticator. Globally unique, hence the unique index. */
-  credentialId: varchar("credential_id", { length: 768 }).notNull().unique(),
-  /** Base64URL COSE public key. Verification material only, safe at rest. */
-  publicKey:    longtext("public_key").notNull(),
-  /**
-   * Signature counter. Authenticators that implement it increment on every assertion, so a value
-   * that fails to advance is the documented signal of a cloned authenticator. Stored as bigint:
-   * the spec allows a full uint32 and some authenticators seed it high.
-   */
-  counter:      bigint("counter", { mode: "number" }).notNull().default(0),
-  /** AAGUID of the authenticator model, kept for support ("which key is this?"). */
-  aaguid:       varchar("aaguid", { length: 36 }),
-  /** User-supplied label, so a person with several keys can tell them apart when revoking one. */
-  label:        varchar("label", { length: 100 }).notNull(),
-  /** `platform` (Face ID, Windows Hello) vs `cross-platform` (a roaming security key). */
-  deviceType:   varchar("device_type", { length: 32 }),
-  /** Whether the credential is synced to a passkey provider rather than bound to one device. */
-  backedUp:     boolean("backed_up").notNull().default(false),
-  /** Transports hint, comma-separated. Improves the browser prompt on subsequent logins. */
-  transports:   longtext("transports"),
-  createdAt:    datetime("created_at", { mode: "date", fsp: 6 }).notNull().default(sql`CURRENT_TIMESTAMP(6)`),
-  lastUsedAt:   datetime("last_used_at", { mode: "date", fsp: 6 }),
-});
-
-/**
  * Successful sign-ins, one row per session issued (#159).
  *
- * Keyed `(user_id, role)` for the same reason as `webauthn_credentials`: there is no single user
+ * Keyed `(user_id, role)` for the one reason: there is no single user
  * table to reference, so this cannot be a foreign key and Postgres cannot cascade. Rows are pruned
  * by the retention job rather than by account deletion.
  *
@@ -204,7 +163,7 @@ export type LoginEventRow = typeof loginEvents.$inferSelect;
  * Detecting that requires remembering which tokens have been issued and which were consumed,
  * which is what this table is.
  *
- * Keyed `(user_id, role)` like `login_events` and `webauthn_credentials`: there is no single
+ * Keyed `(user_id, role)` like `login_events`: there is no single
  * user table to reference, so this cannot be a foreign key.
  *
  * Only the token's `jti` is stored, never the token itself. The JWT stays signed and
@@ -253,4 +212,3 @@ export type AssistantRow     = typeof assistants.$inferSelect;
 export type StudentRow       = typeof students.$inferSelect;
 export type SuperAdminRow    = typeof superAdmins.$inferSelect;
 export type FacultyManagerRow = typeof facultyManagers.$inferSelect;
-export type WebauthnCredentialRow = typeof webauthnCredentials.$inferSelect;

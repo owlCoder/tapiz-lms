@@ -322,7 +322,7 @@ export const adminUserDeleteUniversityContract = defineContract({
   request: { params: idParamSchema },
   responses: withErrors({
     200: { json: messageResultSchema },
-  }, [400, 401, 403, 404, 500]),
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const adminUserListFacultiesContract = defineContract({

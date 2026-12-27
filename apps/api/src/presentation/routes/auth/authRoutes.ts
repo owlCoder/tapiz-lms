@@ -32,7 +32,9 @@ import type { ILoginAnomalyService } from "../../../Domain/services/auth/login/I
 import type { IStudentApprovalService } from "../../../Domain/services/student/IStudentApprovalService";
 import type { JwtPayload } from "../../../Domain/types";
 import { setTokenResponseNoStore } from "./tokenResponseHeaders";
-import { ANDROID_ADMIN_CLIENT, isSessionRefreshRole } from "../../../Domain/types";
+import { isSessionRefreshRole } from "../../../Domain/types";
+import { clientName } from "./clientName";
+import { clearSessionCookie, hasTrustedOrigin, moveRefreshTokenToCookie, readSessionCookie, wantsCookieSession } from "./sessionCookie";
 
 export function createAuthRouter(
   authService: IAuthService,
@@ -90,13 +92,14 @@ export function createAuthRouter(
 
     authLogin: async (c, { body }) => {
       if (!(await passesBotCheck(c))) return sendError(c, structuredError(MessageCode.BOT_CHECK_FAILED), 400);
-      const result = await svc.login(body.email, body.password, clientName(c));
+      if (wantsCookieSession(c) && !hasTrustedOrigin(c)) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      const result = await svc.login(body.email, body.password, clientName(c), wantsCookieSession(c));
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       // A 2FA challenge is not a sign-in yet — it carries no token, so `recordSignIn` ignores it
       // and the completed sign-in is recorded by `authVerify2fa` below.
       await recordSignIn(c, loginAnomalyService, result.value, "password");
       setTokenResponseNoStore(c);
-      return respond(c, loginContract, 200, assertLoginResultShape(result.value));
+      return respond(c, loginContract, 200, moveRefreshTokenToCookie(c, assertLoginResultShape(result.value)));
     },
 
     authUnlockSession: async (c, { body }) => {
@@ -108,11 +111,12 @@ export function createAuthRouter(
     },
 
     authVerify2fa: async (c, { body }) => {
-      const result = await svc.verify2FA(body.email, body.code, body.challengeToken, clientName(c));
+      if (wantsCookieSession(c) && !hasTrustedOrigin(c)) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      const result = await svc.verify2FA(body.email, body.code, body.challengeToken, clientName(c), wantsCookieSession(c));
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       await recordSignIn(c, loginAnomalyService, result.value, "two_factor");
       setTokenResponseNoStore(c);
-      return respond(c, verify2faContract, 200, assertLoginResultShape(result.value));
+      return respond(c, verify2faContract, 200, moveRefreshTokenToCookie(c, assertLoginResultShape(result.value)));
     },
 
     authTwoFAStatus: async (c) => {
@@ -246,6 +250,19 @@ export function createAuthRouter(
     },
 
     authRefresh: async (c, { body }) => {
+      if (wantsCookieSession(c)) {
+        if (!hasTrustedOrigin(c)) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+        // A token in the body moves a session the web app still held in storage into the cookie.
+        const presented = body.refreshToken ?? readSessionCookie(c);
+        if (!presented) return sendError(c, structuredError(MessageCode.REFRESH_TOKEN_REQUIRED), 401);
+        const result = await svc.refreshSession(presented, clientName(c), true);
+        if (!result.ok) {
+          if (result.statusCode === 401) clearSessionCookie(c);
+          return sendError(c, result.error, result.statusCode);
+        }
+        setTokenResponseNoStore(c);
+        return respond(c, refreshContract, 200, moveRefreshTokenToCookie(c, assertLoginResultShape(result.value)));
+      }
       if (body.refreshToken) {
         const result = await svc.refreshSession(body.refreshToken, clientName(c));
         if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -253,7 +270,7 @@ export function createAuthRouter(
         return respond(c, refreshContract, 200, assertLoginResultShape(result.value));
       }
       const user = c.get("user");
-      if (!user) return sendError(c, structuredError(MessageCode.REFRESH_TOKEN_REQUIRED), 401);
+      if (!user || user.web) return sendError(c, structuredError(MessageCode.REFRESH_TOKEN_REQUIRED), 401);
       if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
       const result = await svc.refreshToken(user.sub, user.role, user.sessionFamilyId, clientName(c));
       if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -305,6 +322,15 @@ export function createAuthRouter(
     },
   });
 
+  // Sign-out of a cookie session. Needs no access token: an expired one must not keep it alive.
+  r.post("/logout", async (c) => {
+    if (!wantsCookieSession(c) || !hasTrustedOrigin(c)) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+    const token = readSessionCookie(c);
+    if (token) await svc.endSession(token);
+    clearSessionCookie(c);
+    return c.body(null, 204);
+  });
+
   // The challenge the web app solves before it signs in, registers or asks for a new password.
   r.get("/bot-challenge", async (c) => {
     c.header("Cache-Control", "no-store");
@@ -319,16 +345,7 @@ export function createAuthRouter(
   return r;
 }
 
-/** Retains only a coarse client category; raw user agents, IPs, and location are never stored. */
-function clientName(c: { req: { header(name: string): string | undefined } }): string {
-  const declared = c.req.header("x-tapiz-client");
-  if (declared === "android") return "Android app";
-  if (declared === "android-admin") return ANDROID_ADMIN_CLIENT;
-  const userAgent = c.req.header("user-agent")?.toLowerCase() ?? "";
-  return /mobile|android|iphone|ipad/.test(userAgent) ? "Mobile browser" : "Web browser";
-}
-
-/** Contract security already limits approvals to assistants and faculty managers. */
+/** Contract security already limits approvals to teaching staff and administrators. */
 function approvalActor(user: JwtPayload, facultyId: number) {
-  return { id: user.sub, role: user.role as "assistant" | "faculty_manager", facultyId };
+  return { id: user.sub, role: user.role as "assistant" | "faculty_manager" | "super_admin", facultyId };
 }

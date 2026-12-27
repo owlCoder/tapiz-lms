@@ -1,5 +1,6 @@
-import { useTranslation } from "react-i18next";
-import { MATERIAL_INPUT_CLASSNAME, MATERIAL_LABEL_CLASSNAME } from "./constants";
+import { Layers } from "@tapizlabs/ui";
+import { useNamespace } from "../../../../i18n/useNamespace";
+import { FilterChip } from "../../../../shared/components/ui/FilterChip";
 
 interface MaterialFormFieldsProps {
   title: string;
@@ -20,51 +21,33 @@ export function MaterialFormFields({
   onDescriptionChange,
   onFolderChange,
 }: MaterialFormFieldsProps) {
-  const { t } = useTranslation("subjects");
+  const { t } = useNamespace("subjects");
 
   return (
     <>
-      <div className="flex flex-col gap-1.5">
-        <label className={MATERIAL_LABEL_CLASSNAME}>{t("materials.labelTitle")} *</label>
-        <input
-          type="text"
-          value={title}
-          onChange={(event) => onTitleChange(event.target.value)}
-          placeholder={t("materials.titlePlaceholder")}
-          className={MATERIAL_INPUT_CLASSNAME}
-        />
-      </div>
+      <label className="block">
+        <span className="label">{t("materials.labelTitle")}</span>
+        <input type="text" value={title} onChange={(event) => onTitleChange(event.target.value)} placeholder={t("materials.titlePlaceholder")} className="input-field" />
+      </label>
 
-      <div className="flex flex-col gap-1.5">
-        <label className={MATERIAL_LABEL_CLASSNAME}>{t("materials.labelDesc")}</label>
-        <textarea
-          value={description}
-          onChange={(event) => onDescriptionChange(event.target.value)}
-          placeholder={t("materials.descPlaceholder")}
-          rows={2}
-          className={`${MATERIAL_INPUT_CLASSNAME} resize-none`}
-        />
-      </div>
+      <label className="block">
+        <span className="label">{t("materials.labelDesc")}</span>
+        <textarea value={description} onChange={(event) => onDescriptionChange(event.target.value)} placeholder={t("materials.descPlaceholder")} rows={3} className="input-field resize-none" />
+      </label>
 
-      <div className="flex flex-col gap-1.5">
-        <label className={MATERIAL_LABEL_CLASSNAME}>{t("materials.labelFolder")}</label>
-        <input
-          type="text"
-          list="folder-suggestions"
-          value={folder}
-          onChange={(event) => onFolderChange(event.target.value)}
-          placeholder={t("materials.tagsPlaceholder")}
-          className={MATERIAL_INPUT_CLASSNAME}
-        />
+      <div>
+        <label className="block">
+          <span className="label">{t("materials.labelFolder")}</span>
+          <input type="text" value={folder} onChange={(event) => onFolderChange(event.target.value)} placeholder={t("materials.tagsPlaceholder")} className="input-field" />
+        </label>
         {folderSuggestions.length > 0 && (
-          <datalist id="folder-suggestions">
-            {folderSuggestions.map((folderName) => (
-              <option key={folderName} value={folderName} />
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {folderSuggestions.map((name) => (
+              <FilterChip key={name} icon={<Layers size={13} />} label={name} active={folder === name} onClick={() => onFolderChange(folder === name ? "" : name)} />
             ))}
-          </datalist>
+          </div>
         )}
       </div>
     </>
   );
 }
-

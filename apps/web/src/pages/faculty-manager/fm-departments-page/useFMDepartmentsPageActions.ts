@@ -5,10 +5,13 @@ import { EMPTY_NAME_FORM, type DeleteTarget } from "./types";
 
 interface Params {
   queryClient: QueryClient;
+  /** Shown until a department is picked, so the page never opens half empty. */
+  firstDepartmentId: number | null;
 }
 
-export function useFMDepartmentsPageActions({ queryClient }: Params) {
-  const [selectedDept, setSelectedDept] = useState<number | null>(null);
+export function useFMDepartmentsPageActions({ queryClient, firstDepartmentId }: Params) {
+  const [pickedDept, setSelectedDept] = useState<number | null>(null);
+  const selectedDept = pickedDept ?? firstDepartmentId;
   const [selectedChair, setSelectedChair] = useState<number | null>(null);
   const [showDeptCreate, setShowDeptCreate] = useState(false);
   const [showChairCreate, setShowChairCreate] = useState(false);
@@ -16,12 +19,8 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
   const [chairForm, setChairForm] = useState(EMPTY_NAME_FORM);
   const [editDeptTarget, setEditDeptTarget] = useState<FMDepartment | null>(null);
   const [editChairTarget, setEditChairTarget] = useState<FMChair | null>(null);
-  const [searchInput, setSearchInput] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget>(null);
   const [subjectsDeptTarget, setSubjectsDeptTarget] = useState<FMDepartment | null>(null);
-  const [subjectSearchInput, setSubjectSearchInput] = useState("");
-  const [subjectSearchOpen, setSubjectSearchOpen] = useState(false);
 
   const createDeptMutation = useMutation({
     mutationFn: () =>
@@ -80,7 +79,7 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
     mutationFn: (departmentId: number) => facultyManagerService.deleteDepartment(departmentId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["fm", "departments"] });
-      if (selectedDept === deleteTarget?.item.id) {
+      if (pickedDept === deleteTarget?.item.id) {
         setSelectedDept(null);
         setSelectedChair(null);
       }
@@ -104,8 +103,6 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
       facultyManagerService.assignAssistantToChair(chairId, assistantId, departmentId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["fm", "assistants"] });
-      setSearchInput("");
-      setSearchOpen(false);
     },
   });
 
@@ -123,22 +120,12 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["fm", "subjects"] });
       queryClient.invalidateQueries({ queryKey: ["faculty-analytics", "department-comparison"] });
-      setSubjectSearchInput("");
-      setSubjectSearchOpen(false);
     },
   });
 
   const handleSelectDepartment = (departmentId: number) => {
-    setSelectedDept((current) => (current === departmentId ? null : departmentId));
+    setSelectedDept(departmentId);
     setSelectedChair(null);
-    setSearchInput("");
-    setSearchOpen(false);
-  };
-
-  const handleSelectChair = (chairId: number) => {
-    setSelectedChair((current) => (current === chairId ? null : chairId));
-    setSearchInput("");
-    setSearchOpen(false);
   };
 
   const openEditDept = (department: FMDepartment) => {
@@ -163,6 +150,7 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
   };
 
   return {
+    pickedDept,
     selectedDept,
     setSelectedDept,
     selectedChair,
@@ -179,10 +167,6 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
     setEditDeptTarget,
     editChairTarget,
     setEditChairTarget,
-    searchInput,
-    setSearchInput,
-    searchOpen,
-    setSearchOpen,
     deleteTarget,
     setDeleteTarget,
     createDeptMutation,
@@ -195,13 +179,8 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
     unassignMutation,
     subjectsDeptTarget,
     setSubjectsDeptTarget,
-    subjectSearchInput,
-    setSubjectSearchInput,
-    subjectSearchOpen,
-    setSubjectSearchOpen,
     assignSubjectMutation,
     handleSelectDepartment,
-    handleSelectChair,
     handleDelete,
     openEditDept,
     openEditChair,

@@ -24,7 +24,6 @@ export interface AdminUserGetUniversity200Response {
     'website': string | null;
     'plan': AdminUserGetUniversity200ResponsePlanEnum;
     'licenseActive': boolean | null;
-    'licenseId'?: number | null;
     'licenseExpiresAt': string | null;
     'licenseUpdatedAt': string | null;
     'isActive': boolean | null;

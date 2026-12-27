@@ -1,90 +1,38 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ConfirmDialog, Download, Info, Maximize, Minimize, Pdf, RefreshCw, Save, SidePanel } from "@tapizlabs/ui";
-import { DocsLogoMark } from "./DocsLogoMark";
+import { ConfirmDialog, Save } from "@tapizlabs/ui";
 import type { Editor } from "@tiptap/react";
-import { useDocument } from "../hooks/useDocument";
-import { useSubjectAssistants } from "../../subjects";
-import { useDocumentLease } from "../hooks/useDocumentLease";
-import { InlineImageLibraryPanel } from "../../../shared/components/InlineImageLibraryPanel";
-import { useDocumentAutosave, type DocumentDraft } from "../hooks/useDocumentAutosave";
-import type { TiptapDoc } from "../models/DocumentContent";
-import { EMPTY_DOC } from "../models/DocumentContent";
-import type { PageConfig, HeaderConfig, FooterConfig } from "../models/DocumentConfig";
-import { useDocumentTitleEdit } from "../hooks/useDocumentTitleEdit";
-import { useDocumentKeyboardShortcuts } from "../hooks/useDocumentKeyboardShortcuts";
-import { useInlineImages, INLINE_IMAGE_ACCEPT } from "../../../shared/hooks/useInlineImages";
-import { collectImageFileIds } from "../models/DocumentContent";
 import { documentService } from "@tapizlabs/sdk/documents";
 import type { InlineImageLibraryItemDto } from "@tapizlabs/sdk/contracts";
+import { InlineImageLibraryPanel } from "../../../shared/components/InlineImageLibraryPanel";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { useInlineImages, INLINE_IMAGE_ACCEPT } from "../../../shared/hooks/useInlineImages";
+import { useTapizFullscreen } from "../../../shared/hooks/useTapizFullscreen";
 import { useToast } from "../../../shared/hooks/useToast";
+import { useSubjectAssistants } from "../../subjects";
+import { useDocument } from "../hooks/useDocument";
+import { useDocumentAutosave, type DocumentDraft } from "../hooks/useDocumentAutosave";
+import { useDocumentKeyboardShortcuts } from "../hooks/useDocumentKeyboardShortcuts";
+import { useDocumentLease } from "../hooks/useDocumentLease";
+import { useDocumentTitleEdit } from "../hooks/useDocumentTitleEdit";
+import type { PageConfig, HeaderConfig, FooterConfig } from "../models/DocumentConfig";
+import { EMPTY_DOC, collectImageFileIds, type TiptapDoc } from "../models/DocumentContent";
 import { DocumentEditorTiptap, type DocumentExportHandle } from "./DocumentEditorTiptap";
 import { exportDocumentPdf } from "./editor/exportDocumentPdf";
-import { SaveStatusIndicator } from "./SaveStatusIndicator";
-import { DocumentPdfConfigPanel } from "./DocumentPdfConfigPanel";
+import { FindCard } from "./editor/FindCard";
 import { LinkDialog } from "./editor/LinkDialog";
-import { DocumentToolbar } from "./DocumentToolbar";
-import { HelpPanel } from "./editor/HelpPanel";
-import "./editor/documentRibbon.css";
-import { RibbonTabs } from "./editor/RibbonTabs";
-import { type RibbonTab } from "./editor/ribbonTabTypes";
-import { LayoutRibbon } from "./editor/LayoutRibbon";
-import { ReviewPanel } from "./editor/ReviewPanel";
-import { FindReplacePanel } from "./editor/FindReplacePanel";
-import { ReferencesPanel } from "./editor/ReferencesPanel";
-import { useTapizFullscreen } from "../../../shared/hooks/useTapizFullscreen";
+import { DocumentPanel } from "./panel/DocumentPanel";
+import { SaveStatusIndicator } from "./SaveStatusIndicator";
+import { DocumentRibbon } from "./word/DocumentRibbon";
+import { DocumentTitleBar } from "./word/DocumentTitleBar";
+import { NavigationPane } from "./word/NavigationPane";
+import "./documentsWorkspace.css";
 
 interface Props {
   documentId: number;
-  /** Returns to the browser, mirroring the Decks toolbar's back action. */
+  /** Returns to the gallery. */
   onBack: () => void;
 }
-
-/** Square icon button of the top bar, matching the Decks toolbar's `ToolButton`. */
-function ToolButton({ onClick, title, disabled, active = false, children }: {
-  onClick: () => void;
-  title: string;
-  disabled?: boolean;
-  active?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      title={title}
-      aria-label={title}
-      aria-pressed={active || undefined}
-      disabled={disabled}
-      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-transparent transition-colors disabled:pointer-events-none disabled:opacity-35 ${
-        active ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
-
-/* Top-bar command glyphs - thematic icon set (lucide-style, currentColor). */
-function UndoGlyph() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M9 14 4 9l5-5" />
-      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
-    </svg>
-  );
-}
-
-function RedoGlyph() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="m15 14 5-5-5-5" />
-      <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
-    </svg>
-  );
-}
-
 
 /** Container: loads a document, manages the edit lease + autosave, and exposes title/PDF actions. */
 export function DocumentEditor({ documentId, onBack }: Props) {
@@ -104,8 +52,8 @@ export function DocumentEditor({ documentId, onBack }: Props) {
   const [headerConfig, setHeaderConfig] = useState<DocumentDraft["headerConfig"]>({});
   const [footerConfig, setFooterConfig] = useState<DocumentDraft["footerConfig"]>({});
   const [pageConfig, setPageConfig] = useState<PageConfig>({});
-  const [activeTab, setActiveTab] = useState<RibbonTab>("home");
-  const [isHelpOpen, setIsHelpOpen] = useState(false);
+  const [findOpen, setFindOpen] = useState(false);
+  const [propertiesOpen, setPropertiesOpen] = useState(false);
   const [isImageLibraryOpen, setIsImageLibraryOpen] = useState(false);
   const [editorInstance, setEditorInstance] = useState<Editor | null>(null);
   const [wordCount, setWordCount] = useState(0);
@@ -416,7 +364,8 @@ export function DocumentEditor({ documentId, onBack }: Props) {
    * HTML" dialog through on a read-only document is far more jarring than the shortcut quietly
    * doing nothing, and read-only is often temporary (waiting on someone else's edit lease).
    */
-  useDocumentKeyboardShortcuts({ setActiveTab, onSave: editorEditable ? onManualSave : undefined });
+  const openFind = useCallback(() => setFindOpen(true), []);
+  useDocumentKeyboardShortcuts({ onFind: openFind, onSave: editorEditable ? onManualSave : undefined });
 
   /*
    * Names for the read-only notices. Reuses the subject-assistants query (5 min staleTime) rather
@@ -446,215 +395,111 @@ export function DocumentEditor({ documentId, onBack }: Props) {
     return null;
   })();
 
-  if (isLoading) {
-    return (
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden bg-ink-300/65">
-        <PageLoadingState />
-      </div>
-    );
-  }
-  if (!doc) return <div className="flex flex-1 items-center justify-center bg-ink-300/50 p-8 text-sm text-txt-3">{t("notFound")}</div>;
+  if (isLoading) return <PageLoadingState />;
+  if (!doc) return <p className="p-8 text-center text-sm text-txt-3">{t("notFound")}</p>;
+
+  const title = titleEditing ? (
+    <input
+      ref={titleInputRef}
+      value={titleDraft}
+      aria-label={t("dialogs.documentNameLabel")}
+      onChange={(event) => setTitleDraft(event.target.value)}
+      onBlur={() => { void commitTitleRename(); }}
+      onKeyDown={onTitleKeyDown}
+      className="input-field h-7 w-72 max-w-full py-0 text-sm"
+    />
+  ) : (
+    <button
+      type="button"
+      disabled={!editorEditable}
+      onClick={onTitleDoubleClick}
+      title={doc.title}
+      className="block max-w-full truncate text-left text-sm font-semibold text-txt-1 enabled:cursor-text"
+    >
+      {doc.title}
+    </button>
+  );
 
   return (
     <div
       ref={shellRef}
-      // The workspace shell already provides the card treatment (rounding, border, elevation), so
-      // the editor fills it flush rather than nesting a second rounded surface inside it. In
-      // fullscreen the shell IS the viewport, so the fill is made opaque - a translucent surface
-      // has no page behind it once the element is promoted to the browser's fullscreen layer.
-      className={`${fullscreenTransitionClass} flex min-h-0 flex-1 flex-col overflow-hidden ${
-        editorFullscreen ? "h-screen bg-ink-300" : "bg-ink-300/70"
-      }`}
+      className={`${fullscreenTransitionClass} documents-editor flex min-h-0 w-full flex-col overflow-hidden rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg)${editorFullscreen ? " is-fullscreen" : ""}`}
     >
-      <div className="relative z-30 shrink-0 border-b border-border/60 bg-ink-100/95 backdrop-blur">
-        {/* Fixed height (not min-h), mirroring the Decks toolbar: the word count and save indicator
-            appear and disappear with state, and a content-driven header nudged the whole document
-            down every time one of them showed up. */}
-        <div className="tapiz-doc-editor-topbar flex h-14 items-center gap-3 px-3 py-2 text-txt-1">
-          <button
-            type="button"
-            onClick={onBackClick}
-            title={t("actions.back")}
-            aria-label={t("actions.back")}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-txt-3 transition-colors hover:bg-ink-300 hover:text-txt-1"
-          >
-            <ChevronLeft size={17} />
-          </button>
-          <span
-            className="tapiz-icon-tile tapiz-doc-editor-brand flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-            title={t("help.appName")}
-          >
-            <DocsLogoMark size={16} />
-          </span>
-          <div className="tapiz-doc-editor-title min-w-0">
-            {titleEditing ? (
-              <input
-                ref={titleInputRef}
-                value={titleDraft}
-                onChange={(e) => setTitleDraft(e.target.value)}
-                onBlur={() => { void commitTitleRename(); }}
-                onKeyDown={onTitleKeyDown}
-                className="w-56 min-w-0 rounded-lg border border-(--tapiz-selected-border) bg-ink-200/70 px-2 py-1 text-sm text-txt-1 outline-none"
-              />
-            ) : (
-              <div className="flex min-w-0 items-center gap-2">
-                <div
-                  className={`min-w-0 truncate text-sm font-semibold text-txt-1 ${editorEditable ? "cursor-text" : "cursor-default"}`}
-                  onDoubleClick={onTitleDoubleClick}
-                  title={doc.title}
-                >
-                  {doc.title}
-                </div>
-                {doc.permission === "view" ? (
-                  <span className="shrink-0 rounded-md border border-border/55 bg-ink-300/55 px-1.5 py-0.5 text-3xs font-semibold text-txt-3">
-                    {t("access.viewOnlyShort")}
-                  </span>
-                ) : null}
-              </div>
-            )}
-            <div className="mt-0.5 flex items-center gap-1.5">
-              <SaveStatusIndicator status={status} leaseState={leaseState} reason={readOnlyNotice} />
-            </div>
-          </div>
-          <div className="tapiz-doc-editor-history flex shrink-0 items-center gap-1 border-l border-border/60 pl-2">
-            <ToolButton
-              onClick={() => editorInstance?.chain().focus().undo().run()}
-              title={`${t("editor.undo")} (Ctrl+Z)`}
-              disabled={!editorInstance?.can().undo()}
-            >
-              <UndoGlyph />
-            </ToolButton>
-            <ToolButton
-              onClick={() => editorInstance?.chain().focus().redo().run()}
-              title={`${t("editor.redo")} (Ctrl+Y)`}
-              disabled={!editorInstance?.can().redo()}
-            >
-              <RedoGlyph />
-            </ToolButton>
-            <ToolButton
-              onClick={onManualSave}
-              title={`${t("actions.saveNow")} (Ctrl+S)`}
-              disabled={!editorEditable}
-            >
-              <Save size={15} />
-            </ToolButton>
-          </div>
-
-          <div className="tapiz-doc-editor-actions ml-auto flex shrink-0 items-center gap-1">
-            {editorInstance && wordCount > 0 && (
-              <span className="mr-1 hidden rounded-md bg-ink-200/70 px-2 py-1 text-xs text-txt-3 lg:inline-flex">
-                {wordCount} {t("review.words").toLowerCase()}
-              </span>
-            )}
-            <ToolButton
-              onClick={onDownloadPdf}
-              title={
-                exportingPdf
-                  ? t("actions.exportPdfBusy")
-                  : imagesLoading
-                    ? t("editor.imagesStillLoading")
-                    : t("actions.exportPdf")
-              }
-              disabled={exportingPdf || imagesLoading}
-            >
-              {exportingPdf
-                ? <RefreshCw size={15} className="animate-spin" />
-                : <Pdf size={15} />}
-            </ToolButton>
-            {/* Portable `.tapizdoc` - the document plus its images, re-importable anywhere. */}
-            <ToolButton
-              onClick={onDownloadArchive}
-              title={exportingArchive ? t("actions.exportArchiveBusy") : t("actions.exportArchive")}
-              disabled={exportingArchive}
-            >
-              {exportingArchive
-                ? <RefreshCw size={15} className="animate-spin" />
-                : <Download size={15} />}
-            </ToolButton>
-            <span className="mx-1 h-6 w-px bg-border/60" />
-            <ToolButton onClick={() => setIsHelpOpen(true)} title={t("ribbon.help")}>
-              <Info size={15} />
-            </ToolButton>
-            <ToolButton
-              onClick={toggleEditorFullscreen}
-              title={editorFullscreen ? t("ribbon.exitFullscreen") : t("ribbon.fullscreen")}
-              active={editorFullscreen}
-            >
-              {editorFullscreen ? <Minimize size={15} /> : <Maximize size={15} />}
-            </ToolButton>
-          </div>
-        </div>
-        <RibbonTabs
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
+      <DocumentTitleBar
+        title={title}
+        status={(
+          <>
+            {doc.permission === "view" && <span>{t("access.viewOnlyShort")}</span>}
+            <SaveStatusIndicator status={status} leaseState={leaseState} reason={readOnlyNotice} />
+          </>
+        )}
+        editable={editorEditable}
+        canUndo={!!editorInstance?.can().undo()}
+        canRedo={!!editorInstance?.can().redo()}
+        onUndo={() => editorInstance?.chain().focus().undo().run()}
+        onRedo={() => editorInstance?.chain().focus().redo().run()}
+        fullscreen={editorFullscreen}
+        exportingPdf={exportingPdf}
+        exportingArchive={exportingArchive}
+        pdfDisabled={imagesLoading}
+        onBack={onBackClick}
+        onFind={() => setFindOpen((open) => !open)}
+        onSave={onManualSave}
+        onExportPdf={() => { void onDownloadPdf(); }}
+        onExportArchive={() => { void onDownloadArchive(); }}
+        onToggleFullscreen={toggleEditorFullscreen}
+      />
+      {editorEditable && editorInstance && (
+        <DocumentRibbon
+          editor={editorInstance}
+          imageUploading={uploadingImage}
+          pageSetupOpen={propertiesOpen}
+          onImage={onImageClick}
+          onLink={onLinkClick}
+          onPageSetup={() => setPropertiesOpen((open) => !open)}
         />
-      </div>
+      )}
 
-      {/* ── Tab content ──────────────────────────────────────────────────────
-          The editor is always mounted (key={documentId} remounts only on doc
-          change, not on tab change). Panels render above the editor.
-
-          One flex column, not two nested ones: the outer wrapper here was not
-          itself `display:flex`, so the editor's `flex-1 min-h-0` had no flex
-          parent to size against, its height collapsed to content, and the
-          sheet's internal scroll had nothing to scroll within.
-
-          The `key={activeTab}` wrapper is deliberate: remounting on every tab
-          change is what replays the entrance animation, and the fixed-height
-          ribbon means the sheet below never moves while it plays. */}
-      <div className="flex min-h-0 flex-1 flex-col">
-        <div
-          key={activeTab}
-          className="tapiz-doc-ribbon-panel tapiz-doc-ribbon shrink-0 border-b border-border/45 bg-ink-200/55"
-        >
-          {activeTab === "review" && (
-            <>
-              <ReviewPanel editor={editorInstance} />
-              <FindReplacePanel editor={editorInstance} editable={editorEditable} />
-            </>
-          )}
-          {activeTab === "references" && <ReferencesPanel editor={editorInstance} />}
-          {(activeTab === "home" || activeTab === "insert") && editorEditable && editorInstance && (
-            <DocumentToolbar editor={editorInstance} onImageClick={onImageClick} mode={activeTab} imageUploading={uploadingImage} onLinkClick={onLinkClick} />
-          )}
-          {(activeTab === "header" || activeTab === "footer") && (
-            <DocumentPdfConfigPanel
-              section={activeTab}
+      <div className="relative flex min-h-0 flex-1">
+        {editorInstance && <NavigationPane editor={editorInstance} />}
+        <div className="relative flex min-w-0 flex-1 flex-col">
+          {findOpen && editorInstance && <FindCard editor={editorInstance} editable={editorEditable} onClose={() => setFindOpen(false)} />}
+          <DocumentEditorTiptap
+            key={documentId}
+            content={doc.content ?? EMPTY_DOC}
+            editable={editorEditable}
+            header={headerConfig}
+            footer={footerConfig}
+            pageConfig={pageConfig}
+            words={wordCount}
+            onChange={onContentChange}
+            onReady={onEditorReady}
+            resolveImageUrl={urlFor}
+            imagesLoading={imagesLoading}
+            onExportHandleChange={onExportHandleChange}
+          />
+        </div>
+        {editorInstance && propertiesOpen && (
+          <aside className="absolute inset-y-0 right-0 z-30 flex w-72 shrink-0 flex-col overflow-y-auto border-l border-(--tapiz-card-border) bg-(--tapiz-card-bg) shadow-(--tapiz-shadow-md) lg:static lg:shadow-none">
+            <DocumentPanel
+              editor={editorInstance}
+              editable={editorEditable}
               header={headerConfig}
               footer={footerConfig}
-              editable={editorEditable}
-              onChange={onHeaderFooterChange}
-            />
-          )}
-          {activeTab === "layout" && (
-            <LayoutRibbon
               pageConfig={pageConfig}
-              editable={editorEditable}
-              editor={editorInstance}
-              onChange={onPageConfigChange}
+              onBandsChange={onHeaderFooterChange}
+              onPageChange={onPageConfigChange}
+              onClose={() => setPropertiesOpen(false)}
             />
-          )}
-        </div>
-        <DocumentEditorTiptap
-          key={documentId}
-          content={doc.content ?? EMPTY_DOC}
-          editable={editorEditable}
-          header={headerConfig}
-          footer={footerConfig}
-          pageConfig={pageConfig}
-          onChange={onContentChange}
-          onReady={onEditorReady}
-          resolveImageUrl={urlFor}
-          imagesLoading={imagesLoading}
-          onExportHandleChange={onExportHandleChange}
-        />
+          </aside>
+        )}
         {/* Hidden picker driven by the media library's upload button. */}
         <input
           ref={fileInputRef}
           type="file"
           accept={INLINE_IMAGE_ACCEPT}
           className="hidden"
-          onChange={(e) => { void onImageSelected(e); }}
+          onChange={(event) => { void onImageSelected(event); }}
         />
       </div>
 
@@ -704,16 +549,6 @@ export function DocumentEditor({ documentId, onBack }: Props) {
         onRemove={removeLink}
       />
 
-      <SidePanel
-        isOpen={isHelpOpen}
-        onClose={() => setIsHelpOpen(false)}
-        title={t("help.panelTitle")}
-        subtitle={t("help.panelSubtitle")}
-        icon={<Info size={20} />}
-        closeLabel={t("common:close")}
-      >
-        <HelpPanel />
-      </SidePanel>
     </div>
   );
 }

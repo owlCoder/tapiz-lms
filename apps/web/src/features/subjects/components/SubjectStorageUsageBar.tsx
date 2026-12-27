@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { InfoBanner, Progress } from "@tapizlabs/ui";
-import { useSubjectStorageUsage } from "../hooks";
+import { Progress } from "@tapizlabs/ui";
 import type { SubjectStorageUsage } from "@tapizlabs/sdk/subjects";
+import { useSubjectStorageUsage } from "../hooks";
 
 interface SubjectStorageUsageBarProps {
   subjectId: number;
@@ -25,40 +25,26 @@ function usageTone(state: SubjectStorageUsage["state"]): "accent" | "warning" | 
   return "accent";
 }
 
+/** A quiet footnote: the space the subject's files take and how long they are kept. */
 export function SubjectStorageUsageBar({ subjectId }: SubjectStorageUsageBarProps) {
   const { t } = useTranslation("subjects");
   const { data: usage, isLoading } = useSubjectStorageUsage(subjectId);
 
   if (isLoading || !usage) return null;
 
-  const retentionBanner = <InfoBanner text={t("storageUsage.retentionNotice")} variant="warn" />;
-
-  if (usage.limitBytes == null) {
-    return (
-      <div className="flex flex-col gap-2">
-        <p className="text-xs text-txt-4">
-          {t("storageUsage.usedUnlimited", { used: formatBytes(usage.usedBytes) })}
-        </p>
-        {retentionBanner}
-      </div>
-    );
-  }
-
   const pct = usage.usedPct == null ? 0 : Math.round(usage.usedPct);
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="max-w-xs">
-        <Progress value={pct} max={100} tone={usageTone(usage.state)} />
-        <p className="mt-1 text-xs text-txt-4">
-          {t("storageUsage.usedOfLimit", {
-            used: formatBytes(usage.usedBytes),
-            limit: formatBytes(usage.limitBytes),
-            pct,
-          })}
-        </p>
-      </div>
-      {retentionBanner}
+    <div className="space-y-1.5 px-1 text-xs text-txt-4">
+      {usage.limitBytes == null ? (
+        <p>{t("storageUsage.usedUnlimited", { used: formatBytes(usage.usedBytes) })}</p>
+      ) : (
+        <div className="max-w-xs space-y-1">
+          <Progress value={pct} max={100} tone={usageTone(usage.state)} />
+          <p>{t("storageUsage.usedOfLimit", { used: formatBytes(usage.usedBytes), limit: formatBytes(usage.limitBytes), pct })}</p>
+        </div>
+      )}
+      <p>{t("storageUsage.retentionNotice")}</p>
     </div>
   );
 }

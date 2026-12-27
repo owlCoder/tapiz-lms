@@ -1,20 +1,6 @@
-// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export { AboutSection } from "./AboutSection";
-export { AccountSection } from "./AccountSection";
-export { SecuritySection } from "./security/SecuritySection";
-;
-;
-;
-export { AppearanceSection } from "./AppearanceSection";
-export { NotificationsSection } from "./NotificationsSection";
-export { AccessibilitySection } from "./AccessibilitySection";
-export { LanguageSection } from "./LanguageSection";
-export { GuideSection } from "./GuideSection";
-;
-;
-;
-;
-;
-;
-;
-;
+export { AboutBlock } from "./about/AboutBlock";
+export { DisplayBlock } from "./display/DisplayBlock";
+export { NotificationsBlock } from "./notifications/NotificationsBlock";
+export { ProfileBand } from "./profile/ProfileBand";
+export { SecurityBlock } from "./security/SecurityBlock";
+export { StorageSettingsSection } from "./storage/StorageSettingsSection";

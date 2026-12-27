@@ -2,8 +2,8 @@ import { useEditor, EditorContent, type Content } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useEffect } from "react";
+import { PostEditorToolbar } from "./PostEditorToolbar";
 import { normalizePostEditorContent, parsePostEditorContent } from "./post-list/utils";
 
 interface PostEditorProps {
@@ -13,44 +13,7 @@ interface PostEditorProps {
   placeholder?: string;
 }
 
-interface ToolbarButtonProps {
-  active?: boolean;
-  onClick: () => void;
-  title: string;
-  children: React.ReactNode;
-}
-
-function ToolbarButton({ active, onClick, title, children }: ToolbarButtonProps) {
-  return (
-    <button
-      type="button"
-      title={title}
-      onClick={onClick}
-      className="w-7 h-7 rounded-md flex items-center justify-center text-xs font-medium transition-colors"
-      style={{
-        color: active ? "var(--color-txt-1)" : "var(--color-txt-3)",
-        background: active ? "var(--tapiz-selected-soft)" : "transparent",
-        border: active ? "1px solid var(--tapiz-selected-border)" : "1px solid transparent",
-      }}
-      onMouseEnter={e => {
-        if (!active) (e.currentTarget as HTMLElement).style.color = "var(--color-txt-1)";
-      }}
-      onMouseLeave={e => {
-        if (!active) (e.currentTarget as HTMLElement).style.color = "var(--color-txt-3)";
-      }}
-    >
-      {children}
-    </button>
-  );
-}
-
-function Divider() {
-  return <div className="w-px h-4 mx-0.5" style={{ background: "var(--color-border-hi)" }} />;
-}
-
 export function PostEditor({ content, onChange, readOnly = false, placeholder = "" }: PostEditorProps) {
-  const { t } = useTranslation("subjects");
-  const [isFocused, setIsFocused] = useState(false);
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ codeBlock: { HTMLAttributes: { class: "tiptap-code-block" } } }),
@@ -62,8 +25,6 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
     onUpdate: ({ editor }) => {
       onChange(JSON.stringify(editor.getJSON()));
     },
-    onFocus: () => setIsFocused(true),
-    onBlur: () => setIsFocused(false),
   });
 
   // Sync external content changes (e.g. when editing an existing post)
@@ -89,127 +50,15 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
   }
 
   return (
-    <div
-      className="flex flex-col overflow-hidden rounded-lg border transition-colors duration-150"
-      style={{
-        borderColor: isFocused ? "var(--color-primary-300)" : "var(--color-border-hi)",
-        background: "var(--color-ink-300)",
-      }}
-    >
-      {/* Toolbar */}
+    <div className="flex flex-col overflow-hidden rounded-[10px] border border-border-hi bg-ink-200 focus-within:border-txt-1">
+      <PostEditorToolbar editor={editor} />
+
+      {/* Clicking anywhere in the padded area focuses the editor, not just its first line. */}
       <div
-        className="flex items-center gap-0.5 px-2 py-1.5 flex-wrap"
-        style={{ borderBottom: "1px solid var(--color-border)" }}
-      >
-        <ToolbarButton
-          active={editor.isActive("bold")}
-          onClick={() => editor.chain().focus().toggleBold().run()}
-          title={t("posts.editor.bold")}
-        >
-          <span className="font-bold">B</span>
-        </ToolbarButton>
-        <ToolbarButton
-          active={editor.isActive("italic")}
-          onClick={() => editor.chain().focus().toggleItalic().run()}
-          title={t("posts.editor.italic")}
-        >
-          <span className="italic">I</span>
-        </ToolbarButton>
-        <ToolbarButton
-          active={editor.isActive("strike")}
-          onClick={() => editor.chain().focus().toggleStrike().run()}
-          title={t("posts.editor.strike")}
-        >
-          <span className="line-through">S</span>
-        </ToolbarButton>
-        <ToolbarButton
-          active={editor.isActive("code")}
-          onClick={() => editor.chain().focus().toggleCode().run()}
-          title={t("posts.editor.code")}
-        >
-          <span style={{ fontFamily: "monospace" }}>`</span>
-        </ToolbarButton>
-
-        <Divider />
-
-        <ToolbarButton
-          active={editor.isActive("heading", { level: 1 })}
-          onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-          title={t("posts.editor.heading1")}
-        >
-          H1
-        </ToolbarButton>
-        <ToolbarButton
-          active={editor.isActive("heading", { level: 2 })}
-          onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-          title={t("posts.editor.heading2")}
-        >
-          H2
-        </ToolbarButton>
-        <ToolbarButton
-          active={editor.isActive("heading", { level: 3 })}
-          onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
-          title={t("posts.editor.heading3")}
-        >
-          H3
-        </ToolbarButton>
-
-        <Divider />
-
-        <ToolbarButton
-          active={editor.isActive("bulletList")}
-          onClick={() => editor.chain().focus().toggleBulletList().run()}
-          title={t("posts.editor.bulletList")}
-        >
-          •≡
-        </ToolbarButton>
-        <ToolbarButton
-          active={editor.isActive("orderedList")}
-          onClick={() => editor.chain().focus().toggleOrderedList().run()}
-          title={t("posts.editor.orderedList")}
-        >
-          1≡
-        </ToolbarButton>
-        <ToolbarButton
-          active={editor.isActive("blockquote")}
-          onClick={() => editor.chain().focus().toggleBlockquote().run()}
-          title={t("posts.editor.blockquote")}
-        >
-          ❝
-        </ToolbarButton>
-        <ToolbarButton
-          active={editor.isActive("codeBlock")}
-          onClick={() => editor.chain().focus().toggleCodeBlock().run()}
-          title={t("posts.editor.codeBlock")}
-        >
-          {"</>"}
-        </ToolbarButton>
-
-        <Divider />
-
-        <ToolbarButton
-          onClick={() => editor.chain().focus().undo().run()}
-          title={t("posts.editor.undo")}
-        >
-          ↩
-        </ToolbarButton>
-        <ToolbarButton
-          onClick={() => editor.chain().focus().redo().run()}
-          title={t("posts.editor.redo")}
-        >
-          ↪
-        </ToolbarButton>
-      </div>
-
-      {/* Editor area - clicking anywhere in the padded area focuses the editor
-          (not just the first line). Clicks that land inside the ProseMirror
-          content keep their natural caret placement. */}
-      <div
-        className="tiptap-editor px-3 py-3 min-h-48 max-h-128 overflow-y-auto text-sm cursor-text [&_.ProseMirror]:outline-none"
-        style={{ color: "var(--color-txt-1)" }}
-        onMouseDown={(e) => {
-          if (!(e.target as HTMLElement).closest(".ProseMirror")) {
-            e.preventDefault();
+        className="tiptap-editor max-h-128 min-h-40 cursor-text overflow-y-auto p-3 text-sm text-txt-1 [&_.ProseMirror]:outline-none"
+        onMouseDown={(event) => {
+          if (!(event.target as HTMLElement).closest(".ProseMirror")) {
+            event.preventDefault();
             editor.chain().focus("end").run();
           }
         }}

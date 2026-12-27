@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, SidePanel, FormError, HardDrive, Check, X } from "@tapizlabs/ui";
-import { adminInputClass as inputClass, Field, useDepartmentQuota } from "../../../admin";
+import { HardDrive, Input } from "@tapizlabs/ui";
+import { useDepartmentQuota } from "../../../admin";
+import { FormDialog } from "../../../../shared/components/ui/FormDialog";
 
 interface Props {
   departmentId: number | null;
@@ -44,39 +45,30 @@ function FMDepartmentQuotaForm({
   };
 
   return (
-    <SidePanel
-      isOpen
-      onClose={onClose}
+    <FormDialog
       title={t("fm.departments.quota.title")}
       subtitle={t("fm.departments.quota.subtitle", { name: departmentName })}
       icon={<HardDrive size={18} />}
-      closeLabel={t("fm.departments.quota.cancel")}
-      footer={
-        <div className="flex gap-2">
-          <Button fullWidth icon={<Check size={14} />} loading={isSaving} onClick={save}>
-            {t("fm.departments.quota.save")}
-          </Button>
-          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onClose}>
-            {t("fm.departments.quota.cancel")}
-          </Button>
-        </div>
-      }
+      saveLabel={t("fm.departments.quota.save")}
+      cancelLabel={t("fm.departments.quota.cancel")}
+      saving={isSaving}
+      error={saveError}
+      onSubmit={save}
+      onClose={onClose}
     >
-      <div className="space-y-4">
-        <Field label={t("fm.departments.quota.maxStorageGb")}>
-          <input
-            type="number"
-            min={0}
-            step="0.1"
-            className={inputClass}
-            value={maxStorageGb}
-            onChange={(e) => setMaxStorageGb(e.target.value)}
-            placeholder={t("fm.departments.quota.maxStorageGbPlaceholder")}
-          />
-        </Field>
-        <FormError message={saveError} />
-      </div>
-    </SidePanel>
+      <label className="block text-xs font-semibold text-txt-2">
+        {t("fm.departments.quota.maxStorageGb")}
+        <Input
+          type="number"
+          min={0}
+          step="0.1"
+          className="mt-1.5"
+          value={maxStorageGb}
+          onChange={(e) => setMaxStorageGb(e.target.value)}
+          placeholder={t("fm.departments.quota.maxStorageGbPlaceholder")}
+        />
+      </label>
+    </FormDialog>
   );
 }
 

@@ -1,0 +1,898 @@
+{
+  "ui": {
+    "open": "Help",
+    "close": "Close help",
+    "back": "Back",
+    "next": "Next",
+    "done": "Got it",
+    "list": "What do you want to know?"
+  },
+  "pages": {
+    "overview": {
+      "page": {
+        "title": "Your home page",
+        "body": "Here you see what is coming day by day, what is next and what is still open."
+      },
+      "days": {
+        "title": "The day strip",
+        "body": "Pick a day to see what is scheduled. The arrows change the week and Today brings you back."
+      },
+      "agenda": {
+        "title": "What is next",
+        "body": "Sessions, deadlines, exams and office hours from the chosen day on. Above the list choose All, Teaching or Deadlines."
+      },
+      "now": {
+        "title": "Attendance",
+        "body": "Open the QR code for the latest session, scan students or enter them by hand."
+      },
+      "queue": {
+        "title": "Waiting for you",
+        "body": "Submissions to grade, your tasks and students at risk. A number opens its list."
+      },
+      "subjects": {
+        "title": "Attendance by subject",
+        "body": "The average for each subject and the students who are falling behind."
+      }
+    },
+    "studentHome": {
+      "page": {
+        "title": "Your home page",
+        "body": "Deadlines, exams and office hours by day, and where you stand in your subjects."
+      },
+      "days": {
+        "title": "The day strip",
+        "body": "Pick a day to see what is scheduled."
+      },
+      "agenda": {
+        "title": "What is next",
+        "body": "Deadlines, exams and office hours from the chosen day on."
+      },
+      "now": {
+        "title": "Now",
+        "body": "What matters most at the moment, with a shortcut to it."
+      },
+      "waiting": {
+        "title": "Waiting for you",
+        "body": "Deadlines to meet, exams to register for and subjects under the condition. A click opens that page."
+      },
+      "subjects": {
+        "title": "Subjects",
+        "body": "Points and attendance by subject. Open a subject for details."
+      },
+      "news": {
+        "title": "Announcements",
+        "body": "The latest posts from your teachers."
+      }
+    },
+    "studentSubject": {
+      "page": {
+        "title": "Subject",
+        "body": "Everything about one subject: attendance, points, materials and posts."
+      },
+      "sections": {
+        "title": "Parts of the subject",
+        "body": "Pick a part of the subject. Each opens as its own page."
+      }
+    },
+    "students": {
+      "page": {
+        "title": "Students",
+        "body": "All the students you can enrol in subjects."
+      },
+      "search": {
+        "title": "Search",
+        "body": "Type a name or an index number."
+      },
+      "tabs": {
+        "title": "Active and pending",
+        "body": "Pending students registered themselves and wait for approval."
+      },
+      "add": {
+        "title": "New student",
+        "body": "Add a student by hand."
+      },
+      "table": {
+        "title": "The list",
+        "body": "Edit details or send a new password from a row. Column headings change the order."
+      }
+    },
+    "activity": {
+      "page": {
+        "title": "Student activity",
+        "body": "One student's attendance across all your subjects."
+      },
+      "find": {
+        "title": "Finding a student",
+        "body": "Type an index number or narrow the list by programme, year and subject."
+      },
+      "list": {
+        "title": "Choosing a student",
+        "body": "Click a student in the list to open the overview."
+      },
+      "detail": {
+        "title": "Attendance",
+        "body": "Each square is one session. Under a subject you can open the course over the semester."
+      }
+    },
+    "courses": {
+      "page": {
+        "title": "Subjects",
+        "body": "Your subjects, their students and assistants."
+      },
+      "new": {
+        "title": "New subject",
+        "body": "Open a subject for a new school year here."
+      },
+      "subjects": {
+        "title": "Subject list",
+        "body": "Click a subject to open it. Drag to change the order; archived ones are under Inactive."
+      },
+      "subject": {
+        "title": "Chosen subject",
+        "body": "Edit its details, turn on self-enrollment and enroll students here. A subject is never deleted, only archived."
+      }
+    },
+    "attendance": {
+      "page": {
+        "title": "Attendance record",
+        "body": "The whole record of a subject in one table: students in rows, sessions in columns."
+      },
+      "tabs": {
+        "title": "Two views",
+        "body": "All records in one list, or grouped by session."
+      },
+      "search": {
+        "title": "Search",
+        "body": "Find a student or filter by date and session."
+      },
+      "table": {
+        "title": "Table",
+        "body": "A click on a cell records or deletes attendance. A click on a session header opens bulk entry, comparison and deletion."
+      },
+      "export": {
+        "title": "Export",
+        "body": "A PDF of the record or a blank sign-in sheet."
+      }
+    },
+    "analytics": {
+      "page": {
+        "title": "Attendance analytics",
+        "body": "How attendance changes across sessions and who is absent."
+      },
+      "export": {
+        "title": "Export and reports",
+        "body": "PDF, printing and the weekly or monthly report for all subjects."
+      },
+      "chart": {
+        "title": "Comparison",
+        "body": "Pick another subject at the top and its line is drawn over this one."
+      }
+    },
+    "scoresheets": {
+      "page": {
+        "title": "Score sheets",
+        "body": "Students' points and grades by subject, like a spreadsheet."
+      },
+      "ribbon": {
+        "title": "Tools",
+        "body": "The strip above the sheet: editing, new sheet, columns and students, filter, statistics and export."
+      },
+      "table": {
+        "title": "Entering points",
+        "body": "It works like a spreadsheet: arrows move the selection, typing enters a number, Delete clears. Students see points on the My points page."
+      },
+      "save": {
+        "title": "Saving and export",
+        "body": "Changes save by themselves. Undo takes back the last one, and Export makes an Excel or PDF file."
+      }
+    },
+    "qr": {
+      "page": {
+        "title": "Taking attendance",
+        "body": "The code for the screen, the recorded students and scanning of student codes on one page."
+      },
+      "create": {
+        "title": "Session",
+        "body": "Choose a session, create a new one or scan students' codes."
+      },
+      "code": {
+        "title": "Code for the screen",
+        "body": "The code changes by itself, so a photo of it is useless."
+      },
+      "arrived": {
+        "title": "Recorded",
+        "body": "The list refreshes by itself while students scan."
+      }
+    },
+    "forms": {
+      "page": {
+        "title": "Forms",
+        "body": "Surveys and sign-ups that students fill in from a link."
+      },
+      "new": {
+        "title": "New form",
+        "body": "Add questions, publish the form and share the link. Answers appear here."
+      },
+      "list": {
+        "title": "Your forms",
+        "body": "Pick a form. Each shows how many responses it has."
+      },
+      "detail": {
+        "title": "Responses",
+        "body": "Responses and statistics of the selected form. The Actions menu holds the link, export and delete."
+      }
+    },
+    "courseHealth": {
+      "page": {
+        "title": "Course insight",
+        "body": "One view of engagement in a subject."
+      },
+      "read": {
+        "title": "Reading it",
+        "body": "Check activity completion, quiz participation and crowded deadlines."
+      }
+    },
+    "posts": {
+      "page": {
+        "title": "Posts",
+        "body": "Announcements to students by subject."
+      },
+      "new": {
+        "title": "New post",
+        "body": "Write it and choose the subject. Students see it at once or at the scheduled time."
+      },
+      "list": {
+        "title": "Your announcements",
+        "body": "Pick an announcement to read it."
+      },
+      "detail": {
+        "title": "Selected announcement",
+        "body": "Edit it, move it back to draft or delete it."
+      }
+    },
+    "materials": {
+      "page": {
+        "title": "Materials",
+        "body": "Files and links students download, by subject."
+      },
+      "new": {
+        "title": "Adding",
+        "body": "A new material gets a title, a folder and files. All files of the subject can be downloaded as a ZIP."
+      },
+      "list": {
+        "title": "List",
+        "body": "Materials are grouped by folder. Pick one to open it."
+      },
+      "detail": {
+        "title": "Selected material",
+        "body": "Files, publication status, editing and the public link. Change the order in a folder from the three-dot menu."
+      }
+    },
+    "docs": {
+      "page": {
+        "title": "Documents",
+        "body": "Documents you write in Tapiz and share with students."
+      },
+      "new": {
+        "title": "New document",
+        "body": "Create a document from a blank page or a template, add folders and import files."
+      },
+      "templates": {},
+      "insert": {
+        "title": "Insert",
+        "body": "On the ribbon above the page: a table, picture, link, line or page break goes in at the cursor."
+      },
+      "properties": {
+        "title": "Page",
+        "body": "Paper size, margins, header and footer. The headings are on the left, in the navigation."
+      }
+    },
+    "decks": {
+      "page": {
+        "title": "Presentations",
+        "body": "Slides you make and show full screen."
+      },
+      "new": {
+        "title": "New presentation",
+        "body": "Start from a theme or import a file. Presentations can be sorted into folders."
+      },
+      "insert": {
+        "title": "Insert",
+        "body": "In the ribbon above the slide, under Insert: text, picture, table and shapes."
+      },
+      "properties": {
+        "title": "Properties",
+        "body": "The panel follows the selection: background and theme when nothing is chosen, font, colour and position for an element."
+      },
+      "present": {
+        "title": "Presenting",
+        "body": "The button at the top right starts from the open slide. To start from the first one, use From start in the ribbon."
+      }
+    },
+    "officeHours": {
+      "page": {
+        "title": "Office hours",
+        "body": "Times students book themselves."
+      },
+      "new": {
+        "title": "New slot",
+        "body": "Set the date, time and place."
+      },
+      "list": {
+        "title": "Slots",
+        "body": "Choose upcoming or past slots above the list."
+      },
+      "detail": {
+        "title": "Selected slot",
+        "body": "See who is coming, edit the slot or delete it."
+      }
+    },
+    "exams": {
+      "page": {
+        "title": "Exam terms",
+        "body": "Pick a term to see registrations and set times and seats."
+      },
+      "new": {
+        "title": "New term",
+        "body": "Set the date and subject. Students then register."
+      }
+    },
+    "teams": {
+      "page": {
+        "title": "Teams",
+        "body": "The teams of the subject chosen in the top bar."
+      },
+      "new": {
+        "title": "Making teams",
+        "body": "Make a team by hand, or split everyone without a team at random."
+      },
+      "list": {
+        "title": "Team list",
+        "body": "Click a team to open it. No team holds the students not yet placed."
+      },
+      "team": {
+        "title": "The chosen team",
+        "body": "Change its members and enter points into the linked score sheet column."
+      }
+    },
+    "syllabus": {
+      "page": {
+        "title": "Syllabus",
+        "body": "Topics by week with linked materials."
+      },
+      "new": {
+        "title": "Adding a week",
+        "body": "Add a week, write its topic and link material."
+      }
+    },
+    "coursePreview": {
+      "page": {
+        "title": "Student view",
+        "body": "Checks what a student sees and when."
+      },
+      "who": {
+        "title": "Whose view",
+        "body": "Choose a student, a group, a programme or everyone."
+      },
+      "map": {
+        "title": "Availability",
+        "body": "Materials, quizzes and activities, with the reason when one is locked."
+      }
+    },
+    "courseDesign": {
+      "page": {
+        "title": "Course plan",
+        "body": "The order of learning and the conditions between parts."
+      },
+      "tabs": {
+        "title": "Three views",
+        "body": "The course map, changes before publishing and the students' workload."
+      },
+      "rules": {
+        "title": "Prerequisites",
+        "body": "Add a link so that one item opens only after another."
+      }
+    },
+    "assessments": {
+      "page": {
+        "title": "Question banks",
+        "body": "The questions that quizzes, exams and flashcards are made from."
+      },
+      "new": {
+        "title": "New bank",
+        "body": "Create a bank, import one from a file or link one from another subject."
+      },
+      "list": {
+        "title": "Banks",
+        "body": "Pick a bank to see its questions."
+      },
+      "detail": {
+        "title": "Questions",
+        "body": "Add and edit questions. Export and flashcards are in the three-dot menu."
+      }
+    },
+    "grading": {
+      "page": {
+        "title": "Grading queue",
+        "body": "Every submission waiting for a grade, across subjects."
+      },
+      "how": {
+        "title": "Grading",
+        "body": "Pick a submission, enter points and a comment. Graded work leaves the queue."
+      }
+    },
+    "mail": {
+      "page": {
+        "title": "Mail",
+        "body": "Messages from your email account. New ones arrive on their own while this page is open."
+      },
+      "add": {
+        "title": "Connecting",
+        "body": "Add Gmail, Outlook or another IMAP account to read and send mail."
+      },
+      "folders": {
+        "title": "Folders",
+        "body": "Choose the folder whose messages you read. Ticked messages can be deleted together."
+      }
+    },
+    "tasks": {
+      "page": {
+        "title": "My tasks",
+        "body": "A personal to-do list that only you see."
+      },
+      "add": {
+        "title": "New task",
+        "body": "Type a task and press Enter."
+      }
+    },
+    "settings": {
+      "page": {
+        "title": "Settings",
+        "body": "Your account, security, appearance and language."
+      },
+      "sections": {},
+      "search": {},
+      "profile": {
+        "title": "Your profile",
+        "body": "Name, role and institution. The edit button opens the form."
+      },
+      "security": {
+        "title": "Security",
+        "body": "Password, two-step verification, signed-in devices and QR sign-in."
+      },
+      "display": {
+        "title": "Display and reading",
+        "body": "Theme, language and text size change as soon as you pick them."
+      }
+    },
+    "calendar": {
+      "page": {
+        "title": "Academic calendar",
+        "body": "The faculty's semesters, holidays and exam terms."
+      },
+      "export": {
+        "title": "Year and export",
+        "body": "Change the academic year and export the calendar to PDF."
+      },
+      "list": {
+        "title": "What comes next",
+        "body": "Dates that are on or coming. Click one to see it in its month."
+      },
+      "filters": {
+        "title": "Kinds of dates",
+        "body": "Click a kind to see only those dates."
+      }
+    },
+    "library": {
+      "page": {
+        "title": "Content library",
+        "body": "Content gathered into collections you can use in several subjects."
+      },
+      "new": {
+        "title": "New collection",
+        "body": "Make a collection and add materials, questions or documents."
+      },
+      "search": {},
+      "list": {
+        "title": "Collections",
+        "body": "Search by name; under Filters narrow down by type, state, scope and tag."
+      },
+      "detail": {
+        "title": "What the collection holds",
+        "body": "Items are in reading order. A draft can be edited and published; students see published collections only."
+      }
+    },
+    "grades": {
+      "page": {
+        "title": "My points",
+        "body": "Your points by subject and what you still need for a grade."
+      },
+      "table": {
+        "title": "Exam parts",
+        "body": "Each part shows your points, the maximum and the pass condition."
+      }
+    },
+    "transcript": {
+      "page": {
+        "title": "Transcript",
+        "body": "A combined view of your results."
+      },
+      "export": {
+        "title": "Export",
+        "body": "Save it as a PDF."
+      }
+    },
+    "scan": {
+      "page": {
+        "title": "Attendance by QR code",
+        "body": "Scan the code on the screen or show your own code to staff."
+      },
+      "camera": {
+        "title": "Camera",
+        "body": "Allow the camera and point it at the code. It records at once."
+      },
+      "code": {
+        "title": "My QR code",
+        "body": "Opens your personal code. Show it to be scanned and do not send a picture of it to others."
+      }
+    },
+    "agenda": {
+      "page": {
+        "title": "Schedule",
+        "body": "Sessions, deadlines, exams and days off in one place."
+      },
+      "month": {
+        "title": "Month",
+        "body": "A dot means something happens that day; a tinted day is an exam period or a day off."
+      },
+      "list": {
+        "title": "List",
+        "body": "Shows what comes from the chosen day on."
+      },
+      "export": {
+        "title": "Calendar",
+        "body": "Downloads the shown month's events for your phone calendar."
+      }
+    },
+    "flashcards": {
+      "page": {
+        "title": "Learning",
+        "body": "Your cards, teachers' cards and collections in one list."
+      },
+      "new": {
+        "title": "New set",
+        "body": "Make your own set of questions and answers."
+      },
+      "list": {
+        "title": "List",
+        "body": "Tap a row to practise cards or open a collection."
+      }
+    },
+    "fmOverview": {
+      "page": {
+        "title": "Faculty overview",
+        "body": "The main numbers of the faculty and what needs attention."
+      },
+      "numbers": {
+        "title": "Numbers",
+        "body": "Students, teaching staff and departments. Click to open the list; an orange note means someone is waiting for approval."
+      },
+      "health": {
+        "title": "Health score",
+        "body": "One score for the faculty and the figures it is based on."
+      },
+      "risk": {
+        "title": "What needs attention",
+        "body": "Students with many absences, teaching load and activity by subject."
+      }
+    },
+    "fmAssistants": {
+      "page": {
+        "title": "Teaching staff",
+        "body": "Accounts of teachers and assistants at the faculty."
+      },
+      "add": {
+        "title": "New account",
+        "body": "Add a staff member and place them in a department."
+      },
+      "search": {
+        "title": "Search",
+        "body": "Search by name or email."
+      },
+      "table": {
+        "title": "The list",
+        "body": "Edit details, department and account state from a row."
+      }
+    },
+    "fmStudents": {
+      "page": {
+        "title": "Faculty students",
+        "body": "Review and activate student accounts."
+      },
+      "search": {
+        "title": "Search",
+        "body": "Search by name or index number."
+      },
+      "activate": {
+        "title": "Approval",
+        "body": "Students who registered themselves wait until you approve them."
+      },
+      "table": {
+        "title": "The list",
+        "body": "Edit a student's details from the row."
+      }
+    },
+    "departments": {
+      "page": {
+        "title": "Departments",
+        "body": "The faculty's departments with their chairs, subjects, student numbers and storage quota."
+      },
+      "add": {
+        "title": "New department",
+        "body": "Add a department, then the chairs inside it."
+      },
+      "list": {
+        "title": "Departments",
+        "body": "Pick a department; everything that belongs to it is shown beside it."
+      },
+      "summary": {
+        "title": "Students and quota",
+        "body": "Active students by study programme and the file space set aside for the department."
+      },
+      "chairs": {
+        "title": "Chairs",
+        "body": "Click a chair to see and change the staff that belongs to it."
+      },
+      "subjects": {
+        "title": "Subjects",
+        "body": "Subjects assigned to the department; Assign changes the list."
+      }
+    },
+    "usage": {
+      "page": {},
+      "table": {}
+    },
+    "programs": {
+      "page": {
+        "title": "Study programmes",
+        "body": "The faculty's study programmes."
+      },
+      "add": {
+        "title": "New programme",
+        "body": "Add a programme so that students can choose it."
+      },
+      "search": {
+        "title": "Search",
+        "body": "By the name or short name of the programme."
+      },
+      "table": {
+        "title": "Study programmes",
+        "body": "The number of students per programme. Editing and deactivating are in the row menu."
+      }
+    },
+    "fmCalendar": {
+      "page": {
+        "title": "Academic calendar",
+        "body": "The calendar you maintain for the whole faculty."
+      },
+      "edit": {
+        "title": "Editing",
+        "body": "Add an academic year, enter semesters and holidays and export a PDF."
+      },
+      "list": {
+        "title": "What comes next",
+        "body": "Dates that are on or coming. The pencil opens editing."
+      },
+      "filters": {
+        "title": "Kinds of dates",
+        "body": "Click a kind to see only those dates."
+      }
+    },
+    "audit": {
+      "page": {
+        "title": "Action history",
+        "body": "Who changed what and when."
+      },
+      "filters": {
+        "title": "Filtering",
+        "body": "Narrow by user, kind of action or date."
+      },
+      "table": {
+        "title": "Records",
+        "body": "Records cannot be changed or deleted here."
+      }
+    },
+    "apiKeys": {
+      "page": {
+        "title": "API keys",
+        "body": "Access for other systems, such as a student office."
+      },
+      "add": {
+        "title": "New key",
+        "body": "A key is shown only once. Keep it somewhere safe."
+      },
+      "table": {
+        "title": "Keys",
+        "body": "Revoke a key that is no longer used."
+      }
+    },
+    "dataQuality": {
+      "page": {
+        "title": "Data quality",
+        "body": "Finds incomplete and inconsistent records."
+      },
+      "fix": {
+        "title": "Resolving",
+        "body": "Open a finding, correct the data and check that it is resolved."
+      }
+    },
+    "integrations": {
+      "page": {
+        "title": "Connected services",
+        "body": "What connects to Tapiz and whether it is ready."
+      },
+      "read": {
+        "title": "Reading it",
+        "body": "Each service says whether it is built in and configured."
+      }
+    },
+    "adminOverview": {
+      "page": {
+        "title": "System overview",
+        "body": "Institutions, accounts and the state of the system."
+      },
+      "numbers": {
+        "title": "Numbers",
+        "body": "Institutions, responsible persons, teaching staff and students. Click to open the list."
+      },
+      "system": {
+        "title": "System status",
+        "body": "Whether the server, database and mail are working."
+      }
+    },
+    "institutions": {
+      "page": {
+        "title": "Institutions",
+        "body": "Universities, faculties, departments and chairs."
+      },
+      "add": {
+        "title": "Adding",
+        "body": "Add an institution or a unit inside one."
+      },
+      "tree": {
+        "title": "Hierarchy",
+        "body": "Open an institution to see what belongs to it."
+      }
+    },
+    "adminAssistants": {
+      "page": {
+        "title": "Teaching staff",
+        "body": "Teacher accounts and their institution."
+      },
+      "search": {
+        "title": "Search",
+        "body": "Search by name or email."
+      },
+      "table": {
+        "title": "The list",
+        "body": "Activate an account or link it to a faculty."
+      }
+    },
+    "adminStudents": {
+      "page": {
+        "title": "Students",
+        "body": "Student accounts in all institutions."
+      },
+      "search": {
+        "title": "Search",
+        "body": "Search by name or index number."
+      },
+      "table": {
+        "title": "The list",
+        "body": "Activate an account or assign a faculty."
+      }
+    },
+    "managers": {
+      "page": {
+        "title": "Faculty officers",
+        "body": "Accounts that manage one faculty."
+      },
+      "add": {
+        "title": "New officer",
+        "body": "Create the account and choose the faculty."
+      },
+      "table": {
+        "title": "The list",
+        "body": "Change access from a row."
+      }
+    },
+    "quotas": {
+      "page": {
+        "title": "Storage rules",
+        "body": "Space quotas and allowed file types in one place."
+      },
+      "table": {},
+      "search": {
+        "title": "Find a quota",
+        "body": "Type the start of the scope name."
+      },
+      "quotas": {
+        "title": "Quotas",
+        "body": "Without a quota of its own, the limit of the level above applies."
+      },
+      "types": {
+        "title": "File types",
+        "body": "The general rule applies everywhere; a special rule changes it for one faculty or subject."
+      },
+      "history": {
+        "title": "History",
+        "body": "Who changed the storage rules and when."
+      }
+    },
+    "fileTypes": {
+      "page": {},
+      "table": {}
+    },
+    "statistics": {
+      "page": {},
+      "read": {}
+    },
+    "storageAudit": {
+      "page": {},
+      "table": {}
+    },
+    "provider": {
+      "page": {
+        "title": "Storage usage",
+        "body": "How much space is taken, who uses it and how far the limit is."
+      },
+      "read": {},
+      "usage": {
+        "title": "Limits",
+        "body": "Use against the service limits for the current period."
+      },
+      "faculties": {
+        "title": "By faculty",
+        "body": "The share of all space each faculty takes."
+      },
+      "scopes": {
+        "title": "Largest users",
+        "body": "Subjects and users with the most stored data."
+      },
+      "trend": {
+        "title": "Day by day",
+        "body": "Hover a bar for its date, size and number of files."
+      }
+    },
+    "quizzes": {
+      "page": {
+        "title": "Quizzes",
+        "body": "Pick a quiz to see results and submissions."
+      }
+    },
+    "practical": {
+      "page": {
+        "title": "Practical tasks",
+        "body": "Pick a task to see and grade submissions."
+      }
+    },
+    "examDraw": {
+      "page": {
+        "title": "Question draw",
+        "body": "Random questions for an oral exam."
+      }
+    },
+    "flashcardSets": {
+      "page": {
+        "title": "Flashcards",
+        "body": "Card sets published to students."
+      }
+    },
+    "examPapers": {
+      "page": {
+        "title": "Exam assembly",
+        "body": "Build test variants from a question bank."
+      }
+    }
+  }
+}

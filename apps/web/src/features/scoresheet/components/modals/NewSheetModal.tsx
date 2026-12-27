@@ -1,9 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState } from "react";
 import { currentAcademicYear } from "../../../../utils/scoreSheet";
-import { X, Plus } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
+import { BaseModal, Button, Plus, X } from "@tapizlabs/ui";
 
 export function NewSheetModal({ isOpen, onClose, onCreate }: {
   isOpen: boolean; onClose: () => void; onCreate: (name: string, year: string) => void;
@@ -23,25 +21,19 @@ export function NewSheetModal({ isOpen, onClose, onCreate }: {
   };
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen={isOpen}
       onClose={onClose}
       title={t("modal.title")}
-      subtitle={t("modal.subtitle")}
-      icon={<Plus size={18} className="text-txt-3" />}
-      closeLabel={t("common.cancel")}
-      footer={
-        <div className="flex gap-2">
-          <Button variant="primary" fullWidth disabled={!name.trim() || !year.trim()} onClick={handleCreate} icon={<Plus size={14} />}>
-            {t("modal.create")}
-          </Button>
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            {t("common.cancel")}
-          </Button>
-        </div>
-      }
+      icon={<Plus size={18} />}
+      footer={(
+        <>
+          <Button variant="secondary" onClick={onClose} icon={<X size={15} />}>{t("common.cancel")}</Button>
+          <Button disabled={!name.trim() || !year.trim()} onClick={handleCreate} icon={<Plus size={15} />}>{t("modal.create")}</Button>
+        </>
+      )}
     >
-      <div className="space-y-4">
+      <div className="space-y-4 text-left">
         <div>
           <label className="block text-xs font-medium text-txt-2 mb-1">{t("modal.nameLabel")}</label>
           <input className="input-field" placeholder={t("modal.namePlaceholder")} value={name}
@@ -53,7 +45,7 @@ export function NewSheetModal({ isOpen, onClose, onCreate }: {
             onChange={(e) => setYear(e.target.value)} />
         </div>
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }
 

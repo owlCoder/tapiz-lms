@@ -324,6 +324,8 @@ export * from './health-ready200-response-database';
 export * from './health-status200-response';
 export * from './health-status200-response-components';
 export * from './health-status200-response-components-api';
+export * from './health-status200-response-history-inner';
+export * from './health-status200-response-history-inner-components-value';
 export * from './institution-list-chairs-by-department200-response-inner';
 export * from './institution-list-departments-by-faculty200-response-inner';
 export * from './institution-list-faculties-by-university200-response-inner';

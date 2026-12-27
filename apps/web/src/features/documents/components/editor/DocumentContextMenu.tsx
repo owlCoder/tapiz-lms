@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { Editor } from "@tiptap/react";
 import { NodeSelection } from "@tiptap/pm/state";
 import * as Icon from "@tapizlabs/ui";
-import { ScissorsIcon } from "./ribbonPrimitives";
+import { ScissorsIcon } from "./editorIcons";
 import { useClipboardActions } from "./useClipboardActions";
 
 const MENU_WIDTH = 232;
@@ -205,6 +205,7 @@ export function DocumentContextMenu({ editor, state, editable, onClose }: Props)
         onClick={() => run(() => editor.chain().focus().selectAll().run())}
       />
     </div>,
-    document.body,
+    // Full screen shows only its own element, so a menu on the body would be invisible there.
+    document.fullscreenElement ?? document.body,
   );
 }

@@ -3,13 +3,12 @@ import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoa
 import { useTranslation } from "react-i18next";
 import type { ApiErrorBody } from "@tapizlabs/sdk/contracts";
 import type { StudentExamTerm } from "@tapizlabs/sdk/exams";
-import { Button, ConfirmDialog, EmptyState } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { Calendar, Clock, ConfirmDialog, EmptyState, Panel, X } from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
-import { formatDateTime } from "../../../utils/date";
 import { useMyExamTerms, useRegisterExam, useUnregisterExam } from "../hooks/useExams";
 import { Pagination } from "../../../shared/components/shared/Pagination";
+import { StudentExamRow } from "./StudentExamRow";
 
 const PAGE_SIZE = 5;
 
@@ -97,7 +96,7 @@ export function StudentExamsPanel({ subjectId, initialTermId }: StudentExamsPane
   }
 
   if (terms.length === 0) {
-    return <EmptyState glyph="schedule" icon={<Icon.Calendar size={22} />} message={t("exams.student.empty")} />;
+    return <EmptyState size="default" icon={<Calendar />} title={t("exams.student.empty")} />;
   }
 
   const totalPages = Math.ceil(terms.length / PAGE_SIZE);
@@ -108,64 +107,22 @@ export function StudentExamsPanel({ subjectId, initialTermId }: StudentExamsPane
 
   return (
     <div className="space-y-3">
-      {pagedTerms.map((term) => {
-        const deadline = term.registrationDeadline ?? term.examAt;
-        const registrationOpen = new Date(deadline) > new Date();
-        const isFull = term.maxSeats != null && term.registeredCount >= term.maxSeats && !term.isRegistered;
-
-        return (
-          <article id={term.id === initialTermId ? `notification-exam-${term.id}` : undefined} key={term.id} className={`tapiz-card tapiz-card-interactive p-4 transition-[border-color,box-shadow,transform] duration-200 [contain-intrinsic-size:auto_128px] [content-visibility:auto] hover:-translate-y-0.5${term.id === initialTermId ? "ring-2 ring-(--tapiz-selected-border)" : ""}`}>
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
-                <Icon.Calendar size={17} />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-txt-1">
-                  {term.name}
-                  {!subjectId && <span className="font-normal text-txt-3"> · {term.subjectName}</span>}
-                </p>
-                <p className="text-xs text-txt-3">
-                  {formatDateTime(term.examAt)}
-                  {term.location ? ` · ${term.location}` : ""}
-                </p>
-                <p className="text-xs text-txt-4">
-                  {t("exams.card.deadline")}: {formatDateTime(deadline)}
-                  {term.maxSeats != null && ` · ${t("exams.card.registered", { count: term.registeredCount })} / ${term.maxSeats}`}
-                </p>
-                {term.isRegistered && term.assignedSlotAt && (
-                  <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-primary-300">
-                    <Icon.Clock size={12} />
-                    {t("exams.student.yourSlot")}: {formatDateTime(term.assignedSlotAt)}
-                  </p>
-                )}
-              </div>
-              <div className="shrink-0">
-                {term.isRegistered ? (
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-ink-400 px-2 py-0.5 text-xs font-semibold text-primary-300">
-                      <Icon.Check size={12} /> {t("exams.student.registered")}
-                    </span>
-                    {registrationOpen && (
-                      <Button variant="secondary" size="sm" icon={<Icon.X size={13} />} loading={unregistering} onClick={() => setConfirmUnregister(term)}>
-                        {t("exams.student.unregister")}
-                      </Button>
-                    )}
-                  </div>
-                ) : registrationOpen ? (
-                  <Button variant="primary" size="sm" icon={!isFull ? <Icon.Check size={13} /> : undefined} loading={registering && registeringId === term.id} disabled={isFull} onClick={() => handleRegister(term)}>
-                    {isFull ? t("exams.student.full") : t("exams.student.register")}
-                  </Button>
-                ) : (
-                  <span className="rounded-full bg-ink-400 px-2 py-0.5 text-xs font-semibold text-txt-4">
-                    {t("exams.card.closed")}
-                  </span>
-                )}
-              </div>
-            </div>
-            {term.notes ? <p className="mt-3 rounded-xl bg-ink-300/45 px-3 py-2 text-xs leading-relaxed text-txt-3">{term.notes}</p> : null}
-          </article>
-        );
-      })}
+      <Panel title={t("examsPage.title")} icon={<Calendar size={17} />} count={terms.length}>
+        <ul>
+          {pagedTerms.map((term) => (
+            <StudentExamRow
+              key={term.id}
+              term={term}
+              showSubject={!subjectId}
+              highlighted={term.id === initialTermId}
+              registering={registering && registeringId === term.id}
+              unregistering={unregistering}
+              onRegister={() => handleRegister(term)}
+              onUnregister={() => setConfirmUnregister(term)}
+            />
+          ))}
+        </ul>
+      </Panel>
 
       {totalPages > 1 ? (
         <Pagination page={page} totalPages={totalPages} totalItems={terms.length} pageSize={PAGE_SIZE} onChange={setRequestedPage} />
@@ -177,7 +134,7 @@ export function StudentExamsPanel({ subjectId, initialTermId }: StudentExamsPane
           description={t("exams.student.unregisterDesc", { name: confirmUnregister.name })}
           confirmLabel={t("exams.student.unregister")}
           danger
-          icon={<Icon.X size={16} />}
+          icon={<X size={20} />}
           loading={unregistering}
           onConfirm={handleUnregisterConfirm}
           onCancel={() => setConfirmUnregister(null)}
@@ -189,7 +146,7 @@ export function StudentExamsPanel({ subjectId, initialTermId }: StudentExamsPane
           title={t("exams.student.conflictTitle")}
           description={conflictMessage ?? ""}
           confirmLabel={t("exams.student.registerAnyway")}
-          icon={<Icon.Clock size={16} />}
+          icon={<Clock size={20} />}
           loading={registering}
           onConfirm={handleRegisterAnyway}
           onCancel={() => setConflictTerm(null)}

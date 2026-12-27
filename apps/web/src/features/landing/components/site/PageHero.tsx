@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { WeekStrip } from "../../../../shared/components/ui/WeekStrip";
 
 interface PageHeroProps {
   icon: ReactNode;
@@ -26,7 +25,6 @@ export function PageHero({ icon, eyebrow, title, intro, actions, aside }: PageHe
           {actions ? <div className="site-actions">{actions}</div> : null}
         </div>
         {aside ? <div className="site-hero__aside">{aside}</div> : null}
-        <WeekStrip />
       </div>
     </section>
   );

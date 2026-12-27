@@ -1,5 +1,6 @@
-import { Input, Surface, Switch } from "@tapizlabs/ui";
+import { Input, Switch } from "@tapizlabs/ui";
 import type { QuizFormState } from "./types";
+import { DateTimeField } from "../../../../../../shared/components/ui/date/DateTimeField";
 
 interface QuizGeneralSectionProps {
   t: (key: string, options?: Record<string, unknown>) => string;
@@ -50,19 +51,18 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
       {/* Both bounds are required, so an empty one is marked invalid rather than silently accepted. */}
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label={t("quiz.opensAt")} required>
-          <Input
-            type="datetime-local"
+          <DateTimeField
             value={form.opensAt}
             invalid={!form.opensAt}
-            onChange={(event) => patch({ opensAt: event.target.value })}
+            onChange={(opensAt) => patch({ opensAt })}
           />
         </Field>
         <Field label={t("quiz.closesAt")} required>
-          <Input
-            type="datetime-local"
+          <DateTimeField
             value={form.closesAt}
             invalid={!form.closesAt}
-            onChange={(event) => patch({ closesAt: event.target.value })}
+            defaultTime="23:59"
+            onChange={(closesAt) => patch({ closesAt })}
           />
         </Field>
       </div>
@@ -105,8 +105,9 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
         whether to turn something on is exactly the person who needs the explanation, and hiding it
         until after the decision is backwards.
       */}
-      <Surface radius="xl" padding="none" className="divide-y divide-border/60 overflow-hidden">
-        <p className="px-4 pt-3.5 pb-2 text-xs font-semibold text-txt-3">{t("quiz.optionsSection")}</p>
+      <div>
+        <p className="mb-1.5 text-xs font-semibold text-txt-3">{t("quiz.optionsSection")}</p>
+        <div className="divide-y divide-border overflow-hidden rounded-xl border border-border">
 
         <div className="px-4 py-3">
           <Switch
@@ -171,7 +172,8 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
             onChange={(checked) => patch({ showResultsAfter: checked ? "submission" : "closing" })}
           />
         </div>
-      </Surface>
+        </div>
+      </div>
 
       {mode === "edit" && (
         <p className="text-xs text-txt-4">

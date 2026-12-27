@@ -6,8 +6,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { storageSettingsService } from "@tapizlabs/sdk/storage-settings";
-import { SettingsCard } from "../shared/SettingsCard";
-import { SettingsPageSection } from "../shared/SettingsPageSection";
+import { SettingsBlock } from "../shared/SettingsBlock";
 import { SInput } from "../shared/SInput";
 import { Button, Check, FormError, InfoBanner, Gear, ConfirmDialog, RefreshCw, Switch, WarningTriangle, X } from "@tapizlabs/ui";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
@@ -15,11 +14,7 @@ import { useToast } from "../../../../shared/hooks/useToast";
 
 const STORAGE_SETTINGS_QUERY_KEY = ["storageSettings", "current"];
 
-function StorageShell({ embedded, children }: { embedded: boolean; children: React.ReactNode }) {
-  return embedded ? <>{children}</> : <SettingsCard>{children}</SettingsCard>;
-}
-
-function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }) {
+function StorageSettingsContent() {
   const { t } = useNamespace("settings");
   const queryClient = useQueryClient();
   const { showToast } = useToast();
@@ -59,15 +54,15 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
 
   if (isLoading) {
     return (
-      <StorageShell embedded={embedded}>
+      <div className="py-3">
         <PageLoadingState size="compact" />
-      </StorageShell>
+      </div>
     );
   }
 
   if (isError) {
     return (
-      <StorageShell embedded={embedded}>
+      <div className="py-3">
         <div className="flex items-center gap-3 rounded-xl border border-warn/30 bg-warn/4 px-4 py-4" role="alert">
           <WarningTriangle size={17} className="text-warn" />
           <span className="min-w-0 flex-1 text-xs-plus text-txt-3">{t("storage.errGeneric")}</span>
@@ -75,7 +70,7 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
             {t("notifications.retry")}
           </Button>
         </div>
-      </StorageShell>
+      </div>
     );
   }
 
@@ -83,8 +78,7 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
   const formValid = form.endpoint && form.region && form.bucket && form.accessKeyId && form.secretAccessKey;
 
   return (
-    <StorageShell embedded={embedded}>
-      {!embedded ? <h3 className="mb-3 font-display text-sm-plus font-bold text-txt-1">{t("storage.title")}</h3> : null}
+    <div className="py-3">
       <div className="tapiz-card overflow-hidden">
         <div className="flex min-h-21 items-center gap-3.5 px-4 py-4">
           <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl"><Gear size={18} /></span>
@@ -162,17 +156,15 @@ function StorageSettingsCardContent({ embedded = false }: { embedded?: boolean }
           onCancel={() => setShowDisableConfirm(false)}
         />
       )}
-    </StorageShell>
+    </div>
   );
 }
 
 export function StorageSettingsSection() {
   const { t } = useNamespace("settings");
   return (
-    <>
-      <SettingsPageSection title={t("storage.title")} description={t("storage.byosDescDisabled")}>
-        <StorageSettingsCardContent embedded />
-      </SettingsPageSection>
-    </>
+    <SettingsBlock icon={<Gear size={16} />} title={t("storage.title")}>
+      <StorageSettingsContent />
+    </SettingsBlock>
   );
 }

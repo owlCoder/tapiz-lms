@@ -9,8 +9,16 @@
     <meta data-static-seo name="description" content="Tapiz LMS objedinjuje nastavu, prisustvo, ocene, materijale, kvizove i komunikaciju za obrazovne ustanove." />
     <meta name="author" content="Stative Software Solutions" />
     <meta name="generator" content="Powered by Stative Software Solutions" />
-    <meta name="theme-color" content="#f1f1ec" />
+    <meta name="theme-color" content="#f5f6f7" />
     <meta name="color-scheme" content="light dark" />
+    <style>
+      /* The loading screen is drawn before the theme file, so it names the accents itself. */
+      html[data-accent="lime"] { --boot-accent: #c6ff3d; }
+      html[data-accent="teal"] { --boot-accent: #127a75; }
+      html[data-accent="forest"] { --boot-accent: #3a7d53; }
+      html[data-accent="plum"] { --boot-accent: #8d5291; }
+      html[data-accent="graphite"] { --boot-accent: #5d6472; }
+    </style>
     <script>
       // Theme must be resolved before the inline splash styles and body are
       // parsed. React's ThemeProvider intentionally starts later, after the
@@ -28,10 +36,14 @@
           dark = false;
         }
 
+        try {
+          var accent = localStorage.getItem("ev-accent");
+          if (/^(lime|teal|forest|plum|graphite)$/.test(accent)) root.setAttribute("data-accent", accent);
+        } catch (_) {}
         root.classList.toggle("dark", dark);
         root.style.colorScheme = dark ? "dark" : "light";
         var themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.setAttribute("content", dark ? "#0d0e0f" : "#f1f1ec");
+        if (themeColor) themeColor.setAttribute("content", dark ? "#0e0f10" : "#f5f6f7");
       })();
     </script>
     <meta data-static-seo name="robots" content="index, follow, max-image-preview:large" />
@@ -62,15 +74,19 @@
       /* Splash colors mirror the app canvas (--color-ink-100) of the brand palette in
          @tapizlabs/ui theme.css, so the pre-React frames match the first real paint. */
       html {
-        --boot-bg: #f1f1ec;
+        --boot-bg: #f5f6f7;
         --boot-ink: #101112;
+        --boot-muted: #525866;
+        --boot-track: #eaecee;
         background: var(--boot-bg);
         color: var(--boot-ink);
       }
 
       html.dark {
-        --boot-bg: #0d0e0f;
-        --boot-ink: #f3f3ee;
+        --boot-bg: #0e0f10;
+        --boot-ink: #f1f2f5;
+        --boot-muted: #a6abb5;
+        --boot-track: #25272a;
       }
 
       body,
@@ -85,116 +101,90 @@
         font-family: "Geist Variable", "Inter Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
 
-      /* Boot splash, "editorial frame" language (see
-         features/landing/DESIGN.md). Runs before any bundle CSS, so every
-         color derives from currentColor and --boot-bg, which already follow
-         the light/dark theme. */
+      /* Boot splash. Runs before any bundle CSS, so its colors are the --boot- values above,
+         the same as the page tokens in @tapizlabs/ui. Flat: the mark, one line of text and five
+         blocks that light in turn, the way the mark is built. */
       .boot-splash {
         position: fixed;
         inset: 0;
         z-index: 9999;
         display: grid;
         place-items: center;
-        overflow: hidden;
         background: var(--boot-bg);
-        color: inherit;
-      }
-
-      .boot-splash__panel {
-        position: absolute;
-        inset: clamp(8px, 1.1vw, 16px);
-        border-radius: clamp(20px, 2.4vw, 32px);
-        background: linear-gradient(180deg,
-          color-mix(in srgb, currentColor 15%, transparent) 0%,
-          color-mix(in srgb, currentColor 7%, transparent) 45%,
-          color-mix(in srgb, currentColor 2%, transparent) 100%);
-        animation: boot-fade .5s ease both;
+        color: var(--boot-ink);
       }
 
       .boot-splash__content {
-        position: relative;
-        z-index: 1;
         display: grid;
         justify-items: center;
-        gap: 22px;
+        gap: 16px;
         padding: 32px;
+        text-align: center;
       }
 
       .boot-splash__brandrow {
         display: grid;
         justify-items: center;
-        gap: 18px;
-        animation: boot-rise .6s cubic-bezier(.22, 1, .36, 1) both;
+        gap: 12px;
       }
 
-      /* The mark writes itself line by line, the way the semester fills up. */
       .boot-splash__mark {
         display: block;
-        width: 64px;
-        height: 64px;
+        width: 56px;
+        height: 56px;
       }
 
-      .boot-splash__mark path {
-        stroke-dasharray: 100 200;
-        animation: boot-trace 2.4s cubic-bezier(.65, 0, .35, 1) infinite both;
-      }
-
-      .boot-splash__mark path:nth-of-type(n + 3) { animation-delay: .16s; }
-      .boot-splash__mark path:nth-of-type(n + 5) { animation-delay: .32s; }
+      /* The ink tile needs an edge on the dark page. */
+      html.dark .boot-splash__mark { border-radius: 14px; box-shadow: 0 0 0 1px #2e3033; }
 
       .boot-splash__word {
-        font-size: 28px;
-        font-weight: 750;
-        line-height: 1;
-        letter-spacing: -.03em;
-      }
-
-      .boot-splash__label {
-        margin: 0;
-        font-size: 15px;
-        opacity: .7;
-        animation: boot-rise .6s .12s cubic-bezier(.22, 1, .36, 1) both;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -.02em;
       }
 
       .boot-splash__bar {
-        position: relative;
-        width: 160px;
-        height: 1px;
-        overflow: hidden;
-        background: color-mix(in srgb, currentColor 16%, transparent);
-        animation: boot-rise .6s .2s cubic-bezier(.22, 1, .36, 1) both;
+        display: flex;
+        gap: 6px;
       }
 
       .boot-splash__bar > span {
-        display: block;
-        width: 34%;
-        height: 100%;
-        background: currentColor;
-        animation: boot-progress 1.8s cubic-bezier(.65, 0, .35, 1) infinite;
+        width: 24px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--boot-track);
+        animation: boot-step 1s steps(1, end) infinite;
+      }
+
+      /* Exactly one block is lit at any moment. */
+      .boot-splash__bar > span:nth-child(2) { animation-delay: -.8s; }
+      .boot-splash__bar > span:nth-child(3) { animation-delay: -.6s; }
+      .boot-splash__bar > span:nth-child(4) { animation-delay: -.4s; }
+      .boot-splash__bar > span:nth-child(5) { animation-delay: -.2s; }
+
+      .boot-splash__label {
+        margin: 0;
+        font-size: 0.8125rem;
+        color: var(--boot-muted);
       }
 
       .boot-splash__owner {
+        position: absolute;
+        inset: auto 16px 20px;
         margin: 0;
+        text-align: center;
         font-size: 0.75rem;
-        font-weight: 600;
+        color: var(--boot-muted);
       }
 
-      @keyframes boot-trace {
-        0% { stroke-dashoffset: 100; opacity: 0; }
-        8% { opacity: 1; }
-        40%, 70% { stroke-dashoffset: 0; opacity: 1; }
-        100% { stroke-dashoffset: 0; opacity: .25; }
+      @keyframes boot-step {
+        0% { background: var(--boot-accent, #3d5a80); box-shadow: none; }
+        20%, 100% { background: var(--boot-track); box-shadow: none; }
       }
-      @keyframes boot-progress {
-        0% { transform: translateX(-105%); }
-        100% { transform: translateX(300%); }
-      }
-      @keyframes boot-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-      @keyframes boot-fade { from { opacity: 0; } to { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) {
-        .boot-splash__panel, .boot-splash__brandrow, .boot-splash__label, .boot-splash__bar { animation: none; }
-        .boot-splash__mark path { animation: none; }
-        .boot-splash__bar > span { animation: none; transform: translateX(100%); }
+        .boot-splash__bar > span { animation: none; }
+        .boot-splash__bar > span:nth-child(3) { background: var(--boot-accent, #3d5a80); box-shadow: none; }
       }
     </style>
     <script>
@@ -210,14 +200,13 @@
   </head>
   <body>
     <div class="boot-splash" id="boot-splash" role="status" aria-live="polite" aria-label="Tapiz LMS se učitava">
-      <div class="boot-splash__panel" aria-hidden="true"></div>
       <div class="boot-splash__content">
         <div class="boot-splash__brandrow" aria-hidden="true">
-          <svg class="boot-splash__mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="12" fill="#101112"/><path pathLength="100" d="M12 13L21 16" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/><path pathLength="100" d="M36 13L27 16" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/><path pathLength="100" d="M12 22L21 25" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/><path pathLength="100" d="M36 22L27 25" fill="none" stroke="#c6ff3d" stroke-width="5.6" stroke-linecap="round"/><path pathLength="100" d="M12 31L21 34" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/><path pathLength="100" d="M36 31L27 34" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/></svg>
+          <svg class="boot-splash__mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="12" fill="#101112"/><rect x="9" y="11" width="9" height="7.5" rx="2.6" fill="#fff"/><rect x="19.5" y="11" width="9" height="7.5" rx="2.6" fill="#fff"/><rect x="30" y="11" width="9" height="7.5" rx="2.6" fill="#fff"/><rect x="19.5" y="20.25" width="9" height="7.5" rx="2.6" fill="#fff"/><rect x="19.5" y="29.5" width="9" height="7.5" rx="2.6" fill="#b4cae6"/></svg>
           <span class="boot-splash__word">Tapiz LMS</span>
         </div>
-        <p class="boot-splash__label">Pripremamo vaš radni prostor</p>
-        <div class="boot-splash__bar" aria-hidden="true"><span></span></div>
+        <div class="boot-splash__bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="boot-splash__label">Učitavanje…</p>
         <p class="boot-splash__owner">Powered by Stative Software Solutions</p>
       </div>
     </div>

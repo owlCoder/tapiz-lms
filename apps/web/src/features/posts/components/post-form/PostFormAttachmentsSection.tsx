@@ -32,7 +32,7 @@ export function PostFormAttachmentsSection({
 
   return (
     <div className="flex flex-col gap-2">
-      <label className={POST_LABEL_CLASSNAME}>{t("posts.attachmentsLabel")}</label>
+      <span className={POST_LABEL_CLASSNAME}>{t("posts.attachmentsLabel")}</span>
 
       <FileDropzone
         title={t("posts.dropzoneTitle")}
@@ -45,23 +45,15 @@ export function PostFormAttachmentsSection({
       />
 
       {isEdit ? (
-        attachments.length > 0 ? (
-          <PostAttachmentList
-            attachments={attachments}
-            onDownload={onDownloadAttachment}
-            onDelete={onDeleteAttachment}
-            deletingId={deletingId}
-          />
-        ) : (
-          <p className="text-xs text-txt-4">{t("posts.noAttachments")}</p>
-        )
-      ) : pendingFiles.length > 0 ? (
-        <PendingPostFileList files={pendingFiles} onRemove={onRemovePendingFile} />
+        <PostAttachmentList
+          attachments={attachments}
+          onDownload={onDownloadAttachment}
+          onDelete={onDeleteAttachment}
+          deletingId={deletingId}
+        />
       ) : (
-        <p className="text-xs text-txt-4">{t("posts.noAttachments")}</p>
+        <PendingPostFileList files={pendingFiles} onRemove={onRemovePendingFile} />
       )}
     </div>
   );
 }
-
-

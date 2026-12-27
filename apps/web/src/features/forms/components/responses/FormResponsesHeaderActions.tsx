@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { ActionMenu } from "@tapizlabs/ui";
+import { ActionMenu, type ActionMenuItem } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 interface FormResponsesHeaderActionsProps {
@@ -12,6 +12,8 @@ interface FormResponsesHeaderActionsProps {
   isResultsPublic: boolean;
   exportingExcel: boolean;
   exportingPdf: boolean;
+  /** What can be done with the form itself, after the exports. */
+  extraItems?: ActionMenuItem[];
 }
 
 export function FormResponsesHeaderActions({
@@ -24,17 +26,16 @@ export function FormResponsesHeaderActions({
   isResultsPublic,
   exportingExcel,
   exportingPdf,
+  extraItems = [],
 }: FormResponsesHeaderActionsProps) {
   const { t } = useNamespace('forms');
 
   return (
     <ActionMenu
       label={t("responses.actions")}
-      icon={<Icon.Gear size={13} />}
+      icon={<Icon.Ellipsis size={15} />}
       buttonVariant="secondary"
       buttonSize="sm"
-      buttonClassName="whitespace-nowrap"
-      menuStyle={{ minWidth: "15rem" }}
       items={[
         {
           key: "copy-link",
@@ -78,6 +79,7 @@ export function FormResponsesHeaderActions({
           loading: exportingPdf,
           onSelect: onExportPdf,
         },
+        ...extraItems,
       ]}
     />
   );

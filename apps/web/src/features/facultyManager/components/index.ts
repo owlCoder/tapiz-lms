@@ -1,7 +1,7 @@
 // Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export { EMPTY_FM_ASSISTANT_CREATE, EMPTY_FM_ASSISTANT_EDIT,  FMAssistantTableRow, FMAssistantSubjectsModal } from "./assistants";
-export type { FMDeptOption, FMChairOption, FMAssistantEditForm, FMAssistantRow } from "./assistants";
-export {  FMStudentTableRow, FMPendingStudentTableRow, StudentImportDialog } from "./students";
+export { EMPTY_FM_ASSISTANT_CREATE, FMAssistantFormDialog, FMAssistantProfile } from "./assistants";
+export type { FMDeptOption, FMChairOption, FMAssistantRow } from "./assistants";
+export { FMStudentAbsences, StudentImportDialog, studentIndexLabel } from "./students";
 export type { FMStudentRow } from "./students";
-export { FMDepartmentsTable, FMChairsTable, FMChairAssistantsPanel, FMDepartmentQuotaPanel, FMSubjectDepartmentPanel } from "./departments";
+export { AssignList, DepartmentChairs, DepartmentList, DepartmentSubjects, DepartmentSummary, FMDepartmentQuotaPanel } from "./departments";
 export type { FMDepartment, FMChair, FMAssistantRow as FMDepartmentAssistantRow } from "./departments";

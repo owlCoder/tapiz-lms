@@ -1,26 +1,25 @@
 {
   "shared": {
     "save": "Sačuvaj",
-    "cancel": "Otkaži",
+    "cancel": "Odustani",
     "edit": "Izmeni",
-    "remove": "Ukloni"
+    "remove": "Ukloni",
+    "actionsFor": "Radnje za {{name}}",
+    "unavailable": "Skladište ne odgovara",
+    "unavailableHint": "Proverite uslugu za čuvanje datoteka i osvežite stranicu.",
+    "fileCount_one": "{{count}} datoteka",
+    "fileCount_few": "{{count}} datoteke",
+    "fileCount_other": "{{count}} datoteka"
   },
   "quotas": {
-    "title": "Kvote skladišta",
-    "subtitle": "{{count}} posebno podešenih kvota",
     "info": "Postavite najveći dozvoljeni prostor za fakultet, predmet ili korisnika. Ako poseban limit nije postavljen, primenjuje se limit nadređenog nivoa.",
     "listSection": "Posebno podešene kvote",
     "scopeFilterPlaceholder": "Pretražite po obuhvatu…",
-    "empty": "Nema posebno podešenih kvota.",
+    "empty": "Nema posebnih kvota",
     "actions": {
       "add": "Postavi kvotu"
     },
-    "columns": {
-      "scope": "Obuhvat",
-      "usage": "Potrošnja",
-      "softThreshold": "Upozorenje na",
-      "setBy": "Postavio"
-    },
+    "columns": {},
     "editTitle": "Postavi kvotu",
     "form": {
       "limitGb": "Limit (GB)",
@@ -34,23 +33,19 @@
     "toastSaved": "Kvota sačuvana.",
     "toastSaveError": "Čuvanje kvote nije uspelo.",
     "toastRemoved": "Kvota uklonjena.",
-    "toastRemoveError": "Uklanjanje kvote nije uspelo."
+    "toastRemoveError": "Uklanjanje kvote nije uspelo.",
+    "emptyHint": "Svuda važi limit nadređenog nivoa.",
+    "rowDetail": "Upozorenje na {{pct}}% · postavio {{name}}"
   },
   "fileTypes": {
-    "title": "Pravila za tipove datoteka",
-    "subtitle": "{{count}} pravila",
     "info": "Opšta lista dozvoljenih tipova datoteka važi svuda, osim tamo gde je postavljeno posebno pravilo (na primer, tehnički fakultet može dozvoliti .zip i .py).",
     "listSection": "Pravila",
     "globalLabel": "Opšte pravilo",
-    "empty": "Nema postavljenih pravila za tipove datoteka.",
+    "empty": "Nema pravila",
     "actions": {
       "addOverride": "Dodaj posebno pravilo"
     },
-    "columns": {
-      "scope": "Obuhvat",
-      "extensions": "Dozvoljene ekstenzije",
-      "setBy": "Postavio"
-    },
+    "columns": {},
     "editGlobalTitle": "Izmeni opšte pravilo",
     "editOverrideTitle": "Izmeni posebno pravilo",
     "form": {
@@ -68,13 +63,12 @@
     "toastSaved": "Pravilo je sačuvano.",
     "toastSaveError": "Pravilo nije moguće sačuvati.",
     "toastRemoved": "Posebno pravilo je uklonjeno.",
-    "toastRemoveError": "Posebno pravilo nije moguće ukloniti."
+    "toastRemoveError": "Posebno pravilo nije moguće ukloniti.",
+    "emptyHint": "Dodajte pravilo za fakultet ili predmet kome treba drugačija lista.",
+    "setBy": "Postavio {{name}}"
   },
   "statistics": {
-    "title": "Statistika skladišta",
-    "subtitle": "Pregled prostora koji zauzimaju datoteke u Tapiz-u",
     "purgeNote": "Sve datoteke se automatski i trajno brišu najkasnije 12 meseci nakon otpremanja.",
-    "overviewSection": "Pregled",
     "topScopesSection": "Obuhvati koji zauzimaju najviše prostora",
     "trendSection": "Dnevni trend",
     "empty": "Nema dostupnih podataka.",
@@ -86,27 +80,14 @@
       "dedupRatio": "Ušteda uklanjanjem duplikata",
       "dedupRatioSub": "Datoteka po sačuvanom primerku"
     },
-    "columns": {
-      "scope": "Obuhvat",
-      "usedBytes": "Zauzeto",
-      "fileCount": "Datoteka",
-      "date": "Datum",
-      "bytesAdded": "Dodato bajtova",
-      "filesAdded": "Dodato datoteka"
-    }
+    "columns": {},
+    "busiestDay": "Najviše u jednom danu: {{size}}"
   },
   "audit": {
     "title": "Istorija promena u skladištu",
-    "subtitle": "Ovde možete videti ko je, kada i šta promenio u podešavanjima skladišta i datotekama.",
     "retentionNote": "Istorija promena čuva se 30 dana, a zatim se zapisi brišu.",
-    "empty": "Nema zabeleženih promena.",
-    "columns": {
-      "time": "Vreme",
-      "action": "Radnja",
-      "actor": "Promenio",
-      "scope": "Obuhvat",
-      "fileId": "Datoteka"
-    },
+    "empty": "Nema zabeleženih promena",
+    "columns": {},
     "filter": {
       "scopePlaceholder": "Obuhvat…",
       "actorPlaceholder": "Promenio…",
@@ -115,14 +96,15 @@
     "pagination": {
       "prev": "Prethodna",
       "next": "Sledeća"
-    }
+    },
+    "records": "Promene"
   },
   "provider": {
-    "title": "Iskorišćenost usluge za čuvanje datoteka",
-    "subtitle": "Ukupni limiti naloga za izabranu uslugu čuvanja datoteka ({{period}})",
+    "title": "Potrošnja skladišta",
+    "subtitle": "Potrošnja za {{period}}",
     "overviewSection": "Pregled",
     "breakdownSection": "Potrošnja po fakultetu",
-    "breakdownEmpty": "Još uvek nema zabeležene potrošnje.",
+    "breakdownEmpty": "Nema zabeležene potrošnje.",
     "noLimit": "bez limita",
     "thresholdNote": "Novo otpremanje i preuzimanje datoteka biće zaustavljeno kada potrošnja dostigne {{pct}}% bilo kog limita.",
     "actions": {
@@ -133,12 +115,7 @@
       "classAOps": "Upisivanje datoteka",
       "classBOps": "Čitanje datoteka"
     },
-    "columns": {
-      "scope": "Obuhvat",
-      "usedBytes": "Zauzeto",
-      "fileCount": "Datoteka",
-      "pctOfTotal": "% od ukupnog"
-    },
+    "columns": {},
     "editTitle": "Izmeni ukupne limite usluge",
     "form": {
       "storageGb": "Limit skladišta (GB)",
@@ -152,5 +129,10 @@
     },
     "toastSaved": "Limiti usluge su sačuvani.",
     "toastSaveError": "Limite usluge nije moguće sačuvati."
+  },
+  "rules": {
+    "title": "Pravila skladišta",
+    "subtitle": "Koliko prostora ko ima i koje datoteke smeju da se otpreme",
+    "history": "Istorija promena"
   }
 }

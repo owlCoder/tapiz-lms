@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { BookOpen, Button, EmptyState, Layers, Plus, X } from "@tapizlabs/ui";
+import { BaseModal, BookOpen, Button, EmptyState, Layers, Plus, X } from "@tapizlabs/ui";
 import type { FlashcardSet } from "@tapizlabs/sdk/flashcards";
-import { SidePanel } from "@tapizlabs/ui";
 import {
   useAddFlashcard,
   useDeleteFlashcard,
@@ -33,30 +32,23 @@ export function FlashcardSetDetail({ set, onClose }: FlashcardSetDetailProps) {
 
   return (
     <>
-      <SidePanel
-        isOpen={!!set}
+      <BaseModal
+        isOpen={!showStudyMode}
         onClose={onClose}
+        size="lg"
         title={set.name}
         subtitle={set.subjectName}
-        icon={<Layers size={18} className="text-txt-3" />}
-        width="md"
+        icon={<Layers size={18} />}
         closeLabel={t("detail.close")}
         footer={
-          <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="primary"
-              className="w-1/2"
-              icon={<BookOpen size={14} />}
-              disabled={cards.length === 0}
-              onClick={() => setShowStudyMode(true)}
-            >
-              {t("detail.studyMode")}
-            </Button>
-            <Button type="button" variant="secondary" className="w-1/2" icon={<X size={14} />} onClick={onClose}>
+          <>
+            <Button type="button" variant="secondary" icon={<X size={14} />} onClick={onClose}>
               {t("detail.close")}
             </Button>
-          </div>
+            <Button type="button" variant="primary" icon={<BookOpen size={14} />} disabled={cards.length === 0} onClick={() => setShowStudyMode(true)}>
+              {t("detail.studyMode")}
+            </Button>
+          </>
         }
       >
         <div className="space-y-3">
@@ -92,7 +84,7 @@ export function FlashcardSetDetail({ set, onClose }: FlashcardSetDetailProps) {
           {isLoading ? (
             <PageLoadingState />
           ) : cards.length === 0 ? (
-            <EmptyState glyph="layers" icon={<Layers size={22} />} message={t("detail.empty")} />
+            <EmptyState size="compact" surface={false} icon={<Layers size={22} />} title={t("detail.empty")} />
           ) : (
             <div className="space-y-2">
               {cards.map((card, i) => (
@@ -108,7 +100,7 @@ export function FlashcardSetDetail({ set, onClose }: FlashcardSetDetailProps) {
             </div>
           )}
         </div>
-      </SidePanel>
+      </BaseModal>
 
       {showStudyMode && (
         <FlashcardStudyMode cards={cards} title={set.name} onClose={() => setShowStudyMode(false)} />

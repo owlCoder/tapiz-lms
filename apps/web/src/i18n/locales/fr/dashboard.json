@@ -3,8 +3,6 @@
     "uptime": "Durée de fonctionnement",
     "api": "API",
     "database": "Base de données",
-    "infrastructure": "Infrastructure",
-    "operational": "Opérationnel",
     "allOk": "Tous les systèmes sont opérationnels",
     "issues": "Problèmes détectés",
     "unavailable": "Serveur indisponible"
@@ -26,15 +24,10 @@
   },
   "student": {
     "kpi": {
-      "attendanceRate": "Taux de présence",
-      "present": "Présent",
-      "absent": "Absent",
-      "streak": "Série",
-      "sessions": "séances",
-      "consecutive": "consécutives",
       "requirementMet": "Exigence satisfaite",
-      "remainingAbsences": "{{count}} supplémentaire(s) autorisé(s)",
-      "thresholdExceeded": "Seuil dépassé !"
+      "thresholdExceeded": "Seuil dépassé !",
+      "remainingAbsences_one": "{{count}} absence restante",
+      "remainingAbsences_other": "{{count}} absences restantes"
     },
     "exam": {
       "canMiss": "Encore {{count}} absence(s) possible(s) pour l'examen ({{pct}}%)",
@@ -47,7 +40,7 @@
       "announcements": "Annonces",
       "materials": "Documents",
       "quizzes": "Quizzes",
-      "practical": "Act. pratiques",
+      "practical": "Travaux pratiques",
       "attendanceByType": "Présence",
       "about": "À propos de l'application",
       "officeHours": "Heures de consultation",
@@ -59,7 +52,6 @@
     },
     "bento": {
       "recorded": "Présence à {{attended}} séances sur {{total}}",
-      "status": "Statut",
       "atRisk": "Présence sous le seuil requis",
       "allGood": "Présence conforme"
     },
@@ -77,16 +69,18 @@
     "attendance": {
       "loadError": "Impossible de charger les présences. Réessayez.",
       "retry": "Réessayer",
-      "attendanceCard": "Présence",
-      "presentAbsent": "Présent / absent",
       "recordedSessions": "Séances enregistrées",
-      "absent0": "0 abs.",
-      "threshold": "{{count}} abs. (seuil)",
       "noAttendance": "Aucune présence enregistrée pour ce type de séance.",
-      "noSessions": "Aucune séance pour cette matière."
+      "noSessions": "Aucune séance pour cette matière.",
+      "summary": "{{attended}} séances sur {{total}}",
+      "allowed_one": "{{count}} absence autorisée",
+      "allowed_other": "{{count}} absences autorisées",
+      "missed_one": "{{count}} absence",
+      "missed_other": "{{count}} absences",
+      "streak": "D'affilée : {{count}}",
+      "session": "Séance {{number}}",
+      "noSessionsHint": "Les séances apparaissent dès que l'équipe enseignante les planifie."
     },
-    "heroScanMeta": "Pointez votre présence en cours",
-    "heroMyQrMeta": "Montrez votre code à l'enseignant",
     "greetingFallback": "étudiant"
   },
   "atRiskCard": {
@@ -177,39 +171,27 @@
       "locked": "verrouillée",
       "graded": "notée",
       "submitted": "soumise"
-    }
+    },
+    "emptyHint": "Les annonces, supports et quiz s’affichent dès qu’ils sont ajoutés."
   },
   "admin": {
-    "label": "Super admin · Tapiz LMS",
-    "description": "Vous gérez le système d'information · Correction et révision des données",
     "sections": {
-      "system": "État du système",
-      "stats": "Système EN chiffres",
-      "modules": "Modules",
-      "about": "À propos de l'application"
+      "system": "État du système"
     },
-    "kpi": {
-      "universities": "Universités",
-      "assistants": "Enseignants",
-      "students": "Étudiants",
-      "managers": "Référents",
-      "registered": "inscrits",
-      "facultyManagers": "référents de faculté",
-      "active": "actifs"
-    },
+    "kpi": {},
     "modules": {
-      "universities": "Universités",
-      "universitiesDesc": "Gérer les universités",
-      "faculties": "Facultés",
-      "facultiesDesc": "Gérer les facultés",
-      "departments": "Départements",
-      "departmentsDesc": "Gérer les départements et les instituts",
-      "assistants": "Enseignants",
-      "assistantsDesc": "Gérer le corps enseignant",
+      "assistants": "Personnel enseignant",
+      "assistantsDesc": "Comptes et accès",
       "students": "Étudiants",
       "studentsDesc": "Gérer les étudiants",
       "managers": "Référents",
-      "managersDesc": "Référents de faculté"
+      "managersDesc": "Référents de faculté",
+      "institutions": "Établissements",
+      "institutionsDesc": "Universités, facultés et chaires"
+    },
+    "overview": {
+      "noInstitutions": "Aucun établissement",
+      "noInstitutionsHint": "Ajoutez une université et ses facultés sur la page Établissements."
     }
   },
   "systemStatus": {
@@ -263,26 +245,14 @@
     "nextTitle": "Page suivante"
   },
   "profileCard": {
-    "account": "Compte utilisateur",
     "copyEmail": "Copier l'adresse e-mail",
     "copied": "Copié !",
     "lastLogin": "Dernière connexion :",
     "created": "Compte créé :"
   },
   "aboutSection": {
-    "appDesc": "Suivi numérique des présences et des notes pour les établissements d'enseignement. Rapide, précis, sécurisé.",
-    "version": "Version",
-    "environment": "Environnement",
-    "platform": "Plateforme",
-    "author": "Auteur",
-    "lastUpdate": "Dernière mise à jour",
-    "resources": "Ressources et assistance",
-    "resourcesDesc": "Actualités du produit et disponibilité actuelle des services Tapiz.",
-    "legal": "Informations juridiques",
-    "legalDesc": "Conditions régissant l’utilisation de Tapiz LMS et de votre compte.",
     "changelog": "Journal des modifications",
     "statusSystem": "État du système",
-    "copyright": "© {{year}} Stative Software Solutions · Tous droits réservés",
     "terms": "Conditions d'utilisation"
   },
   "twoFactor": {
@@ -291,10 +261,6 @@
     "emailActive": "Les codes sont envoyés à votre adresse e-mail enregistrée. Cliquez pour désactiver ou configurer une application d'authentification.",
     "disabled": "Activez la 2FA pour une protection supplémentaire du compte. Options disponibles : e-mail ou application d'authentification.",
     "setupAuthenticator": "Configurer l'authentificateur",
-    "authenticatorActive": "Application d’authentification",
-    "authenticatorActiveDesc": "Les codes temporaires de l’application d’authentification protègent ce compte.",
-    "emailMethod": "Vérification par e-mail",
-    "authenticatorOptionDesc": "Pour une protection renforcée, ajoutez une application d’authentification plutôt que de compter uniquement sur les codes par e-mail.",
     "settings": "Paramètres",
     "retry": "Réessayer",
     "errLoad": "L’état de l’authentification à deux facteurs n’a pas pu être chargé.",
@@ -305,48 +271,29 @@
   },
   "signIns": {
     "title": "Connexions récentes",
-    "loading": "Chargement...",
     "desc": "Voyez où votre compte a été utilisé récemment",
-    "explainer": "Liste des connexions récentes à votre compte. Si vous en voyez une que vous ne reconnaissez pas, changez votre mot de passe et activez la double authentification.",
-    "done": "Terminé",
     "empty": "Aucune connexion enregistrée pour le moment.",
     "unknownDevice": "Appareil inconnu",
     "newBadge": "Nouveau",
-    "recognizedDevice": "Appareil déjà utilisé",
     "timeLabel": "Heure de connexion",
     "networkLabel": "Réseau",
-    "networkUnavailable": "Réseau indisponible",
     "error": "Impossible de charger l’historique des connexions.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "emptyHint": "Les nouvelles connexions à votre compte apparaîtront ici."
   },
   "fm": {
-    "label": "Référent de faculté · Tapiz LMS",
-    "sections": {
-      "facultyOverview": "Aperçu de la faculté",
-      "modules": "Modules",
-      "healthScore": "Score de santé de l'établissement",
-      "subjectAnalytics": "Analytique par matière",
-      "assistantWorkload": "Charge de travail des assistants",
-      "departmentComparison": "Comparaison des départements",
-      "about": "À propos de l'application"
-    },
-    "kpi": {
-      "assistants": "Enseignants",
-      "students": "Étudiants",
-      "departments": "Départements",
-      "teachingStaff": "personnel enseignant",
-      "enrolledStudents": "étudiants inscrits",
-      "orgUnits": "unités org."
-    },
+    "sections": {},
+    "kpi": {},
     "modules": {
-      "assistants": "Enseignants",
-      "assistantsDesc": "Personnel enseignant de la faculté",
+      "assistants": "Personnel enseignant",
+      "assistantsDesc": "Comptes et matières",
       "students": "Étudiants",
       "studentsDesc": "Étudiants inscrits à la faculté",
       "departments": "Départements",
-      "departmentsDesc": "Départements et instituts de la faculté",
-      "studyPrograms": "Filières",
-      "studyProgramsDesc": "Gestion des filières de la faculté"
+      "departmentsDesc": "Départements et chaires de la faculté"
+    },
+    "overview": {
+      "pending": "En attente : {{total}}"
     }
   },
   "customize": {
@@ -368,39 +315,159 @@
     "deviceNote": "Les changements ne s'appliquent qu'à vous, sur cet appareil."
   },
   "studentHome": {
-    "timeline": "Déroulement du semestre",
-    "today": "Ce jour",
-    "exams": "Examens",
-    "week": "semaine {{current}} sur {{total}}",
-    "timelineLabel": "{{name}} : semaine {{current}} sur {{total}}",
-    "nextBadge": "À suivre",
-    "liveBadge": "La présence est ouverte",
-    "liveScan": "Enregistrer la présence",
-    "liveDone": "Présence enregistrée",
-    "sessionNumber": "Séance {{number}}",
-    "nothingTitle": "Rien de prévu",
-    "nothingText": "Aucune échéance ni rendez-vous dans les 31 prochains jours.",
-    "scan": "Scanner le QR",
-    "view": "Ouvrir",
-    "myQr": "Mon QR",
-    "deadlines": "Échéances",
+    "allPoints": "Tous les points",
     "allDeadlines": "Toutes les échéances",
-    "deadlinesEmpty": "Aucune échéance dans les 31 prochains jours.",
-    "start": "Commencer",
-    "register": "S’inscrire",
     "news": "Notifications",
     "markRead": "Marquer comme lu",
     "newsEmpty": "Aucune notification.",
-    "subjects": "Mes matières",
-    "allPoints": "Tous les points",
-    "subject": "Matière",
-    "points": "Points acquis",
-    "attendance": "Présence",
-    "open": "Ouvrir",
-    "noPoints": "Pas encore de points",
-    "seePoints": "Voir dans les points",
-    "subjectsEmpty": "Vous n’êtes inscrit à aucune matière.",
+    "loadError": "Impossible de charger les échéances. Rechargez la page.",
+    "now": {
+      "next": "À suivre",
+      "live": "La présence est ouverte",
+      "recorded": "Présence enregistrée",
+      "record": "Enregistrer la présence",
+      "session": "{{type}}, séance {{number}}",
+      "emptyTitle": "Rien de prévu",
+      "emptyText": "Aucune échéance ni examen pour le moment.",
+      "scan": "Scanner le QR",
+      "myQr": "Mon QR"
+    },
+    "action": {
+      "start": "Commencer",
+      "handIn": "Remettre",
+      "fillIn": "Remplir",
+      "register": "S’inscrire",
+      "scan": "Enregistrer",
+      "view": "Ouvrir"
+    },
+    "state": {
+      "submitted": "Remis",
+      "filled": "Rempli",
+      "registered": "Inscription faite",
+      "present": "Présence notée",
+      "notRecorded": "Présence non notée",
+      "booked": "Réservé",
+      "notYetOpen": "Pas encore ouvert",
+      "closed": "Fermé",
+      "full": "Complet",
+      "registrationClosed": "Inscriptions closes"
+    },
+    "waiting": {
+      "title": "En attente",
+      "tasks_one": "échéance à respecter",
+      "tasks_other": "échéances à respecter",
+      "exams_one": "examen à réserver",
+      "exams_other": "examens à réserver",
+      "risk_one": "matière sous le seuil",
+      "risk_other": "matières sous le seuil"
+    },
+    "subjects": {
+      "title": "Mes matières",
+      "empty": "Vous n’êtes inscrit à aucune matière.",
+      "enroll": "S’inscrire",
+      "open": "Ouvrir {{subject}}",
+      "attended": "présent à {{attended}} séances sur {{total}}",
+      "points": "Points : {{earned}} sur {{max}}",
+      "seePoints": "Les points sont sur la page de la matière",
+      "noPoints": "Pas encore de points",
+      "standing": {
+        "belowExam": "sous les {{pct}} % requis pour l’examen",
+        "overLimit": "trop d’absences",
+        "atLimit": "plus aucune absence permise",
+        "meetsExam": "condition d’examen remplie",
+        "fine": "condition remplie",
+        "noSessions": "Pas encore de séance"
+      },
+      "emptyHint": "Inscrivez-vous avec le code donné en cours ou depuis la liste des matières."
+    },
     "breadcrumb": "Fil d’Ariane",
-    "overview": "Aperçu"
+    "overview": "Aperçu",
+    "newsEmptyHint": "Les points, échéances et annonces arrivent ici."
+  },
+  "overview": {
+    "today": "Aujourd’hui",
+    "notify": "Notification",
+    "newPost": "Nouvelle annonce",
+    "newMaterial": "Nouveau support",
+    "open": "Ouvrir",
+    "now": {
+      "chip": "Présence",
+      "none": "Aucune séance pour l’instant",
+      "noneHint": "Ouvrez la première séance et montrez le code QR aux étudiants.",
+      "last": "Dernière : séance {{number}}, {{date}}",
+      "enrolled_one": "{{count}} inscrit",
+      "enrolled_other": "{{count}} inscrits",
+      "held_one": "{{count}} séance tenue",
+      "held_other": "{{count}} séances tenues",
+      "openQr": "Ouvrir le code QR",
+      "scan": "Scanner",
+      "manual": "Saisie manuelle"
+    },
+    "days": {
+      "prev": "Semaine précédente",
+      "next": "Semaine suivante",
+      "label": "Calendrier par jour",
+      "session": "Séance {{number}}",
+      "officeHours": "Perm.",
+      "exam": "Examen",
+      "practical": "Remise",
+      "quiz": "Quiz",
+      "holiday": "Férié",
+      "form": "Form.",
+      "registration": "Inscr."
+    },
+    "agenda": {
+      "title": "La suite",
+      "all": "Tout",
+      "teaching": "Cours",
+      "deadlines": "Échéances",
+      "empty": "Rien de prévu.",
+      "tomorrow": "Demain",
+      "session": "Séance {{number}}",
+      "officeHours": "Permanence",
+      "exam": "Examen",
+      "practical": "Remise",
+      "quiz": "Fermeture du quiz",
+      "holiday": "Jours sans cours",
+      "present": "{{count}} présents sur {{total}}",
+      "handedIn": "{{count}} remis sur {{total}}",
+      "officeHoursCount_one": "{{count}} réservation",
+      "officeHoursCount_other": "{{count}} réservations",
+      "examCount_one": "{{count}} inscrit",
+      "examCount_other": "{{count}} inscrits",
+      "form": "Fermeture du formulaire",
+      "registration": "Clôture des inscriptions à l’examen",
+      "full": "Calendrier complet"
+    },
+    "queue": {
+      "title": "En attente",
+      "grading_one": "travail à noter",
+      "grading_other": "travaux à noter",
+      "todos_one": "tâche ouverte",
+      "todos_other": "tâches ouvertes",
+      "atRisk_one": "étudiant sous le seuil",
+      "atRisk_other": "étudiants sous le seuil"
+    },
+    "subjects": {
+      "title": "Présence par cours",
+      "empty": "Vous n’avez pas encore de cours.",
+      "noSessions": "Aucune séance",
+      "noRisk": "Tous remplissent la condition",
+      "open": "Ouvrir la présence : {{subject}}",
+      "atRisk_one": "{{count}} étudiant sous le seuil",
+      "atRisk_other": "{{count}} étudiants sous le seuil",
+      "emptyHint": "Dès qu'une matière a des étudiants, leur présence apparaît ici.",
+      "emptyAction": "Voir les matières"
+    }
+  },
+  "schedule": {
+    "title": "Agenda",
+    "export": "Télécharger .ics",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "listLabel": "À partir du jour choisi",
+    "emptyTitle": "Rien à partir de ce jour",
+    "emptyBody": "Les séances, échéances et jours fériés de vos matières apparaissent ici.",
+    "loadError": "Une partie de l'agenda n'a pas chargé. Actualisez la page."
   }
 }

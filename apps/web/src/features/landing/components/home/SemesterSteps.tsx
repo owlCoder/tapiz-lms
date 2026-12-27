@@ -1,16 +1,15 @@
 import { Calendar, ClipboardCheck, History, QrCode, Trophy } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionTitle } from "../site/SectionTitle";
-import { WeekStrip } from "../../../../shared/components/ui/WeekStrip";
 
 const STEPS = [
-  ["before", Calendar, 1],
-  ["teaching", QrCode, 6],
-  ["checks", ClipboardCheck, 11],
-  ["end", Trophy, 15],
+  ["before", Calendar],
+  ["teaching", QrCode],
+  ["checks", ClipboardCheck],
+  ["end", Trophy],
 ] as const;
 
-/** The semester as four stages, each with its place on the week strip. */
+/** The semester as four stages. */
 export function SemesterSteps() {
   const { t } = useNamespace("landing");
 
@@ -24,7 +23,7 @@ export function SemesterSteps() {
         text={t("home.steps.text")}
       />
       <ol className="home-steps">
-        {STEPS.map(([key, Icon, week]) => (
+        {STEPS.map(([key, Icon]) => (
           <li key={key}>
             <span className="home-icon" aria-hidden="true"><Icon size={20} /></span>
             <p className="home-steps__when">{t(`home.steps.${key}.when`)}</p>
@@ -34,7 +33,6 @@ export function SemesterSteps() {
                 <li key={point}>{point}</li>
               ))}
             </ul>
-            <WeekStrip current={week} />
           </li>
         ))}
       </ol>

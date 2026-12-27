@@ -1,41 +1,70 @@
 import { useState } from "react";
-import type { CourseDesignNode, CourseDesignWorkloadBucket, CourseDesignWorkspace } from "@tapizlabs/sdk/course-design";
-import { Button, CalendarWeek, Clock, Edit, InfoBanner, SectionCard, SegmentedTabs, Sparkline, StatusBadge, Surface, WarningTriangle } from "@tapizlabs/ui";
-import { useTranslation } from "react-i18next";
+import type { CourseDesignNode, CourseDesignWorkspace } from "@tapizlabs/sdk/course-design";
+import { Calendar, CalendarWeek, Clock, EmptyState, Panel } from "@tapizlabs/ui";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { FilterChip } from "../../../shared/components/ui/FilterChip";
 import { dateLocale } from "../../../utils/date";
 
-export function CourseWorkloadPlan({ workspace, onEdit }: { workspace: CourseDesignWorkspace; onEdit: (node: CourseDesignNode) => void }) {
-  const { t } = useTranslation("courseDesign");
+interface CourseWorkloadPlanProps {
+  workspace: CourseDesignWorkspace;
+  onEdit: (node: CourseDesignNode) => void;
+}
+
+/** Estimated work week by week, against the threshold that calls for a second look. */
+export function CourseWorkloadPlan({ workspace, onEdit }: CourseWorkloadPlanProps) {
+  const { t } = useNamespace("courseDesign");
   const [mode, setMode] = useState<"planned" | "current">("planned");
   const buckets = workspace.workload[mode];
   const dated = buckets.filter((bucket) => bucket.key !== "unscheduled");
   const unscheduled = buckets.find((bucket) => bucket.key === "unscheduled");
-  const max = Math.max(workspace.workload.overloadThresholdMinutes, ...dated.map((bucket) => bucket.totalMinutes));
-  const formatDate = (value: string | null) => value ? new Intl.DateTimeFormat(dateLocale(), { day: "2-digit", month: "short" }).format(new Date(value)) : "";
+  const threshold = workspace.workload.overloadThresholdMinutes;
+  const max = Math.max(threshold, ...dated.map((bucket) => bucket.totalMinutes));
+  const day = (value: string | null) => (value ? new Intl.DateTimeFormat(dateLocale(), { day: "numeric", month: "short" }).format(new Date(value)) : "");
+
+  const item = (entry: { nodeKey: string; title: string; minutes: number }) => {
+    const node = workspace.nodes.find((candidate) => candidate.key === entry.nodeKey);
+    return (
+      <button key={entry.nodeKey} type="button" disabled={!node} onClick={() => node && onEdit(node)} className="inline-flex min-h-9 max-w-full cursor-pointer items-center gap-2 rounded-[10px] border border-border bg-ink-200 px-2.5 text-xs font-semibold text-txt-1 hover:bg-ink-300">
+        <span className="truncate">{entry.title}</span>
+        <span className="shrink-0 font-mono text-txt-3">{t("workload.minutes", { value: entry.minutes })}</span>
+      </button>
+    );
+  };
+
   return (
-    <div className="space-y-5">
-      <InfoBanner text={t("workload.info", { hours: workspace.workload.overloadThresholdMinutes / 60 })} />
-      <SectionCard title={t("workload.title")} description={t("workload.description")} action={<SegmentedTabs size="sm" activeId={mode} onChange={(id) => setMode(id as "planned" | "current")} items={[{ id: "planned", label: t("workload.planned") }, { id: "current", label: t("workload.current") }]} />}>
-        {dated.length === 0 ? <WorkloadEmpty /> : <div className="grid gap-4 lg:grid-cols-2">{dated.map((bucket) => <WorkloadWeek key={bucket.key} bucket={bucket} max={max} threshold={workspace.workload.overloadThresholdMinutes} dateLabel={`${formatDate(bucket.startsAt)} – ${formatDate(bucket.endsAt)}`} workspace={workspace} onEdit={onEdit} />)}</div>}
-      </SectionCard>
-      {unscheduled && unscheduled.itemCount > 0 && <SectionCard title={t("workload.unscheduledTitle")} description={t("workload.unscheduledDescription")}><div className="grid gap-3 md:grid-cols-2">{unscheduled.items.map((item) => {
-        const node = workspace.nodes.find((entry) => entry.key === item.nodeKey)!;
-        return <Surface key={item.nodeKey} variant="muted" radius="lg" padding="sm" className="flex items-center gap-3"><Clock size={16} className="text-txt-4" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-txt-1">{item.title}</p><p className="text-xs text-txt-3">{t("workload.minutes", { value: item.minutes })}</p></div><Button icon={<Edit size={14} />} variant="ghost" size="xs" onClick={() => onEdit(node)}>{t("actions.edit")}</Button></Surface>;
-      })}</div></SectionCard>}
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-1.5">
+        <FilterChip icon={<Calendar size={13} />} label={t("workload.planned")} active={mode === "planned"} onClick={() => setMode("planned")} />
+        <FilterChip icon={<Clock size={13} />} label={t("workload.current")} active={mode === "current"} onClick={() => setMode("current")} />
+      </div>
+      <Panel title={t("workload.title")} icon={<CalendarWeek size={17} />}>
+        {dated.length === 0 ? (
+          <EmptyState surface={false} size="compact" className="border-t border-(--tapiz-card-border)" icon={<Clock />} title={t("workload.emptyTitle")} description={t("workload.emptyDescription")} />
+        ) : (
+          <ul>
+            {dated.map((bucket) => (
+              <li key={bucket.key} className="border-t border-(--tapiz-card-border) px-4 py-3">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="text-sm font-semibold text-txt-1">{`${day(bucket.startsAt)} – ${day(bucket.endsAt)}`}</p>
+                  <p className={`font-mono text-sm font-bold ${bucket.overloaded ? "text-signal-400" : "text-txt-1"}`}>{t("workload.hours", { value: Math.round(bucket.totalMinutes / 6) / 10 })}</p>
+                </div>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ink-300">
+                  <div className={`h-full rounded-full ${bucket.overloaded ? "bg-signal-400" : "bg-txt-1"}`} style={{ width: `${Math.min(100, Math.round((bucket.totalMinutes / max) * 100))}%` }} />
+                </div>
+                {bucket.overloaded && <p className="mt-1.5 text-xs text-signal-400">{t("workload.overloaded")}</p>}
+                <div className="mt-2 flex flex-wrap gap-1.5">{bucket.items.map(item)}</div>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="border-t border-(--tapiz-card-border) px-4 py-2.5 text-xs text-txt-3">{t("workload.info", { hours: threshold / 60 })}</p>
+      </Panel>
+      {unscheduled && unscheduled.itemCount > 0 && (
+        <Panel title={t("workload.unscheduledTitle")} icon={<Clock size={17} />} count={unscheduled.itemCount}>
+          <p className="border-t border-(--tapiz-card-border) px-4 pt-3 text-xs text-txt-3">{t("workload.unscheduledDescription")}</p>
+          <div className="flex flex-wrap gap-1.5 px-4 py-3">{unscheduled.items.map(item)}</div>
+        </Panel>
+      )}
     </div>
   );
-}
-
-function WorkloadWeek({ bucket, max, threshold, dateLabel, workspace, onEdit }: { bucket: CourseDesignWorkloadBucket; max: number; threshold: number; dateLabel: string; workspace: CourseDesignWorkspace; onEdit: (node: CourseDesignNode) => void }) {
-  const { t } = useTranslation("courseDesign");
-  const percent = Math.min(100, Math.round((bucket.totalMinutes / max) * 100));
-  return <Surface variant="muted" radius="lg" padding="md" className="space-y-4"><div className="flex items-start justify-between gap-3"><div className="flex items-center gap-3"><span className="tapiz-icon-tile flex size-10 items-center justify-center rounded-lg"><CalendarWeek size={18} /></span><div><h3 className="font-semibold text-txt-1">{dateLabel}</h3><p className="text-xs text-txt-3">{t("workload.items", { count: bucket.itemCount })}</p></div></div><StatusBadge variant={bucket.overloaded ? "warning" : "success"} label={t("workload.hours", { value: Math.round(bucket.totalMinutes / 6) / 10 })} /></div><div><div className="h-2 overflow-hidden rounded-full bg-ink-300"><div className={bucket.overloaded ? "h-full rounded-full bg-warning transition-all" : "h-full rounded-full bg-primary-300 transition-all"} style={{ width: `${percent}%` }} /></div><div className="mt-1.5 flex justify-between text-xs text-txt-4"><span>{t("workload.total")}</span><span>{t("workload.limit", { value: threshold / 60 })}</span></div></div><Sparkline values={bucket.items.map((item) => item.minutes)} height={34} label={t("workload.distribution")} />{bucket.overloaded && <p className="flex gap-2 text-sm text-warning"><WarningTriangle size={16} className="mt-0.5 shrink-0" />{t("workload.overloaded")}</p>}<div className="space-y-2">{bucket.items.map((item) => {
-    const node = workspace.nodes.find((entry) => entry.key === item.nodeKey)!;
-    return <button type="button" key={item.nodeKey} onClick={() => onEdit(node)} className="flex w-full items-center justify-between gap-3 rounded-lg border border-border/60 bg-ink-100 px-3 py-2 text-left transition hover:border-border-hi"><span className="truncate text-sm text-txt-2">{item.title}</span><span className="shrink-0 text-xs font-semibold text-txt-3">{t("workload.minutes", { value: item.minutes })}</span></button>;
-  })}</div></Surface>;
-}
-
-function WorkloadEmpty() {
-  const { t } = useTranslation("courseDesign");
-  return <div className="py-14 text-center"><Clock size={34} className="mx-auto text-primary-300" /><h3 className="mt-4 text-base font-semibold text-txt-1">{t("workload.emptyTitle")}</h3><p className="mx-auto mt-2 max-w-xl text-sm text-txt-3">{t("workload.emptyDescription")}</p></div>;
 }

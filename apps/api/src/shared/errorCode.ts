@@ -302,6 +302,9 @@ export const MessageCode = {
   COURSE_DESIGN_PUBLISH_BLOCKED: "COURSE_DESIGN_PUBLISH_BLOCKED",
 
   ACADEMIC_CALENDAR_PDF_RENDER_FAILED: "ACADEMIC_CALENDAR_PDF_RENDER_FAILED",
+  TRANSCRIPT_PDF_UNAVAILABLE: "TRANSCRIPT_PDF_UNAVAILABLE",
+  FACULTY_HAS_DATA: "FACULTY_HAS_DATA",
+  UNIVERSITY_HAS_DATA: "UNIVERSITY_HAS_DATA",
   ARCHIVE_FAILED: "ARCHIVE_FAILED",
 
   /**
@@ -613,6 +616,9 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   COURSE_DESIGN_PUBLISH_BLOCKED: 409,
 
   ACADEMIC_CALENDAR_PDF_RENDER_FAILED: 500,
+  TRANSCRIPT_PDF_UNAVAILABLE: 503,
+  FACULTY_HAS_DATA: 409,
+  UNIVERSITY_HAS_DATA: 409,
   ARCHIVE_FAILED: 500,
   INTERNAL_ERROR: 500,
   TEMPLATE_NOT_FOUND: 404,
@@ -898,6 +904,9 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   COURSE_DESIGN_PUBLISH_BLOCKED: "The course design draft contains critical diagnostics",
 
   ACADEMIC_CALENDAR_PDF_RENDER_FAILED: "Failed to render academic calendar PDF",
+  TRANSCRIPT_PDF_UNAVAILABLE: "The certificate PDF could not be produced",
+  FACULTY_HAS_DATA: "The faculty still has accounts, departments or study programs",
+  UNIVERSITY_HAS_DATA: "The university still has faculties or accounts",
   ARCHIVE_FAILED: "Archive could not be created or read",
   INTERNAL_ERROR: "Unexpected server error — see logs for the failing operation and cause",
   TEMPLATE_NOT_FOUND: "Template not found in this faculty",

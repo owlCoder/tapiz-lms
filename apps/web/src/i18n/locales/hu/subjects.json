@@ -1,9 +1,9 @@
 {
   "page": {
     "title": "Tantárgyak",
-    "subtitle": "{{count}} aktív tantárgy",
-    "info": "Tantárgyak kezelése - új hozzáadása, meglévők archiválása vagy újraaktiválása.",
-    "newSubject": "Új tantárgy"
+    "newSubject": "Új tantárgy",
+    "subtitle_one": "{{count}} aktív tantárgy",
+    "subtitle_other": "{{count}} aktív tantárgy"
   },
   "toasts": {
     "created": "Tantárgy létrehozva",
@@ -24,34 +24,26 @@
     "orderError": "Hiba a tantárgyak sorrendjének mentésekor"
   },
   "confirm": {
-    "archiveTitle": "Tantárgy archiválása",
-    "archiveDescBefore": "A(z)",
-    "archiveDescAfter": "tantárgy inaktívvá válik, és el lesz távolítva a tantárgyak listájából az újbóli aktiválásig.",
-    "activateTitle": "Tantárgy aktiválása",
-    "activateDescBefore": "A(z)",
-    "activateDescAfter": "tantárgy újra aktiválva lesz, és láthatóvá válik a tantárgy résztvevői számára.",
-    "activating": "Aktiválás",
-    "archiving": "Archiválás"
+    "archiveTitle": "Archiválja a tantárgyat?",
+    "activateTitle": "Aktiválja a tantárgyat?",
+    "archiveDesc": "A(z) „{{name}}” az Inaktív fülre kerül. A felvett hallgatók, a pontok és a jelenlét megmaradnak, és később újra aktiválhatja.",
+    "archive": "Archiválás",
+    "activateDesc": "A(z) „{{name}}” visszakerül az aktívak közé, és a hallgatók meg az oktatók ismét látják.",
+    "activate": "Aktiválás"
   },
   "tabs": {
     "active": "Aktív",
     "inactive": "Inaktív"
   },
   "form": {
-    "savingChanges": "Módosítások mentése",
-    "confirm": "Megerősítés",
     "nameLabel": "Tantárgy neve",
     "namePlaceholder": "pl. Programozás alapjai",
     "codeLabel": "Tantárgy kódja",
     "codePlaceholder": "pl. PA1",
     "academicYearLabel": "Tanév",
     "currentYear": "(aktuális)",
-    "absenceThresholdLabel": "Max. hiányzás",
-    "sessionTypeLimitsLabel": "Hiányzások típusonként",
-    "absencePlaceholder": "pl. 5",
-    "limitsHint": "0 vagy üres = korlátlan",
-    "weeklyHoursLabel": "Heti óraszám (fond)",
-    "weeklyHoursHint": "Óra per hét, pl. 2+2+0.",
+    "absenceThresholdLabel": "Megengedett hiányzások",
+    "sessionTypeLimitsLabel": "Hiányzások óratípus szerint",
     "studyProgramLabel": "Szak",
     "studyProgramNone": "Nincs szak",
     "studyProgramHint": "Segít csoportosítani ezt a tantárgyat ugyanazon szak többi tantárgyával.",
@@ -60,16 +52,13 @@
       "exercise_auditory": "Elméleti gyakorlat",
       "exercise_computer": "Számítógépes gyakorlat"
     },
-    "minAttendancePctLabel": "Min. jelenlét % a vizsgához",
-    "minAttendancePctPlaceholder": "pl. 75 (opcionális)",
-    "minAttendancePctHint": "Hagyja üresen, ha nincs jogosultsági szabály",
-    "qrRotateIntervalLabel": "QR frissítési időköz (másodperc)",
-    "qrRotateIntervalPlaceholder": "pl. 30 (opcionális)",
-    "qrRotateIntervalHint": "Milyen gyakran változzon a kód az óra alatt. A rövidebb időköz nehezíti a megosztást, a hosszabb megkönnyíti a beolvasást nagy teremben. Hagyja üresen a szokásos 30 másodperchez.",
+    "minAttendancePctLabel": "A vizsgához szükséges jelenlét",
+    "minAttendancePctHint": "Üresen nincs feltétel.",
+    "qrRotateIntervalLabel": "A QR-kód cseréje",
+    "qrRotateIntervalHint": "10–300 másodperc, üresen 30. Rövidebb idő mellett nehezebb megosztani a kódot.",
     "majorLabel": "Szak",
     "createTitle": "Új tantárgy",
     "editTitle": "Tantárgy szerkesztése",
-    "subtitle": "Adja meg a tantárgy adatait",
     "majorReadonly": "nem módosítható",
     "cancel": "Mégse",
     "templateLabel": "Másolás meglévő tantárgyból (opcionális)",
@@ -94,39 +83,34 @@
       "copyMaterials": "Tananyagok csatolt fájlok nélkül",
       "copyPostTemplates": "Bejegyzéssablonok",
       "shiftDeadlines": "Ütemezett dátumok áthelyezése az új tanévre"
-    }
+    },
+    "save": "Módosítások mentése",
+    "create": "Tantárgy hozzáadása",
+    "zeroUnlimited": "A 0 azt jelenti, hogy nincs korlát.",
+    "less": "Kevesebb",
+    "more": "Több",
+    "weeklyTotal": "Heti összesen",
+    "tabBasics": "Tantárgy",
+    "tabAttendance": "Jelenlét",
+    "tabHours": "Órák",
+    "tabCopy": "Átvitel"
   },
   "students": {
-    "page": {
-      "title": "Hallgatók",
-      "subtitle": "{{count}} hallgató",
-      "info": "A tantárgyra felvett hallgatók kezelése."
-    },
     "table": {
       "index": "Hallgatói azonosító",
       "name": "Teljes név",
-      "email": "E-mail",
       "group": "Csoport",
-      "actions": "Műveletek",
       "editData": "Adatok szerkesztése",
-      "resetPassword": "Jelszó visszaállítása",
-      "groupLabel": "{{number}}. csoport",
-      "active": "Aktív",
+      "resetPassword": "Új jelszó",
       "inactive": "Inaktív",
-      "empty": "Nincs regisztrált hallgató."
+      "empty": "Nincs regisztrált hallgató.",
+      "edit": "Szerkesztés",
+      "emptyHint": "A hallgatók maguk regisztrálnak, vagy vegye fel őket kézzel."
     },
     "edit": {
-      "title": "Hallgatói adatok szerkesztése",
       "accountStatus": "Fiók állapota",
       "canLogin": "A hallgató beléphet",
       "accessBlocked": "Hozzáférés blokkolva",
-      "firstNameLabel": "Keresztnév",
-      "lastNameLabel": "Vezetéknév",
-      "emailLabel": "E-mail",
-      "majorLabel": "Szak",
-      "indexLabel": "Hallgatói azonosító",
-      "yearLabel": "Felvétel éve",
-      "groupLabel": "Csoport",
       "cancel": "Mégse",
       "save": "Módosítások mentése",
       "errFirstName": "Keresztnév megadása kötelező.",
@@ -140,15 +124,12 @@
       "errYearNum": "A felvétel évének számnak kell lennie.",
       "errYearRange": "A felvétel éve nem érvényes.",
       "errGroup": "A csoportszámnak 1 és 100 között kell lennie.",
-      "emailPlaceholder": "email@pelda.com",
-      "majorPlaceholder": "IF",
-      "indexPlaceholder": "123",
-      "yearPlaceholder": "2023",
-      "groupPlaceholder": "-"
+      "passwordHint": "Ideiglenes jelszó, amelyet elküld a hallgatónak.",
+      "passwordDirty": "Előbb mentse a módosításokat, aztán kérjen új jelszót."
     },
     "add": {
-      "title": "Hallgató hozzáadása",
-      "subtitle": "Hallgatói fiók kézi létrehozása",
+      "title": "Új hallgató",
+      "subtitle": "Fiók olyan hallgatónak, aki nem regisztrált",
       "majorLabel": "Szak",
       "indexLabel": "Hallgatói azonosító",
       "yearLabel": "Felvétel éve",
@@ -163,10 +144,9 @@
       "hidePassword": "Jelszó elrejtése",
       "revertEmail": "Visszaállítás automatikusra",
       "emailManual": "Az e-mail kézzel lett szerkesztve",
-      "emailAuto": "Az e-mail automatikusan generálódik - szerkesztheti",
+      "emailAuto": "Javasolt e-mail-cím, módosítható.",
       "emailHint": "Az automatikus e-mailhez adja meg a vezetéknevet, szakot és hallgatói azonosítót",
-      "confirm": "Megerősítés",
-      "creating": "Létrehozás...",
+      "confirm": "Hallgató hozzáadása",
       "cancel": "Mégse",
       "errLastName": "Vezetéknév megadása kötelező.",
       "errFirstName": "Keresztnév megadása kötelező.",
@@ -176,20 +156,19 @@
       "errGroup": "A csoportszámnak 1 és 100 között kell lennie.",
       "errEmail": "Az e-mail cím nem érvényes.",
       "errPassword": "A jelszónak legalább 8 karakterből kell állnia.",
-      "indexPlaceholder": "pl. 55",
-      "groupPlaceholder": "1–100",
-      "lastNamePlaceholder": "Kovács",
-      "firstNamePlaceholder": "János",
-      "emailPlaceholder": "kovacs.if55.2020@pelda.com"
+      "majorPlaceholder": "Válasszon szakot"
     }
   },
   "grades": {
     "page": {
       "title": "Pontjaim",
-      "subtitle": "{{count}} tantárgy · {{sheets}} táblázat",
       "noSheets": "Nincs pontozási táblázat",
       "info": "Tekintse át a felvett tantárgyak pontjait és az oktató által létrehozott összes ponttáblát.",
-      "empty": "Az oktatók még nem hoztak létre pontozási táblázatokat a tantárgyaidhoz."
+      "empty": "Az oktatók még nem hoztak létre pontozási táblázatokat a tantárgyaidhoz.",
+      "subjects_one": "{{count}} tárgy",
+      "subjects_other": "{{count}} tárgy",
+      "sheets_one": "{{count}} pontlap",
+      "sheets_other": "{{count}} pontlap"
     },
     "card": {
       "evidented": "Rögzített pontok",
@@ -200,7 +179,9 @@
       "passReq": "Átmenő: ≥{{threshold}}",
       "total": "Összesen",
       "requirementsMet": "Minden feltétel teljesítve",
-      "requirementsMissing": "Nem teljesített feltételek: {{failed}} / {{total}}"
+      "requirementsMissing": "Nem teljesített feltételek: {{failed}} / {{total}}",
+      "details": "Részletek",
+      "less": "Részletek elrejtése"
     },
     "path": {
       "outOf": "/ {{max}} pont",
@@ -236,17 +217,15 @@
     "delete": "Törlés",
     "deleteTitle": "Anyag törlése",
     "deleteDesc": "Biztos vagy benne? Ez a művelet visszafordíthatatlan, és az összes csatolt fájlt törli.",
-    "emptyState": "Nincsenek anyagok. Hozza létre az első anyagot.",
-    "studentEmpty": "Ehhez a tárgyhoz nincsenek anyagok.",
-    "item_one": "{{count}} elem",
-    "item_other": "{{count}} elem",
+    "studentEmpty": "Nincs tananyag",
+    "item_one": "{{count}} tananyag",
+    "item_other": "{{count}} tananyag",
     "moveUp": "Feljebb",
     "moveDown": "Lejjebb",
     "scheduled": "Ütemezett",
     "uploadError": "Hiba a fájl feltöltésekor",
     "deleteFileError": "Hiba a fájl törlésekor",
     "downloadError": "Hiba a fájl letöltésekor",
-    "scheduleInlineLabel": "Időzítés",
     "scheduleTitle": "Ütemezett közzététel",
     "scheduleHint": "Állítsd be, mikor váljon láthatóvá ez az anyag a hallgatók számára és mikor járjon le.",
     "publishAtLabel": "Közzététel ideje",
@@ -266,7 +245,6 @@
     "labelDesc": "Leírás",
     "labelFolder": "Mappa",
     "labelFiles": "Csatolt fájlok",
-    "noFiles": "Nincsenek csatolt fájlok.",
     "publicLink": {
       "button": "Nyilvános link",
       "title": "Nyilvános anyaglink",
@@ -297,8 +275,21 @@
     "allowedFormats": "Támogatott formátumok: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT.",
     "deleteFileTitle": "Törli ezt a fájlt?",
     "deleteFileDesc": "A fájl azonnal törlődik, akkor is, ha mentés nélkül zárja be az űrlapot.",
-    "emptyTitle": "Még nincsenek tananyagok",
-    "emptyBody": "Adjon hozzá fájlokat és linkeket a tárgyhoz. A hallgatók a közzététel után azonnal látják őket."
+    "emptyTitle": "Nincs tananyag",
+    "emptyBody": "Adjon fájlokat a tantárgyhoz. A hallgatók a közzététel után azonnal látják őket.",
+    "studentEmptyHint": "A tárgy anyagai itt jelennek meg.",
+    "otherFolder": "Egyéb",
+    "itemCount_one": "{{count}} elem",
+    "itemCount_other": "{{count}} elem",
+    "fileCount_one": "{{count}} fájl",
+    "fileCount_other": "{{count}} fájl",
+    "search": "Tananyagok keresése",
+    "noMatches": "Nincs a keresésnek megfelelő tananyag",
+    "expired": "Lejárt",
+    "visible": "A hallgatók látják",
+    "backToList": "Vissza a listához",
+    "noFiles": "Ehhez a tananyaghoz nincs fájl.",
+    "dropTitle": "Húzza ide a fájlokat"
   },
   "posts": {
     "actions": "Műveletek",
@@ -332,7 +323,7 @@
     "count_one": "{{count}} bejegyzés",
     "count_other": "{{count}} bejegyzés",
     "emptyAssistant": "Nincsenek bejegyzések. Hozza létre az első bejegyzést.",
-    "emptyStudent": "Nincsenek bejegyzések ehhez a tantárgyhoz.",
+    "emptyStudent": "A tantárgy közleményei itt jelennek meg.",
     "attachments": "Mellékletek ({{count}})",
     "deleteTitle": "Bejegyzés törlése",
     "deleteDesc": "Biztos vagy benne? Ez a művelet visszafordíthatatlan, és az összes csatolt fájlt törli.",
@@ -345,7 +336,6 @@
     "dropzoneDescription": "vagy kattintson a tallózáshoz",
     "dropzoneDragActive": "Engedje el a feltöltéshez",
     "uploading": "Feltöltés...",
-    "noAttachments": "Nincs csatolt fájl.",
     "visibleToStudents": "Látható a hallgatók számára",
     "draftNotVisible": "Piszkozat (nem látható a hallgatóknak)",
     "cancel": "Mégse",
@@ -353,15 +343,11 @@
     "createPost": "Bejegyzés létrehozása",
     "editModalTitle": "Bejegyzés szerkesztése",
     "newModalTitle": "Új bejegyzés",
-    "editEyebrow": "Szerkesztés",
-    "createEyebrow": "Létrehozás",
     "titleRequired": "A cím megadása kötelező",
     "contentRequired": "A tartalom megadása kötelező",
     "uploadError": "Hiba a fájl feltöltésekor",
     "deleteFileError": "Hiba a fájl törlésekor",
-    "scheduleInlineLabel": "Időzítés",
-    "scheduleTitle": "Ütemezett közzététel",
-    "scheduleHint": "Állítsd be, mikor váljon láthatóvá ez a bejegyzés a hallgatók számára és mikor járjon le.",
+    "scheduleHint": "Megadhatja, mikor jelenjen meg és mikor járjon le a bejegyzés.",
     "publishAtLabel": "Közzététel ideje",
     "expiresAtLabel": "Lejárat ideje",
     "notifyOnPublish": "Értesítés küldése közzétételkor",
@@ -369,7 +355,6 @@
     "clearSchedule": "Időzítés törlése",
     "allowedFormats": "Engedélyezett formátumok: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT",
     "titlePlaceholder": "Adja meg a bejegyzés címét",
-    "preview": "Előnézet",
     "editor": {
       "bold": "Félkövér (Ctrl+B)",
       "italic": "Dőlt (Ctrl+I)",
@@ -390,40 +375,37 @@
     "pinned": "Rögzítve",
     "templates": {
       "heading": "Sablonok",
-      "empty": "Még nincs sablon. Mentse el ezt a bejegyzést sablonként a későbbi újrafelhasználáshoz.",
       "pickLabel": "Válasszon sablont",
       "pickPlaceholder": "Válasszon sablont...",
-      "applyBtn": "Alkalmaz",
       "deleteBtn": "Törlés",
       "saveCurrentBtn": "Mentés sablonként",
       "confirmSaveBtn": "Mentés",
       "namePlaceholder": "Sablon neve",
-      "needContentHint": "Először írja meg a bejegyzést, majd mentse sablonként.",
       "saveError": "A sablon mentése nem sikerült. Próbálja újra.",
       "deleteError": "A sablon törlése nem sikerült. Próbálja újra.",
       "deleteConfirmTitle": "Törli a sablont?",
-      "deleteConfirmDescription": "A(z) \"{{name}}\" törlődik. A belőle már létrehozott bejegyzések változatlanok maradnak."
+      "deleteConfirmDescription": "A(z) \"{{name}}\" törlődik. A belőle már létrehozott bejegyzések változatlanok maradnak.",
+      "none": "Nincs mentett sablon"
     },
     "emptyAssistantTitle": "Még nincsenek hirdetmények",
     "emptyAssistantBody": "A hirdetmények weben és az Android alkalmazásban jutnak el a tárgy hallgatóihoz.",
-    "contentPlaceholder": "Írja meg a bejelentés szövegét..."
+    "contentPlaceholder": "Írja meg a bejelentés szövegét...",
+    "publishingTab": "Közzététel",
+    "expiresAfterPublish": "A lejárati dátumnak a közzététel utánra kell esnie.",
+    "emptyStudentTitle": "Nincs bejegyzés"
   },
   "list": {
     "emptyActive": "Nincs aktív tantárgya.",
     "emptyInactive": "Nincs inaktív tantárgya.",
     "dragTooltip": "Húzza át az átrendezéshez",
     "hiddenSubjects_one": "+{{count}} rejtett tárgy",
-    "hiddenSubjects_other": "+{{count}} rejtett tárgy"
+    "hiddenSubjects_other": "+{{count}} rejtett tárgy",
+    "emptyActiveHint": "Hozzon létre egy tárgyat, majd vegyen fel rá hallgatókat.",
+    "emptyInactiveHint": "Az archivált tárgyak itt maradnak, minden jeggyel."
   },
   "card": {
-    "inactive": "inaktív",
-    "absenceTooltip": "Maximálisan megengedett hiányzások száma",
-    "selfEnrollOn": "Önálló felvétel engedélyezve – kattintson a letiltáshoz",
-    "selfEnrollOff": "Kattintson, hogy a hallgatók önállóan felvehessék a tantárgyat",
-    "enroll": "Felvétel",
-    "editTooltip": "Tantárgy adatainak szerkesztése",
-    "archiveTooltip": "Tantárgy archiválása",
-    "activateTooltip": "Tantárgy aktiválása"
+    "edit": "Szerkesztés",
+    "archive": "Archiválás"
   },
   "assistants": {
     "title": "Tantárgy oktatói",
@@ -438,7 +420,8 @@
     "toastNotFound": "Nem található oktató ezzel az e-mail címmel",
     "toastAddError": "Hiba az oktató hozzáadásakor",
     "toastRemoveError": "Hiba az oktató eltávolításakor",
-    "toastRemoved": "Oktató eltávolítva"
+    "toastRemoved": "Oktató eltávolítva",
+    "add": "Hozzáadás"
   },
   "storageUsage": {
     "usedUnlimited": "{{used}} felhasználva",
@@ -447,41 +430,33 @@
   },
   "materialsPage": {
     "title": "Anyagok",
-    "subtitle": "Tananyagok és fájlok tantárgyanként rendezve",
-    "info": "Adjon hozzá tananyagokat, prezentációkat és fájlokat a tantárgyhoz. A hallgatók letölthetik az anyagokat azokból a tantárgyakból, amelyekre felvették őket.",
-    "noSubjects": "Nincs aktív tantárgya."
+    "noFolder": "Mappa nélkül",
+    "actionError": "A művelet nem sikerült.",
+    "fileNotUploaded": "A tananyag mentve, de a fájl nem töltődött fel. Adja hozzá a Szerkesztés menüben."
   },
   "postsPage": {
-    "title": "Bejegyzések",
-    "subtitle": "Hirdetmények és információk a hallgatóknak tantárgyanként",
-    "info": "Hozzon létre bejegyzéseket és hirdetményeket a tantárgyra felvett hallgatók számára. A bejegyzések tartalmazhatnak szöveget és felhőtárolóban elhelyezett fájlokat.",
-    "noSubjects": "Nincs aktív tantárgya."
+    "title": "Bejegyzések"
   },
   "officeHoursPage": {
     "title": "Konzultációk",
-    "subtitle": "Hallgatói konzultációs időpontok tantárgyanként",
-    "info": "Hozzon létre konzultációs időpontokat, állítsa be a kapacitást, és engedje meg a hallgatóknak, hogy közvetlenül a tantárgyon belül foglaljanak szabad időpontot."
+    "upcomingCount_one": "{{count}} közelgő időpont",
+    "upcomingCount_other": "{{count}} közelgő időpont"
   },
   "officeHours": {
-    "title": "Konzultációs időpontok",
-    "count_one": "{{count}} időpont",
-    "count_other": "{{count}} időpont",
     "newSlot": "Új időpont",
-    "loading": "Konzultációs időpontok betöltése...",
     "empty": {
-      "upcoming": "Nincsenek közelgő konzultációs időpontok. Hozza létre az elsőt.",
-      "past": "Nincsenek korábbi konzultációs időpontok.",
+      "past": "A lezárult időpontok itt maradnak.",
       "upcomingTitle": "Nincs ütemezett fogadóóra",
-      "upcomingBody": "Hozzon létre egy időpontot, és adja meg a férőhelyet. A hallgatók a tárgyon belül foglalnak szabad helyet."
+      "upcomingBody": "Hozzon létre egy időpontot, és adja meg a férőhelyet. A hallgatók a tárgyon belül foglalnak szabad helyet.",
+      "pastTitle": "Nincs korábbi időpont"
     },
-    "emptyStudent": "Ehhez a tantárgyhoz nincs elérhető konzultációs időpont.",
+    "emptyStudent": "A tantárgy konzultációs időpontjai itt jelennek meg.",
     "tab": {
       "upcoming": "Közelgők",
       "past": "Korábbiak"
     },
     "capacity": "{{booked}} / {{total}} foglalva",
     "full": "Betelt",
-    "actions": "Műveletek",
     "edit": "Szerkesztés",
     "delete": "Törlés",
     "deleteTitle": "Időpont törlése",
@@ -492,15 +467,10 @@
     "updateSuccess": "Az időpont sikeresen módosítva.",
     "book": "Foglalás",
     "cancelBooking": "Foglalás lemondása",
-    "viewAttendees": "Ki jön",
-    "noAttendees": "Nincs foglalás erre az időpontra.",
+    "noAttendees": "Nincs jelentkezett hallgató",
     "attendeesTitle": "Jelentkezett hallgatók",
-    "attendeesSubtitle_one": "{{count}} megerősített foglalás erre az időpontra",
-    "attendeesSubtitle_other": "{{count}} megerősített foglalás erre az időpontra",
-    "attendeeLabel": "{{index}}. foglalás",
     "form": {
-      "title": "Konzultációs időpont létrehozása",
-      "subtitle": "Válasszon tantárgyat, időt és opcionális részleteket",
+      "title": "Új konzultációs időpont",
       "subjectLabel": "Tantárgy",
       "subjectPlaceholder": "Válasszon tantárgyat",
       "startsAtLabel": "Kezdés",
@@ -510,7 +480,6 @@
       "maxBookingsLabel": "Max. foglalás",
       "notesLabel": "Megjegyzés",
       "save": "Időpont létrehozása",
-      "saving": "Létrehozás...",
       "cancel": "Mégse",
       "subjectRequired": "Válasszon tantárgyat.",
       "dateRequired": "A kezdési és befejezési idő kötelező.",
@@ -519,24 +488,26 @@
       "createError": "Nem sikerült létrehozni a konzultációs időpontot.",
       "editTitle": "Konzultációs időpont szerkesztése",
       "saveEdit": "Módosítások mentése",
-      "savingEdit": "Mentés...",
-      "updateError": "Nem sikerült módosítani a konzultációs időpontot."
-    }
+      "updateError": "Nem sikerült módosítani a konzultációs időpontot.",
+      "decrease": "Csökkentés",
+      "increase": "Növelés"
+    },
+    "emptyStudentTitle": "Nincs időpont",
+    "booked": "Lefoglalva",
+    "noAttendeesHint": "A hallgatók itt jelennek meg, amint helyet foglalnak.",
+    "period": "Időszak"
   },
   "studentsPage": {
-    "title": "Regisztrált hallgatók",
-    "subtitleSearch": "{{count}} találat a következőre: \"{{search}}\"",
-    "subtitleAll": "Összesen {{count}} hallgató",
-    "info": "Az összes regisztrált hallgató áttekintése kereséssel, adatszerkesztéssel, új hallgatók hozzáadásával és jelszó-visszaállítással.",
+    "title": "Hallgatók",
     "newStudent": "Új hallgató",
-    "refresh": "Lista frissítése",
+    "refresh": "Frissítés",
     "searchPlaceholder": "Hallgatók keresése...",
     "empty": "Nincs a keresésnek megfelelő hallgató.",
     "resetTitle": "Jelszó visszaállítása",
     "resetDesc": "A(z) {{name}} hallgató jelszava visszaállításra kerül. Egy ideiglenes jelszó jelenik meg, amelyet meg kell osztani a hallgatóval.",
-    "resetConfirm": "Megerősítés",
+    "resetConfirm": "Jelszó visszaállítása",
     "resetSuccessTitle": "Jelszó visszaállítva",
-    "resetSuccessDesc": "Ideiglenes jelszó a(z) {{name}} hallgató számára:",
+    "resetSuccessDesc": "Küldje el a hallgatónak ezt az ideiglenes jelszót. A bezárás után többé nem jelenik meg.",
     "resetPasswordCopy": "Jelszó másolása",
     "resetPasswordCopied": "Másolva!",
     "resetPasswordClose": "Bezárás",
@@ -548,9 +519,7 @@
     "pendingTab": "Függőben",
     "activeTab": "Aktív",
     "pendingEmpty": "Nincs függő fiók",
-    "pendingInfo": "Regisztrált és a kar jóváhagyására váró új hallgatók.",
     "approveLabel": "Jóváhagyás",
-    "approving": "Jóváhagyás...",
     "approveSuccess": "A hallgató fiókja jóváhagyva",
     "approveTitle": "Jóváhagyja {{firstName}} {{lastName}} fiókját?",
     "approveDesc": "A hallgató a jóváhagyás után tud bejelentkezni.",
@@ -558,34 +527,27 @@
     "deleteTitle": "Törli {{firstName}} {{lastName}} fiókját?",
     "deleteDesc": "A fiók véglegesen törlődik az adatbázisból. Ez a művelet nem vonható vissza.",
     "deleteSuccess": "A hallgató fiókja törölve",
-    "deleteError": "Hiba a fiók törlésekor"
+    "deleteError": "Hiba a fiók törlésekor",
+    "panelTitle": "Regisztrált hallgatók",
+    "pendingTitle": "Jóváhagyásra várnak",
+    "approveError": "A fiókot nem sikerült jóváhagyni",
+    "count_one": "{{count}} hallgató",
+    "count_other": "{{count}} hallgató",
+    "pendingEmptyHint": "A regisztráló hallgató itt jelenik meg."
   },
   "trendPage": {
-    "title": "Hallgatói részletes nézet",
-    "subtitle": "Jelenlét órák, hetek és tantárgyi előrehaladás szerint",
-    "info": "Részletes jelenléti és előrehaladási nézet hallgatónként – heti aktivitás, tantárgyi pontszámok és jelenléti előzmények. Válasszon ki egy hallgatót a bal oldalon.",
-    "panelTitle": "Hallgatók",
-    "panelSubtitle": "Válasszon ki egy hallgatót az aktivitás megtekintéséhez",
-    "filterHint": "Szűrés szak, felvételi év, tantárgy vagy keresés alapján",
+    "title": "Hallgatói aktivitás",
+    "subtitle": "Egy hallgató jelenléte tárgyanként és alkalmanként",
     "searchPlaceholder": "Pl: PR 5 vagy PR 5/2025",
     "clearSearch": "Keresés törlése",
     "allMajors": "Összes szak",
     "allYears": "Összes év",
     "allSubjects": "Összes tantárgy",
-    "loadingSubject": "Tantárgyi adatok betöltése...",
-    "subjectsCount": "{{count}} tantárgy a rendszerben",
-    "selectStudent": "Válasszon ki egy hallgatót a listából",
-    "selectStudentHint": "Részletes jelenléti áttekintést fog látni tantárgyanként",
-    "loadingSubjects": "Tantárgyak betöltése...",
     "noSubjects": "Nincsenek tantárgyai",
-    "pickerShown": "{{shown}} / {{total}} hallgató megjelenítve",
-    "pickerEmpty": "Nincs a szűrőknek megfelelő hallgató"
+    "pickerEmpty": "Nincs a szűrőknek megfelelő hallgató",
+    "back": "Vissza a listához"
   },
   "enrollment": {
-    "enrolledTitle": "Felvett",
-    "availableTitle": "Elérhető",
-    "unenrollVisible": "Kijelentkeztetés látható",
-    "enrollVisible": "Felvétel látható",
     "clearFilter": "Szűrő törlése",
     "unenroll": "Kijelentkeztetés",
     "enroll": "Felvétel",
@@ -593,9 +555,31 @@
     "emptyEnrolled": "Nincs felvett hallgató.",
     "emptyAvailable": "Minden aktív hallgató már fel van véve.",
     "searchPlaceholder": "Hallgatók keresése...",
-    "unenrollVisibleConfirmTitle_one": "Leiratkoztat {{count}} hallgatót erről a tárgyról?",
-    "unenrollVisibleConfirmTitle_other": "Leiratkoztat {{count}} hallgatót erről a tárgyról?",
-    "unenrollVisibleConfirmDescription": "Elveszítik a hozzáférést ehhez a tárgyhoz. A jegyeik és jelenlétük megmarad, és később újra feliratkoztathatja őket."
+    "panelTitle": "Felvett hallgatók",
+    "add": "Hallgatók felvétele",
+    "dialogTitle": "Hallgatók felvétele",
+    "close": "Mégse",
+    "availableCount": "Felvehető: {{value}}",
+    "unenrollConfirmTitle_one": "Leiratkoztat {{count}} hallgatót erről a tárgyról?",
+    "unenrollConfirmTitle_other": "Leiratkoztat {{count}} hallgatót erről a tárgyról?",
+    "unenrollConfirmDescription": "Elveszítik a hozzáférést ehhez a tárgyhoz. A jegyeik és jelenlétük megmarad, és később újra feliratkoztathatja őket.",
+    "picked": "Kijelölve: {{value}}",
+    "clearPicked": "Kijelölés törlése",
+    "unenrollPicked": "Kijelöltek törlése",
+    "pickAll": "Összes kijelölése",
+    "pickedTitle": "Kijelöltek",
+    "pickedEmpty": "Kattintson egy hallgatóra a kijelöléshez. A kijelölés keresés és lapozás közben is megmarad.",
+    "removePicked": "Eltávolítás a kijelölésből",
+    "enrollPicked": "Kijelöltek felvétele ({{value}})",
+    "columns": {
+      "student": "Hallgató",
+      "index": "Azonosító",
+      "enrolledAt": "Felvéve"
+    },
+    "emptyEnrolledHint": "Vegye fel őket a listából, vagy kapcsolja be az önálló jelentkezést.",
+    "emptyFilteredHint": "Módosítsa a keresést vagy a szűrőket.",
+    "emptyAvailableHint": "Új hallgatót a Hallgatók oldalon vehet fel.",
+    "pickedNone": "Nincs kiválasztva senki"
   },
   "selfEnrollment": {
     "title": "Tárgyfelvétel",
@@ -608,67 +592,60 @@
     "codeTitle": "Csatlakozás kóddal",
     "codePlaceholder": "Add meg a felvételi kódot",
     "codeSubmit": "Csatlakozás",
-    "codeError": "Érvénytelen vagy ismeretlen felvételi kód"
+    "codeError": "Érvénytelen vagy ismeretlen felvételi kód",
+    "emptyAvailableHint": "A tárgy itt jelenik meg, amint az oktató megnyitja a jelentkezést.",
+    "emptyEnrolledHint": "Itt látja azokat a tárgyakat, amelyekre maga jelentkezett."
   },
   "enrollCode": {
-    "title": "Hallgatói meghívókód",
-    "description": "Oszd meg ezt a kódot, hogy a hallgatók jóváhagyás nélkül csatlakozhassanak",
     "copy": "Másolás",
     "copied": "Másolva",
-    "generate": "Új kód",
-    "regenerate": "Új kód generálása"
+    "generate": "Új kód"
   },
   "detailPanel": {
     "tabStudents": "Hallgatók",
     "tabAssistants": "Oktatói kar",
-    "selectSubject": "Válasszon tárgyat a részletekért",
-    "selectInactive": "Válasszon inaktív tárgyat a részletekért",
-    "inactiveMsgBefore": "A(z) ",
-    "inactiveMsgAfter": " tárgy inaktív.",
-    "activateBtn": "Tárgy aktiválása"
+    "activateBtn": "Tárgy aktiválása",
+    "back": "Minden tantárgy",
+    "inactiveMsg": "A tantárgy archiválva van. Aktiválja, hogy hallgatókat vehessen fel.",
+    "weeklyHours": "Heti óraszám: {{value}}",
+    "maxAbsences": "Megengedett hiányzás: {{value}}",
+    "minAttendance": "Elvárt jelenlét: {{value}}%"
   },
   "selector": {
     "emptyStudent": "Nincs felvett tantárgya",
     "emptyAssistant": "Nincs tantárgya",
     "activeLabel": "Aktív tantárgy",
-    "change": "Módosítás",
-    "close": "Bezárás",
     "pickTitle": "Tantárgy kiválasztása",
     "searchPlaceholder": "Keresés tantárgy, kód vagy év alapján",
     "noResults": "Nincs a keresésnek megfelelő tantárgy."
   },
   "examsPage": {
     "title": "Vizsgaidőpontok",
-    "subtitle": "Hozz létre vizsgaidőpontokat és kövesd a jelentkezéseket",
-    "info": "A hallgatók a saját irányítópultjukról jelentkeznek. A jelentkezés a határidőkor zárul, vagy a vizsga kezdetekor, ha nincs határidő.",
-    "noSubjects": "Nincs aktív tantárgyad."
+    "info": "A hallgatók a saját irányítópultjukról jelentkeznek. A jelentkezés a határidőkor zárul, vagy a vizsga kezdetekor, ha nincs határidő."
   },
   "teamsPage": {
-    "title": "Projektcsapatok",
-    "subtitle": "Alakíts csapatokat kézzel vagy véletlenszerű elosztással",
-    "info": "Egy hallgató tantárgyanként csak egy csapat tagja lehet. A véletlenszerű elosztás csak a még beosztatlan hallgatókat érinti.",
-    "noSubjects": "Nincs aktív tantárgyad."
+    "title": "Csapatok",
+    "teamCount_one": "{{count}} csapat",
+    "teamCount_other": "{{count}} csapat",
+    "unassignedCount": "csapat nélkül: {{value}}"
   },
   "syllabusPage": {
     "title": "Munkaterv",
-    "subtitle": "Heti bontású tématerv kapcsolt tananyagokkal",
-    "info": "A hallgatók az irányítópultjukon látják a munkatervet. Kapcsolj tananyagokat az egyes hetekhez.",
-    "noSubjects": "Nincs aktív tantárgyad."
+    "panelTitle": "Hetek",
+    "weekCount_one": "{{count}} hét",
+    "weekCount_other": "{{count}} hét"
   },
   "exams": {
     "newTerm": "Új vizsgaidőpont",
     "tabs": {
-      "terms": "Vizsgaidőpontok",
       "assembly": "Vizsgalap összeállítása"
     },
     "paper": {
-      "title": "Vizsgalap összeállítása",
       "subtitle": "Készíts rögzített változatokat, és véglegesítés előtt ellenőrizd a lefedettséget.",
       "packageTitle": "Vizsgacsomag",
       "titlePlaceholder": "Például félévközi vizsga",
       "questionBank": "Kérdésbank",
       "variants": "Változatok",
-      "questions": "Kiválasztott kérdések",
       "questionSearch": "Kérdések keresése...",
       "selectedCount": "{{count}} kiválasztva",
       "questionType": {
@@ -684,34 +661,26 @@
       "finalize": "Csomag véglegesítése",
       "draft": "Piszkozat",
       "finalized": "Véglegesítve",
-      "emptyPackages": "Még nincs vizsgacsomag.",
-      "emptyQuestions": "Ebben a kérdésbankban még nincs kérdés.",
+      "emptyPackages": "Nincs mentett csomag",
+      "emptyQuestions": "Ebben a bankban nincs kérdés",
       "blueprint": "Értékelési mátrix",
       "createSuccess": "A piszkozat elkészült.",
       "createError": "A vizsgacsomag nem hozható létre.",
       "finalizeSuccess": "A csomag véglegesítve és zárolva.",
       "finalizeError": "A csomag nem véglegesíthető.",
       "packageMeta": "{{questionCount}} kérdés · {{variantCount}} változat",
-      "setupTitle": "Alapadatok",
-      "setupDescription": "Kapcsold a csomagot vizsgaidőponthoz, válassz kérdésbankot és állítsd be a változatok számát.",
       "examTerm": "Vizsgaidőpont",
       "noExamTerm": "Nincs kapcsolt vizsgaidőpont",
       "seed": "Változatkulcs",
       "seedPlaceholder": "Hagyd üresen az automatikus generáláshoz",
       "seedHint": "Ugyanaz a kulcs mindig ugyanazt a kérdés- és válaszsorrendet adja.",
       "catalogTitle": "Kérdésbank",
-      "catalogDescription": "Keress a bankban, és add hozzá a kérdéseket a vizsgához.",
-      "availableCount": "{{count}} kérdés a bankban",
       "selectedTitle": "A vizsga kérdései",
-      "selectedDescription": "A csomag elkészítése előtt add meg az eredményt, témát és nehézséget.",
-      "selectedEmpty": "Válassz kérdéseket a bal oldali bankból.",
-      "selectedPoints": "Összesen {{points}} pont",
+      "selectedEmpty": "Válasszon kérdéseket a bankból",
+      "selectedPoints": "Pont: {{points}}",
       "editMetadata": "Adatok szerkesztése",
       "removeQuestion": "Kérdés eltávolítása",
       "metadataConfigured": "Adatok beállítva",
-      "packagesTitle": "Mentett csomagok",
-      "packagesDescription": "Tekintsd át a tárgy piszkozatait és véglegesített csomagjait.",
-      "selectPackage": "Válassz csomagot az értékelési mátrix megtekintéséhez.",
       "requiredTitle": "Add meg a csomag nevét.",
       "requiredBank": "Válassz kérdésbankot.",
       "requiredQuestions": "Válassz legalább egy kérdést.",
@@ -731,9 +700,9 @@
       "unspecified": "Nincs megadva",
       "easy": "Könnyű",
       "medium": "Közepes",
-      "hard": "Nehéz"
+      "hard": "Nehéz",
+      "new": "Új vizsga"
     },
-    "empty": "Még nincs vizsgaidőpont.",
     "createSuccess": "Vizsgaidőpont létrehozva.",
     "updateSuccess": "Vizsgaidőpont módosítva.",
     "deleteSuccess": "Vizsgaidőpont törölve.",
@@ -748,9 +717,7 @@
       "registered": "{{count}} jelentkező",
       "edit": "Szerkesztés",
       "delete": "Törlés",
-      "noRegistrations": "Még nincs jelentkezés.",
-      "registeredStudentsTitle": "Jelentkezett hallgatók",
-      "registeredStudentsSubtitle": "{{count}} jelentkező",
+      "noRegistrations": "Nincs jelentkezés",
       "close": "Bezárás",
       "exportExcel": "Exportálás Excelbe",
       "exporting": "Exportálás…",
@@ -765,7 +732,8 @@
       "generatingSeating": "Generálás…",
       "seatingSuccess": "Az ültetési rend elkészült.",
       "seatingError": "Az ültetési rend generálása sikertelen.",
-      "seatLabel": "Ülőhely"
+      "seatLabel": "Ülőhely",
+      "noRegistrationsHint": "A hallgatók a határidőig jelentkezhetnek."
     },
     "form": {
       "title": "Új vizsgaidőpont",
@@ -800,7 +768,7 @@
       }
     },
     "student": {
-      "empty": "Nincs közelgő vizsgaidőpont.",
+      "empty": "Nincs nyitott vizsgaidőpont",
       "register": "Jelentkezés",
       "unregister": "Lejelentkezés",
       "registered": "Jelentkezve",
@@ -815,92 +783,111 @@
       "conflictTitle": "Átfedő vizsgaidőpont",
       "registerAnyway": "Jelentkezés mindenképp"
     },
-    "emptyTitle": "Még nincsenek vizsgaidőszakok",
-    "emptyBody": "Adjon meg egy vizsgaidőszakot dátummal és teremmel, és kövesse a jelentkezéseket egy helyen."
+    "emptyTitle": "Nincsenek vizsgaidőpontok",
+    "emptyBody": "Adjon meg egy vizsgaidőszakot dátummal és teremmel, és kövesse a jelentkezéseket egy helyen.",
+    "backToList": "Vissza a listához"
   },
   "teams": {
-    "newTeam": "Csapat hozzáadása",
-    "newTeamPlaceholder": "Csapatnév",
-    "empty": "Még nincs csapat. Hozz létre egyet, vagy oszd el a hallgatókat véletlenszerűen.",
-    "createError": "A csapat létrehozása nem sikerült.",
-    "renameError": "A csapat átnevezése nem sikerült.",
-    "deleteSuccess": "Csapat törölve.",
-    "deleteError": "A csapat törlése nem sikerült.",
-    "deleteTitle": "Törlöd a csapatot?",
-    "deleteDesc": "A(z) \"{{name}}\" csapat és tagbeosztása törlődik.",
+    "newTeam": "Új csapat",
+    "cancel": "Mégse",
+    "back": "Összes csapat",
+    "edit": "Szerkesztés",
     "delete": "Törlés",
-    "addMemberError": "A tag hozzáadása nem sikerült.",
-    "removeMemberError": "A tag eltávolítása nem sikerült.",
-    "card": {
-      "memberCount": "{{count}} tag",
-      "noMembers": "Még nincs tag.",
-      "delete": "Törlés",
-      "removeMember": "Eltávolítás a csapatból",
-      "addMember": "Hallgatók hozzáadása",
-      "addMemberPlaceholder": "Hallgató hozzáadása…",
-      "close": "Bezárás"
+    "listTitle": "Csapatlista",
+    "searchPlaceholder": "Csapat vagy hallgató",
+    "noMatch": "Nincs ilyen csapat",
+    "noMatchHint": "Próbálja a csapat nevét vagy egy tag vezetéknevét.",
+    "noMembers": "Nincs tag",
+    "memberCount_one": "{{count}} tag",
+    "memberCount_other": "{{count}} tag",
+    "noColumnFact": "Nincs pontoszlop",
+    "emptyTitle": "Nincs csapat",
+    "emptyBody": "Hozzon létre csapatot kézzel, vagy ossza be egyszerre az összes hallgatót.",
+    "emptyNoStudents": "Még nincs felvett hallgató. Csapatot előre is létrehozhat.",
+    "deleteTitle": "Törli a csapatot?",
+    "deleteDesc": "A(z) „{{name}}” csapat törlődik. A hallgatók a tárgyon maradnak, a pontjaik pedig a táblázatban.",
+    "deleteConfirm": "Csapat törlése",
+    "deleteSuccess": "A csapat törölve.",
+    "deleteError": "A csapat törlése nem sikerült.",
+    "addMemberError": "A hozzáadás nem sikerült.",
+    "removeMemberError": "Az eltávolítás nem sikerült.",
+    "unassigned": {
+      "title": "Csapat nélkül"
+    },
+    "members": {
+      "title": "Tagok",
+      "add": "Hallgatók hozzáadása",
+      "remove": "Eltávolítás a csapatból",
+      "emptyTitle": "A csapatnak nincs tagja",
+      "emptyHint": "Adjon hozzá olyan hallgatókat, akik még nincsenek csapatban.",
+      "emptyFullHint": "Minden hallgató másik csapatban van."
+    },
+    "points": {
+      "title": "Pontok",
+      "link": "Oszlop kapcsolása",
+      "noColumn": "A csapatnak nincs pontoszlopa",
+      "noColumnHint": "Kapcsolja egy pontszámtábla oszlopához, és itt írja be a pontokat.",
+      "noMembers": "Nincs tag",
+      "noMembersHint": "A pontok akkor írhatók be, ha a csapatnak van tagja.",
+      "missingRows": "Néhány tagnak még nincs sora a(z) „{{sheet}}” táblában.",
+      "prepare": "Sorok előkészítése",
+      "prepareError": "A sorok előkészítése nem sikerült.",
+      "saveError": "A pontok nem lettek elmentve.",
+      "autosave": "A pontok a mező elhagyásakor mentődnek."
+    },
+    "form": {
+      "createTitle": "Új csapat",
+      "editTitle": "Csapat szerkesztése",
+      "nameLabel": "Csapat neve",
+      "namePlaceholder": "pl. 1. csapat",
+      "columnLabel": "Pontoszlop",
+      "noColumn": "Nem ír be pontot",
+      "maxPoints": "max. {{value}}",
+      "newColumn": "Új oszlop",
+      "noSheets": "Nincs pontszámtábla",
+      "noSheetsHint": "Hozzon létre egyet a pontszámtábláknál, majd kapcsolja a csapatot.",
+      "create": "Csapat létrehozása",
+      "save": "Mentés",
+      "created": "A csapat létrejött.",
+      "updated": "A csapat módosítva.",
+      "createError": "A csapat nem jött létre.",
+      "updateError": "A csapat módosítása nem sikerült."
     },
     "addMembers": {
       "title": "Hallgatók hozzáadása",
-      "subtitle": "\"{{name}}\" csapat",
-      "info": "Itt csak azok a hallgatók jelennek meg, akik még nincsenek csapatba osztva. Jelölj ki egyet vagy többet, majd erősítsd meg a hozzáadást ehhez a csapathoz.",
-      "searchPlaceholder": "Hallgatók keresése…",
-      "selectedCount": "{{count}} kiválasztva",
-      "noResults": "Nincs a keresésnek megfelelő hallgató.",
-      "confirm": "Hozzáadás ({{count}})",
-      "success": "A hallgatók hozzáadva a csapathoz."
+      "searchPlaceholder": "Név vagy index",
+      "noResults": "Nincs ilyen hallgató",
+      "noResultsHint": "Próbálja a vezetéknevet vagy az indexszámot.",
+      "available": "Csapat nélkül: {{value}}",
+      "confirm": "Hozzáadás a csapathoz",
+      "confirmCount": "Kijelöltek hozzáadása ({{value}})",
+      "success": "A hallgatók bekerültek a csapatba."
     },
     "randomize": {
-      "button": "Véletlenszerű elosztás ({{count}})",
-      "title": "Véletlenszerű elosztás",
-      "subtitle": "{{count}} beosztatlan hallgató kerül elosztásra",
-      "info": "Csak a beosztatlan hallgatók kerülnek elosztásra. Válaszd ki, hogy fix csapatméret vagy fix csapatszám szerint osztod el őket, majd erősítsd meg.",
+      "open": "Véletlen beosztás",
+      "title": "Véletlen beosztás",
+      "subtitle": "Csapat nélküli hallgatók: {{value}}. A meglévő csapatok nem változnak.",
       "bySize": "Csapatméret szerint",
-      "byCount": "Csapatok száma szerint",
-      "sizeLabel": "Tagok csapatonként",
+      "byCount": "Csapatszám szerint",
+      "sizeLabel": "Tag csapatonként",
       "countLabel": "Csapatok száma",
-      "prefixLabel": "Csapatnév előtag (opcionális)",
-      "prefixPlaceholder": "pl. Csapat",
-      "valueInvalid": "Adj meg érvényes számot.",
-      "error": "Az elosztás nem sikerült.",
-      "confirm": "Elosztás",
-      "cancel": "Mégse",
-      "success": "A hallgatók csapatokba lettek osztva.",
-      "noUnassigned": "Minden hallgató már csapatban van."
+      "prefixLabel": "Csapatnév (nem kötelező)",
+      "prefixPlaceholder": "Csapat",
+      "preview_one": "{{count}} csapat jön létre",
+      "preview_other": "{{count}} csapat jön létre",
+      "previewHint": "Minden szám egy csapat mérete. A hallgatók véletlenszerűen kerülnek be.",
+      "confirm_one": "{{count}} csapat létrehozása",
+      "confirm_other": "{{count}} csapat létrehozása",
+      "error": "A beosztás nem sikerült.",
+      "success": "A hallgatók csapatokba kerültek."
     },
     "student": {
-      "noTeam": "Még nem vagy csapatban ennél a tantárgynál."
-    },
-    "scoreColumn": {
-      "label": "Mentés az érdemjegy táblázatba",
-      "optional": "(opcionális)",
-      "noSheets": "Nincs érdemjegy táblázat ehhez a tantárgyhoz.",
-      "none": "Ne mentse",
-      "newColumn": "Új oszlop a táblázatban"
-    },
-    "createPanel": {
-      "title": "Új csapat",
-      "info": "Adj nevet a csapatnak, és opcionálisan kapcsold össze egy érdemjegy táblázat oszloppal, hogy később osztályozhasd.",
-      "nameLabel": "Csapat neve",
-      "namePlaceholder": "Csapat neve",
-      "confirm": "Létrehozás",
-      "cancel": "Mégse",
-      "success": "Csapat létrehozva."
-    },
-    "grading": {
-      "openGrading": "Csapat értékelése",
-      "info": "Írj be egy pontszámot, majd kattints a mezőn kívülre - azonnal mentésre kerül az érdemjegy táblázat oszlopába, külön mentés gomb nélkül.",
-      "prepareRows": "Táblázatsorok előkészítése",
-      "prepareRowsHint": "Néhány tagnak még nincs sora a(z) \"{{sheet}}\" táblázatban.",
-      "prepareRowsError": "Nem sikerült előkészíteni a táblázatsorokat.",
-      "saveError": "Nem sikerült menteni a pontszámot."
-    },
-    "emptyTitle": "Még nincsenek csapatok",
-    "emptyBody": "Hozzon létre csapatot kézzel, vagy ossza el véletlenszerűen az összes hallgatót egyszerre."
+      "noTeam": "Nincs csapata",
+      "noTeamHint": "Ha az oktató beosztja, itt látja a tagokat."
+    }
   },
   "syllabus": {
-    "newWeek": "Hét hozzáadása",
-    "empty": "Még nincs munkaterv.",
+    "newWeek": "Új hét",
     "edit": "Szerkesztés",
     "delete": "Törlés",
     "createSuccess": "Hét hozzáadva.",
@@ -908,17 +895,14 @@
     "deleteSuccess": "Hét törölve.",
     "deleteError": "A hét törlése nem sikerült.",
     "deleteTitle": "Törlöd a hetet?",
-    "deleteDesc": "A(z) {{week}}. hét törlődik a munkatervből.",
+    "deleteDesc": "A(z) {{week}}. hét kikerül a tervből. A kapcsolt anyagok megmaradnak.",
     "form": {
       "title": "Új hét",
       "editTitle": "Hét szerkesztése",
-      "subtitle": "Téma, leírás és kapcsolt tananyagok",
       "cancel": "Mégse",
       "save": "Mentés",
-      "saving": "Mentés…",
       "saveError": "A hét mentése nem sikerült.",
       "weekLabel": "Hét",
-      "weekInvalid": "A hét sorszáma 1 és 52 között lehet.",
       "titleLabel": "Téma",
       "titlePlaceholder": "pl. Bevezetés az adatbázisokba",
       "titleRequired": "A téma megadása kötelező.",
@@ -926,9 +910,15 @@
       "materialsLabel": "Kapcsolt tananyagok"
     },
     "student": {
-      "empty": "A munkaterv még nem lett közzétéve."
+      "empty": "A tanterv nincs közzétéve",
+      "emptyHint": "A heti témák a közzététel után láthatók."
     },
-    "emptyTitle": "Még nincs tanmenet",
-    "emptyBody": "Adjon hozzá heteket témákkal, és kapcsolja őket tananyagokhoz, hogy a hallgatók tudják, mi vár rájuk."
+    "emptyTitle": "A munkaterv üres",
+    "emptyBody": "Adjon hozzá heteket témákkal és anyagokkal. A hallgatók a tárgyon belül látják."
+  },
+  "selfEnrollRow": {
+    "title": "Önálló jelentkezés",
+    "on": "A hallgatók maguk jelentkeznek kóddal vagy a tantárgylistából.",
+    "off": "A hallgatókat Ön veszi fel a tantárgyra."
   }
 }

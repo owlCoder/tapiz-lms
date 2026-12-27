@@ -31,39 +31,28 @@ export function TemplateCopyOptions({ options, preview, loading, failed, onRetry
     return counts[key];
   };
 
+  const keys = optionKeys.filter((key) => key !== "copyPostTemplates" || (preview?.postTemplates ?? 0) > 0);
+
   return (
-    <div className="space-y-2 tapiz-card p-3">
-      <div>
-        <p className="text-sm font-semibold text-txt-1">{t("form.templateCopyTitle")}</p>
-        <p className="mt-0.5 text-xs text-txt-3">{t("form.templateCopyHint")}</p>
-      </div>
-      {loading ? <p className="text-xs text-txt-3">{t("form.templatePreviewLoading")}</p> : null}
-      {failed ? <div className="flex items-center justify-between gap-2 text-xs text-warn"><span>{t("form.templatePreviewError")}</span><Button size="xs" variant="secondary" icon={<RefreshCw size={13} />} onClick={onRetry}>{t("form.templatePreviewRetry")}</Button></div> : null}
-      <div className="divide-y divide-border/50 border-y border-border/50">
-        {optionKeys.filter((key) => key !== "copyPostTemplates" || (preview?.postTemplates ?? 0) > 0).map((key) => (
-          <div key={key} className="flex min-h-11 items-center gap-2 py-1 text-xs text-txt-2">
-            <Switch
-              checked={options[key]}
-              onChange={(checked) => onChange(key, checked)}
-              label={t(`form.templateOptions.${key}`)}
-              className="min-h-11 flex-1 !justify-start gap-2 [&>button]:order-first"
-            />
-            <span className="ml-auto text-2xs text-txt-4">{t("form.templateCopyCount", { count: countFor(key) })}</span>
-          </div>
+    <div>
+      <h4 className="text-sm font-semibold text-txt-1">{t("form.templateCopyTitle")}</h4>
+      <p className="text-xs text-txt-3">{t("form.templateCopyHint")}</p>
+      {loading ? <p className="mt-2 text-xs text-txt-3">{t("form.templatePreviewLoading")}</p> : null}
+      {failed ? <div className="mt-2 flex items-center justify-between gap-2 text-xs text-warn"><span>{t("form.templatePreviewError")}</span><Button size="sm" variant="secondary" icon={<RefreshCw size={15} />} onClick={onRetry}>{t("form.templatePreviewRetry")}</Button></div> : null}
+      <ul className="mt-2 rounded-xl border border-border">
+        {keys.map((key) => (
+          <li key={key} className="border-t border-border px-3 py-2 first:border-t-0">
+            <Switch checked={options[key]} onChange={(checked) => onChange(key, checked)} label={t(`form.templateOptions.${key}`)} description={t("form.templateCopyCount", { count: countFor(key) })} />
+          </li>
         ))}
-        <div className="flex min-h-11 items-center py-1 text-xs text-txt-2">
-          <Switch
-            checked={options.shiftDeadlines}
-            onChange={(checked) => onChange("shiftDeadlines", checked)}
-            label={t("form.templateOptions.shiftDeadlines")}
-            className="min-h-11 flex-1 !justify-start gap-2 [&>button]:order-first"
-          />
-        </div>
-      </div>
+        <li className="border-t border-border px-3 py-2">
+          <Switch checked={options.shiftDeadlines} onChange={(checked) => onChange("shiftDeadlines", checked)} label={t("form.templateOptions.shiftDeadlines")} />
+        </li>
+      </ul>
       {preview && preview.deadlineShiftDays !== 0 ? (
-        <p className="text-2xs text-txt-3">{t("form.templateDeadlineShift", { count: preview.deadlineShiftDays })}</p>
+        <p className="mt-2 text-xs text-txt-3">{t("form.templateDeadlineShift", { count: preview.deadlineShiftDays })}</p>
       ) : null}
-      {(preview?.postTemplates ?? 0) === 0 ? <p className="text-2xs text-txt-4">{t("form.templatePrivateTemplateHint")}</p> : null}
+      {(preview?.postTemplates ?? 0) === 0 ? <p className="mt-2 text-xs text-txt-3">{t("form.templatePrivateTemplateHint")}</p> : null}
     </div>
   );
 }

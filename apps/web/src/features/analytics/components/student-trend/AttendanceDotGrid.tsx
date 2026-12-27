@@ -17,38 +17,30 @@ export function AttendanceDotGrid({ sessionsByType }: Props) {
   if (sessionTypes.length === 0) return null;
 
   return (
-    <div className="mb-4">
-      <div className="kicker text-txt-3 mb-2">{t("dotGrid.kicker")}</div>
-      <div className="space-y-3">
-        {sessionTypes.map((type) => {
-          const dots = sessionsByType[type];
-          const typePresent = dots.filter((d) => d.wasPresent).length;
-          const typePct = dots.length > 0 ? Math.round((typePresent / dots.length) * 100) : 0;
-          return (
-            <div key={type}>
-              <div className="flex items-center justify-between mb-1">
-                <span className="kicker text-primary-300">{t(`attendance:sessionTypes.${type}`, { defaultValue: type })}</span>
-                <span className="text-2xs text-txt-4">
-                  {typePresent}/{dots.length} · {typePct}%
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-1">
-                {dots.map(({ sessionId, sessionNumber, wasPresent }) => (
-                  <div key={sessionId}
-                    title={t("dotGrid.title", { type, number: sessionNumber, status: wasPresent ? t("dotGrid.present") : t("dotGrid.absent") })}
-                    className={`w-6 h-6 text-2xs flex items-center justify-center cursor-default border ${
-                      wasPresent
-                        ? "bg-signal-400/10 text-signal-400 border-signal-400/30"
-                        : "bg-warn/10 text-warn border-warn/30"
-                    }`}>
-                    {sessionNumber}
-                  </div>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+    <div className="space-y-2">
+      {sessionTypes.map((type) => {
+        const dots = sessionsByType[type];
+        const present = dots.filter((d) => d.wasPresent).length;
+        return (
+          <div key={type}>
+            <p className="mb-1 flex justify-between gap-3 text-xs">
+              <span className="truncate font-semibold text-txt-2">{t(`attendance:sessionTypes.${type}`, { defaultValue: type })}</span>
+              <span className="shrink-0 font-mono tabular-nums text-txt-3">{present}/{dots.length}</span>
+            </p>
+            <ul className="flex flex-wrap gap-1">
+              {dots.map(({ sessionId, sessionNumber, wasPresent }) => (
+                <li
+                  key={sessionId}
+                  title={t("dotGrid.title", { type, number: sessionNumber, status: wasPresent ? t("dotGrid.present") : t("dotGrid.absent") })}
+                  className={`grid size-7 place-items-center rounded-md font-mono text-2xs font-bold ${wasPresent ? "bg-(--tapiz-bg-surface-muted) text-txt-1" : "border border-warn/40 text-warn"}`}
+                >
+                  {sessionNumber}
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
     </div>
   );
 }

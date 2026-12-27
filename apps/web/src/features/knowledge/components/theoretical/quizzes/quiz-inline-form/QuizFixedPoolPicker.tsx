@@ -1,6 +1,4 @@
-import { Button, Checkbox, Input, Select, Surface, Switch } from "@tapizlabs/ui";
-import { Check, RefreshCw, X } from "@tapizlabs/ui";
-import { TableEmptyState } from "../../../../../../shared/components/shared/TableEmptyState";
+import { Book, Button, Check, Checkbox, EmptyState, Input, RefreshCw, Select, Switch, X } from "@tapizlabs/ui";
 import type { QuizQuestionSelectionActions, QuizQuestionSelectionData } from "./types";
 
 interface QuizFixedPoolPickerProps {
@@ -47,16 +45,16 @@ export function QuizFixedPoolPicker({
       )}
 
       {banks.length === 0 && (
-        <TableEmptyState size="compact" glyph="knowledge" message={t("quiz.noBanks")} />
+        <EmptyState size="compact" surface={false} icon={<Book />} title={t("quiz.noBanks")} />
       )}
 
       {banks.length > 0 && allQuestionsInBank.length === 0 && (
-        <TableEmptyState size="compact" glyph="knowledge" message={t("quiz.bankQuestions")} description={t("banks.noQuestionsEmpty")} />
+        <EmptyState size="compact" surface={false} icon={<Book />} title={t("banks.noQuestionsEmpty")} />
       )}
 
       {allQuestionsInBank.length > 0 && (
         <>
-          <Surface radius="lg" padding="sm" className="mb-3">
+          <div className="mb-3 rounded-xl border border-border p-3">
             {/*
               The count leads, because it is the one thing an assistant checks before saving. It was
               previously a quiet second line under a section label, reading as "250 / 251" with no
@@ -72,10 +70,10 @@ export function QuizFixedPoolPicker({
               {/* Select all / clear sit beside the count they change, not under an "Actions"
                   heading. Two buttons are not a section. */}
               <div className="flex items-center gap-1">
-                <Button size="xs" variant="ghost" icon={<Check size={11} />} onClick={onSelectAllQuestions}>
+                <Button size="sm" variant="ghost" icon={<Check size={14} />} onClick={onSelectAllQuestions}>
                   {t("quiz.selectAll")}
                 </Button>
-                <Button size="xs" variant="ghost" icon={<X size={11} />} onClick={onClearSelectedQuestions}>
+                <Button size="sm" variant="ghost" icon={<X size={14} />} onClick={onClearSelectedQuestions}>
                   {t("quiz.clearAll")}
                 </Button>
               </div>
@@ -101,7 +99,7 @@ export function QuizFixedPoolPicker({
                   <Button
                     size="sm"
                     variant="secondary"
-                    icon={<RefreshCw size={12} />}
+                    icon={<RefreshCw size={14} />}
                     onClick={onSelectRandom}
                   >
                     {t("quiz.randomDraw")}
@@ -149,14 +147,15 @@ export function QuizFixedPoolPicker({
                 />
               </div>
             )}
-          </Surface>
+          </div>
 
           {showTagDistribution && bankTags.length > 0 && (
-            <Surface radius="lg" padding="sm" className="mb-2">
+            <div className="mb-3 rounded-xl border border-border p-3">
               <p className="mb-3 text-xs font-semibold text-txt-3">{t("quiz.tagDistribTitle")}</p>
               {bankTags.map((tag) => (
                 <div key={tag.id} className="mb-2 grid grid-cols-[minmax(0,1fr)_72px] items-center gap-3">
-                  <span className="text-sm font-semibold" style={{ color: tag.color }}>
+                  <span className="flex items-center gap-2 text-sm font-semibold text-txt-1">
+                    <span aria-hidden="true" className="size-2 rounded-full" style={{ backgroundColor: tag.color }} />
                     {tag.name}
                   </span>
                   <Input
@@ -175,15 +174,15 @@ export function QuizFixedPoolPicker({
               ))}
               <div className="mt-3">
                 <Button
-                  size="xs"
+                  size="sm"
                   variant="ghost"
-                  icon={<RefreshCw size={11} />}
+                  icon={<RefreshCw size={14} />}
                   onClick={() => void onDrawByTagDistribution()}
                 >
                   {t("quiz.tagDistribApply")}
                 </Button>
               </div>
-            </Surface>
+            </div>
           )}
 
           {/* Taller than the old 48: a 250-question bank through a ~4-row window is a lot of

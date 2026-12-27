@@ -6,6 +6,3 @@ export const EMPTY_CREATE = {
   lastName: "",
   password: "",
 };
-
-export const EMPTY_EDIT = { firstName: "", lastName: "", email: "" };
-

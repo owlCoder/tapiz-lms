@@ -64,6 +64,13 @@
       "when": 1798191654220,
       "tag": "0008_score_cell_changes",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1798404894137,
+      "tag": "0009_drop_retired_billing_tables",
+      "breakpoints": true
     }
   ]
 }

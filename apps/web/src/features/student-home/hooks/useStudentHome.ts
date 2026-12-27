@@ -1,89 +1,58 @@
-import { useQueries, useQuery } from "@tanstack/react-query";
-import { academicCalendarService } from "@tapizlabs/sdk/academic-calendar";
-import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
-import { sessionService } from "@tapizlabs/sdk/attendance";
-import { useAuth } from "../../auth";
-import { useMyAllAttendance, useMyAttendance } from "../../attendance";
-import { summarizeSheet } from "../../grades";
-import { useStudentScoreSubjects } from "../../scoresheet";
-import { currentSemester } from "../models/semester";
-import { studentScoreQk } from "../../../shared/queryKeys";
+import { useMemo } from "react";
+import { useFacultyCalendar } from "../../academic-calendar";
+import { useAgendaRanges } from "../../agenda";
+import { useMyExamTerms } from "../../exams";
+import { useEnrolledSubjects } from "../../subjects";
+import { isUnderCondition, subjectAttendance } from "../models/attendanceStanding";
+import { isRecorded, registrationState, studentEvents } from "../models/events";
+import { agendaRanges } from "../models/windows";
+import { useStudentAttendance } from "./useStudentAttendance";
+import { useSubjectPoints } from "./useSubjectPoints";
 
-/** The teaching period of the student's faculty, if the faculty has entered one. */
-export function useCurrentSemester(now: Date) {
-  const { user } = useAuth();
-  const facultyId = user?.facultyId ?? null;
-  const { data } = useQuery({
-    queryKey: ["academic-calendar", "student", facultyId],
-    queryFn: () =>
-      academicCalendarService.list({ type: "faculty", id: facultyId! }).then((response) => response.data),
-    enabled: facultyId !== null,
-    staleTime: 60 * 60 * 1000,
-  });
-  return currentSemester(data?.periods ?? [], now);
-}
+/** Everything the student's overview shows, from data the app already has. */
+export function useStudentHome(now: Date, offset: number) {
+  const enrolled = useEnrolledSubjects();
+  const subjects = [...(enrolled.data ?? [])].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  const ids = subjects.map((subject) => subject.id);
 
-/** A session that is open for attendance right now, in any of the given subjects. */
-export function useOpenSession(subjects: { id: number; name: string }[]) {
-  const results = useQueries({
-    queries: subjects.map((subject) => ({
-      queryKey: ["sessions", "student", subject.id],
-      queryFn: () => sessionService.getForStudent(subject.id).then((response) => response.data),
-      staleTime: 30 * 1000,
-      refetchInterval: 60 * 1000,
-    })),
+  const day = now.toDateString();
+  const ranges = useMemo(() => agendaRanges(new Date(day), offset), [day, offset]);
+  const agenda = useAgendaRanges(ranges);
+  const exams = useMyExamTerms();
+  const calendar = useFacultyCalendar();
+  const attendance = useStudentAttendance(ids);
+  const points = useSubjectPoints(ids);
+
+  const events = studentEvents({
+    items: agenda.flatMap((query) => query.data?.items ?? []),
+    examTerms: exams.data ?? [],
+    attendance,
+    blackouts: calendar.data?.blackouts ?? [],
+  }, now);
+
+  const rows = subjects.map((subject, index) => {
+    const { sessions, attendances } = attendance[index]!;
+    return {
+      subject,
+      attendance: sessions && attendances ? subjectAttendance(subject, sessions, attendances) : null,
+      points: points[index]!,
+    };
   });
-  const index = results.findIndex((result) => result.data?.some((session) => session.isActive));
-  const subject = index >= 0 ? subjects[index] : null;
-  const session = index >= 0 ? results[index]!.data!.find((entry) => entry.isActive)! : null;
-  const { data: mine } = useMyAttendance(subject?.id ?? null);
-  if (!subject || !session) return null;
+
+  // The session that takes attendance right now, when there is one.
+  const live = attendance.flatMap((entry, index) => {
+    const session = entry.sessions?.find((candidate) => candidate.isActive);
+    return session ? [{ subject: subjects[index]!, session, recorded: entry.attendances ? isRecorded(session, entry.attendances) : false }] : [];
+  });
+
   return {
-    subject,
-    session,
-    recorded: mine?.attendances.some((attendance) => attendance.session?.id === session.id) ?? false,
+    // The first range is today's; later ones load while the reader moves through the weeks.
+    isLoading: enrolled.isLoading || Boolean(agenda[0]?.isLoading),
+    failed: agenda.some((query) => query.isError) || exams.isError,
+    events,
+    rows,
+    open: live.find((entry) => !entry.recorded) ?? live[0] ?? null,
+    examsToRegister: (exams.data ?? []).filter((term) => registrationState(term, now) === "register"),
+    underCondition: rows.filter((row) => row.attendance && isUnderCondition(row.attendance.standing)),
   };
-}
-
-export interface SubjectProgress {
-  /** Points from the newest score sheet of the subject; null when they cannot be summed honestly. */
-  points: { earned: number; max: number } | null;
-  hasSheet: boolean;
-  attendance: { attended: number; total: number } | null;
-}
-
-/** Points and attendance for every enrolled subject. Sheets whose total is a formula show no sum here. */
-export function useSubjectProgress(subjectIds: number[]): Map<number, SubjectProgress> {
-  const { data: groups = [] } = useStudentScoreSubjects();
-  const { data: attendance = [] } = useMyAllAttendance();
-  const newest = subjectIds.map((id) => {
-    const sheets = groups.find((group) => group.subject.id === id)?.sheets ?? [];
-    return [...sheets].sort((a, b) => b.academicYear.localeCompare(a.academicYear) || b.id - a.id)[0] ?? null;
-  });
-  const views = useQueries({
-    queries: newest.map((sheet) => ({
-      queryKey: studentScoreQk.sheet(sheet?.id ?? 0),
-      queryFn: () => scoreSheetService.studentSheet(sheet!.id).then((response) => response.data),
-      enabled: sheet !== null,
-      staleTime: 2 * 60 * 1000,
-    })),
-  });
-
-  return new Map(
-    subjectIds.map((id, index) => {
-      const view = views[index]?.data;
-      const summary = view?.row ? summarizeSheet(view.columns, view.row.computedCells) : null;
-      const counted = attendance.find((entry) => entry.subjectId === id);
-      return [
-        id,
-        {
-          points: summary ? { earned: summary.earned, max: summary.max } : null,
-          hasSheet: newest[index] !== null,
-          attendance: counted
-            ? { attended: counted.attendedCurrentYear, total: counted.totalSessionsCurrentYear }
-            : null,
-        },
-      ];
-    }),
-  );
 }

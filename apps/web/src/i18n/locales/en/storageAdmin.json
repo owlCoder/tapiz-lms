@@ -3,24 +3,22 @@
     "save": "Save",
     "cancel": "Cancel",
     "edit": "Edit",
-    "remove": "Remove"
+    "remove": "Remove",
+    "actionsFor": "Actions for {{name}}",
+    "unavailable": "Storage is not answering",
+    "unavailableHint": "Check the file storage service and reload the page.",
+    "fileCount_one": "{{count}} file",
+    "fileCount_other": "{{count}} files"
   },
   "quotas": {
-    "title": "Storage Quotas",
-    "subtitle": "{{count}} quota overrides",
     "info": "Set a hard storage limit per scope (faculty, subject, or user). A scope without an explicit limit inherits its parent's quota.",
     "listSection": "Quota overrides",
     "scopeFilterPlaceholder": "Filter by scope prefix…",
-    "empty": "No quota overrides set.",
+    "empty": "No custom quotas",
     "actions": {
       "add": "Set quota"
     },
-    "columns": {
-      "scope": "Scope",
-      "usage": "Usage",
-      "softThreshold": "Warning at",
-      "setBy": "Set by"
-    },
+    "columns": {},
     "editTitle": "Set quota",
     "form": {
       "limitGb": "Limit (GB)",
@@ -34,23 +32,19 @@
     "toastSaved": "Quota saved.",
     "toastSaveError": "Failed to save quota.",
     "toastRemoved": "Quota removed.",
-    "toastRemoveError": "Failed to remove quota."
+    "toastRemoveError": "Failed to remove quota.",
+    "emptyHint": "The limit of the level above applies everywhere.",
+    "rowDetail": "Warns at {{pct}}% · set by {{name}}"
   },
   "fileTypes": {
-    "title": "File Type Policies",
-    "subtitle": "{{count}} policies",
     "info": "The global allowlist applies everywhere unless a scope defines its own override (e.g. a technical faculty allowing .zip and .py).",
     "listSection": "Policies",
     "globalLabel": "Global default",
-    "empty": "No file type policies found.",
+    "empty": "No rules",
     "actions": {
       "addOverride": "Add override"
     },
-    "columns": {
-      "scope": "Scope",
-      "extensions": "Allowed extensions",
-      "setBy": "Set by"
-    },
+    "columns": {},
     "editGlobalTitle": "Edit global policy",
     "editOverrideTitle": "Edit scope override",
     "form": {
@@ -68,13 +62,12 @@
     "toastSaved": "Policy saved.",
     "toastSaveError": "Failed to save policy.",
     "toastRemoved": "Override removed.",
-    "toastRemoveError": "Failed to remove override."
+    "toastRemoveError": "Failed to remove override.",
+    "emptyHint": "Add a rule for a faculty or subject that needs a different list.",
+    "setBy": "Set by {{name}}"
   },
   "statistics": {
-    "title": "Storage Statistics",
-    "subtitle": "Usage overview across the storage service",
     "purgeNote": "All files are automatically and permanently purged no later than 12 months after upload.",
-    "overviewSection": "Overview",
     "topScopesSection": "Top scopes by usage",
     "trendSection": "Daily trend",
     "empty": "No data available.",
@@ -86,27 +79,14 @@
       "dedupRatio": "Dedup ratio",
       "dedupRatioSub": "Files per physical object"
     },
-    "columns": {
-      "scope": "Scope",
-      "usedBytes": "Used",
-      "fileCount": "Files",
-      "date": "Date",
-      "bytesAdded": "Bytes added",
-      "filesAdded": "Files added"
-    }
+    "columns": {},
+    "busiestDay": "Most in one day: {{size}}"
   },
   "audit": {
     "title": "Storage Audit Log",
-    "subtitle": "Every quota, policy, and file mutation is recorded here.",
     "retentionNote": "Audit history is kept for 30 days, after which entries are deleted.",
-    "empty": "No audit records found.",
-    "columns": {
-      "time": "Time",
-      "action": "Action",
-      "actor": "Actor",
-      "scope": "Scope",
-      "fileId": "File"
-    },
+    "empty": "No changes recorded",
+    "columns": {},
     "filter": {
       "scopePlaceholder": "Scope…",
       "actorPlaceholder": "Actor…",
@@ -115,11 +95,12 @@
     "pagination": {
       "prev": "Previous",
       "next": "Next"
-    }
+    },
+    "records": "Changes"
   },
   "provider": {
-    "title": "Provider Usage",
-    "subtitle": "Global account caps for the current storage provider ({{period}})",
+    "title": "Storage usage",
+    "subtitle": "Use in {{period}}",
     "overviewSection": "Overview",
     "breakdownSection": "Usage by faculty",
     "breakdownEmpty": "No usage recorded yet.",
@@ -133,12 +114,7 @@
       "classAOps": "Class A operations (writes)",
       "classBOps": "Class B operations (reads)"
     },
-    "columns": {
-      "scope": "Scope",
-      "usedBytes": "Used",
-      "fileCount": "Files",
-      "pctOfTotal": "% of total"
-    },
+    "columns": {},
     "editTitle": "Edit provider limits",
     "form": {
       "storageGb": "Storage limit (GB)",
@@ -152,5 +128,10 @@
     },
     "toastSaved": "Provider limits saved.",
     "toastSaveError": "Failed to save provider limits."
+  },
+  "rules": {
+    "title": "Storage rules",
+    "subtitle": "Who gets how much space and which files may be uploaded",
+    "history": "Change history"
   }
 }

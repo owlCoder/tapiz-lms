@@ -1,41 +1,16 @@
-import { Calendar, CheckCircle, Clock, QrCode, Table } from "@tapizlabs/ui";
+import { CheckCircle, QrCode, Table } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { SemesterTrack } from "../../../../shared/components/ui/SemesterTrack";
+import { ExampleAgenda } from "../../../../shared/components/ui/ExampleAgenda";
 
-/** An invented semester, showing what a student sees: the weeks, what is due, points and attendance. */
+/** Invented data, showing what a student sees: what comes next, points and attendance. */
 export function HomePreview() {
   const { t } = useNamespace("landing");
 
   return (
     <div className="home-preview">
-      <figure className="home-preview__card">
-        <figcaption>
-          <span>{t("home.preview.caption")}</span>
-          <span className="home-pill">
-            <Clock size={13} aria-hidden="true" />
-            {t("home.preview.week")}
-          </span>
-        </figcaption>
-        <SemesterTrack
-          weeks={15}
-          current={12}
-          label={t("home.preview.label")}
-          marks={[
-            { week: 7, label: t("home.preview.midterm"), tone: "plan" },
-            { week: 12, label: t("home.preview.today"), tone: "now" },
-            { week: 15, label: t("home.preview.exam"), tone: "exam" },
-          ]}
-        />
-        <ul>
-          {(["quiz", "project", "exam"] as const).map((key) => (
-            <li key={key}>
-              <Calendar size={16} aria-hidden="true" />
-              <span>{t(`home.preview.items.${key}.title`)}</span>
-              <em>{t(`home.preview.items.${key}.when`)}</em>
-            </li>
-          ))}
-        </ul>
-      </figure>
+      <div className="home-preview__card">
+        <ExampleAgenda />
+      </div>
 
       <div className="home-preview__stats">
         <div className="home-preview__stat">

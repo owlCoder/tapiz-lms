@@ -1,20 +1,11 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { SectionHeader } from "../../features/dashboard";
-import { Button } from "@tapizlabs/ui";
-import { ConfirmDialog } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
-import { Book, Plus, Check, X, Edit } from "@tapizlabs/ui";
-import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
+import { Book, Button, ConfirmDialog, EmptyState, Input, Plus } from "@tapizlabs/ui";
+import { ScreenTitle } from "../../shared/components/ui/ScreenTitle";
 import { ListSearchInput } from "../../shared/components/ui/ListSearchInput";
-import { COMPACT_CARD_GRID_CLASSNAME } from "../../shared/components/ui/listRowStyles";
-import { StudyProgramCard } from "../../features/facultyManager/components/StudyProgramCard";
-import { facultyManagerService, type StudyProgram } from "../../features/facultyManager";
-import { Field } from "../../features/admin";
-import { InfoBanner } from "../../features/admin";
-import { adminInputClass as iS } from "../../features/admin";
+import { FormDialog } from "../../shared/components/ui/FormDialog";
+import { facultyManagerService, StudyProgramTable, type FMStudentRow, type StudyProgram } from "../../features/facultyManager";
 import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 const EMPTY_FORM = { name: "", shortName: "", fullName: "", englishName: "" };
@@ -49,6 +40,13 @@ export default function FMStudyProgramsPage() {
     queryKey: ["fm", "study-programs"],
     queryFn: () => facultyManagerService.getStudyPrograms().then((r) => r.data),
   });
+
+  const { data: students = [] } = useQuery<FMStudentRow[]>({
+    queryKey: ["fm", "students"],
+    queryFn: () => facultyManagerService.getStudents().then((r) => r.data as FMStudentRow[]),
+  });
+  const studentsByProgram = new Map<string, number>();
+  for (const student of students) if (student.smer) studentsByProgram.set(student.smer, (studentsByProgram.get(student.smer) ?? 0) + 1);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -94,93 +92,68 @@ export default function FMStudyProgramsPage() {
   });
 
   return (
-    <>
-      <div className="space-y-5">
-        <PageHeader
-          icon={<Book size={18} />}
-          title={t("fm.studyPrograms.title")}
-          subtitle={t("fm.studyPrograms.subtitle")}
-          action={
-            <Button variant="primary" icon={<Plus size={14} />} onClick={() => setShowCreate(true)}>
-              {t("fm.studyPrograms.toggleOpen")}
-            </Button>
-          }
-          aside={<InfoBanner text={t("fm.studyPrograms.info")} />}
-        />
+    <div className="flex flex-col gap-3 pb-6">
+      <ScreenTitle title={t("fm.studyPrograms.title")} subtitle={t("fm.studyPrograms.subtitle")}>
+        <Button variant="primary" icon={<Plus size={14} />} onClick={() => setShowCreate(true)}>
+          {t("fm.studyPrograms.toggleOpen")}
+        </Button>
+      </ScreenTitle>
 
-        <section>
-          <SectionHeader title={t("fm.studyPrograms.section")} />
-          <div className="mt-4 space-y-4">
-            <ListSearchInput
-              value={query}
-              onChange={setQuery}
-              placeholder={t("fm.studyPrograms.searchPlaceholder")}
-              className="max-w-sm"
-            />
-
-            {isLoading ? (
-              <PageLoadingState size="compact" />
-            ) : filtered.length === 0 ? (
-              <TableEmptyState
-                glyph={query.trim() ? "search" : "knowledge"}
-                message={query.trim() ? t("fm.studyPrograms.noMatches") : t("fm.studyPrograms.empty")}
-                description={query.trim() ? t("fm.studyPrograms.noMatchesDesc") : t("fm.studyPrograms.emptyDesc")}
-              />
-            ) : (
-              <div className={COMPACT_CARD_GRID_CLASSNAME}>
-                {filtered.map((sp) => (
-                  <StudyProgramCard
-                    key={sp.id}
-                    program={sp}
-                    onEdit={openEdit}
-                    onToggle={setConfirmToggle}
-                  />
-                ))}
-              </div>
-            )}
+      <section className="overflow-hidden rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) shadow-(--tapiz-card-shadow)">
+        <div data-help="search" className="border-b border-(--tapiz-card-border) p-3">
+          <div className="sm:max-w-sm">
+            <ListSearchInput value={query} onChange={setQuery} placeholder={t("fm.studyPrograms.searchPlaceholder")} />
           </div>
-        </section>
-      </div>
-
-      <SidePanel
-        isOpen={showCreate || !!editing}
-        onClose={closePanel}
-        title={editing ? t("fm.studyPrograms.editTitle", { name: editing.name }) : t("fm.studyPrograms.newTitle")}
-        subtitle={editing ? t("fm.studyPrograms.editSubtitle") : t("fm.studyPrograms.newSubtitle")}
-        icon={editing ? <Edit size={18} className="text-txt-3" /> : <Plus size={18} className="text-txt-3" />}
-        closeLabel={t("departments.cancelLabel")}
-        showCloseButton={false}
-        footer={
-          <div className="flex gap-2">
-            <Button
-              variant="primary" fullWidth icon={<Check size={14} />}
-              onClick={() => (editing ? updateMutation.mutate(editing.id) : createMutation.mutate())}
-              loading={createMutation.isPending || updateMutation.isPending}
-              disabled={!form.name.trim() || !form.shortName.trim()}
-            >
-              {t("departments.saveLabel")}
-            </Button>
-            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={closePanel}>
-              {t("departments.cancelLabel")}
-            </Button>
-          </div>
-        }
-      >
-        <div className="grid grid-cols-1 gap-4">
-          <Field label={t("fm.studyPrograms.fields.name")}>
-            <input className={iS} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-          </Field>
-          <Field label={t("fm.studyPrograms.fields.shortName")}>
-            <input className={iS} maxLength={20} value={form.shortName} onChange={(e) => setForm({ ...form, shortName: e.target.value })} />
-          </Field>
-          <Field label={`${t("fm.studyPrograms.fields.fullName")} ${t("fm.studyPrograms.fields.optional")}`}>
-            <input className={iS} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
-          </Field>
-          <Field label={`${t("fm.studyPrograms.fields.englishName")} ${t("fm.studyPrograms.fields.optional")}`}>
-            <input className={iS} value={form.englishName} onChange={(e) => setForm({ ...form, englishName: e.target.value })} />
-          </Field>
         </div>
-      </SidePanel>
+        <div data-help="table">
+          {isLoading ? (
+            <PageLoadingState size="compact" />
+          ) : filtered.length === 0 ? (
+            <EmptyState
+              size="compact"
+              surface={false}
+              icon={<Book size={20} />}
+              title={query.trim() ? t("fm.studyPrograms.noMatches") : t("fm.studyPrograms.empty")}
+              description={query.trim() ? t("fm.studyPrograms.noMatchesDesc") : t("fm.studyPrograms.emptyDesc")}
+            />
+          ) : (
+            <StudyProgramTable programs={filtered} students={studentsByProgram} onEdit={openEdit} onToggle={setConfirmToggle} />
+          )}
+        </div>
+      </section>
+
+      {showCreate || editing ? (
+        <FormDialog
+          title={editing ? t("fm.studyPrograms.editTitle", { name: editing.name }) : t("fm.studyPrograms.newTitle")}
+          subtitle={editing ? t("fm.studyPrograms.editSubtitle") : t("fm.studyPrograms.newSubtitle")}
+          icon={<Book size={18} />}
+          saveLabel={t("departments.saveLabel")}
+          cancelLabel={t("departments.cancelLabel")}
+          saving={createMutation.isPending || updateMutation.isPending}
+          disabled={!form.name.trim() || !form.shortName.trim()}
+          onSubmit={() => (editing ? updateMutation.mutate(editing.id) : createMutation.mutate())}
+          onClose={closePanel}
+        >
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_8rem]">
+            <label className="block text-xs font-semibold text-txt-2">
+              {t("fm.studyPrograms.fields.name")}
+              <Input className="mt-1.5" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+            </label>
+            <label className="block text-xs font-semibold text-txt-2">
+              {t("fm.studyPrograms.fields.shortName")}
+              <Input className="mt-1.5" maxLength={20} value={form.shortName} onChange={(e) => setForm({ ...form, shortName: e.target.value })} />
+            </label>
+          </div>
+          <label className="block text-xs font-semibold text-txt-2">
+            {t("fm.studyPrograms.fields.fullName")} {t("fm.studyPrograms.fields.optional")}
+            <Input className="mt-1.5" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
+          </label>
+          <label className="block text-xs font-semibold text-txt-2">
+            {t("fm.studyPrograms.fields.englishName")} {t("fm.studyPrograms.fields.optional")}
+            <Input className="mt-1.5" value={form.englishName} onChange={(e) => setForm({ ...form, englishName: e.target.value })} />
+          </label>
+        </FormDialog>
+      ) : null}
 
       {confirmToggle && (
         <ConfirmDialog
@@ -198,7 +171,7 @@ export default function FMStudyProgramsPage() {
           onCancel={() => setConfirmToggle(null)}
         />
       )}
-    </>
+    </div>
   );
 }
 

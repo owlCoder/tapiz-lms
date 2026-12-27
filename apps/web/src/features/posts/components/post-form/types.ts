@@ -3,9 +3,8 @@ import type { PostDetailDto } from "../../models/PostDetailDto";
 
 export interface PostFormProps {
   subjectId: number;
+  subjectName: string;
   post?: PostDetailDto | null;
-  /** Controls the SidePanel open/close (drives the slide animation). Defaults to true. */
-  isOpen?: boolean;
   onDone: () => void;
   onCancel: () => void;
   invalidateKey: readonly unknown[];

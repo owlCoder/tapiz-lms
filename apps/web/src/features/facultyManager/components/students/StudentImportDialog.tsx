@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Check, Eye, FileUpload, Info, UserCheck, X } from "@tapizlabs/ui";
-import { Button, InfoBanner, SidePanel } from "@tapizlabs/ui";
+import { BaseModal, Button, InfoBanner } from "@tapizlabs/ui";
 import { useStudentImport } from "../../hooks/useStudentImport";
 import { StudentImportPreviewTable } from "./StudentImportPreviewTable";
 
@@ -55,36 +55,29 @@ export function StudentImportDialog({ isOpen, onClose }: StudentImportDialogProp
     !!csv && !!previewResult && previewResult.createCount > 0 && !isCommitting && !commitResult;
 
   return (
-    <SidePanel
+    <BaseModal
+      size="xl"
       isOpen={isOpen}
       onClose={onClose}
-      icon={<FileUpload size={18} className="text-txt-3" />}
+      icon={<FileUpload size={18} />}
       title={t("fm.students.import.title")}
       subtitle={t("fm.students.import.subtitle")}
-      closeLabel={t("fm.students.import.cancel")}
       footer={
-        <div className="flex gap-2">
+        <>
+          <Button variant="secondary" icon={<X size={14} />} onClick={onClose}>
+            {commitResult ? t("fm.students.import.close") : t("fm.students.import.cancel")}
+          </Button>
           {!commitResult && (
-            <Button
-              variant="primary"
-              fullWidth
-              icon={<UserCheck size={13} />}
-              onClick={() => csv && commit(csv)}
-              disabled={!canCommit}
-              loading={isCommitting}
-            >
+            <Button variant="primary" icon={<UserCheck size={14} />} onClick={() => csv && commit(csv)} disabled={!canCommit} loading={isCommitting}>
               {t("fm.students.import.commit", { count: previewResult?.createCount ?? 0 })}
             </Button>
           )}
-          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onClose}>
-            {commitResult ? t("fm.students.import.close") : t("fm.students.import.cancel")}
-          </Button>
-        </div>
+        </>
       }
     >
       <div className="space-y-4">
         <InfoBanner text={t("fm.students.import.formatHint")} />
-        <pre className="rounded border border-border bg-ink-300 px-3 py-2 text-xs text-txt-2 leading-5 select-all overflow-x-auto">
+        <pre className="rounded-xl border border-(--tapiz-card-border) bg-(--tapiz-bg-surface-muted) px-3 py-2 text-xs text-txt-2 leading-5 select-all overflow-x-auto">
           {SAMPLE_CSV}
         </pre>
         <p className="text-xs-plus text-txt-3">{t("fm.students.import.passwordHint")}</p>
@@ -146,7 +139,7 @@ export function StudentImportDialog({ isOpen, onClose }: StudentImportDialogProp
         )}
 
         {commitResult && (
-          <div className="rounded-lg space-y-2 border border-border-hi bg-ink-300 p-3 text-xs">
+          <div className="space-y-2 rounded-xl border border-(--tapiz-card-border) p-3 text-xs">
             <p className="inline-flex items-center gap-1 font-semibold text-good">
               <Check size={13} />
               {t("fm.students.import.result.created", { count: commitResult.created })}
@@ -168,6 +161,6 @@ export function StudentImportDialog({ isOpen, onClose }: StudentImportDialogProp
           </div>
         )}
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }

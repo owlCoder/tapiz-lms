@@ -66,14 +66,14 @@
      Entrances fill `backwards`, not `both`: every one ends on the element's natural state, and a
      retained `transform` would override hover lifts, drag transforms and fixed-position children. */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-fade-in-up: fade-in-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-fade-in-up: fade-in-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-fade-in-down: fade-in-down 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-fade-in: fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-fade-out: fade-out 0.25s ease both;
   --animate-count-up: count-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-slide-in-right: slide-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-slide-in-left: slide-in-left 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  --animate-scale-in: scale-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-scale-in: scale-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-progress-fill: progress-fill 1s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
   --animate-shake: shake 0.4s ease both;
@@ -87,7 +87,7 @@
   --animate-glyph-draw: glyph-draw 0.9s cubic-bezier(0.65,0,0.35,1) both;
   --animate-glyph-float: glyph-float 6s ease-in-out infinite;
 
-  @keyframes fade-in-up { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fade-in-up { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
   @keyframes fade-in-down { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
   @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
   @keyframes fade-out { from { opacity:1; } to { opacity:0; } }
@@ -301,8 +301,9 @@
 
   --tapiz-space-page-x: clamp(1rem, 2vw, 2rem);
   --tapiz-space-section-y: clamp(3rem, 7vw, 6rem);
-  --tapiz-motion-fast: 120ms ease;
-  --tapiz-motion-base: 180ms ease;
+  --tapiz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tapiz-motion-fast: 140ms var(--tapiz-ease);
+  --tapiz-motion-base: 220ms var(--tapiz-ease);
   --tapiz-motion-spring: 240ms cubic-bezier(.2, .8, .2, 1);
 
   --tapiz-surface-grid:
@@ -481,43 +482,47 @@ html:not(.dark) {
 }
 
 /* ---------------------------------------------------------------------------
-   Stative palette: paper, ink and lime
+   Stative palette: cool greys, ink and steel blue
    ---------------------------------------------------------------------------
-   Lime is only ever a fill behind ink text (primary action, current week, selected
-   marker), never text on a light surface. Chrome is monochrome: the accent ramp is
-   ink, violet marks planned assessments and advice, orange marks what is urgent.
+   The accent (steel blue) is a fill under --tapiz-on-accent text (primary action, current week,
+   selected marker); on ink surfaces its light step is used. Chrome is monochrome: the primary ramp
+   is ink, violet marks planned assessments and advice, orange marks what is urgent.
    The higher specificity (`html:root`) is deliberate: the @theme ramps above are
    defaults and must not win. Every text pair here is at least 4.5:1. */
 
 html:root {
-  --tapiz-lime: #c6ff3d;
-  --tapiz-lime-hover: #b4ee27;
+  --tapiz-accent: #3d5a80;
+  --tapiz-accent-hover: #324b6b;
+  --tapiz-on-accent: #ffffff;
+  /* The accent as text or an icon on ink surfaces. */
+  --tapiz-accent-light: #b4cae6;
+  --tapiz-focus-ring: color-mix(in srgb, var(--tapiz-accent) 35%, transparent);
   --tapiz-ink: #101112;
 }
 
 html:root:not(.dark) {
   --color-ink-000: #ffffff;
-  --color-ink-100: #f1f1ec;
+  --color-ink-100: #f5f6f7;
   --color-ink-200: #ffffff;
-  --color-ink-300: #ebebe4;
-  --color-ink-400: #dfdfd6;
-  --color-ink-500: #cbcbc0;
-  --color-border: #dcdcd3;
-  --color-border-hi: #c2c2b7;
+  --color-ink-300: #eaecee;
+  --color-ink-400: #e0e3e7;
+  --color-ink-500: #b8bec8;
+  --color-border: #e0e3e7;
+  --color-border-hi: #c6cbd2;
   --color-txt-1: #101112;
-  --color-txt-2: #33362f;
-  --color-txt-3: #4f524b;
-  --color-txt-4: #5f625b;
+  --color-txt-2: #30343d;
+  --color-txt-3: #525866;
+  --color-txt-4: #5c6270;
 
-  --color-primary-50: #f6f6f1;
-  --color-primary-100: #ebebe4;
-  --color-primary-200: #dcdcd3;
+  --color-primary-50: #f5f6f7;
+  --color-primary-100: #eaecee;
+  --color-primary-200: #e0e3e7;
   --color-primary-300: #101112;
-  --color-primary-400: #2b2d28;
-  --color-primary-500: #3c3f38;
-  --color-primary-600: #2b2d28;
-  --color-primary-700: #1c1e1a;
-  --color-primary-800: #151713;
+  --color-primary-400: #2b2e36;
+  --color-primary-500: #3b3f49;
+  --color-primary-600: #2b2e36;
+  --color-primary-700: #1c1e25;
+  --color-primary-800: #14161c;
   --color-primary-900: #101112;
   --color-primary-950: #08090a;
 
@@ -532,34 +537,35 @@ html:root:not(.dark) {
 
   --color-tint-lavender: #ebe8ff;
   --color-tint-peach: #ffe9dd;
-  --color-icon-bg: #ebebe4;
+  --color-icon-bg: #eaecee;
 
-  --tapiz-lime-soft: #eeffc6;
-  --tapiz-control-border: #7f827a;
+  --tapiz-accent-soft: #e6ecf4;
+  --tapiz-bg-soft: #f9fafb;
+  --tapiz-control-border: #7a808c;
 }
 
 html:root.dark {
   --color-ink-000: #08090a;
-  --color-ink-100: #0d0e0f;
-  --color-ink-200: #161718;
-  --color-ink-300: #1f2122;
-  --color-ink-400: #2a2c2e;
-  --color-ink-500: #383b3d;
-  --color-border: #2c2e30;
+  --color-ink-100: #0e0f10;
+  --color-ink-200: #17181a;
+  --color-ink-300: #25272a;
+  --color-ink-400: #2e3033;
+  --color-ink-500: #404346;
+  --color-border: #2e3033;
   --color-border-hi: #44474a;
-  --color-txt-1: #f3f3ee;
-  --color-txt-2: #d8d9d2;
-  --color-txt-3: #b2b5ab;
-  --color-txt-4: #9a9e93;
+  --color-txt-1: #f1f2f5;
+  --color-txt-2: #d3d6dd;
+  --color-txt-3: #a6abb5;
+  --color-txt-4: #959aa5;
 
   --color-primary-50: #1f2122;
   --color-primary-100: #2a2c2e;
   --color-primary-200: #383b3d;
-  --color-primary-300: #f3f3ee;
-  --color-primary-400: #d8d9d2;
-  --color-primary-500: #b2b5ab;
-  --color-primary-600: #d8d9d2;
-  --color-primary-700: #e6e7e0;
+  --color-primary-300: #f1f2f5;
+  --color-primary-400: #d6d9df;
+  --color-primary-500: #b0b5bf;
+  --color-primary-600: #d6d9df;
+  --color-primary-700: #e4e6eb;
   --color-primary-800: #2a2c2e;
   --color-primary-900: #1f2122;
   --color-primary-950: #161718;
@@ -577,8 +583,11 @@ html:root.dark {
   --color-tint-peach: #2e1d14;
   --color-icon-bg: #1f2122;
 
-  --tapiz-lime-soft: #273111;
-  --tapiz-control-border: #6f736a;
+  --tapiz-accent-soft: #1d2a3d;
+  --tapiz-accent: #4c6d99;
+  --tapiz-accent-hover: #44638c;
+  --tapiz-bg-soft: #1d1f21;
+  --tapiz-control-border: #616772;
 
   --tapiz-bg-sheet: var(--color-ink-100);
   --tapiz-bg-surface-raised: var(--color-ink-200);
@@ -590,33 +599,125 @@ html:root.dark {
   --tapiz-btn-secondary-bg-hover: var(--color-ink-300);
 }
 
-/* Editorial edge, shared with the public pages: an ink outline and a solid offset
-   shadow. `--tapiz-edge` draws cards and overlays, `--tapiz-line` divides inside them. */
-html:root:not(.dark) {
-  --tapiz-edge: #101112;
-  --tapiz-edge-soft: #dcdcd3;
-  --tapiz-tile-bg: #101112;
-  --tapiz-tile-fg: #c6ff3d;
+/* The accent can be changed from the account menu (`data-accent` on <html>; steel blue without it).
+   Only the accent moves. `--tapiz-accent` is a fill, `--tapiz-accent-text` is the accent as text or
+   an icon on the page's own surfaces, `--tapiz-accent-light` the accent on ink. */
+html:root {
+  --tapiz-accent-text: var(--tapiz-accent);
+  --tapiz-focus-ring: color-mix(in srgb, var(--tapiz-accent-text) 40%, transparent);
+  --tapiz-swatch-steel: #4c6d99;
+  --tapiz-swatch-lime: #c6ff3d;
+  --tapiz-swatch-teal: #127a75;
+  --tapiz-swatch-forest: #3a7d53;
+  --tapiz-swatch-plum: #8d5291;
+  --tapiz-swatch-graphite: #6b7280;
+}
+html:root.dark { --tapiz-accent-text: var(--tapiz-accent-light); }
+
+html:root[data-accent="lime"] {
+  --tapiz-accent: #c6ff3d;
+  --tapiz-accent-hover: #b4ee27;
+  --tapiz-on-accent: #101112;
+  --tapiz-accent-light: #c6ff3d;
+}
+html:root[data-accent="lime"]:not(.dark) {
+  --tapiz-accent-soft: #eeffc6;
+  --tapiz-accent-text: #47660a;
+}
+html:root.dark[data-accent="lime"] {
+  --tapiz-accent: #c6ff3d;
+  --tapiz-accent-hover: #b4ee27;
+  --tapiz-accent-soft: #273111;
+}
+
+html:root[data-accent="teal"] {
+  --tapiz-accent: #0f6b67;
+  --tapiz-accent-hover: #0c5956;
+  --tapiz-on-accent: #ffffff;
+  --tapiz-accent-light: #9fe0db;
+}
+html:root[data-accent="teal"]:not(.dark) {
+  --tapiz-accent-soft: #ddf1ef;
+  --tapiz-accent-text: #0f6b67;
+}
+html:root.dark[data-accent="teal"] {
+  --tapiz-accent: #127a75;
+  --tapiz-accent-hover: #106c68;
+  --tapiz-accent-soft: #10302f;
+}
+
+html:root[data-accent="forest"] {
+  --tapiz-accent: #2f6844;
+  --tapiz-accent-hover: #275739;
+  --tapiz-on-accent: #ffffff;
+  --tapiz-accent-light: #b0dfc1;
+}
+html:root[data-accent="forest"]:not(.dark) {
+  --tapiz-accent-soft: #e3f1e7;
+  --tapiz-accent-text: #2f6844;
+}
+html:root.dark[data-accent="forest"] {
+  --tapiz-accent: #3a7d53;
+  --tapiz-accent-hover: #336f4a;
+  --tapiz-accent-soft: #152f1f;
+}
+
+html:root[data-accent="plum"] {
+  --tapiz-accent: #743a78;
+  --tapiz-accent-hover: #613064;
+  --tapiz-on-accent: #ffffff;
+  --tapiz-accent-light: #e5c0e8;
+}
+html:root[data-accent="plum"]:not(.dark) {
+  --tapiz-accent-soft: #f3e6f4;
+  --tapiz-accent-text: #743a78;
+}
+html:root.dark[data-accent="plum"] {
+  --tapiz-accent: #8d5291;
+  --tapiz-accent-hover: #7e4982;
+  --tapiz-accent-soft: #312039;
+}
+
+html:root[data-accent="graphite"] {
+  --tapiz-accent: #3a3f4a;
+  --tapiz-accent-hover: #2b2f38;
+  --tapiz-on-accent: #ffffff;
+  --tapiz-accent-light: #d5d9e1;
+}
+html:root[data-accent="graphite"]:not(.dark) {
+  --tapiz-accent-soft: #e9eaee;
+  --tapiz-accent-text: #3a3f4a;
+}
+html:root.dark[data-accent="graphite"] {
+  --tapiz-accent: #5d6472;
+  --tapiz-accent-hover: #535a67;
+  --tapiz-accent-soft: #26282e;
+}
+
+/* Surfaces are flat: a 1px line and one soft shadow (none on dark). No ink outlines and
+   no offset shadows. See docs/design-guide.md. `--tapiz-edge` draws cards and overlays,
+   `--tapiz-edge-soft` divides inside them. */
+html:root, html:root:not(.dark), html:root.dark {
+  --tapiz-edge: var(--color-border);
+  --tapiz-edge-soft: var(--color-border);
+  --tapiz-edge-width: 1px;
+  --tapiz-tile-bg: var(--color-ink-300);
+  --tapiz-tile-fg: var(--color-txt-1);
+  --tapiz-tile-border: transparent;
+  --tapiz-card-border: var(--color-border);
+  --tapiz-card-border-hover: var(--color-border-hi);
+  --tapiz-card-shadow: 0 1px 2px rgb(16 17 18 / 0.06), 0 4px 14px rgb(16 17 18 / 0.05);
+  --tapiz-card-shadow-hover: 0 2px 6px rgb(16 17 18 / 0.08), 0 10px 24px rgb(16 17 18 / 0.08);
+  --tapiz-overlay-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.4);
+  --tapiz-radius-card: 0.875rem;
+  --tapiz-radius-control: 0.625rem;
+  --tapiz-radius-sheet: 0.875rem;
+  --tapiz-header-bg: var(--tapiz-card-bg);
+  --tapiz-border-focus: var(--tapiz-accent-text);
 }
 html:root.dark {
-  --tapiz-edge: #565a5f;
-  --tapiz-edge-soft: #2c2e30;
-  --tapiz-tile-bg: #26282a;
-  --tapiz-tile-fg: #c6ff3d;
-}
-html:root, html:root:not(.dark), html:root.dark {
-  --tapiz-edge-width: 1.5px;
-  --tapiz-tile-border: transparent;
-  --tapiz-card-border: var(--tapiz-edge);
-  --tapiz-card-border-hover: var(--tapiz-edge);
-  --tapiz-card-shadow: 0 4px 0 var(--tapiz-edge);
-  --tapiz-card-shadow-hover: 0 6px 0 var(--tapiz-edge);
-  --tapiz-overlay-shadow: 0 8px 0 var(--tapiz-edge), 0 30px 60px -24px rgb(0 0 0 / 0.45);
-  --tapiz-radius-card: 1.125rem;
-  --tapiz-radius-control: 0.625rem;
-  --tapiz-radius-sheet: 1rem;
-  --tapiz-header-bg: var(--tapiz-card-bg);
-  --tapiz-border-focus: var(--color-txt-1);
+  --tapiz-card-shadow: none;
+  --tapiz-card-shadow-hover: none;
 }
 
 @layer base {
@@ -692,7 +793,7 @@ html:root, html:root:not(.dark), html:root.dark {
      opt out with the `input-bare` class. */
   input:focus:not(.input-bare), textarea:focus:not(.input-bare), select:focus:not(.input-bare) {
     border-color: var(--tapiz-border-focus) !important;
-    box-shadow: 0 0 0 1px var(--tapiz-border-focus), 0 0 0 4px var(--tapiz-lime) !important;
+    box-shadow: 0 0 0 1px var(--tapiz-border-focus), 0 0 0 4px var(--tapiz-focus-ring) !important;
     outline: none !important;
   }
   input.input-bare, input.input-bare:focus {
@@ -715,25 +816,22 @@ html:root, html:root:not(.dark), html:root.dark {
 
   table { color: var(--tapiz-text-secondary) !important; }
   /* A table with its own skin (the score grid) says so with data-table-skin="custom". */
-  :where(table:not([data-table-skin="custom"])) thead, :where(table:not([data-table-skin="custom"])) thead tr { background-color: var(--color-ink-300) !important; }
+  :where(table:not([data-table-skin="custom"])) thead, :where(table:not([data-table-skin="custom"])) thead tr { background-color: var(--tapiz-bg-surface) !important; }
   :where(table:not([data-table-skin="custom"])) thead th {
-    background-color: var(--color-ink-300) !important;
-    color: var(--tapiz-text-primary) !important;
+    background-color: var(--tapiz-bg-surface) !important;
+    color: var(--tapiz-text-muted) !important;
     border-color: var(--tapiz-edge-soft) !important;
     font-family: var(--font-body);
-    font-size: 0.75rem;
-    letter-spacing: 0;
-    font-weight: 750;
+    font-size: 0.6875rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    font-weight: 700;
   }
   :where(table:not([data-table-skin="custom"])) tbody tr { background-color: var(--tapiz-bg-surface) !important; border-color: var(--tapiz-border-subtle) !important; }
-  :where(table:not([data-table-skin="custom"])) tbody tr:nth-child(even) { background-color: color-mix(in srgb, var(--tapiz-bg-surface-muted) 36%, var(--tapiz-bg-surface)) !important; }
-  :where(table:not([data-table-skin="custom"])) tbody tr:hover { background-color: var(--tapiz-bg-surface-muted) !important; }
+  :where(table:not([data-table-skin="custom"])) tbody tr:hover { background-color: var(--tapiz-bg-soft) !important; }
   :where(table:not([data-table-skin="custom"])) tbody td, :where(table:not([data-table-skin="custom"])) tbody th { color: var(--tapiz-text-secondary) !important; border-color: var(--tapiz-border-subtle) !important; }
 
-  .bg-white { background-color: var(--tapiz-bg-surface) !important; }
-  .border-gray-100 { border-color: var(--tapiz-border-subtle) !important; }
   hr { border-color: var(--tapiz-border-subtle) !important; }
-  .text-gray-400 { color: var(--tapiz-text-muted) !important; }
 
   .card {
     background-color: var(--tapiz-bg-surface) !important;
@@ -811,7 +909,7 @@ html:root, html:root:not(.dark), html:root.dark {
 
 /* Table header band and row hover shared by DataTable and hand-built tables. */
 @utility tapiz-table-head {
-  background: var(--color-ink-300);
+  background: var(--tapiz-bg-surface);
   border-bottom: var(--tapiz-edge-width) solid var(--tapiz-edge);
 }
 
@@ -892,8 +990,8 @@ html:root, html:root:not(.dark), html:root.dark {
 
 @utility tapiz-dialog {
   background: var(--color-ink-200);
-  border: 2px solid var(--tapiz-edge);
-  border-radius: 1.25rem;
+  border: 1px solid var(--tapiz-edge);
+  border-radius: var(--tapiz-radius-card);
   box-shadow: var(--tapiz-overlay-shadow);
 }
 
@@ -929,19 +1027,18 @@ html:root, html:root:not(.dark), html:root.dark {
   align-items: center;
   justify-content: center;
   padding: 0.5rem 1rem;
-  background: var(--tapiz-lime);
-  color: var(--tapiz-ink);
+  background: var(--tapiz-accent);
+  color: var(--tapiz-on-accent);
   font-family: var(--font-body);
   font-size: 0.875rem;
-  font-weight: 700;
-  border: var(--tapiz-edge-width) solid var(--tapiz-ink);
+  font-weight: 600;
+  border: 1px solid var(--tapiz-accent);
   border-radius: var(--tapiz-radius-control);
-  box-shadow: 0 3px 0 var(--tapiz-edge);
   cursor: pointer;
   transition: background-color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial), transform 0.12s var(--ease-editorial);
-  & svg { color: var(--tapiz-ink); }
-  &:hover { background: var(--tapiz-lime-hover); }
-  &:active { transform: translateY(3px); box-shadow: 0 0 0 var(--tapiz-edge); }
+  & svg { color: var(--tapiz-on-accent); }
+  &:hover { background: var(--tapiz-accent-hover); border-color: var(--tapiz-accent-hover); }
+  &:active { transform: scale(0.98); }
   &:focus-visible { outline: 2px solid var(--tapiz-text-primary); outline-offset: 2px; }
   &:disabled {
     cursor: not-allowed;
@@ -963,14 +1060,13 @@ html:root, html:root:not(.dark), html:root.dark {
   color: var(--tapiz-text-primary);
   font-family: var(--font-body);
   font-size: 0.875rem;
-  font-weight: 650;
-  border: var(--tapiz-edge-width) solid var(--tapiz-edge);
+  font-weight: 600;
+  border: 1px solid var(--tapiz-edge);
   border-radius: var(--tapiz-radius-control);
-  box-shadow: 0 3px 0 var(--tapiz-edge);
   cursor: pointer;
   transition: background-color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial), transform 0.12s var(--ease-editorial);
-  &:hover { background: var(--tapiz-btn-secondary-bg-hover); }
-  &:active { transform: translateY(3px); box-shadow: 0 0 0 var(--tapiz-edge); }
+  &:hover { background: var(--tapiz-btn-secondary-bg-hover); border-color: var(--color-border-hi); }
+  &:active { transform: scale(0.98); }
   &:focus-visible { outline: 2px solid var(--tapiz-text-primary); outline-offset: 2px; }
   &:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; transform: none; }
 }
@@ -1006,7 +1102,7 @@ html:root, html:root:not(.dark), html:root.dark {
   &::placeholder { color: var(--tapiz-text-disabled); }
   &:hover:not(:focus):not(:disabled) { border-color: color-mix(in srgb, var(--tapiz-text-primary) 28%, var(--tapiz-border-strong)); }
   /* Landing focus: an ink edge with a soft halo, so focus reads the same in both themes. */
-  &:focus { border-color: var(--tapiz-text-primary); box-shadow: 0 0 0 1px var(--tapiz-text-primary), 0 0 0 4px var(--tapiz-lime); }
+  &:focus { border-color: var(--tapiz-text-primary); box-shadow: 0 0 0 1px var(--tapiz-text-primary), 0 0 0 4px var(--tapiz-focus-ring); }
 }
 
 @utility skeleton {
@@ -1079,7 +1175,7 @@ html:root, html:root:not(.dark), html:root.dark {
   color: var(--tapiz-text-muted);
   transition: color 120ms ease, transform 120ms ease;
   &:hover,
-  &:focus-visible { color: var(--tapiz-accent); }
+  &:focus-visible { color: var(--tapiz-accent-text); }
 }
 
 @utility tapiz-landing-footer-heading {
@@ -1100,7 +1196,7 @@ html:root, html:root:not(.dark), html:root.dark {
   transition: color 120ms ease, transform 120ms ease;
   &:hover,
   &:focus-visible {
-    color: var(--tapiz-accent);
+    color: var(--tapiz-accent-text);
     transform: translateX(3px);
   }
 }
@@ -1416,4 +1512,25 @@ body.tapiz-landing-navbar-open .tapiz-landing-navbar {
 
 .tapiz-landing-navbar__drawer-actions > * {
   width: 100%;
+}
+
+/* ---------- motion ----------
+   One curve everywhere. Things that open arrive from where they were asked for; nothing bounces,
+   and nothing takes longer than a third of a second. */
+@keyframes tapiz-pop { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+@keyframes tapiz-sheet-up { from { transform: translateY(100%); } }
+@keyframes tapiz-appear { from { opacity: 0; } }
+
+.tapiz-pop { animation: tapiz-pop 200ms var(--tapiz-ease) backwards; transform-origin: top; }
+.tapiz-backdrop { animation: tapiz-appear 200ms var(--tapiz-ease) backwards; }
+@media (max-width: 639px) {
+  /* On a phone a dialog is a sheet, so it comes up from the bottom edge. */
+  .tapiz-backdrop > .tapiz-dialog { animation: tapiz-sheet-up 300ms var(--tapiz-ease) backwards; }
+}
+/* A fast answer should not flash a loader. */
+.tapiz-loader, .tapiz-section-loader { animation: tapiz-appear 220ms 150ms var(--tapiz-ease) backwards; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tapiz-pop, .tapiz-backdrop, .tapiz-backdrop > .tapiz-dialog { animation: none; }
 }

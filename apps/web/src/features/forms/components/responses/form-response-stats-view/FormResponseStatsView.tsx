@@ -1,7 +1,6 @@
 import { FormResponseStatsEmptyState } from "./FormResponseStatsEmptyState";
 import { FormResponseStatsSkeleton } from "./FormResponseStatsSkeleton";
 import { QuestionStatCard } from "./QuestionStatCard";
-import styles from "./FormResponseStatsView.module.css";
 import type { FormResponseStatsViewProps } from "./types";
 import { useFormResponseStats } from "./useFormResponseStats";
 
@@ -14,7 +13,7 @@ export function FormResponseStatsView({ formId, stats: statsProp, loading: loadi
   if (!stats || stats.questions.length === 0) return <FormResponseStatsEmptyState />;
 
   return (
-    <div className={styles.grid}>
+    <div className="flex flex-col gap-3">
       {stats.questions.map((question) => <QuestionStatCard key={question.id} stat={question} />)}
     </div>
   );

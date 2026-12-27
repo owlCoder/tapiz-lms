@@ -1,9 +1,9 @@
 {
   "page": {
     "title": "Subjects",
-    "subtitle": "{{count}} active subjects",
-    "info": "Manage subjects - add new, archive or reactivate existing ones.",
-    "newSubject": "New subject"
+    "newSubject": "New subject",
+    "subtitle_one": "{{count}} active subject",
+    "subtitle_other": "{{count}} active subjects"
   },
   "toasts": {
     "created": "Subject created",
@@ -24,34 +24,26 @@
     "orderError": "Error saving subject order"
   },
   "confirm": {
-    "archiveTitle": "Archive Course",
-    "archiveDescBefore": "The course",
-    "archiveDescAfter": "will become inactive and removed from the course list until it is reactivated.",
-    "activateTitle": "Activate Course",
-    "activateDescBefore": "The course",
-    "activateDescAfter": "will be reactivated and visible to course participants again.",
-    "activating": "Activating",
-    "archiving": "Archiving"
+    "archiveTitle": "Archive the subject?",
+    "activateTitle": "Activate the subject?",
+    "archiveDesc": "“{{name}}” moves to Inactive. Enrolled students, points and attendance are kept, and you can activate it again.",
+    "archive": "Archive",
+    "activateDesc": "“{{name}}” returns to Active and is visible to students and staff again.",
+    "activate": "Activate"
   },
   "tabs": {
     "active": "Active",
     "inactive": "Inactive"
   },
   "form": {
-    "savingChanges": "Saving changes",
-    "confirm": "Confirm",
     "nameLabel": "Subject name",
     "namePlaceholder": "e.g. Introduction to Programming",
     "codeLabel": "Subject code",
     "codePlaceholder": "e.g. IP1",
     "academicYearLabel": "Academic year",
     "currentYear": "(current)",
-    "absenceThresholdLabel": "Max. absences",
-    "sessionTypeLimitsLabel": "Absences per session type",
-    "absencePlaceholder": "e.g. 5",
-    "limitsHint": "0 or empty = unlimited",
-    "weeklyHoursLabel": "Weekly teaching load (fond)",
-    "weeklyHoursHint": "Hours per week, e.g. 2+2+0.",
+    "absenceThresholdLabel": "Allowed absences",
+    "sessionTypeLimitsLabel": "Absences by type of class",
     "studyProgramLabel": "Study program",
     "studyProgramNone": "No study program",
     "studyProgramHint": "Used to group this subject with others in the same study program.",
@@ -60,16 +52,13 @@
       "exercise_auditory": "Auditory exercises",
       "exercise_computer": "Computer exercises"
     },
-    "minAttendancePctLabel": "Min. attendance % for exam",
-    "minAttendancePctPlaceholder": "e.g. 75 (optional)",
-    "minAttendancePctHint": "Leave empty for no exam-eligibility rule",
-    "qrRotateIntervalLabel": "QR refresh interval (seconds)",
-    "qrRotateIntervalPlaceholder": "e.g. 30 (optional)",
-    "qrRotateIntervalHint": "How often the code changes during class. Shorter is harder to share, longer is easier to scan in a big room. Leave empty to use the standard 30 seconds.",
+    "minAttendancePctLabel": "Attendance needed for the exam",
+    "minAttendancePctHint": "Empty means there is no condition.",
+    "qrRotateIntervalLabel": "The QR code changes every",
+    "qrRotateIntervalHint": "10 to 300 seconds, empty means 30. A shorter time makes the code harder to share.",
     "majorLabel": "Major",
     "createTitle": "New subject",
     "editTitle": "Edit subject",
-    "subtitle": "Enter the subject details",
     "majorReadonly": "cannot be changed",
     "cancel": "Cancel",
     "templateLabel": "Copy from existing subject (optional)",
@@ -94,39 +83,34 @@
       "copyMaterials": "Materials without attached files",
       "copyPostTemplates": "Post templates",
       "shiftDeadlines": "Move scheduled dates into the new academic year"
-    }
+    },
+    "save": "Save changes",
+    "create": "Add subject",
+    "zeroUnlimited": "0 means no limit.",
+    "less": "Less",
+    "more": "More",
+    "weeklyTotal": "Total per week",
+    "tabBasics": "Subject",
+    "tabAttendance": "Attendance",
+    "tabHours": "Hours",
+    "tabCopy": "Copy"
   },
   "students": {
-    "page": {
-      "title": "Students",
-      "subtitle": "{{count}} students",
-      "info": "Manage students enrolled in the subject."
-    },
     "table": {
       "index": "Student ID",
       "name": "Full name",
-      "email": "Email",
       "group": "Group",
-      "actions": "Actions",
       "editData": "Edit data",
-      "resetPassword": "Reset password",
-      "groupLabel": "Group {{number}}",
-      "active": "Active",
+      "resetPassword": "New password",
       "inactive": "Inactive",
-      "empty": "No registered students."
+      "empty": "No registered students.",
+      "edit": "Edit",
+      "emptyHint": "Students register themselves, or add them by hand."
     },
     "edit": {
-      "title": "Edit student data",
       "accountStatus": "Account status",
       "canLogin": "Student can log in",
       "accessBlocked": "Access is blocked",
-      "firstNameLabel": "First name",
-      "lastNameLabel": "Last name",
-      "emailLabel": "Email",
-      "majorLabel": "Major",
-      "indexLabel": "Student ID",
-      "yearLabel": "Enroll year",
-      "groupLabel": "Group",
       "cancel": "Cancel",
       "save": "Save changes",
       "errFirstName": "First name is required.",
@@ -140,15 +124,12 @@
       "errYearNum": "Enrollment year must be a number.",
       "errYearRange": "Enrollment year is not valid.",
       "errGroup": "Group number must be between 1 and 100.",
-      "emailPlaceholder": "email@example.com",
-      "majorPlaceholder": "CS",
-      "indexPlaceholder": "123",
-      "yearPlaceholder": "2023",
-      "groupPlaceholder": "-"
+      "passwordHint": "A temporary password that you then send to the student.",
+      "passwordDirty": "Save your changes first, then ask for a new password."
     },
     "add": {
-      "title": "Add student",
-      "subtitle": "Manual student account creation",
+      "title": "New student",
+      "subtitle": "An account for a student who has not registered",
       "majorLabel": "Major",
       "indexLabel": "Student ID",
       "yearLabel": "Enrollment year",
@@ -163,10 +144,9 @@
       "hidePassword": "Hide password",
       "revertEmail": "Revert to auto",
       "emailManual": "Email was manually edited",
-      "emailAuto": "Email is auto-generated - you can edit it",
+      "emailAuto": "A suggested e-mail, you can change it.",
       "emailHint": "Fill in last name, major and student ID for auto email",
-      "confirm": "Confirm",
-      "creating": "Creating...",
+      "confirm": "Add student",
       "cancel": "Cancel",
       "errLastName": "Last name is required.",
       "errFirstName": "First name is required.",
@@ -176,20 +156,19 @@
       "errGroup": "Group number must be between 1 and 100.",
       "errEmail": "Email address is not valid.",
       "errPassword": "Password must have at least 8 characters.",
-      "indexPlaceholder": "e.g. 55",
-      "groupPlaceholder": "1–100",
-      "lastNamePlaceholder": "Smith",
-      "firstNamePlaceholder": "John",
-      "emailPlaceholder": "lastname.cs55.2020@example.com"
+      "majorPlaceholder": "Choose a programme"
     }
   },
   "grades": {
     "page": {
       "title": "My Points",
-      "subtitle": "{{count}} subjects · {{sheets}} sheets",
       "noSheets": "No score sheets",
       "info": "Review your points across enrolled subjects and every score sheet created by the assistant.",
-      "empty": "Assistants haven't created score sheets for your subjects yet."
+      "empty": "Assistants haven't created score sheets for your subjects yet.",
+      "subjects_one": "{{count}} subject",
+      "subjects_other": "{{count}} subjects",
+      "sheets_one": "{{count}} score sheet",
+      "sheets_other": "{{count}} score sheets"
     },
     "card": {
       "evidented": "Recorded points",
@@ -200,7 +179,9 @@
       "passReq": "Pass: ≥{{threshold}}",
       "total": "Total",
       "requirementsMet": "All requirements met",
-      "requirementsMissing": "Requirements not met: {{failed}} of {{total}}"
+      "requirementsMissing": "Requirements not met: {{failed}} of {{total}}",
+      "details": "Details",
+      "less": "Hide details"
     },
     "path": {
       "outOf": "of {{max}} points",
@@ -236,17 +217,15 @@
     "delete": "Delete",
     "deleteTitle": "Delete material",
     "deleteDesc": "Are you sure This action is irreversible and deletes all attached files.",
-    "emptyState": "No materials. Create the first material.",
-    "studentEmpty": "No materials for this subject.",
-    "item_one": "{{count}} item",
-    "item_other": "{{count}} items",
+    "studentEmpty": "No materials",
+    "item_one": "{{count}} material",
+    "item_other": "{{count}} materials",
     "moveUp": "Move up",
     "moveDown": "Move down",
     "scheduled": "Scheduled",
     "uploadError": "Error uploading file",
     "deleteFileError": "Error deleting file",
     "downloadError": "Error downloading file",
-    "scheduleInlineLabel": "Scheduling",
     "scheduleTitle": "Scheduled publishing",
     "scheduleHint": "Choose when this material becomes visible to students and when it expires.",
     "publishAtLabel": "Publish at",
@@ -266,7 +245,6 @@
     "labelDesc": "Description",
     "labelFolder": "Folder",
     "labelFiles": "Attached files",
-    "noFiles": "No attached files.",
     "publicLink": {
       "button": "Public link",
       "title": "Public material link",
@@ -297,8 +275,21 @@
     "allowedFormats": "Supported formats: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT.",
     "deleteFileTitle": "Delete this file?",
     "deleteFileDesc": "The file is removed right away, even if you close the form without saving.",
-    "emptyTitle": "No materials yet",
-    "emptyBody": "Add files and links for this course. Students see them as soon as you publish."
+    "emptyTitle": "No materials",
+    "emptyBody": "Add files for this subject. Students see them as soon as you publish.",
+    "studentEmptyHint": "Course materials appear here.",
+    "otherFolder": "Other",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "fileCount_one": "{{count}} file",
+    "fileCount_other": "{{count}} files",
+    "search": "Search materials",
+    "noMatches": "No materials match this search",
+    "expired": "Expired",
+    "visible": "Visible to students",
+    "backToList": "Back to the list",
+    "noFiles": "This material has no files.",
+    "dropTitle": "Drop files here"
   },
   "posts": {
     "actions": "Actions",
@@ -332,7 +323,7 @@
     "count_one": "{{count}} post",
     "count_other": "{{count}} posts",
     "emptyAssistant": "No posts. Create the first post.",
-    "emptyStudent": "No posts for this subject.",
+    "emptyStudent": "Announcements for this subject appear here.",
     "attachments": "Attachments ({{count}})",
     "deleteTitle": "Delete post",
     "deleteDesc": "Are you sure This action is irreversible and deletes all attached files.",
@@ -345,7 +336,6 @@
     "dropzoneDescription": "or click to browse your device",
     "dropzoneDragActive": "Drop to upload",
     "uploading": "Uploading...",
-    "noAttachments": "No attached files.",
     "visibleToStudents": "Visible to students",
     "draftNotVisible": "Draft (not visible to students)",
     "cancel": "Cancel",
@@ -353,15 +343,11 @@
     "createPost": "Create post",
     "editModalTitle": "Edit post",
     "newModalTitle": "New post",
-    "editEyebrow": "Edit",
-    "createEyebrow": "Create",
     "titleRequired": "Title is required",
     "contentRequired": "Content is required",
     "uploadError": "Error uploading file",
     "deleteFileError": "Error deleting file",
-    "scheduleInlineLabel": "Scheduling",
-    "scheduleTitle": "Scheduled publishing",
-    "scheduleHint": "Choose when this post becomes visible to students and when it expires.",
+    "scheduleHint": "Choose when the post appears and when it expires.",
     "publishAtLabel": "Publish at",
     "expiresAtLabel": "Expires at",
     "notifyOnPublish": "Send notification on publish",
@@ -369,7 +355,6 @@
     "clearSchedule": "Clear schedule",
     "allowedFormats": "Allowed formats: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT",
     "titlePlaceholder": "Enter post title",
-    "preview": "Post preview",
     "editor": {
       "bold": "Bold (Ctrl+B)",
       "italic": "Italic (Ctrl+I)",
@@ -390,23 +375,24 @@
     "pinned": "Pinned",
     "templates": {
       "heading": "Templates",
-      "empty": "No templates yet. Save this post as one to reuse it later.",
       "pickLabel": "Choose a template",
       "pickPlaceholder": "Choose a template...",
-      "applyBtn": "Use",
       "deleteBtn": "Delete",
       "saveCurrentBtn": "Save as template",
       "confirmSaveBtn": "Save",
       "namePlaceholder": "Template name",
-      "needContentHint": "Write the post first, then save it as a template.",
       "saveError": "Could not save the template. Try again.",
       "deleteError": "Could not delete the template. Try again.",
       "deleteConfirmTitle": "Delete template?",
-      "deleteConfirmDescription": "\"{{name}}\" will be removed. Posts already created from it stay unchanged."
+      "deleteConfirmDescription": "\"{{name}}\" will be removed. Posts already created from it stay unchanged.",
+      "none": "No saved templates"
     },
     "emptyAssistantTitle": "No announcements yet",
     "emptyAssistantBody": "Announcements reach the students of this course on the web and in the Android app.",
-    "contentPlaceholder": "Write the announcement..."
+    "contentPlaceholder": "Write the announcement...",
+    "publishingTab": "Publishing",
+    "expiresAfterPublish": "The expiry date must be after the publish date.",
+    "emptyStudentTitle": "No posts"
   },
   "selfEnrollment": {
     "title": "Course Enrollment",
@@ -419,31 +405,29 @@
     "codeTitle": "Join with a code",
     "codePlaceholder": "Enter enrollment code",
     "codeSubmit": "Join",
-    "codeError": "Invalid or unknown enrollment code"
+    "codeError": "Invalid or unknown enrollment code",
+    "emptyAvailableHint": "A subject shows here once its teacher opens enrollment.",
+    "emptyEnrolledHint": "Subjects you enrolled in yourself show here."
   },
   "enrollCode": {
-    "title": "Student invite code",
-    "description": "Share this code so students can join without waiting for approval",
     "copy": "Copy",
     "copied": "Copied",
-    "generate": "New code",
-    "regenerate": "Regenerate"
+    "generate": "New code"
   },
   "detailPanel": {
     "tabStudents": "Students",
     "tabAssistants": "Teaching staff",
-    "selectSubject": "Select a subject for more details",
-    "selectInactive": "Select an inactive subject for more details",
-    "inactiveMsgBefore": "Subject",
-    "inactiveMsgAfter": "is inactive.",
-    "activateBtn": "Activate subject"
+    "activateBtn": "Activate subject",
+    "back": "All subjects",
+    "inactiveMsg": "The subject is archived. Activate it to enroll students.",
+    "weeklyHours": "Hours per week: {{value}}",
+    "maxAbsences": "Allowed absences: {{value}}",
+    "minAttendance": "Attendance required: {{value}}%"
   },
   "selector": {
     "emptyStudent": "You are not enrolled in any subject",
     "emptyAssistant": "You have no subjects",
     "activeLabel": "Active subject",
-    "change": "Change",
-    "close": "Close",
     "pickTitle": "Select subject",
     "searchPlaceholder": "Search subject, code or year",
     "noResults": "No subjects match the search."
@@ -453,17 +437,13 @@
     "emptyInactive": "You have no inactive subjects.",
     "dragTooltip": "Drag to reorder",
     "hiddenSubjects_one": "+{{count}} hidden subject",
-    "hiddenSubjects_other": "+{{count}} hidden subjects"
+    "hiddenSubjects_other": "+{{count}} hidden subjects",
+    "emptyActiveHint": "Create a subject, then enroll students in it.",
+    "emptyInactiveHint": "Archived subjects stay here with all their grades."
   },
   "card": {
-    "inactive": "inactive",
-    "absenceTooltip": "Maximum allowed absences",
-    "selfEnrollOn": "Self-enrollment is enabled - click to disable",
-    "selfEnrollOff": "Click to allow students to self-enroll",
-    "enroll": "Enroll",
-    "editTooltip": "Edit subject data",
-    "archiveTooltip": "Archive subject",
-    "activateTooltip": "Activate subject"
+    "edit": "Edit",
+    "archive": "Archive"
   },
   "assistants": {
     "title": "Subject teaching staff",
@@ -478,7 +458,8 @@
     "toastNotFound": "No user found with that email",
     "toastAddError": "Error adding assistant",
     "toastRemoveError": "Error removing assistant",
-    "toastRemoved": "Staff member removed"
+    "toastRemoved": "Staff member removed",
+    "add": "Add"
   },
   "storageUsage": {
     "usedUnlimited": "{{used}} used",
@@ -487,41 +468,33 @@
   },
   "materialsPage": {
     "title": "Materials",
-    "subtitle": "Teaching materials and files organized by subject",
-    "info": "Add teaching materials, presentations and files for the subject. Students can download materials for subjects they're enrolled in.",
-    "noSubjects": "You have no active subjects."
+    "noFolder": "No folder",
+    "actionError": "The action failed.",
+    "fileNotUploaded": "The material was saved, but the file was not uploaded. Add it through Edit."
   },
   "postsPage": {
-    "title": "Posts",
-    "subtitle": "Announcements and information for students by subject",
-    "info": "Create posts and announcements for students enrolled in the subject. Posts can contain text and files stored in cloud storage.",
-    "noSubjects": "You have no active subjects."
+    "title": "Posts"
   },
   "officeHoursPage": {
     "title": "Office Hours",
-    "subtitle": "Consultation slots for students by subject",
-    "info": "Create consultation slots, define capacity and let students book available time directly within their subject."
+    "upcomingCount_one": "{{count}} upcoming slot",
+    "upcomingCount_other": "{{count}} upcoming slots"
   },
   "officeHours": {
-    "title": "Consultation Slots",
-    "count_one": "{{count}} slot",
-    "count_other": "{{count}} slots",
     "newSlot": "New slot",
-    "loading": "Loading consultation slots...",
     "empty": {
-      "upcoming": "No upcoming consultation slots. Create the first one.",
-      "past": "No past consultation slots.",
+      "past": "Slots that are over stay here.",
       "upcomingTitle": "No office hours scheduled",
-      "upcomingBody": "Create a slot and set its capacity. Students book a free place within the course."
+      "upcomingBody": "Create a slot and set its capacity. Students book a free place within the course.",
+      "pastTitle": "No past slots"
     },
-    "emptyStudent": "There are no available consultation slots for this subject.",
+    "emptyStudent": "Office hour slots for this subject will appear here.",
     "tab": {
       "upcoming": "Upcoming",
       "past": "Past"
     },
     "capacity": "{{booked}} / {{total}} booked",
     "full": "Full",
-    "actions": "Actions",
     "edit": "Edit",
     "delete": "Delete",
     "deleteTitle": "Delete slot",
@@ -532,15 +505,10 @@
     "updateSuccess": "Slot updated successfully.",
     "book": "Book",
     "cancelBooking": "Cancel booking",
-    "viewAttendees": "Who's coming",
-    "noAttendees": "No bookings for this slot.",
+    "noAttendees": "No students booked",
     "attendeesTitle": "Registered students",
-    "attendeesSubtitle_one": "{{count}} confirmed booking for this slot",
-    "attendeesSubtitle_other": "{{count}} confirmed bookings for this slot",
-    "attendeeLabel": "Booking {{index}}",
     "form": {
-      "title": "Create consultation slot",
-      "subtitle": "Choose a subject, time and optional details",
+      "title": "New office hours slot",
       "subjectLabel": "Subject",
       "subjectPlaceholder": "Select a subject",
       "startsAtLabel": "Starts at",
@@ -550,7 +518,6 @@
       "maxBookingsLabel": "Max bookings",
       "notesLabel": "Notes",
       "save": "Create slot",
-      "saving": "Creating...",
       "cancel": "Cancel",
       "subjectRequired": "Please select a subject.",
       "dateRequired": "Start and end time are required.",
@@ -559,24 +526,26 @@
       "createError": "Failed to create consultation slot.",
       "editTitle": "Edit consultation slot",
       "saveEdit": "Save changes",
-      "savingEdit": "Saving...",
-      "updateError": "Failed to update consultation slot."
-    }
+      "updateError": "Failed to update consultation slot.",
+      "decrease": "Decrease",
+      "increase": "Increase"
+    },
+    "emptyStudentTitle": "No slots",
+    "booked": "Booked",
+    "noAttendeesHint": "Students appear here as soon as they book a place.",
+    "period": "Period"
   },
   "studentsPage": {
-    "title": "Registered students",
-    "subtitleSearch": "{{count}} results for \"{{search}}\"",
-    "subtitleAll": "{{count}} students total",
-    "info": "Overview of all registered students with search, data editing, adding new students and password reset.",
+    "title": "Students",
     "newStudent": "New student",
-    "refresh": "Refresh list",
+    "refresh": "Refresh",
     "searchPlaceholder": "Search students...",
     "empty": "No students matching the search.",
     "resetTitle": "Reset password",
     "resetDesc": "Password for student {{name}} will be reset. A temporary password will be shown for you to share with the student.",
-    "resetConfirm": "Confirm",
+    "resetConfirm": "Reset password",
     "resetSuccessTitle": "Password reset",
-    "resetSuccessDesc": "Temporary password for student {{name}}:",
+    "resetSuccessDesc": "Send the student this temporary password. It is not shown again after you close this window.",
     "resetPasswordCopy": "Copy password",
     "resetPasswordCopied": "Copied!",
     "resetPasswordClose": "Close",
@@ -588,9 +557,7 @@
     "pendingTab": "Pending",
     "activeTab": "Active",
     "pendingEmpty": "No pending accounts",
-    "pendingInfo": "New students who registered and are awaiting faculty approval.",
     "approveLabel": "Approve",
-    "approving": "Approving...",
     "approveSuccess": "Student account approved",
     "approveTitle": "Approve account for {{firstName}} {{lastName}}?",
     "approveDesc": "The student will be able to sign in after approval.",
@@ -598,34 +565,27 @@
     "deleteTitle": "Delete account for {{firstName}} {{lastName}}?",
     "deleteDesc": "The account will be permanently deleted from the database. This action cannot be undone.",
     "deleteSuccess": "Student account deleted",
-    "deleteError": "Error deleting account"
+    "deleteError": "Error deleting account",
+    "panelTitle": "Registered students",
+    "pendingTitle": "Waiting for approval",
+    "approveError": "The account could not be approved",
+    "count_one": "{{count}} student",
+    "count_other": "{{count}} students",
+    "pendingEmptyHint": "A student who registers shows up here."
   },
   "trendPage": {
-    "title": "Student detail view",
-    "subtitle": "Attendance by sessions, weeks and subject progress",
-    "info": "Detailed attendance and progress view per student - weekly activity, scores by subject and attendance history. Select a student on the left.",
-    "panelTitle": "Students",
-    "panelSubtitle": "Select a student to view activity",
-    "filterHint": "Filter by major, enrollment year, subject or search",
+    "title": "Student activity",
+    "subtitle": "One student's attendance by subject and session",
     "searchPlaceholder": "E.g: PR 5 or PR 5/2025",
     "clearSearch": "Clear search",
     "allMajors": "All majors",
     "allYears": "All years",
     "allSubjects": "All subjects",
-    "loadingSubject": "Loading subject data...",
-    "subjectsCount": "{{count}} subjects in system",
-    "selectStudent": "Select a student from the list",
-    "selectStudentHint": "You will see a detailed attendance overview by subject",
-    "loadingSubjects": "Loading subjects...",
     "noSubjects": "You have no subjects",
-    "pickerShown": "Showing {{shown}} of {{total}} students",
-    "pickerEmpty": "No students match the filters"
+    "pickerEmpty": "No students match the filters",
+    "back": "Back to the list"
   },
   "enrollment": {
-    "enrolledTitle": "Enrolled",
-    "availableTitle": "Available",
-    "unenrollVisible": "Unenroll visible",
-    "enrollVisible": "Enroll visible",
     "clearFilter": "Clear filter",
     "unenroll": "Unenroll",
     "enroll": "Enroll",
@@ -633,42 +593,59 @@
     "emptyEnrolled": "No enrolled students.",
     "emptyAvailable": "All active students are already enrolled.",
     "searchPlaceholder": "Search students...",
-    "unenrollVisibleConfirmTitle_one": "Unenroll {{count}} student from this subject?",
-    "unenrollVisibleConfirmTitle_other": "Unenroll {{count}} students from this subject?",
-    "unenrollVisibleConfirmDescription": "They lose access to this subject. Their grades and attendance are kept, and you can enroll them again later."
+    "panelTitle": "Enrolled students",
+    "add": "Enroll students",
+    "dialogTitle": "Enroll students",
+    "close": "Cancel",
+    "availableCount": "Can be enrolled: {{value}}",
+    "unenrollConfirmTitle_one": "Unenroll {{count}} student from this subject?",
+    "unenrollConfirmTitle_other": "Unenroll {{count}} students from this subject?",
+    "unenrollConfirmDescription": "They lose access to this subject. Their grades and attendance are kept, and you can enroll them again later.",
+    "picked": "Selected: {{value}}",
+    "clearPicked": "Clear selection",
+    "unenrollPicked": "Remove selected",
+    "pickAll": "Select all",
+    "pickedTitle": "Selected",
+    "pickedEmpty": "Click a student to select them. The selection stays while you search or change pages.",
+    "removePicked": "Remove from selection",
+    "enrollPicked": "Enroll selected ({{value}})",
+    "columns": {
+      "student": "Student",
+      "index": "Student ID",
+      "enrolledAt": "Enrolled"
+    },
+    "emptyEnrolledHint": "Enroll them from the list or turn on self-enrollment.",
+    "emptyFilteredHint": "Change the search or the filters.",
+    "emptyAvailableHint": "New students are added on the Students page.",
+    "pickedNone": "No one chosen"
   },
   "examsPage": {
     "title": "Exam terms",
-    "subtitle": "Create exam terms and track student registrations",
-    "info": "Students register for exam terms from their dashboard. Registration closes at the deadline, or at the exam start when no deadline is set.",
-    "noSubjects": "You have no active subjects."
+    "info": "Students register for exam terms from their dashboard. Registration closes at the deadline, or at the exam start when no deadline is set."
   },
   "teamsPage": {
-    "title": "Project teams",
-    "subtitle": "Form teams manually or distribute students randomly",
-    "info": "A student can belong to only one team per subject. Random distribution assigns only students who are not in a team yet.",
-    "noSubjects": "You have no active subjects."
+    "title": "Teams",
+    "teamCount_one": "{{count}} team",
+    "teamCount_other": "{{count}} teams",
+    "unassignedCount": "without a team: {{value}}"
   },
   "syllabusPage": {
     "title": "Work plan",
-    "subtitle": "Week-by-week plan of topics with linked materials",
-    "info": "Students see the work plan on their dashboard. Link materials to each week so students know what to read.",
-    "noSubjects": "You have no active subjects."
+    "panelTitle": "Weeks",
+    "weekCount_one": "{{count}} week",
+    "weekCount_other": "{{count}} weeks"
   },
   "exams": {
     "newTerm": "New exam term",
     "tabs": {
-      "terms": "Exam terms",
       "assembly": "Paper assembly"
     },
     "paper": {
-      "title": "Exam paper assembly",
       "subtitle": "Create fixed variants and review assessment coverage before finalizing.",
       "packageTitle": "Paper package",
       "titlePlaceholder": "For example, midterm examination",
       "questionBank": "Question bank",
       "variants": "Variants",
-      "questions": "Selected questions",
       "questionSearch": "Search questions by text...",
       "selectedCount": "{{count}} selected",
       "questionType": {
@@ -684,34 +661,26 @@
       "finalize": "Finalize package",
       "draft": "Draft",
       "finalized": "Finalized",
-      "emptyPackages": "No paper packages have been created yet.",
-      "emptyQuestions": "This question bank has no questions yet.",
+      "emptyPackages": "No saved packages",
+      "emptyQuestions": "This bank has no questions",
       "blueprint": "Assessment blueprint",
       "createSuccess": "Draft package created.",
       "createError": "The paper package could not be created.",
       "finalizeSuccess": "Package finalized and locked.",
       "finalizeError": "The package could not be finalized.",
       "packageMeta": "{{questionCount}} questions · {{variantCount}} variants",
-      "setupTitle": "Basic details",
-      "setupDescription": "Link the package to an exam term, choose a question bank, and set the number of variants.",
       "examTerm": "Exam term",
       "noExamTerm": "No linked exam term",
       "seed": "Variant key",
       "seedPlaceholder": "Leave empty to generate automatically",
       "seedHint": "The same key always produces the same question and answer order.",
       "catalogTitle": "Question bank",
-      "catalogDescription": "Search the bank and add questions to the exam.",
-      "availableCount": "{{count}} questions in the bank",
       "selectedTitle": "Questions in the exam",
-      "selectedDescription": "Set outcomes, topics, and difficulty before creating the package.",
-      "selectedEmpty": "Choose questions from the bank on the left.",
-      "selectedPoints": "{{points}} total points",
+      "selectedEmpty": "Pick questions from the bank",
+      "selectedPoints": "Points: {{points}}",
       "editMetadata": "Edit details",
       "removeQuestion": "Remove question",
       "metadataConfigured": "Details configured",
-      "packagesTitle": "Saved packages",
-      "packagesDescription": "Review draft and finalized packages for this course.",
-      "selectPackage": "Select a package to review its assessment blueprint.",
       "requiredTitle": "Enter a package name.",
       "requiredBank": "Choose a question bank.",
       "requiredQuestions": "Choose at least one question.",
@@ -731,9 +700,9 @@
       "unspecified": "Unspecified",
       "easy": "Easy",
       "medium": "Medium",
-      "hard": "Hard"
+      "hard": "Hard",
+      "new": "New exam"
     },
-    "empty": "No exam terms yet.",
     "createSuccess": "Exam term created.",
     "updateSuccess": "Exam term updated.",
     "deleteSuccess": "Exam term deleted.",
@@ -748,9 +717,7 @@
       "registered": "{{count}} registered",
       "edit": "Edit",
       "delete": "Delete",
-      "noRegistrations": "No registrations yet.",
-      "registeredStudentsTitle": "Registered students",
-      "registeredStudentsSubtitle": "{{count}} registered",
+      "noRegistrations": "No registrations",
       "close": "Close",
       "exportExcel": "Export to Excel",
       "exporting": "Exporting…",
@@ -765,7 +732,8 @@
       "generatingSeating": "Generating…",
       "seatingSuccess": "Seating chart generated.",
       "seatingError": "Failed to generate the seating chart.",
-      "seatLabel": "Seat"
+      "seatLabel": "Seat",
+      "noRegistrationsHint": "Students can register until the deadline."
     },
     "form": {
       "title": "New exam term",
@@ -800,7 +768,7 @@
       }
     },
     "student": {
-      "empty": "No upcoming exam terms.",
+      "empty": "No open exam terms",
       "register": "Register",
       "unregister": "Unregister",
       "registered": "Registered",
@@ -815,92 +783,111 @@
       "conflictTitle": "Overlapping exam time",
       "registerAnyway": "Register anyway"
     },
-    "emptyTitle": "No exam periods yet",
-    "emptyBody": "Add a period with its date and room, then follow student registrations in one place."
+    "emptyTitle": "No exam terms",
+    "emptyBody": "Add a period with its date and room, then follow student registrations in one place.",
+    "backToList": "Back to the list"
   },
   "teams": {
-    "newTeam": "Add team",
-    "newTeamPlaceholder": "Team name",
-    "empty": "No teams yet. Create one or distribute students randomly.",
-    "createError": "Failed to create the team.",
-    "renameError": "Failed to rename the team.",
-    "deleteSuccess": "Team deleted.",
-    "deleteError": "Failed to delete the team.",
-    "deleteTitle": "Delete team?",
-    "deleteDesc": "Team \"{{name}}\" and its member assignments will be deleted.",
+    "newTeam": "New team",
+    "cancel": "Cancel",
+    "back": "All teams",
+    "edit": "Edit",
     "delete": "Delete",
-    "addMemberError": "Failed to add the member.",
-    "removeMemberError": "Failed to remove the member.",
-    "card": {
-      "memberCount": "{{count}} members",
-      "noMembers": "No members yet.",
-      "delete": "Delete",
-      "removeMember": "Remove from team",
-      "addMember": "Add students",
-      "addMemberPlaceholder": "Add a student…",
-      "close": "Close"
+    "listTitle": "Team list",
+    "searchPlaceholder": "Team or student",
+    "noMatch": "No such team",
+    "noMatchHint": "Try a team name or a member’s last name.",
+    "noMembers": "No members",
+    "memberCount_one": "{{count}} member",
+    "memberCount_other": "{{count}} members",
+    "noColumnFact": "No points column",
+    "emptyTitle": "No teams",
+    "emptyBody": "Make a team by hand, or split all students at once.",
+    "emptyNoStudents": "No students are enrolled yet. You can make a team ahead of time.",
+    "deleteTitle": "Delete team?",
+    "deleteDesc": "Team “{{name}}” will be deleted. Its students stay enrolled and their points stay in the sheet.",
+    "deleteConfirm": "Delete team",
+    "deleteSuccess": "Team deleted.",
+    "deleteError": "The team was not deleted.",
+    "addMemberError": "The students were not added.",
+    "removeMemberError": "The member was not removed.",
+    "unassigned": {
+      "title": "No team"
+    },
+    "members": {
+      "title": "Members",
+      "add": "Add students",
+      "remove": "Remove from team",
+      "emptyTitle": "The team has no members",
+      "emptyHint": "Add students who are not in a team yet.",
+      "emptyFullHint": "All students are already in other teams."
+    },
+    "points": {
+      "title": "Points",
+      "link": "Link a column",
+      "noColumn": "The team has no points column",
+      "noColumnHint": "Link it to a score sheet column and enter points here.",
+      "noMembers": "No members",
+      "noMembersHint": "Points can be entered once the team has members.",
+      "missingRows": "Some members have no row in “{{sheet}}” yet.",
+      "prepare": "Prepare rows",
+      "prepareError": "The rows were not prepared.",
+      "saveError": "The points were not saved.",
+      "autosave": "Points are saved when you leave the field."
+    },
+    "form": {
+      "createTitle": "New team",
+      "editTitle": "Edit team",
+      "nameLabel": "Team name",
+      "namePlaceholder": "e.g. Team 1",
+      "columnLabel": "Points column",
+      "noColumn": "Do not record points",
+      "maxPoints": "out of {{value}}",
+      "newColumn": "New column",
+      "noSheets": "No score sheet",
+      "noSheetsHint": "Create one in score sheets, then link the team.",
+      "create": "Create team",
+      "save": "Save",
+      "created": "Team created.",
+      "updated": "Team updated.",
+      "createError": "The team was not created.",
+      "updateError": "The team was not updated."
     },
     "addMembers": {
       "title": "Add students",
-      "subtitle": "Team \"{{name}}\"",
-      "info": "Only students not yet assigned to any team are shown here. Select one or more, then confirm to add them to this team.",
-      "searchPlaceholder": "Search students…",
-      "selectedCount": "{{count}} selected",
-      "noResults": "No matching students found.",
-      "confirm": "Add ({{count}})",
+      "searchPlaceholder": "Name or index",
+      "noResults": "No such students",
+      "noResultsHint": "Try a last name or an index number.",
+      "available": "Without a team: {{value}}",
+      "confirm": "Add to team",
+      "confirmCount": "Add selected ({{value}})",
       "success": "Students added to the team."
     },
     "randomize": {
-      "button": "Random distribution ({{count}})",
-      "title": "Random distribution",
-      "subtitle": "{{count}} unassigned students will be distributed",
-      "info": "Only unassigned students are distributed. Choose whether to split them by a fixed team size or a fixed number of teams, then confirm.",
+      "open": "Random split",
+      "title": "Random split",
+      "subtitle": "Students without a team: {{value}}. Existing teams stay as they are.",
       "bySize": "By team size",
       "byCount": "By number of teams",
       "sizeLabel": "Members per team",
       "countLabel": "Number of teams",
-      "prefixLabel": "Team name prefix (optional)",
-      "prefixPlaceholder": "e.g. Team",
-      "valueInvalid": "Enter a valid number.",
-      "error": "Distribution failed.",
-      "confirm": "Distribute",
-      "cancel": "Cancel",
-      "success": "Students distributed into teams.",
-      "noUnassigned": "All students are already in teams."
+      "prefixLabel": "Team name (optional)",
+      "prefixPlaceholder": "Team",
+      "preview_one": "{{count}} team will be made",
+      "preview_other": "{{count}} teams will be made",
+      "previewHint": "Each number is the size of a team. Students are picked at random.",
+      "confirm_one": "Make {{count}} team",
+      "confirm_other": "Make {{count}} teams",
+      "error": "The split failed.",
+      "success": "Students split into teams."
     },
     "student": {
-      "noTeam": "You are not in a team for this subject yet."
-    },
-    "scoreColumn": {
-      "label": "Save to score sheet",
-      "optional": "(optional)",
-      "noSheets": "No score sheets for this subject.",
-      "none": "Don't save",
-      "newColumn": "New column in sheet"
-    },
-    "createPanel": {
-      "title": "New team",
-      "info": "Give the team a name and, optionally, link it to a score sheet column to grade it later.",
-      "nameLabel": "Team name",
-      "namePlaceholder": "Team name",
-      "confirm": "Create",
-      "cancel": "Cancel",
-      "success": "Team created."
-    },
-    "grading": {
-      "openGrading": "Grade team",
-      "info": "Enter a points value and click away from the field - it's saved to the score sheet column immediately, no separate save button.",
-      "prepareRows": "Prepare score sheet rows",
-      "prepareRowsHint": "Some members don't have a row on \"{{sheet}}\" yet.",
-      "prepareRowsError": "Failed to prepare score sheet rows.",
-      "saveError": "Failed to save the points."
-    },
-    "emptyTitle": "No teams yet",
-    "emptyBody": "Create a team by hand, or randomly split all students into teams at once."
+      "noTeam": "You are not in a team",
+      "noTeamHint": "Once your teacher adds you, the members show here."
+    }
   },
   "syllabus": {
-    "newWeek": "Add week",
-    "empty": "No work plan yet.",
+    "newWeek": "New week",
     "edit": "Edit",
     "delete": "Delete",
     "createSuccess": "Week added.",
@@ -908,17 +895,14 @@
     "deleteSuccess": "Week deleted.",
     "deleteError": "Failed to delete the week.",
     "deleteTitle": "Delete week?",
-    "deleteDesc": "Week {{week}} will be removed from the work plan.",
+    "deleteDesc": "Week {{week}} will be removed from the plan. The linked materials stay.",
     "form": {
       "title": "New week",
       "editTitle": "Edit week",
-      "subtitle": "Topic, description and linked materials",
       "cancel": "Cancel",
       "save": "Save",
-      "saving": "Saving…",
       "saveError": "Failed to save the week.",
       "weekLabel": "Week",
-      "weekInvalid": "Week number must be between 1 and 52.",
       "titleLabel": "Topic",
       "titlePlaceholder": "e.g. Introduction to databases",
       "titleRequired": "Topic is required.",
@@ -926,9 +910,15 @@
       "materialsLabel": "Linked materials"
     },
     "student": {
-      "empty": "The work plan has not been published yet."
+      "empty": "The course plan is not published",
+      "emptyHint": "Weekly topics show once your teacher publishes them."
     },
-    "emptyTitle": "No course plan yet",
-    "emptyBody": "Add weeks with topics and link them to materials so students know what is coming."
+    "emptyTitle": "The work plan is empty",
+    "emptyBody": "Add weeks with topics and materials. Students see them inside the subject."
+  },
+  "selfEnrollRow": {
+    "title": "Self-enrollment",
+    "on": "Students join on their own, with a code or from the subject list.",
+    "off": "You enroll students on the subject."
   }
 }

@@ -328,6 +328,39 @@ export const StudentsApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        studentTranscriptPdf: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/students/me/transcript.pdf`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/pdf,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {StudentUpdateRequest} studentUpdateRequest 
          * @param {*} [options] Override http request option.
@@ -466,6 +499,17 @@ export const StudentsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async studentTranscriptPdf(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.studentTranscriptPdf(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['StudentsApi.studentTranscriptPdf']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {StudentUpdateRequest} studentUpdateRequest 
          * @param {*} [options] Override http request option.
@@ -554,6 +598,14 @@ export const StudentsApiFactory = function (configuration?: Configuration, baseP
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        studentTranscriptPdf(options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.studentTranscriptPdf(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {StudentUpdateRequest} studentUpdateRequest 
          * @param {*} [options] Override http request option.
@@ -627,6 +679,13 @@ export interface StudentsApiInterface {
      * @throws {RequiredError}
      */
     studentPending(options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentList200ResponseDataInner>>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    studentTranscriptPdf(options?: RawAxiosRequestConfig): AxiosPromise<File>;
 
     /**
      * 
@@ -714,6 +773,15 @@ export class StudentsApi extends BaseAPI implements StudentsApiInterface {
      */
     public studentPending(options?: RawAxiosRequestConfig) {
         return StudentsApiFp(this.configuration).studentPending(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public studentTranscriptPdf(options?: RawAxiosRequestConfig) {
+        return StudentsApiFp(this.configuration).studentTranscriptPdf(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

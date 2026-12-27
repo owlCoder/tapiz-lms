@@ -68,6 +68,8 @@ Class | Method | HTTP request | Description
 *AcademicCalendarApi* | [**academicPeriodPatch**](docs/AcademicCalendarApi.md#academicperiodpatch) | **PATCH** /academic-calendar/periods/{id} |
 *ActivityLogApi* | [**activityLogFaculty**](docs/ActivityLogApi.md#activitylogfaculty) | **GET** /activity-log/faculty |
 *ActivityLogApi* | [**activityLogMy**](docs/ActivityLogApi.md#activitylogmy) | **GET** /activity-log/my |
+*AdminApi* | [**adminInstitutionArchiveChair**](docs/AdminApi.md#admininstitutionarchivechair) | **PATCH** /institutions/admin/chairs/{id}/archive |
+*AdminApi* | [**adminInstitutionArchiveDepartment**](docs/AdminApi.md#admininstitutionarchivedepartment) | **PATCH** /institutions/admin/departments/{id}/archive |
 *AdminApi* | [**adminInstitutionCreateChair**](docs/AdminApi.md#admininstitutioncreatechair) | **POST** /institutions/admin/chairs |
 *AdminApi* | [**adminInstitutionCreateDepartment**](docs/AdminApi.md#admininstitutioncreatedepartment) | **POST** /institutions/admin/departments |
 *AdminApi* | [**adminInstitutionCreateFaculty**](docs/AdminApi.md#admininstitutioncreatefaculty) | **POST** /institutions/admin/faculties |
@@ -347,6 +349,8 @@ Class | Method | HTTP request | Description
 *FormsApi* | [**formUnshare**](docs/FormsApi.md#formunshare) | **DELETE** /forms/{id}/shares/{assistantId} |
 *FormsApi* | [**formUpdate**](docs/FormsApi.md#formupdate) | **PUT** /forms/{id} |
 *FormsApi* | [**formUpdateResponse**](docs/FormsApi.md#formupdateresponse) | **PUT** /forms/{id}/responses/{responseId} |
+*InstitutionsApi* | [**adminInstitutionArchiveChair**](docs/InstitutionsApi.md#admininstitutionarchivechair) | **PATCH** /institutions/admin/chairs/{id}/archive |
+*InstitutionsApi* | [**adminInstitutionArchiveDepartment**](docs/InstitutionsApi.md#admininstitutionarchivedepartment) | **PATCH** /institutions/admin/departments/{id}/archive |
 *InstitutionsApi* | [**adminInstitutionCreateChair**](docs/InstitutionsApi.md#admininstitutioncreatechair) | **POST** /institutions/admin/chairs |
 *InstitutionsApi* | [**adminInstitutionCreateDepartment**](docs/InstitutionsApi.md#admininstitutioncreatedepartment) | **POST** /institutions/admin/departments |
 *InstitutionsApi* | [**adminInstitutionCreateFaculty**](docs/InstitutionsApi.md#admininstitutioncreatefaculty) | **POST** /institutions/admin/faculties |
@@ -551,6 +555,7 @@ Class | Method | HTTP request | Description
 *StudentsApi* | [**studentList**](docs/StudentsApi.md#studentlist) | **GET** /students |
 *StudentsApi* | [**studentMe**](docs/StudentsApi.md#studentme) | **GET** /students/me |
 *StudentsApi* | [**studentPending**](docs/StudentsApi.md#studentpending) | **GET** /students/pending |
+*StudentsApi* | [**studentTranscriptPdf**](docs/StudentsApi.md#studenttranscriptpdf) | **GET** /students/me/transcript.pdf |
 *StudentsApi* | [**studentUpdate**](docs/StudentsApi.md#studentupdate) | **PUT** /students/{id} |
 *SubjectsApi* | [**subjectActivate**](docs/SubjectsApi.md#subjectactivate) | **PATCH** /subjects/{id}/activate |
 *SubjectsApi* | [**subjectAddAssistant**](docs/SubjectsApi.md#subjectaddassistant) | **POST** /subjects/{id}/assistants |
@@ -938,6 +943,8 @@ Class | Method | HTTP request | Description
  - [HealthStatus200Response](docs/HealthStatus200Response.md)
  - [HealthStatus200ResponseComponents](docs/HealthStatus200ResponseComponents.md)
  - [HealthStatus200ResponseComponentsApi](docs/HealthStatus200ResponseComponentsApi.md)
+ - [HealthStatus200ResponseHistoryInner](docs/HealthStatus200ResponseHistoryInner.md)
+ - [HealthStatus200ResponseHistoryInnerComponentsValue](docs/HealthStatus200ResponseHistoryInnerComponentsValue.md)
  - [InstitutionListChairsByDepartment200ResponseInner](docs/InstitutionListChairsByDepartment200ResponseInner.md)
  - [InstitutionListDepartmentsByFaculty200ResponseInner](docs/InstitutionListDepartmentsByFaculty200ResponseInner.md)
  - [InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)

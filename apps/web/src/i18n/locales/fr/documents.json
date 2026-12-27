@@ -1,51 +1,14 @@
 {
   "page": {
-    "title": "Documents",
-    "subtitle": "Créez et modifiez des documents liés à vos matières et exportez-les en PDF.",
-    "info": "Les documents sont organisés par matière. À gauche, vous parcourez les matières, dossiers et fichiers, et à droite, vous modifiez le contenu ou les sections d'en-tête et de pied de page.",
-    "noSubjects": "Vous n'avez aucune matière active."
+    "title": "Documents"
   },
-  "desktopOnly": {
-    "title": "Disponible sur écran plus large",
-    "description": "L'espace de travail Tapiz Docs est actuellement optimisé uniquement pour le bureau et les écrans plus larges. Ouvrez cette page sur un ordinateur ou agrandissez la fenêtre pour continuer."
-  },
-  "tree": {
-    "empty": "Aucun document pour l'instant."
-  },
-  "emptySelection": "Rédigez un document qui compte",
-  "emptySelectionHint": "Ouvrez un document existant depuis vos matières ou commencez-en un nouveau sur une page vierge.",
-  "emptyState": {
-    "kicker": "Powered by Stative Software Solutions",
-    "templatesIncluded": "Modèles pour cours et travail",
-    "structureIncluded": "Titres, tableaux et listes",
-    "exportIncluded": "PDF et fichier portable",
-    "featuredTemplates": "Commencez avec une structure claire",
-    "featuredTemplatesHint": "Choisissez un point de départ, puis adaptez le contenu dans l’éditeur.",
-    "exploreTemplates": "Voir tous les modèles",
-    "openGallery": "Ouvrir la galerie"
-  },
+  "desktopOnly": {},
+  "tree": {},
+  "emptyState": {},
   "loading": "Chargement...",
   "notFound": "Document introuvable.",
-  "titlePlaceholder": "Titre du document",
-  "workspace": {
-    "subjectsLabel": "Matières et documents",
-    "emptySubject": "Il n'y a pas encore de documents pour cette matière.",
-    "editorSuite": "Espace document",
-    "editorTab": "Document",
-    "pdfTab": "Paramètres PDF",
-    "ungroupedYear": "Sans année universitaire",
-    "autosave": "AutoSave",
-    "treeLabel": "Documents",
-    "emptyTitle": "Votre page est prête"
-  },
+  "workspace": {},
   "ribbon": {
-    "home": "Accueil",
-    "insert": "Insertion",
-    "layout": "Disposition",
-    "references": "Références",
-    "review": "Révision",
-    "help": "À propos",
-    "comingSoon": "Cette section est prévue pour la v2 et n'est affichée pour l'instant que comme espace réservé.",
     "fullscreen": "Édition en plein écran",
     "exitFullscreen": "Quitter le plein écran"
   },
@@ -58,16 +21,12 @@
     "share": "Partager",
     "cancel": "Annuler",
     "saveNow": "Enregistrer maintenant",
-    "open": "Ouvrir le document",
     "back": "Retour aux documents",
-    "exportPdf": "Télécharger en PDF",
-    "exportPdfBusy": "Préparation du PDF",
     "exportArchive": "Exporter en fichier",
-    "exportArchiveBusy": "Exportation...",
     "importArchive": "Importer un fichier",
-    "importArchiveBusy": "Importation...",
     "importFailed": "Ce fichier n'a pas pu être importé. Vérifiez qu'il s'agit d'un fichier Tapiz.",
-    "importSucceeded": "Importation terminée."
+    "importSucceeded": "Importation terminée.",
+    "close": "Fermer"
   },
   "dialogs": {
     "createDocumentTitle": "Nouveau document",
@@ -98,29 +57,22 @@
     "saving": "Enregistrement...",
     "unsaved": "Modifications non enregistrées",
     "lockedElsewhere": "Le document est ouvert sur un autre appareil",
-    "viewOnly": "Vous avez un accès en lecture seule.",
     "beingEdited": "Le document est en cours d'édition.",
     "leaseLost": "Le verrou d'édition a expiré ou a été repris.",
     "contentChanged": "Ce document a été modifié ailleurs. Rechargez-le pour continuer la modification.",
     "leaseError": "Erreur de connexion. Veuillez réessayer.",
-    "subjectReadOnly": "Vous pouvez consulter ce document car vous enseignez cette matière. Demandez l'accès en modification au propriétaire.",
-    "subjectReadOnlyBy": "Vous pouvez consulter ce document car vous enseignez cette matière. Demandez l'accès en modification à {{name}}.",
     "beingEditedBy": "{{name}} modifie ce document en ce moment."
   },
   "editor": {
     "heading1": "Titre 1",
     "heading2": "Titre 2",
     "heading3": "Titre 3",
-    "heading4": "Titre 4",
-    "heading5": "Titre 5",
-    "heading6": "Titre 6",
     "bold": "Gras",
     "italic": "Italique",
     "underline": "Souligné",
     "bulletList": "Liste à puces",
     "orderedList": "Liste numérotée",
     "blockquote": "Citation",
-    "horizontalRule": "Ligne horizontale",
     "table": "Tableau",
     "image": "Image",
     "imageTooLarge": "Cette image dépasse 5 Mo. Choisissez un fichier plus léger.",
@@ -136,7 +88,6 @@
     "copyDone": "Texte copié.",
     "cutDone": "Texte coupé.",
     "pasteDone": "Texte collé.",
-    "clearFormattingDone": "La mise en forme a été réinitialisée.",
     "clipboardError": "L'accès au presse-papiers a échoué.",
     "noSelection": "Sélectionnez d'abord du texte.",
     "contextMenu": "Actions sur le document",
@@ -155,48 +106,36 @@
     "alignJustify": "Justifier",
     "indent": "Augmenter le retrait",
     "outdent": "Diminuer le retrait",
-    "case": "Casse",
-    "caseTransform": "Changer la casse",
     "case_upper": "Majuscules",
     "case_lower": "minuscules",
     "case_title": "Casse De Titre",
     "case_sentence": "Casse de phrase",
-    "page": "Page {{n}}",
     "tableSize": "Tableau {{rows}} × {{cols}}",
     "pageOf": "Page {{n}} / {{total}}",
-    "groupText": "Texte",
-    "groupClipboard": "Presse-papiers",
-    "groupFont": "Formatage",
-    "groupParagraph": "Paragraphe",
-    "groupInsert": "Insérer",
     "zoomIn": "Zoom avant",
     "zoomOut": "Zoom arrière",
     "zoomReset": "Réinitialiser le zoom",
     "pageOfShort": "{{n}} / {{total}}",
     "placeholder": "Commencez à taper…",
-    "groupLinks": "Liens"
+    "textStyle": "Style de paragraphe",
+    "bodyText": "Texte normal",
+    "defaultColor": "Couleur par défaut",
+    "noHighlight": "Sans surlignage",
+    "moreFormatting": "Autres mises en forme",
+    "link": "Lien",
+    "line": "Ligne"
   },
   "pdf": {
-    "config": "Paramètres",
-    "configTitle": "Paramètres d'en-tête et de pied de page PDF",
     "download": "Télécharger le PDF",
     "header": "En-tête",
-    "headerDescription": "Contrôle la partie supérieure de la page et sa séparation du contenu.",
     "footer": "Pied de page",
-    "footerDescription": "Contrôle la partie inférieure, la numérotation et le sceau final.",
     "university": "Nom de l'université",
     "faculty": "Nom de la faculté",
     "subject": "Nom de la matière",
     "academicYear": "Année universitaire",
     "customText": "Texte du pied de page",
     "pageNumber": "Afficher le numéro de page",
-    "logoComingSoon": "Le logo d'en-tête arrive bientôt.",
-    "error": "Échec de la génération du PDF.",
-    "stamp": "Generated by Tapiz LMS",
-    "footerText": "Texte du pied de page",
     "alignment": "Position",
-    "show": "Affichage",
-    "footerNote": "Le cachet de page est affiché dans l’en-tête.",
     "align_left": "Gauche",
     "align_center": "Centré",
     "align_right": "Droite",
@@ -207,28 +146,7 @@
     "clearHeader": "Effacer l'en-tête",
     "clearFooter": "Effacer le pied de page"
   },
-  "help": {
-    "panelTitle": "À propos",
-    "panelSubtitle": "Version, fonctionnalités et détails techniques",
-    "appName": "Tapiz Docs",
-    "description": "Modifiez supports de cours, rapports et documents officiels dans un espace de travail serein.",
-    "release": "v{{version}}",
-    "versionLabel": "Version Docs",
-    "coreVersionLabel": "Tapiz core",
-    "environmentLabel": "Environnement",
-    "environmentValue": "Production",
-    "platformLabel": "Plateforme",
-    "platformValue": "Web (React + Vite)",
-    "authorLabel": "Auteur",
-    "updatedLabel": "Dernière mise à jour",
-    "updatedValue": "30 juillet 2026",
-    "aboutTitle": "À propos de Tapiz Docs",
-    "aboutBody": "Un éditeur complet dans Tapiz LMS, du premier brouillon et de la structure au partage et au PDF prêt à imprimer.",
-    "releaseTitle": "Dans cette version",
-    "releaseBody": "Ruban affiné, outils d'insertion, de références et de révision plus clairs, sauvegarde automatique renforcée et flux PDF amélioré.",
-    "docsBadge": "Docs",
-    "detailsTitle": "Détails"
-  },
+  "help": {},
   "share": {
     "title": "Partager le document",
     "subtitle": "Choisissez un membre de la matière et un niveau d'accès.",
@@ -242,12 +160,9 @@
     "removeAccess": "Retirer l'accès",
     "removeSuccess": "Accès retiré.",
     "removeError": "Échec de la suppression de l'accès.",
-    "noShares": "Personne n'a accès.",
-    "newShare": "Ajouter un utilisateur"
+    "noShares": "Personne n'a accès."
   },
   "prompts": {
-    "documentName": "Nom du document :",
-    "folderName": "Nom du dossier :",
     "confirmDeleteDocument": "Supprimer ce document ?",
     "confirmDeleteFolder": "Supprimer le dossier ? Les documents seront déplacés vers la racine de la matière."
   },
@@ -273,45 +188,28 @@
     "marginNarrow": "Étroit",
     "marginWide": "Large",
     "pageBreak": "Saut de page",
-    "groupPage": "Page",
-    "groupMargins": "Marges",
-    "groupInsert": "Insérer"
+    "groupPage": "Page"
   },
   "review": {
     "words": "Mots",
     "characters": "Caractères",
     "paragraphs": "Paragraphes",
     "title": "Statistiques du document",
-    "empty": "Commencez à taper pour voir les statistiques.",
     "sentences": "Phrases",
-    "readingTitle": "Lecture",
     "readingTime": "Temps de lecture",
     "readingMinutes_one": "{{count}} min",
     "readingMinutes_other": "{{count}} min"
   },
   "references": {
     "toc": "Table des matières",
-    "structure": "Structure du document",
     "empty": "Ajoutez des titres au document pour générer une table des matières.",
     "goTo": "Aller au titre",
-    "untitled": "Titre sans texte",
-    "headingCount_one": "{{count}} titre",
-    "headingCount_other": "{{count}} titres"
+    "untitled": "Titre sans texte"
   },
   "access": {
-    "canEdit": "Vous pouvez modifier ce document",
-    "readOnly": "Vous pouvez seulement lire ce document",
-    "canEditShort": "Modification",
     "viewOnlyShort": "Lecture seule"
   },
   "finder": {
-    "subjectsTitle": "Matières",
-    "back": "Retour",
-    "itemCount_one": "{{count}} élément",
-    "itemCount_other": "{{count}} éléments",
-    "newHere": "Nouveau document ici",
-    "newFolderHere": "Nouveau dossier ici",
-    "editedAt": "modifié {{when}}",
     "downloadAllHere": "Tout télécharger en ZIP"
   },
   "templates": {
@@ -319,8 +217,6 @@
     "subtitle": "Choisissez un point de départ, un nom et une matière.",
     "defaultTitle": "Document sans titre",
     "subjectLabel": "Matière",
-    "galleryLabel": "Choisissez une structure de départ",
-    "galleryCount": "Modèles affichés : {{count}}",
     "searchPlaceholder": "Rechercher des modèles…",
     "noResults": "Aucun modèle ne correspond à cette recherche",
     "clearSearch": "Effacer la recherche",
@@ -501,8 +397,7 @@
     "add": "Ajouter le lien",
     "save": "Enregistrer",
     "cancel": "Annuler",
-    "remove": "Supprimer le lien",
-    "open": "Ouvrir le lien"
+    "remove": "Supprimer le lien"
   },
   "find": {
     "title": "Rechercher",
@@ -512,9 +407,41 @@
     "next": "Résultat suivant",
     "previous": "Résultat précédent",
     "caseSensitive": "Respecter la casse",
-    "replaceTitle": "Remplacer",
     "replacePlaceholder": "Remplacer par",
     "replace": "Remplacer",
     "replaceAll": "Tout remplacer"
+  },
+  "gallery": {
+    "documentCount_one": "{{count}} document",
+    "documentCount_other": "{{count}} documents",
+    "documentActions": "Actions pour {{title}}",
+    "folderActions": "Actions pour le dossier {{title}}",
+    "moveTo": "Déplacer vers {{name}}",
+    "search": "Rechercher des documents",
+    "path": "Chemin du dossier",
+    "more": "Plus d'actions",
+    "noMatches": "Aucun document pour cette recherche",
+    "emptyTitle": "Aucun document",
+    "emptyDescription": "Créez-en un à partir d'une page vierge ou d'un modèle, ou importez un fichier.",
+    "properties": "Propriétés de la page"
+  },
+  "word": {
+    "group": {
+      "clipboard": "Presse-papiers",
+      "paragraph": "Paragraphe",
+      "styles": "Styles",
+      "insert": "Insertion"
+    },
+    "break": "Saut",
+    "pageSetup": "Mise en page",
+    "navigation": "Navigation",
+    "pageShort": "Page",
+    "blank": "Document vierge",
+    "moreTemplates": "Tous les modèles",
+    "columnName": "Nom",
+    "columnChanged": "Modifié",
+    "columnAccess": "Accès",
+    "accessOwner": "Votre document",
+    "accessEdit": "Modification"
   }
 }

@@ -1,14 +1,11 @@
 import { useTranslation } from "react-i18next";
+import { BaseModal, Button, Check, Edit, FieldLabel, Plus, X } from "@tapizlabs/ui";
 import { PostEditor } from "../../../../posts/components/PostEditor";
-import * as Icon from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
 import { ACTIVITY_TYPES } from "./constants";
 import type { ActivityFormMode, ActivityFormState } from "./types";
+import { DateTimeField } from "../../../../../shared/components/ui/date/DateTimeField";
 
 interface PracticalActivityFormProps {
-  /** Controls the SidePanel open/close (drives the slide animation). */
-  isOpen: boolean;
   mode: ActivityFormMode;
   form: ActivityFormState;
   isPending: boolean;
@@ -18,60 +15,38 @@ interface PracticalActivityFormProps {
   onSubmit: () => void;
 }
 
-const labelClassName = "mb-1.5 block text-xs font-semibold text-txt-3";
-const inputClassName = "w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-txt-1";
-
-export function PracticalActivityForm({
-  isOpen,
-  mode,
-  form,
-  isPending,
-  canSubmit,
-  onChange,
-  onCancel,
-  onSubmit,
-}: PracticalActivityFormProps) {
+export function PracticalActivityForm({ mode, form, isPending, canSubmit, onChange, onCancel, onSubmit }: PracticalActivityFormProps) {
   const { t } = useTranslation("knowledge");
+  const dateFields = [
+    { key: "visibleFrom", label: t("practical.visibleFrom") },
+    { key: "uploadsOpenAt", label: t("practical.uploadFrom") },
+    { key: "uploadsCloseAt", label: t("practical.uploadUntil") },
+  ] as const;
 
   return (
-    <SidePanel
-      isOpen={isOpen}
+    <BaseModal
+      isOpen
       onClose={onCancel}
+      size="xl"
       title={mode === "edit" ? t("practical.editTitle") : t("practical.newTitle")}
-      width="md"
-      icon={mode === "edit" ? <Icon.Edit size={18} className="text-txt-3" /> : <Icon.Plus size={18} className="text-txt-3" />}
-      closeLabel={t("practical.cancel")}
-      footer={
-        <div className="flex gap-2">
-          <Button
-            fullWidth
-            icon={<Icon.Check size={14} />}
-            disabled={!canSubmit}
-            loading={isPending}
-            onClick={onSubmit}
-          >
+      icon={mode === "edit" ? <Edit size={18} /> : <Plus size={18} />}
+      footer={(
+        <>
+          <Button variant="secondary" icon={<X size={15} />} onClick={onCancel} disabled={isPending}>{t("practical.cancel")}</Button>
+          <Button icon={<Check size={15} />} disabled={!canSubmit} loading={isPending} onClick={onSubmit}>
             {mode === "edit" ? t("practical.saveChanges") : t("practical.createActivity")}
           </Button>
-          <Button variant="secondary" fullWidth icon={<Icon.X size={14} />} onClick={onCancel} disabled={isPending}>
-            {t("practical.cancel")}
-          </Button>
-        </div>
-      }
+        </>
+      )}
     >
-      <div className="space-y-4">
+      <div className="space-y-4 text-left">
         <div>
-          <label className={labelClassName}>{t("practical.nameLabel")}</label>
-          <input
-            autoFocus
-            value={form.title}
-            onChange={(event) => onChange({ ...form, title: event.target.value })}
-            className={inputClassName}
-            placeholder={t("practical.namePlaceholder")}
-          />
+          <FieldLabel htmlFor="activity-name">{t("practical.nameLabel")}</FieldLabel>
+          <input id="activity-name" autoFocus value={form.title} onChange={(event) => onChange({ ...form, title: event.target.value })} className="input-field w-full" placeholder={t("practical.namePlaceholder")} />
         </div>
 
         <div>
-          <label className={labelClassName}>{t("practical.typeLabel")}</label>
+          <FieldLabel>{t("practical.typeLabel")}</FieldLabel>
           <div className="flex flex-wrap gap-2">
             {ACTIVITY_TYPES.map((activityType) => {
               const isActive = form.activityType === activityType;
@@ -79,11 +54,10 @@ export function PracticalActivityForm({
                 <button
                   key={activityType}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => onChange({ ...form, activityType })}
-                  className={`border px-2.5 py-1 text-xs ${
-                    isActive
-                      ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
-                      : "border-border-hi bg-ink-400 text-txt-3"
+                  className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    isActive ? "border-(--tapiz-selected) bg-(--tapiz-selected) text-(--tapiz-selected-fg)" : "border-border text-txt-3 hover:border-border-hi"
                   }`}
                 >
                   {activityType}
@@ -94,55 +68,23 @@ export function PracticalActivityForm({
         </div>
 
         <div>
-          <label className={labelClassName}>{t("practical.descLabel")}</label>
-          <PostEditor
-            content={form.description}
-            onChange={(description) => onChange({ ...form, description })}
-            placeholder={t("practical.descPlaceholder")}
-          />
+          <FieldLabel>{t("practical.descLabel")}</FieldLabel>
+          <PostEditor content={form.description} onChange={(description) => onChange({ ...form, description })} placeholder={t("practical.descPlaceholder")} />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {dateFields.map((field) => (
+            <div key={field.key}>
+              <FieldLabel htmlFor={`activity-${field.key}`}>{field.label}</FieldLabel>
+              <DateTimeField id={`activity-${field.key}`} value={form[field.key]} onChange={(value) => onChange({ ...form, [field.key]: value })} />
+            </div>
+          ))}
           <div>
-            <label className={labelClassName}>{t("practical.visibleFrom")}</label>
-            <input
-              type="datetime-local"
-              value={form.visibleFrom}
-              onChange={(event) => onChange({ ...form, visibleFrom: event.target.value })}
-              className={inputClassName}
-            />
-          </div>
-          <div>
-            <label className={labelClassName}>{t("practical.uploadFrom")}</label>
-            <input
-              type="datetime-local"
-              value={form.uploadsOpenAt}
-              onChange={(event) => onChange({ ...form, uploadsOpenAt: event.target.value })}
-              className={inputClassName}
-            />
-          </div>
-          <div>
-            <label className={labelClassName}>{t("practical.uploadUntil")}</label>
-            <input
-              type="datetime-local"
-              value={form.uploadsCloseAt}
-              onChange={(event) => onChange({ ...form, uploadsCloseAt: event.target.value })}
-              className={inputClassName}
-            />
-          </div>
-          <div>
-            <label className={labelClassName}>{t("practical.maxFileSize")}</label>
-            <input
-              type="number"
-              min={1}
-              max={100}
-              value={form.maxFileSizeMb}
-              onChange={(event) => onChange({ ...form, maxFileSizeMb: event.target.value })}
-              className={inputClassName}
-            />
+            <FieldLabel htmlFor="activity-size">{t("practical.maxFileSize")}</FieldLabel>
+            <input id="activity-size" type="number" min={1} max={100} value={form.maxFileSizeMb} onChange={(event) => onChange({ ...form, maxFileSizeMb: event.target.value })} className="input-field w-full" />
           </div>
         </div>
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }

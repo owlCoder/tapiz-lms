@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Button, Check, Download, Edit, FieldLabel, StatusBadge, X } from "@tapizlabs/ui";
 import { practicalService } from "@tapizlabs/sdk/knowledge";
 import type { SubmissionDto } from "../../../models/PracticalActivity";
 
@@ -16,9 +15,6 @@ interface SubmissionRowProps {
   onGraded: () => void;
   onDownloadFile: (fileId: number) => void;
 }
-
-const inputClassName =
-  "w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-txt-1";
 
 export function SubmissionRow({
   submission,
@@ -49,115 +45,64 @@ export function SubmissionRow({
   };
 
   return (
-    <div className={`tapiz-card ${isFlagged ? "border-warning/40" : "border-border/60"}`}>
-      <div className="space-y-2 px-4 py-3">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-1.5">
-              <p className="text-sm font-medium text-txt-1">{submission.studentName}</p>
+    <li className={`overflow-hidden rounded-xl border ${isFlagged ? "border-warning/60" : "border-border"}`}>
+      <div className="space-y-2 p-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0 flex-1 basis-48">
+            <p className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-semibold text-txt-1">{submission.studentName}</span>
               {isFlagged && (
-                <span
-                  className="inline-flex items-center gap-1 rounded-md border border-warning/30 bg-warning/10 px-1.5 py-0.5 text-3xs font-semibold text-warning"
-                  title={t("practical.antiCheatFlagTitle")}
-                >
-                  <Icon.Ban size={10} />
-                  {t("practical.antiCheatFlag")}
+                <span title={t("practical.antiCheatFlagTitle")}>
+                  <StatusBadge variant="warning" label={t("practical.antiCheatFlag")} />
                 </span>
               )}
-            </div>
-            <p className="text-xs text-txt-4">
-              {submission.smer} {submission.indexNumber}/{submission.enrollmentYear}
             </p>
+            <p className="text-xs text-txt-4">{submission.smer} {submission.indexNumber}/{submission.enrollmentYear}</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-2">
             {submission.score !== null && (
-              <span className="text-sm font-semibold text-good">
-                {submission.score} {t("practical.scoreLabel")}
-              </span>
+              <span className="text-sm font-semibold text-good">{submission.score} {t("practical.scoreLabel")}</span>
             )}
             {!isGrading && (
-              <Button size="xs" variant="outline-secondary" icon={<Icon.Edit size={12} />} onClick={handleStartGrade}>
-                {t("practical.gradeButton")}
-              </Button>
+              <Button size="sm" variant="secondary" icon={<Edit size={15} />} onClick={handleStartGrade}>{t("practical.gradeButton")}</Button>
             )}
           </div>
         </div>
 
         {submission.comment && !isGrading && (
-          <p className="text-xs italic text-txt-3">
-            {t("practical.commentPrefix")}
-            {submission.comment}
-          </p>
+          <p className="text-xs text-txt-3">{t("practical.commentPrefix")}{submission.comment}</p>
         )}
 
         {submission.files.length > 0 && (
-          <div className="space-y-1 pl-2">
+          <ul className="space-y-1">
             {submission.files.map((file) => (
-              <div key={file.id} className="flex items-center justify-between">
-                <span className="text-xs text-txt-2">{file.fileName}</span>
-                <Button
-                  size="xs"
-                  variant="ghost"
-                  icon={<Icon.Download size={11} />}
-                  onClick={() => onDownloadFile(file.id)}
-                  title={t("practical.downloadTitle")}
-                />
-              </div>
+              <li key={file.id} className="flex items-center gap-2 rounded-lg border border-(--tapiz-card-border) py-1 pr-1 pl-3">
+                <span className="min-w-0 flex-1 truncate text-sm text-txt-2">{file.fileName}</span>
+                <Button size="sm" variant="ghost" icon={<Download size={15} />} onClick={() => onDownloadFile(file.id)} title={t("practical.downloadTitle")} aria-label={`${t("practical.downloadTitle")}: ${file.fileName}`} />
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </div>
 
       {isGrading && (
-        <div className="space-y-3 border-t border-t-border-hi bg-ink-200 px-4 py-3">
-          <p className="text-xs font-semibold text-txt-3">
-            {t("practical.gradeSection")}
-          </p>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-txt-3">
-                {t("practical.pointsLabel")}
-              </label>
-              <input
-                type="number"
-                value={score}
-                onChange={(event) => setScore(event.target.value)}
-                className={inputClassName}
-              />
+        <div className="space-y-3 border-t border-(--tapiz-card-border) p-3">
+          <div className="grid grid-cols-1 gap-3">
+            <div className="w-32">
+              <FieldLabel htmlFor={`score-${submission.id}`}>{t("practical.pointsLabel")}</FieldLabel>
+              <input id={`score-${submission.id}`} type="number" inputMode="decimal" value={score} onChange={(event) => setScore(event.target.value)} className="input-field w-full" />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-txt-3">
-                {t("practical.commentLabel")}
-              </label>
-              <input
-                value={comment}
-                onChange={(event) => setComment(event.target.value)}
-                className={inputClassName}
-              />
+              <FieldLabel htmlFor={`comment-${submission.id}`}>{t("practical.commentLabel")}</FieldLabel>
+              <textarea id={`comment-${submission.id}`} rows={4} value={comment} onChange={(event) => setComment(event.target.value)} className="input-field w-full resize-y" />
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Button
-              size="sm"
-              icon={<Icon.Check size={13} />}
-              loading={gradeMutation.isPending}
-              onClick={() => gradeMutation.mutate()}
-            >
-              {t("practical.saveGrade")}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              icon={<Icon.X size={13} />}
-              onClick={onCancelGrade}
-              disabled={gradeMutation.isPending}
-            >
-              {t("practical.cancel")}
-            </Button>
+          <div className="flex justify-end gap-2">
+            <Button size="sm" variant="secondary" icon={<X size={15} />} onClick={onCancelGrade} disabled={gradeMutation.isPending}>{t("practical.cancel")}</Button>
+            <Button size="sm" icon={<Check size={15} />} loading={gradeMutation.isPending} onClick={() => gradeMutation.mutate()}>{t("practical.saveGrade")}</Button>
           </div>
         </div>
       )}
-    </div>
+    </li>
   );
 }
-

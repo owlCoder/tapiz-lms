@@ -35,7 +35,8 @@ export function NotificationBell({ className = "" }: { className?: string }) {
 
   const panelStyle = (() => {
     if (!btnRect) return {};
-    const w = Math.min(320, window.innerWidth - 16);
+    // Phones get the whole width; wider screens a column under the bell.
+    const w = window.innerWidth < 640 ? window.innerWidth - 16 : 340;
     const gap = 6;
 
     // Horizontal: right-align panel to button, clamp inside viewport
@@ -73,7 +74,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
         {unreadCount > 0 && (
           <span
             aria-hidden="true"
-            className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary-300 px-1 text-3xs font-bold leading-none text-white shadow-sm"
+            className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-(--tapiz-accent) px-1 text-3xs font-bold leading-none text-(--tapiz-on-accent) shadow-sm"
           >
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
@@ -86,7 +87,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
           className="fixed z-300 flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-ink-000 shadow-[0_20px_56px_-16px_rgba(0,0,0,0.45)]"
           style={{
             ...panelStyle,
-            maxHeight: "min(400px, 60vh)",
+            maxHeight: "min(460px, 70vh)",
             animation: "var(--animate-scale-in)",
           }}
         >

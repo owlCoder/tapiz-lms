@@ -3,7 +3,7 @@ import type { AddStudentForm, AddStudentPayload } from "./types";
 
 export function createDefaultForm(): AddStudentForm {
   return {
-    smer: "PR",
+    smer: "",
     indexNumber: "",
     enrollmentYear: String(new Date().getFullYear()),
     grupa: "",

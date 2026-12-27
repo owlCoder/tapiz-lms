@@ -68,6 +68,17 @@ function LinkDialogForm({
       icon={<ExternalLink size={18} />}
       size="md"
       xShown
+      footer={(
+        <>
+          {initialHref ? (
+            <Button icon={<Trash size={16} />} variant="ghost" onClick={onRemove} className="mr-auto">
+              {t("link.remove")}
+            </Button>
+          ) : null}
+          <Button icon={<X size={16} />} variant="secondary" onClick={onClose}>{t("link.cancel")}</Button>
+          <Button icon={<Check size={16} />} onClick={submit}>{initialHref ? t("link.save") : t("link.add")}</Button>
+        </>
+      )}
     >
       <div className="flex flex-col gap-3">
         <label className="flex flex-col gap-1.5">
@@ -91,15 +102,6 @@ function LinkDialogForm({
 
         {error ? <FormError message={error} /> : null}
 
-        <div className="flex items-center justify-end gap-2 pt-1">
-          {initialHref ? (
-            <Button icon={<Trash size={16} />} variant="ghost" onClick={onRemove} className="mr-auto">
-              {t("link.remove")}
-            </Button>
-          ) : null}
-          <Button icon={<X size={16} />} variant="secondary" onClick={onClose}>{t("link.cancel")}</Button>
-          <Button icon={<Check size={16} />} onClick={submit}>{initialHref ? t("link.save") : t("link.add")}</Button>
-        </div>
       </div>
     </BaseModal>
   );

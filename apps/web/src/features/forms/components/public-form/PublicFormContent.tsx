@@ -47,7 +47,7 @@ export function PublicFormContent({
           </div>
         )}
 
-        <div className="overflow-hidden rounded-2xl border-2 border-txt-1 bg-ink-200">
+        <div className="overflow-hidden rounded-(--tapiz-radius-card) border border-border bg-ink-200 shadow-(--tapiz-card-shadow)">
           <div className="px-6 py-5">
             <div className="mb-3 flex items-center gap-3">
               <div className="tapiz-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">

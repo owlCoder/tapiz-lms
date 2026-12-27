@@ -1,10 +1,9 @@
 import { useMemo } from "react";
-import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { useSubjectSlots, useMyBookings, useBookSlot, useCancelBooking } from "../hooks/useOfficeHours";
-import { SlotCard } from "./SlotCard";
-import { EmptyState } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { Button, Check, EmptyState, OfficeHours, X } from "@tapizlabs/ui";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { useBookSlot, useCancelBooking, useMyBookings, useSubjectSlots } from "../hooks/useOfficeHours";
+import { SlotRow } from "./SlotRow";
 
 interface StudentOfficeHoursPanelProps {
   subjectId: number;
@@ -13,46 +12,38 @@ interface StudentOfficeHoursPanelProps {
 
 export function StudentOfficeHoursPanel({ subjectId, initialSlotId }: StudentOfficeHoursPanelProps) {
   const { t } = useTranslation("subjects");
-  const { data: slots = [],  isLoading } = useSubjectSlots(subjectId);
-  const { data: myBookings = []        } = useMyBookings();
-  const { mutate: book   } = useBookSlot(subjectId);
-  const { mutate: cancel } = useCancelBooking(subjectId);
+  const { data: slots = [], isLoading } = useSubjectSlots(subjectId);
+  const { data: myBookings = [] } = useMyBookings();
+  const { mutate: book, isPending: booking } = useBookSlot(subjectId);
+  const { mutate: cancel, isPending: cancelling } = useCancelBooking(subjectId);
 
-  const bookedSlotIds = useMemo(() => new Set(myBookings.map((booking) => booking.slotId)), [myBookings]);
+  const bookedSlotIds = useMemo(() => new Set(myBookings.map((item) => item.slotId)), [myBookings]);
 
-  if (isLoading) {
-    return (
-      <PageLoadingState />
-    );
-  }
+  if (isLoading) return <PageLoadingState />;
 
   if (slots.length === 0) {
-    return <EmptyState glyph="schedule" icon={<Icon.OfficeHours size={22} />} message={t("officeHours.emptyStudent")} />;
+    return <EmptyState size="compact" surface={false} icon={<OfficeHours size={20} />} title={t("officeHours.emptyStudentTitle")} description={t("officeHours.emptyStudent")} />;
   }
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-ink-100/60 px-3 py-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-txt-2">
-          <Icon.OfficeHours size={14} className="text-txt-3" />
-          {t("officeHours.title")}
-        </div>
-        <span className="rounded-full bg-(--tapiz-bg-surface-muted) px-2 py-0.5 text-xs font-semibold text-txt-2">{slots.length}</span>
-      </div>
-      <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-        {slots.map((slot, index) => (
-          <SlotCard
-            key={slot.id}
-            slot={slot}
-            index={index + 1}
-            role="student"
-            isBooked={bookedSlotIds.has(slot.id)}
-            focused={slot.id === initialSlotId}
-            onBook={() => book({ slotId: slot.id })}
-            onCancel={() => cancel(slot.id)}
-          />
-        ))}
-      </div>
-    </div>
+    <ul className="overflow-hidden rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) *:first:border-t-0">
+      {slots.map((slot) => {
+        const booked = bookedSlotIds.has(slot.id);
+        const full = slot.bookingCount >= slot.maxBookings;
+        return (
+          <SlotRow key={slot.id} slot={slot} booked={booked} focused={slot.id === initialSlotId}>
+            {booked ? (
+              <Button type="button" variant="secondary" size="sm" icon={<X size={14} />} loading={cancelling} onClick={() => cancel(slot.id)}>
+                {t("officeHours.cancelBooking")}
+              </Button>
+            ) : full ? null : (
+              <Button type="button" variant="primary" size="sm" icon={<Check size={14} />} loading={booking} onClick={() => book({ slotId: slot.id })}>
+                {t("officeHours.book")}
+              </Button>
+            )}
+          </SlotRow>
+        );
+      })}
+    </ul>
   );
 }

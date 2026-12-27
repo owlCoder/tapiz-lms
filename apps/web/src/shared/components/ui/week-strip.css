@@ -1,6 +1,0 @@
-/* The fifteen teaching weeks as decoration. It takes the text colour of its container. */
-.site-weeks { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 0.3125rem; }
-.site-weeks i { height: 0.5rem; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent); }
-.site-weeks i.is-done { background: color-mix(in srgb, currentColor 55%, transparent); }
-.site-weeks i.is-now { background: var(--tapiz-lime); }
-.site-weeks i.is-gap { border: 1px dashed currentColor; background: transparent; }

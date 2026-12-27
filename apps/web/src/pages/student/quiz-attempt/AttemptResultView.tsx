@@ -53,7 +53,7 @@ export function AttemptResultView({ title, result, onClose }: QuizAttemptResultP
                           correct ? "bg-good" : "bg-warn"
                         }`}
                       >
-                        {correct ? <Icon.Check size={9} className="text-black" /> : <Icon.X size={9} className="text-black" />}
+                        {correct ? <Icon.Check size={9} className="text-ink-200" /> : <Icon.X size={9} className="text-ink-200" />}
                       </span>
                       <p className="text-sm text-txt-1">
                         {index + 1}. {answer.questionText}
@@ -79,7 +79,7 @@ export function AttemptResultView({ title, result, onClose }: QuizAttemptResultP
         )}
 
         <div className="flex justify-center">
-          <Button icon={<Icon.ChevronLeft size={13} />} onClick={onClose}>
+          <Button fullWidth size="lg" className="sm:w-auto" icon={<Icon.ChevronLeft size={15} />} onClick={onClose}>
             {t("attempt.close")}
           </Button>
         </div>

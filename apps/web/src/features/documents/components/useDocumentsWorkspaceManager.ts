@@ -175,12 +175,13 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
    * writes are guarded by the edit lease, and a document nobody has opened yet holds no lease, so a
    * second call would be rejected.
    */
-  const submitCreate = async (title: string, templateId: string, subjectId: number) => {
+  /** `folder` is given when the document is made straight from the start screen, without the dialog. */
+  const submitCreate = async (title: string, templateId: string, subjectId: number, folder?: number | null) => {
     setDialogBusy(true);
     try {
       // A folder only exists within its own subject, so choosing a different subject in the gallery
       // drops the folder and files the document at that subject's root.
-      const folderId = createTarget?.subjectId === subjectId ? createTarget.folderId : null;
+      const folderId = folder !== undefined ? folder : createTarget?.subjectId === subjectId ? createTarget.folderId : null;
 
       /*
        * Two template sources: built-ins build their content locally, faculty ones are fetched.

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Check, FormError, Input, Layers, Select, SidePanel, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, FormError, Input, Layers, Select, X } from "@tapizlabs/ui";
 import { useEnrolledSubjects } from "../../subjects/hooks/useSubjectQueries";
 
 interface FlashcardSetFormProps {
@@ -33,21 +33,20 @@ export function FlashcardSetForm({ isOpen, onClose, onSubmit, isSubmitting, erro
   if (!isOpen) return null;
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen={isOpen}
       onClose={handleClose}
       title={t("form.createTitle")}
       subtitle={t("form.createSubtitle")}
-      icon={<Layers size={18} className="text-txt-3" />}
-      width="md"
+      icon={<Layers size={18} />}
       closeLabel={t("form.cancel")}
       footer={
-        <div className="flex gap-2">
-          <Button variant="primary" className="w-1/2" icon={<Check size={13} />} disabled={!canSubmit} loading={isSubmitting} onClick={submit}>
+        <>
+          <Button variant="secondary" icon={<X size={14} />} onClick={handleClose}>{t("form.cancel")}</Button>
+          <Button variant="primary" icon={<Check size={14} />} disabled={!canSubmit} loading={isSubmitting} onClick={submit}>
             {t("form.create")}
           </Button>
-          <Button variant="secondary" className="w-1/2" icon={<X size={13} />} onClick={handleClose}>{t("form.cancel")}</Button>
-        </div>
+        </>
       }
     >
       <div className="space-y-4">
@@ -73,6 +72,6 @@ export function FlashcardSetForm({ isOpen, onClose, onSubmit, isSubmitting, erro
 
         <FormError message={error ?? ""} />
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }

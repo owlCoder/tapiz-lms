@@ -3,33 +3,25 @@
     "overview": "Overview",
     "teaching": "Teaching",
     "calendar": "Calendar",
-    "myWeek": "My week",
     "myPoints": "My Points",
     "transcript": "Transcript",
-    "flashcards": "Flashcards",
     "attendance": "Attendance",
-    "scanQr": "Scan QR",
-    "myQr": "My QR",
-    "scanStudents": "Scan students",
     "home": "Home",
     "universities": "Universities",
     "institutions": "Institutions",
     "faculties": "Faculties",
     "departments": "Departments",
-    "departmentUsage": "Department Usage",
     "costDashboard": "Cost Dashboard",
     "users": "Users",
-    "assistants": "Assistants",
+    "assistants": "Teaching staff",
     "students": "Students",
     "managers": "Coordinators",
     "status": "Incidents",
-    "news": "News",
     "analytics": "Analytics",
     "courseHealth": "Course insights",
     "forms": "Forms",
     "activity": "Student activity",
     "subjects": "Subjects",
-    "sessions": "Sessions",
     "scoresheets": "Score Sheets",
     "posts": "Posts",
     "materials": "Materials",
@@ -41,11 +33,7 @@
     "audit": "Activity Log",
     "studyPrograms": "Study Programs",
     "attendances": "Records",
-    "absences": "Absences",
-    "compare": "Compare sessions",
     "qrCode": "QR Code",
-    "reports": "Reports",
-    "comparison": "Compare subjects",
     "docs": "Docs",
     "mail": "Mail",
     "integrationCatalog": "Integration catalog",
@@ -62,12 +50,9 @@
     "documents": "Documents",
     "slides": "Presentations",
     "storage": "Storage",
-    "storageQuotas": "Quotas",
-    "storageFileTypes": "File Types",
-    "storageStatistics": "Statistics",
-    "storageAudit": "History",
+    "storageQuotas": "Rules",
     "storageProvider": "Usage",
-    "exams": "Exams",
+    "exams": "Exam terms",
     "teams": "Teams",
     "syllabus": "Work plan",
     "coursePreview": "Student view",
@@ -86,8 +71,23 @@
     "content": "Content",
     "schedule": "Schedule",
     "learning": "Learning",
-    "attendanceCalendar": "Attendance calendar",
-    "attendanceAnalytics": "Attendance analytics"
+    "attendanceAnalytics": "Attendance analytics",
+    "communication": "Communication",
+    "sectionPeople": "Courses and students",
+    "sectionPlanning": "Planning",
+    "sectionRecording": "Take attendance",
+    "sectionRecords": "Records",
+    "checkIn": "Check-in",
+    "sectionGrades": "Grades",
+    "sectionChecks": "Assessment",
+    "sectionExam": "Exam",
+    "banks": "Question banks",
+    "quizzes": "Quizzes",
+    "practical": "Practical tasks",
+    "flashcardSets": "Flashcards",
+    "examPapers": "Exam assembly",
+    "examDraw": "Question draw",
+    "staffShort": "Staff"
   },
   "roles": {
     "student": "Student",
@@ -102,8 +102,6 @@
   "sidebar": {
     "logout": "Logout",
     "settings": "Settings",
-    "appearance": "Appearance",
-    "guide": "eGuide",
     "whatsNew": "What's new",
     "more": "More",
     "language": "Language",
@@ -112,14 +110,15 @@
     "search": "Search",
     "skipToContent": "Skip to content",
     "privacy": "Privacy",
-    "terms": "Terms of use"
+    "terms": "Terms of use",
+    "help": "Help",
+    "about": "About"
   },
   "mobile": {
-    "more": "More",
+    "more": "Menu",
     "account": "Account",
     "settings": "Settings",
     "appearance": "Appearance",
-    "guide": "eGuide",
     "logout": "Logout"
   },
   "common": {
@@ -152,7 +151,7 @@
     "new": "NEW",
     "beta": "Stable",
     "operational": "Operational",
-    "version": "v{{version}} · A/B",
+    "version": "v{{version}}",
     "build": "© 2026 Stative Software Solutions",
     "copyright": "© {{year}} Stative Software Solutions · all rights reserved",
     "clearSearch": "Clear search",
@@ -195,13 +194,11 @@
     "frShort": "FR"
   },
   "commandPalette": {
-    "placeholder": "Search pages, terms...",
+    "placeholder": "Page, subject, student or action",
     "noResults": "No results found",
     "recent": "Recent",
-    "suggested": "Suggested",
     "navigate": "navigate",
     "select": "select",
-    "commandsGroup": "Commands",
     "commands": {
       "themeDark": "Switch to dark theme",
       "themeLight": "Switch to light theme",
@@ -215,7 +212,18 @@
         "hu": "Switch language to Hungarian"
       }
     },
-    "pages": "Pages"
+    "pages": "Pages",
+    "filters": {
+      "all": "All",
+      "page": "Pages",
+      "subject": "Subjects",
+      "student": "Students",
+      "action": "Actions"
+    },
+    "typeStudent": "Type a name or index number, at least two characters.",
+    "searching": "Searching…",
+    "clearRecent": "Clear recent",
+    "noResultsHint": "Try another word."
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · settings",
@@ -487,7 +495,10 @@
     "COURSE_DESIGN_PUBLISH_BLOCKED": "Resolve the critical course-plan issues before publishing.",
     "TWO_FA_DELIVERY_ERROR": "The verification code could not be sent. Please try again.",
     "TWO_FA_INTERNAL_ERROR": "The verification code could not be checked. Please try again.",
-    "BOT_CHECK_FAILED": "The check that you are not a bot failed. Wait a moment and try again."
+    "BOT_CHECK_FAILED": "The check that you are not a bot failed. Wait a moment and try again.",
+    "TRANSCRIPT_PDF_UNAVAILABLE": "The certificate PDF could not be produced. Please try again.",
+    "FACULTY_HAS_DATA": "The faculty cannot be deleted because it still has accounts, departments or study programmes.",
+    "UNIVERSITY_HAS_DATA": "The university cannot be deleted because it still has faculties or accounts."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Registration successful.",
@@ -557,7 +568,6 @@
   "academicCalendar": {
     "title": "Work calendar",
     "subtitle": "The faculty work calendar for semesters, teaching, non-working days, make-up days and exam periods.",
-    "scope": "Calendar for",
     "faculty": "Faculty",
     "university": "University",
     "rangeStart": "From",
@@ -568,25 +578,10 @@
     "addEntry": "Add date",
     "emptyManager": "Add semesters, teaching days, non-working days, make-up days, exam periods and important dates.",
     "emptyReadOnly": "The faculty coordinator has not added dates for this academic year yet.",
-    "readOnly": "Track official teaching dates, non-working days, make-up classes and examination periods, and download the calendar as a PDF.",
-    "viewerDescription": "View your faculty work calendar and every important date in the academic year.",
     "academicYearLabel": "Academic year",
     "academicYearPlaceholder": "2026/2027",
     "overview": "Work calendar overview",
     "facultyWorkCalendar": "Faculty work calendar",
-    "facultyWorkCalendarDescription": "Plan semesters, teaching days, non-working days, make-up days and exam periods for your faculty.",
-    "semesters": {
-      "winter": "Winter semester",
-      "summer": "Summer semester"
-    },
-    "tabs": {
-      "semesters": "Semesters",
-      "exams": "Exam periods"
-    },
-    "views": {
-      "overview": "Year overview",
-      "exams": "Exam periods"
-    },
     "defineSemester": "Define semester",
     "weekdays": {
       "monday": "Monday",
@@ -606,7 +601,6 @@
       "saturday": "Sat",
       "sunday": "Sun"
     },
-    "legend": "Legend",
     "legendManagement": {
       "title": "Manage legend",
       "description": "Choose the colors and names used for calendar entries.",
@@ -689,7 +683,8 @@
       "duplicateRows": "Some entries already exist and were skipped.",
       "success": "Calendar imported successfully. {{count}} entries were added.",
       "error": "The calendar could not be imported.",
-      "importedRows": "Imported entries"
+      "importedRows": "Imported entries",
+      "done": "Calendar imported."
     },
     "template": {
       "title": "Start from a previous academic year",
@@ -705,14 +700,6 @@
       "overwriteWarning": "This academic year already has entries. Choose whether to add to them or replace them.",
       "success": "The previous calendar was copied successfully.",
       "error": "The previous calendar could not be copied."
-    },
-    "summary": {
-      "semesters": "Semesters",
-      "teaching": "Teaching",
-      "nonWorking": "Non-working",
-      "makeUp": "Make-up days",
-      "exams": "Exam periods",
-      "important": "Important dates"
     },
     "months": {
       "0": "January",
@@ -768,6 +755,24 @@
         "important": "Important date",
         "custom": "Custom"
       }
+    },
+    "listTitle": "Dates",
+    "yearTitle": "By month",
+    "now": "On now",
+    "inDays_one": "In {{count}} day",
+    "inDays_other": "In {{count}} days",
+    "past": "Past dates ({{count}})",
+    "noneOnDay": "Nothing on this day.",
+    "emptyTitle": "The calendar is empty",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "actions": "Calendar actions",
+    "dialog": {
+      "editPeriod": "Edit period",
+      "editBlackout": "Edit non-working day",
+      "deleteTitle": "Delete “{{name}}”?",
+      "deleteDescription": "The entry disappears from the calendar for everyone. This cannot be undone.",
+      "deleted": "Removed from the calendar."
     }
   },
   "bulkApproval": {
@@ -784,5 +789,52 @@
     "error": "The accounts were not approved. Please try again.",
     "selectAll": "Select all shown",
     "selectRow": "Select {{name}}"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "auto": "Auto"
+  },
+  "noSubjects": {
+    "title": "No active subjects",
+    "hint": "This page works within a subject.",
+    "open": "Go to subjects"
+  },
+  "datePicker": {
+    "placeholderDate": "Choose a date",
+    "placeholderDateTime": "Choose date and time",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "hour": "Hour",
+    "minute": "Minute",
+    "clear": "Clear",
+    "done": "Done"
+  },
+  "accent": {
+    "label": "Colour",
+    "steel": "Steel",
+    "lime": "Lime",
+    "teal": "Teal",
+    "forest": "Forest",
+    "plum": "Plum",
+    "graphite": "Graphite"
+  },
+  "about": {
+    "system": "About",
+    "support": "Support",
+    "website": "Website"
+  },
+  "footer": {
+    "rights": "All rights reserved. All names and trademarks are the property of their respective owners."
+  },
+  "facultySwitcher": {
+    "label": "Faculty",
+    "all": "All faculties",
+    "allShort": "All",
+    "search": "Search faculties",
+    "noResults": "No faculty matches that search.",
+    "emptyTitle": "No faculties",
+    "emptyDescription": "Add a university and a faculty, then manage its people and programmes here."
   }
 }

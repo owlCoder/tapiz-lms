@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Button, Download, FileText, Trash } from "@tapizlabs/ui";
 import type { PostAttachmentDto } from "../models/PostAttachmentDto";
 
 function formatSize(bytes: number): string {
@@ -16,46 +15,40 @@ interface PostAttachmentListProps {
   deletingId?: number | null;
 }
 
+/** The files of a post, one per line; pressing a line downloads the file. */
 export function PostAttachmentList({ attachments, onDownload, onDelete, deletingId }: PostAttachmentListProps) {
   const { t } = useTranslation("common");
   if (attachments.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
-      {attachments.map((att) => (
-        <div
-          key={att.id}
-          className="rounded-lg flex items-center gap-2 border border-border bg-ink-200 px-2.5 py-1.5"
-        >
-          <Icon.FileText size={13} className="shrink-0 text-primary-300" />
-          <span className="flex-1 truncate text-xs text-txt-2">
-            {att.fileName}
-          </span>
-          <span className="shrink-0 text-3xs text-txt-4">
-            {formatSize(att.size)}
-          </span>
-          <div className="flex items-center gap-1 shrink-0">
+    <ul className="overflow-hidden rounded-[10px] border border-border">
+      {attachments.map((attachment) => (
+        <li key={attachment.id} className="flex items-center border-t border-border first:border-t-0">
+          <button
+            type="button"
+            onClick={() => onDownload(attachment.id)}
+            title={t("common.download")}
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-ink-300/60"
+          >
+            <FileText size={15} className="shrink-0 text-txt-3" />
+            <span className="min-w-0 flex-1 truncate text-txt-1">{attachment.fileName}</span>
+            <span className="shrink-0 font-mono text-xs text-txt-3">{formatSize(attachment.size)}</span>
+            <Download size={15} className="shrink-0 text-txt-3" />
+          </button>
+          {onDelete && (
             <Button
+              type="button"
               variant="ghost"
-              size="xs"
-              icon={<Icon.Download size={11} />}
-              title={t("common.download")}
-              onClick={() => onDownload(att.id)}
+              size="sm"
+              icon={<Trash size={15} />}
+              title={t("common.delete")}
+              aria-label={`${t("common.delete")}: ${attachment.fileName}`}
+              loading={deletingId === attachment.id}
+              onClick={() => onDelete(attachment.id)}
             />
-            {onDelete && (
-              <Button
-                variant="ghost"
-                size="xs"
-                icon={<Icon.Trash size={11} />}
-                title={t("common.delete")}
-                loading={deletingId === att.id}
-                onClick={() => onDelete(att.id)}
-              />
-            )}
-          </div>
-        </div>
+          )}
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
-

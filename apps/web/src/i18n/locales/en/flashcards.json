@@ -1,15 +1,11 @@
 {
   "page": {
-    "title": "Flashcards",
-    "subtitle": "Create your own study sets for any subject you're enrolled in.",
     "create": "New set"
   },
   "list": {
     "cardCount": "{{count}} card",
     "cardCount_other": "{{count}} cards",
-    "open": "Open",
     "delete": "Delete set",
-    "empty": "You don't have any flashcard sets yet.",
     "deleteSuccess": "Set deleted.",
     "deleteError": "Failed to delete the set.",
     "deleteTitle": "Delete \"{{name}}\"?",
@@ -91,9 +87,7 @@
     "error": "Failed to create the flashcard set."
   },
   "published": {
-    "title": "Published flashcards",
     "subtitle": "Sets you have shared with your students.",
-    "review": "Review cards",
     "release": "Release to students",
     "retract": "Hide from students",
     "visibleBadge": "Visible to students",
@@ -113,15 +107,25 @@
     "emptyTitle": "No published sets for this subject",
     "emptyDescription": "Open a question bank, choose the questions worth revising, and publish them as a flashcard set for your students.",
     "noCards": "This set has no cards.",
-    "cardIndex": "Card {{index}} of {{total}}"
+    "cardIndex": "Card {{index}} of {{total}}",
+    "search": "Search card sets…",
+    "noMatches": "No set with that name."
   },
   "fromTeachers": {
-    "title": "From your teaching staff",
-    "subtitle": "Revision sets your assistants have prepared for your subjects.",
     "subjectLabel": "Subject",
-    "subjectPlaceholder": "Select a subject",
-    "pickSubject": "Choose a subject to see the sets prepared for it.",
-    "empty": "No sets have been shared for this subject yet.",
-    "study": "Study"
+    "subjectPlaceholder": "Select a subject"
+  },
+  "learning": {
+    "title": "Learning",
+    "search": "Search cards and collections",
+    "own": "My cards",
+    "teacher": "From teachers",
+    "collection": "Collection",
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items",
+    "noMatch": "No results",
+    "noMatchBody": "Try another name.",
+    "emptyBody": "Make your own cards; cards and collections from teachers appear here too.",
+    "loadError": "Some content did not load. Refresh the page."
   }
 }

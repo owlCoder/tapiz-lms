@@ -1,13 +1,10 @@
 import { useNamespace } from "../../i18n/useNamespace";
 import { lazy, Suspense, useMemo, useState, useCallback } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import "../../lib/chartSetup";
 import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
-import { getPrimaryColor } from "../../utils/attendance";
 import { useMyAttendance, useStudentSessions } from "../../features/attendance";
 import { useEnrolledSubjects } from "../../features/subjects";
-import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, FileText, Users, GraduationCap, ChevronRight, Home, InfoBanner, Button, RefreshCw } from "@tapizlabs/ui";
-import type { SessionType } from "../../constants/SessionTypes";
+import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, Clock, FileText, Users, GraduationCap, ChevronLeft, InfoBanner, Button, RefreshCw } from "@tapizlabs/ui";
 import { PostList } from "../../features/posts/components";
 import { StudentFormsView } from "../../features/forms";
 import { StudentMaterialView } from "../../features/materials/components";
@@ -18,16 +15,15 @@ import { StudentExamsPanel } from "../../features/exams";
 import { MyTeamPanel } from "../../features/teams";
 import { StudentSyllabusPanel } from "../../features/syllabus";
 import { StudentDashboardLoading } from "./dashboard/StudentDashboardLoading";
-import { DashboardBento } from "./dashboard/DashboardBento";
-import { DashboardTabs } from "./dashboard/DashboardTabs";
-import type { DashboardTab } from "./dashboard/DashboardTabs";
+import { SubjectHeader } from "./dashboard/SubjectHeader";
+import { SubjectSections } from "./dashboard/SubjectSections";
 import { AttendanceByTypePanel } from "./dashboard/AttendanceByTypePanel";
 import type { PerTypeData } from "./dashboard/types";
 import { notificationTargetFocus } from "../../models/notifications/notificationTarget";
 import { agendaDashboardFocus } from "../../features/agenda";
 import { buildStudentAttendanceByType, overallAttendancePercent } from "./dashboard/studentDashboardAttendance";
 
-// Loaded when their tab is opened: they carry KaTeX and the rich text editor, which the home page
+// Loaded when their section is opened: they carry KaTeX and the rich text editor, which the home page
 // itself never needs.
 const StudentQuizView = lazy(() =>
   import("../../features/knowledge/components/theoretical/quizzes/StudentQuizView").then((m) => ({ default: m.StudentQuizView })),
@@ -46,7 +42,6 @@ export default function StudentSubjectView() {
     return Number.isSafeInteger(value) && value > 0 ? value : undefined;
   };
   const [subjectId, setSubjectId] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState<SessionType | null>(null);
 
   const { data: enrolledSubjects = [] } = useEnrolledSubjects();
   const requestedSubject = notificationFocus?.subjectId ?? agendaFocus?.subjectId ?? Number(searchParams.get("subjectId"));
@@ -59,39 +54,23 @@ export default function StudentSubjectView() {
         : agendaFocus?.tab ?? searchParams.get("tab");
   const focusedContentTab = ["attendance", "announcements", "materials", "quizzes", "practical", "forms", "exams", "officeHours", "team", "syllabus"].includes(requestedContentTab ?? "") ? requestedContentTab : null;
   const effectiveSubjectId = focusedSubjectId ?? subjectId;
-  const effectiveContentTab = focusedContentTab;
   const selectedSubject = enrolledSubjects.find((subject) => subject.id === effectiveSubjectId) ?? null;
   const { data: attendanceData, isLoading: loading, isError: attendanceError, refetch: refetchAttendance } = useMyAttendance(effectiveSubjectId);
   const { data: allSessions = [], isLoading: sessionsLoading, isError: sessionsError, refetch: refetchSessions } = useStudentSessions(effectiveSubjectId);
 
   const allAttendances = useMemo(() => attendanceData?.attendances ?? [], [attendanceData]);
 
-  const p700 = useMemo(() => getPrimaryColor(700), []);
-
   const perTypeDataList = useMemo<PerTypeData[]>(
-    () => buildStudentAttendanceByType(allAttendances, allSessions, selectedSubject, p700, t),
-    [allAttendances, allSessions, selectedSubject, p700, t],
+    () => buildStudentAttendanceByType(allAttendances, allSessions, selectedSubject),
+    [allAttendances, allSessions, selectedSubject],
   );
 
   const overallAttendancePct = useMemo(() => {
     return overallAttendancePercent(perTypeDataList);
   }, [perTypeDataList]);
 
-  const resolvedTab = useMemo(() => {
-    if (perTypeDataList.length === 0) {
-      return null;
-    }
-    if (activeTab && perTypeDataList.some((data) => data.type === activeTab)) {
-      return activeTab;
-    }
-    return perTypeDataList[0].type;
-  }, [perTypeDataList, activeTab]);
-
-  const activeData = perTypeDataList.find((d) => d.type === resolvedTab) ?? null;
-
   const handleSubjectChange = useCallback((id: number) => {
     setSubjectId(id);
-    setActiveTab(null);
     setSearchParams((previous) => {
       const next = new URLSearchParams(previous);
       next.set("subjectId", String(id));
@@ -100,88 +79,66 @@ export default function StudentSubjectView() {
     }, { replace: true });
   }, [setSearchParams]);
 
-  const handleContentChange = (tab: string) => {
-    setSearchParams({ ...(effectiveSubjectId ? { subjectId: String(effectiveSubjectId) } : {}), tab }, { replace: true });
-  };
-
-
-  // ── Content tabs (replace the old vertical stack of sections) ──────────────
-  type TabDescriptor = { id: string; enabled: boolean; label: string; icon: React.ReactNode; render: () => React.ReactNode };
-  const tabDescriptors: TabDescriptor[] = [
+  // ── The parts of a subject, each shown as a page of its own ────────────────
+  type Section = { id: string; label: string; icon: React.ReactNode; render: () => React.ReactNode };
+  const sections: Section[] = [
     {
-      id: "attendance", enabled: true, icon: <Calendar size={14} />,
+      id: "attendance", icon: <Calendar size={16} />,
       label: t("student.sections.attendanceByType"),
-      render: () => (
-        <AttendanceByTypePanel
-          perTypeDataList={perTypeDataList}
-          resolvedTab={resolvedTab}
-          activeData={activeData}
-          onTabChange={setActiveTab}
-        />
-      ),
+      render: () => <AttendanceByTypePanel perTypeDataList={perTypeDataList} />,
     },
     {
-      id: "announcements", enabled: true, icon: <Clipboard size={14} />,
+      id: "announcements", icon: <Clipboard size={16} />,
       label: t("student.sections.announcements"),
-      render: () => <div className="p-3 sm:p-4.5"><PostList key={effectiveSubjectId} subjectId={effectiveSubjectId!} isAssistant={false} /></div>,
+      render: () => <div><PostList key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
     },
     {
-      id: "materials", enabled: true, icon: <Layers size={14} />,
+      id: "materials", icon: <Layers size={16} />,
       label: t("student.sections.materials"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentMaterialView key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
+      render: () => <div><StudentMaterialView key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
     },
     {
-      id: "quizzes", enabled: true, icon: <CheckSquare size={14} />,
+      id: "quizzes", icon: <CheckSquare size={16} />,
       label: t("student.sections.quizzes"),
-      render: () => <div className="p-3 sm:p-4.5"><Suspense fallback={<StudentQuizViewSkeleton />}><StudentQuizView key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></Suspense></div>,
+      render: () => <div><Suspense fallback={<StudentQuizViewSkeleton />}><StudentQuizView key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></Suspense></div>,
     },
     {
-      id: "practical", enabled: true, icon: <FileUpload size={14} />,
+      id: "practical", icon: <FileUpload size={16} />,
       label: t("student.sections.practical"),
-      render: () => <div className="p-3 sm:p-4.5"><Suspense fallback={<StudentPracticalViewLoading />}><StudentPracticalView key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialActivityId={notificationFocus?.type === "assignment" ? notificationFocus.id : agendaEntityId("activityId")} /></Suspense></div>,
+      render: () => <div><Suspense fallback={<StudentPracticalViewLoading />}><StudentPracticalView key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialActivityId={notificationFocus?.type === "assignment" ? notificationFocus.id : agendaEntityId("activityId")} /></Suspense></div>,
     },
     {
-      id: "forms", enabled: true, icon: <FileText size={14} />,
+      id: "forms", icon: <FileText size={16} />,
       label: t("student.sections.forms"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentFormsView key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialFormId={agendaEntityId("formId")} /></div>,
+      render: () => <div><StudentFormsView key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialFormId={agendaEntityId("formId")} /></div>,
     },
     {
-      id: "officeHours", enabled: true, icon: <Book size={14} />,
+      id: "officeHours", icon: <Clock size={16} />,
       label: t("student.sections.officeHours"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentOfficeHoursPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialSlotId={notificationFocus?.type === "office_hour" ? notificationFocus.id : agendaEntityId("officeHoursSlotId")} /></div>,
+      render: () => <div><StudentOfficeHoursPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialSlotId={notificationFocus?.type === "office_hour" ? notificationFocus.id : agendaEntityId("officeHoursSlotId")} /></div>,
     },
     {
-      id: "exams", enabled: true, icon: <GraduationCap size={14} />,
+      id: "exams", icon: <GraduationCap size={16} />,
       label: t("student.sections.exams"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentExamsPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialTermId={notificationFocus?.type === "exam" ? notificationFocus.id : agendaEntityId("examId")} /></div>,
+      render: () => <div><StudentExamsPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} initialTermId={notificationFocus?.type === "exam" ? notificationFocus.id : agendaEntityId("examId")} /></div>,
     },
     {
-      id: "team", enabled: true, icon: <Users size={14} />,
+      id: "team", icon: <Users size={16} />,
       label: t("student.sections.team"),
-      render: () => <div className="p-3 sm:p-4.5"><MyTeamPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
+      render: () => <div><MyTeamPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
     },
     {
-      id: "syllabus", enabled: true, icon: <Book size={14} />,
+      id: "syllabus", icon: <Book size={16} />,
       label: t("student.sections.syllabus"),
-      render: () => <div className="p-3 sm:p-4.5"><StudentSyllabusPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
+      render: () => <div><StudentSyllabusPanel key={effectiveSubjectId} subjectId={effectiveSubjectId!} /></div>,
     },
   ];
 
-  const enabledTabs = tabDescriptors.filter((d) => d.enabled);
-  const activeContent =
-    effectiveContentTab && enabledTabs.some((d) => d.id === effectiveContentTab)
-      ? effectiveContentTab
-      : enabledTabs[0]?.id ?? "";
+  // Without a section in the address this is the subject's menu.
+  const section = sections.find((item) => item.id === focusedContentTab) ?? null;
+  const subjectName = selectedSubject?.name ?? t("student.sections.subject");
 
-  // Only the active tab's content is rendered, so child queries (posts, materials, …) stay lazy.
-  const tabItems: DashboardTab[] = enabledTabs.map((d) => ({
-    id: d.id,
-    label: d.label,
-    icon: d.icon,
-    content: d.id === activeContent ? d.render() : null,
-  }));
-
-  const overview = () => {
+  const content = () => {
     if (loading || sessionsLoading) return <StudentDashboardLoading />;
     if (attendanceError || sessionsError) return (
       <div className="space-y-3" role="alert">
@@ -192,34 +149,37 @@ export default function StudentSubjectView() {
       </div>
     );
     if (!effectiveSubjectId) return null;
+    return section ? section.render() : <SubjectSections subjectId={effectiveSubjectId} sections={sections} label={t("student.sections.overview")} />;
+  };
+
+  const ready = !loading && !sessionsLoading && !attendanceError && !sessionsError;
+
+  if (section && effectiveSubjectId) {
     return (
-      <div className="flex flex-col gap-3.5">
-        <DashboardBento attendancePct={overallAttendancePct} perTypeDataList={perTypeDataList} />
-        {tabItems.length > 0 && (
-          <DashboardTabs
-            items={tabItems}
-            activeId={activeContent}
-            onChange={handleContentChange}
-            label={t("student.sections.overview")}
-          />
-        )}
+      <div className="flex flex-col gap-3.5 pb-4">
+        <Link to={`/dashboard?subjectId=${effectiveSubjectId}`} className="inline-flex min-h-11 w-fit items-center gap-1 text-sm font-semibold text-txt-3 hover:text-txt-1">
+          <ChevronLeft size={16} aria-hidden />
+          {subjectName}
+        </Link>
+        <h1 className="text-xl font-bold tracking-tight text-txt-1 sm:text-2xl">{section.label}</h1>
+        <section aria-label={section.label}>{content()}</section>
       </div>
     );
-  };
+  }
 
   return (
     <div className="flex flex-col gap-3.5 pb-4">
-      <nav aria-label={t("studentHome.breadcrumb")} className="flex items-center gap-1.5 text-xs font-semibold text-txt-3">
-        <Link to="/dashboard" className="inline-flex min-h-6 items-center gap-1.5 hover:text-txt-1">
-          <Home size={13} aria-hidden />
-          {t("studentHome.overview")}
-        </Link>
-        <ChevronRight size={13} aria-hidden />
-        <span aria-current="page" className="truncate text-txt-1">{selectedSubject?.name ?? "…"}</span>
-      </nav>
-      <h1 className="sr-only">{selectedSubject?.name ?? t("student.sections.subject")}</h1>
+      <Link to="/dashboard" className="inline-flex min-h-8 w-fit items-center gap-1 text-sm font-semibold text-txt-3 hover:text-txt-1">
+        <ChevronLeft size={16} aria-hidden />
+        {t("studentHome.overview")}
+      </Link>
+      <SubjectHeader
+        name={subjectName}
+        attendancePct={ready ? overallAttendancePct : null}
+        perTypeDataList={perTypeDataList}
+      />
       <SubjectSelector value={effectiveSubjectId} onChange={handleSubjectChange} role="student" className="w-full" />
-      <section aria-label={t("student.sections.overview")}>{overview()}</section>
+      <section aria-label={t("student.sections.overview")}>{content()}</section>
     </div>
   );
 }

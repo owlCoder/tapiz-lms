@@ -1,10 +1,9 @@
 // Presentational preview table for student roster import rows.
 import { useMemo } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { DataTable } from "@tapizlabs/ui";
+import { DataTable, EmptyState, Users } from "@tapizlabs/ui";
 import type { Column } from "@tapizlabs/ui";
 import type { StudentImportRowDto } from "@tapizlabs/sdk/admin";
-import { TableEmptyState } from "../../../../shared/components/shared/TableEmptyState";
 
 interface StudentImportPreviewTableProps {
   rows: StudentImportRowDto[];
@@ -74,7 +73,7 @@ export function StudentImportPreviewTable({ rows }: StudentImportPreviewTablePro
       data={rows}
       columns={columns}
       rowKey={(row) => String(row.rowIndex)}
-      emptyState={<TableEmptyState surface={false} size="compact" glyph="people" message={t("fm.students.import.table.empty")} />}
+      emptyState={<EmptyState surface={false} size="compact" icon={<Users size={20} />} title={t("fm.students.import.table.empty")} />}
     />
   );
 }

@@ -1,6 +1,7 @@
-/* /product-tour: role cards, then one panel with the screens of that role beside the live demo. */
+/* The demo on the landing page: the roles, then one panel with the screens of the chosen one. */
+.lp-tour-role-lead { margin: 0 0 1rem; font-size: 0.9375rem; line-height: 1.6; color: var(--color-txt-2); }
 
-.tour-roles { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+.tour-roles { display: grid; gap: 0.625rem; margin-bottom: 0.875rem; }
 @media (min-width: 640px) { .tour-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .tour-roles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .tour-roles button {
@@ -9,18 +10,18 @@
   cursor: pointer;
   align-items: center;
   gap: 0.875rem;
-  border: 2px solid transparent;
-  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--tapiz-radius-card);
   background: var(--color-ink-200);
-  padding: 1rem;
+  padding: 0.875rem;
   text-align: left;
   color: var(--color-txt-1);
-  box-shadow: 0 0 0 1px var(--color-border);
+  transition: border-color var(--tapiz-motion-base), background-color var(--tapiz-motion-base);
 }
-.tour-roles button:hover { box-shadow: 0 0 0 1px var(--color-txt-1); }
-.tour-roles button.is-active { border-color: var(--color-txt-1); box-shadow: 0 6px 0 var(--color-txt-1); }
+.tour-roles button:hover { border-color: var(--color-border-hi); }
+.tour-roles button.is-active { border-color: var(--tapiz-accent-text); background: var(--tapiz-accent-soft); }
 .tour-roles i { display: inline-flex; width: 2.75rem; height: 2.75rem; flex: none; align-items: center; justify-content: center; border-radius: 0.75rem; background: var(--color-ink-300); font-style: normal; }
-.tour-roles .is-active i { background: var(--tapiz-lime); color: #101112; }
+.tour-roles .is-active i { background: var(--tapiz-accent); color: var(--tapiz-on-accent); }
 .tour-roles strong { display: block; font-size: 1rem; font-weight: 750; }
 .tour-roles small { display: block; font-size: 0.8125rem; color: var(--color-txt-3); }
 
@@ -60,7 +61,8 @@
 }
 .lp-tour-demo-chip:hover { border-color: var(--color-txt-1); color: var(--color-txt-1); }
 .lp-tour-demo-chip.is-active { border-color: var(--color-txt-1); background: var(--color-txt-1); color: var(--color-ink-200); }
-.lp-tour-demo-chip.is-active .lp-tour-demo-chip-icon { color: var(--tapiz-lime); }
+.lp-tour-demo-chip.is-active .lp-tour-demo-chip-icon { color: var(--tapiz-accent-light); }
+html.dark .lp-tour-demo-chip.is-active .lp-tour-demo-chip-icon { color: var(--tapiz-accent-text); }
 .lp-tour-demo-chip-icon { display: inline-flex; flex: none; }
 .lp-tour-demo-caption { margin: 0; font-size: 0.9375rem; line-height: 1.6; color: var(--color-txt-2); }
 
@@ -68,8 +70,9 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
-  border: 2px solid var(--color-txt-1);
-  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border-hi);
+  border-radius: var(--tapiz-radius-card);
+  box-shadow: var(--tapiz-card-shadow);
   background: var(--color-ink-200);
 }
 

@@ -62,15 +62,15 @@ export default function TotpSetupWizard({
 
   return (
     <div className="@container mx-auto w-full max-w-4xl">
-      <ol className="mb-6 flex gap-2 rounded-2xl border border-border/70 bg-ink-100/45 p-2" aria-label={t("login.totpSetup.progressLabel")}>
+      <ol className="mb-5 flex gap-1 rounded-xl bg-(--tapiz-bg-surface-muted) p-1" aria-label={t("login.totpSetup.progressLabel")}>
         {STEPS.map((s, i) => (
-          <li key={s.id} aria-current={i === stepIndex ? "step" : undefined} className={`flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2 transition-colors duration-200 motion-reduce:transition-none @lg:flex-1 ${
-            i === stepIndex ? "flex-1 bg-ink-000 text-txt-1 shadow-sm" : "text-txt-3"
+          <li key={s.id} aria-current={i === stepIndex ? "step" : undefined} className={`flex min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 transition-colors duration-200 motion-reduce:transition-none @lg:flex-1 ${
+            i === stepIndex ? "flex-1 bg-(--tapiz-bg-surface) text-txt-1 shadow-xs" : "text-txt-3"
           }`}>
             <span className={`grid size-7 shrink-0 place-items-center rounded-lg text-xs font-bold ${
               i < stepIndex ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
-              : i === stepIndex ? "bg-(--tapiz-bg-surface-muted) text-txt-2"
-              : "bg-ink-100 text-txt-3"
+              : i === stepIndex ? "bg-(--tapiz-bg-surface-muted) text-txt-1"
+              : "text-txt-3"
             }`}>
               {i < stepIndex ? <Check size={12} /> : i + 1}
             </span>
@@ -79,7 +79,7 @@ export default function TotpSetupWizard({
         ))}
       </ol>
 
-      <div className="rounded-2xl border border-border/70 bg-ink-000/35 p-4 sm:p-6">
+      <div>
       {step === "scan" ? (
         <TotpStepScan otpauthUrl={otpauthUrl} secret={secret} onNext={() => setStep("verify")} onCancel={onCancel} />
       ) : null}

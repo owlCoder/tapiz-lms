@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Input } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { Button, ChevronDown, ChevronUp, Input, Repeat, X } from "@tapizlabs/ui";
+import { ToolButton } from "../../../../shared/components/ui/ToolButton";
 import type { Slide } from "../../models";
 import { findDeckMatches, replaceAllInText, type DeckMatch } from "./deckFind";
 
@@ -66,66 +66,37 @@ export function DeckFindPanel({ slides, editable, onClose, onGoToMatch, onReplac
   };
 
   return (
-    <div className="slides-find-panel">
-      <Input
-        value={term}
-        autoFocus
-        placeholder={t("find.placeholder")}
-        onChange={(event) => { setTerm(event.target.value); setActive(0); }}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") { onClose(); return; }
-          if (event.key !== "Enter") return;
-          event.preventDefault();
-          go(event.shiftKey ? -1 : 1);
-        }}
-        className="h-8 w-48 text-xs"
-      />
-
-      <span className="min-w-16 text-center text-2xs tabular-nums text-txt-4">
-        {term
-          ? matches.length > 0
-            ? t("find.counter", { index: activeIndex + 1, total: matches.length })
-            : t("find.noMatches")
-          : null}
-      </span>
-
-      <button type="button" title={t("find.previous")} disabled={!matches.length} onClick={() => go(-1)}>
-        <Icon.ChevronUp size={15} />
-      </button>
-      <button type="button" title={t("find.next")} disabled={!matches.length} onClick={() => go(1)}>
-        <Icon.ChevronDown size={15} />
-      </button>
-      <button
-        type="button"
-        title={t("find.caseSensitive")}
-        aria-pressed={caseSensitive}
-        className={caseSensitive ? "is-active" : undefined}
-        onClick={() => setCaseSensitive((value) => !value)}
-      >
-        <span className="text-2xs font-semibold">Aa</span>
-      </button>
-
-      {editable ? (
-        <>
-          <span className="slides-find-divider" />
-          <Input
-            value={replacement}
-            placeholder={t("find.replacePlaceholder")}
-            onChange={(event) => setReplacement(event.target.value)}
-            className="h-8 w-44 text-xs"
-          />
-          <button type="button" disabled={activeIndex < 0} onClick={replaceCurrent}>
-            <span className="px-1 text-2xs font-medium">{t("find.replace")}</span>
-          </button>
-          <button type="button" disabled={!matches.length} onClick={replaceEverywhere}>
-            <span className="px-1 text-2xs font-medium">{t("find.replaceAll")}</span>
-          </button>
-        </>
-      ) : null}
-
-      <button type="button" title={t("find.close")} onClick={onClose} className="ml-auto">
-        <Icon.X size={15} />
-      </button>
+    <div className="absolute right-3 top-3 z-20 w-80 max-w-[calc(100%-1.5rem)] space-y-2 rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) p-2.5 shadow-(--tapiz-shadow-md)">
+      <div className="flex items-center gap-1">
+        <Input
+          value={term}
+          autoFocus
+          placeholder={t("find.placeholder")}
+          aria-label={t("find.placeholder")}
+          onChange={(event) => { setTerm(event.target.value); setActive(0); }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") { onClose(); return; }
+            if (event.key !== "Enter") return;
+            event.preventDefault();
+            go(event.shiftKey ? -1 : 1);
+          }}
+          className="min-w-0 flex-1"
+        />
+        <ToolButton title={t("find.previous")} disabled={!matches.length} onClick={() => go(-1)}><ChevronUp size={15} /></ToolButton>
+        <ToolButton title={t("find.next")} disabled={!matches.length} onClick={() => go(1)}><ChevronDown size={15} /></ToolButton>
+        <ToolButton title={t("find.caseSensitive")} active={caseSensitive} onClick={() => setCaseSensitive((value) => !value)}><span className="text-xs font-semibold">Aa</span></ToolButton>
+        <ToolButton title={t("find.close")} onClick={onClose}><X size={15} /></ToolButton>
+      </div>
+      {term && <p className="px-1 text-xs tabular-nums text-txt-3">{matches.length > 0 ? t("find.counter", { index: activeIndex + 1, total: matches.length }) : t("find.noMatches")}</p>}
+      {editable && (
+        <div className="space-y-2 border-t border-(--tapiz-card-border) pt-2">
+          <Input value={replacement} placeholder={t("find.replacePlaceholder")} aria-label={t("find.replacePlaceholder")} onChange={(event) => setReplacement(event.target.value)} />
+          <div className="flex flex-wrap justify-end gap-1.5">
+            <Button variant="secondary" size="sm" icon={<Repeat size={14} />} disabled={activeIndex < 0} onClick={replaceCurrent}>{t("find.replace")}</Button>
+            <Button variant="secondary" size="sm" icon={<Repeat size={14} />} disabled={!matches.length} onClick={replaceEverywhere}>{t("find.replaceAll")}</Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

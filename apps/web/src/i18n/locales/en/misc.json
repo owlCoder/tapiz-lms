@@ -1,32 +1,23 @@
 {
   "scan": {
     "page": {
-      "title": "Scan QR code",
-      "subtitle": "Point your camera at the QR code on the assistant's screen",
-      "info": "Scan the QR code on the assistant's screen and wait for attendance confirmation."
+      "title": "QR code",
+      "subtitle": "Point the camera at the code on the classroom screen",
+      "closeCode": "Close"
     },
     "camera": {
       "inactive": "Camera not active",
-      "emptyDescription": "Start the camera when you are ready. Scanning begins only after your confirmation.",
       "start": "Start camera",
       "stop": "Stop camera",
       "noAccess": "Unable to access camera",
-      "starting": "Starting camera",
       "retry": "Try again",
-      "stopping": "Stopping",
       "scanFailed": "Scan failed. Please try again.",
-      "steps": {
-        "camera": "Allow access to your camera",
-        "point": "Point your device at the QR code",
-        "confirmation": "Wait for attendance confirmation"
-      }
+      "again": "Scan again"
     }
   },
   "myQr": {
     "page": {
       "title": "My QR code",
-      "subtitle": "Show this code to the assistant to record your attendance",
-      "info": "Show your personal QR code to the assistant. It refreshes automatically and cannot be reused.",
       "loadError": "Unable to load your QR code. Check your connection and try again.",
       "refreshesIn": "Refreshes in {{seconds}}s",
       "refreshing": "Refreshing…",
@@ -34,9 +25,7 @@
     }
   },
   "status": {
-    "label": "// system status",
     "kicker": "Tapiz LMS · live",
-    "navLabel": "Status",
     "title": "Clear status, no guesswork.",
     "intro": "We check the LMS components that matter here. When there is an issue or maintenance, we publish what is affected and when to expect another update.",
     "loading": "Loading…",
@@ -87,7 +76,7 @@
         "impact": "Teaching data remains available; delivery-dependent actions may be delayed."
       },
       "storage": {
-        "name": "Storage",
+        "name": "Files",
         "description": "File uploads, downloads, and attached learning materials.",
         "impact": "Text and saved LMS data remain available; file operations may be affected."
       },
@@ -107,26 +96,16 @@
         "impact": "Loaded events can still be exported locally without an external calendar connection."
       }
     },
-    "path": "/status",
-    "operational": "Operational",
-    "app": "Application",
-    "appDescription": "The web application, sign-in, and essential teaching workflows.",
-    "database": "Database",
-    "databaseDescription": "Reading and storing LMS records, settings, and operational data.",
-    "fullStatusLink": "All Tapiz services status",
     "sections": {
-      "services": "Services",
-      "componentsKicker": "Components",
-      "components": "What we are checking now",
       "core": "LMS core",
       "integrations": "Supporting services"
     },
-    "componentsIntro": "This view reports on the health of the key components currently used by Tapiz LMS.",
-    "incidentsTitle": "Incidents and history",
-    "incidentsDescription": "Open the central status page for a fuller view of Tapiz products, past events, and notifications.",
     "affected": "Affected:",
     "autoRefresh": "Refreshes automatically every minute",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "groupCount": "{{up}} of {{total}} working",
+    "uptime": "{{percent}}% of checks passed",
+    "historySummary": "Failed checks: {{failed}}, total: {{total}}"
   },
   "attendance": {
     "status": {
@@ -138,11 +117,6 @@
   "session": {
     "comparisonPage": {
       "title": "Session comparison",
-      "subtitle": "Compare student attendance between two sessions",
-      "info": "Attendance intersection between two selected sessions - which students attended both, only one, or neither. Useful for detecting uneven class attendance.",
-      "selectorTitle": "Select subject and sessions",
-      "selectorSubtitle": "Students will be grouped by attendance in the selected sessions",
-      "subjectLabel": "Subject",
       "termA": "Session A",
       "termB": "Session B",
       "tabBoth": "Both sessions",
@@ -153,16 +127,15 @@
       "tooltipOnlyA": "Students who were at session A but did not attend session B",
       "tooltipOnlyB": "Students who were at session B but did not attend session A",
       "tooltipNeither": "Students who did not attend either session A or session B",
-      "kpiBoth": "Both sessions",
-      "kpiOnlyA": "Only session A",
-      "kpiOnlyB": "Only session B",
-      "kpiNeither": "Neither session",
       "searchPlaceholder": "Search students...",
       "emptySearch": "No results for the entered search",
       "emptyGroup": "No students in this group",
-      "selectBoth": "Select a subject and two sessions to see the comparison",
       "emptyTitle": "Choose two sessions",
-      "emptyBody": "Pick session A and session B above. Students are then grouped by their attendance in those two sessions."
+      "emptyBody": "Pick session A and session B above. Students are then grouped by their attendance in those two sessions.",
+      "total_one": "{{count}} attendance",
+      "total_other": "{{count}} attendances",
+      "tooFewTitle": "Two sessions are needed",
+      "tooFewBody": "Comparison is possible once the subject has at least two sessions."
     }
   },
   "shared": {
@@ -236,7 +209,8 @@
     "dismissButton": "Got it",
     "back": "Back",
     "next": "Next",
-    "headline": "New in this release"
+    "progress": "{{current}} of {{total}}",
+    "goTo": "Go to change {{number}}"
   },
   "offline": {
     "title": "No connection",
@@ -249,13 +223,10 @@
     }
   },
   "todos": {
-    "title": "My to-dos",
-    "subtitle": "Personal task list",
+    "title": "Tasks",
     "subtitleProgress": "{{done}} / {{total}} completed",
-    "placeholder": "New task... (Enter to add)",
+    "placeholder": "What needs doing?",
     "add": "Add",
-    "empty": "No tasks yet. Add the first one!",
-    "emptyPending": "No active tasks",
     "emptyDone": "No completed tasks",
     "pending": "Pending",
     "done": "Done",
@@ -263,40 +234,19 @@
     "ariaToggleOff": "Mark as complete",
     "ariaEdit": "Edit",
     "ariaDelete": "Delete",
-    "successCreate": "Task added.",
-    "successEdit": "Task updated.",
-    "successDelete": "Task deleted.",
     "errorCreate": "Failed to add task.",
     "errorUpdate": "Failed to update task.",
     "errorEdit": "Failed to edit task.",
     "errorDelete": "Failed to delete task.",
-    "info": "Track your tasks, notes and assignments in one place.",
     "deleteTitle": "Delete task",
     "deleteDesc": "Are you sure you want to delete the task \"{{content}}\"?",
     "save": "Save",
     "cancel": "Cancel",
     "emptyTitle": "No open tasks",
-    "emptyBody": "Type a task in the field above and press Enter. It stays here until you mark it done."
-  },
-  "news": {
-    "metaTitle": "News",
-    "metaDescription": "Tapiz latest news and maintenance announcements.",
-    "label": "News",
-    "title": "News and announcements",
-    "listIntro": "A quick overview of recent posts. Click a card to open the full article.",
-    "detailIntro": "Full post view.",
-    "loading": "Loading...",
-    "empty": "No published posts at the moment.",
-    "readMore": "Read post",
-    "notFound": "Post not found.",
-    "backToList": "Back to list",
-    "types": {
-      "maintenance": "Maintenance",
-      "news": "News",
-      "info": "Info"
-    },
-    "searchPlaceholder": "Search posts...",
-    "noResults": "No posts match your search."
+    "emptyBody": "Write a task in the field above. It stays until you mark it done.",
+    "emptyDoneHint": "Tasks you tick move here.",
+    "doneEmptyTitle": "Nothing finished yet",
+    "doneEmptyBody": "A task you tick off moves to this column."
   },
   "serverError": {
     "title": "A new version is available",
@@ -326,5 +276,35 @@
     "about": "Home page",
     "privacy": "Privacy",
     "terms": "Terms of use"
+  },
+  "exampleDays": {
+    "title": "What is next",
+    "badge": "Example",
+    "days": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "later": "In 9 days",
+      "exam": "22 January"
+    },
+    "rows": {
+      "lab": {
+        "title": "Lab: Databases",
+        "detail": "Room 3, second floor",
+        "chip": "QR attendance"
+      },
+      "quiz": {
+        "title": "Quiz 6: Transactions",
+        "detail": "Databases"
+      },
+      "project": {
+        "title": "Project submission, phase 2",
+        "detail": "Software engineering"
+      },
+      "exam": {
+        "title": "Exam: Databases",
+        "detail": "Main hall",
+        "chip": "Registration open"
+      }
+    }
   }
 }

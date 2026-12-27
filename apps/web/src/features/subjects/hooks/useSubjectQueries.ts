@@ -139,17 +139,6 @@ export function useDeactivateSubject() {
   });
 }
 
-export function useEnrollStudent() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({ subjectId, studentId }: { subjectId: number; studentId: number }) =>
-      subjectService.enroll(subjectId, studentId),
-    onSuccess: (_data, { subjectId }) => {
-      qc.invalidateQueries({ queryKey: qk.subjectStudents(subjectId) });
-    },
-  });
-}
-
 export function useUnenrollStudent() {
   const qc = useQueryClient();
   return useMutation({

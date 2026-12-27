@@ -16,8 +16,12 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { HealthStatus200ResponseComponents } from './health-status200-response-components';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { HealthStatus200ResponseHistoryInner } from './health-status200-response-history-inner';
 
 export interface HealthStatus200Response {
+    'history'?: Array<HealthStatus200ResponseHistoryInner>;
     'overall': HealthStatus200ResponseOverallEnum;
     'checkedAt': string;
     'staleAfterSeconds': number;

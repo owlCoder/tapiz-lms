@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { CheckCircle } from "@tapizlabs/ui";
-import { WeekStrip } from "../../../../shared/components/ui/WeekStrip";
 
 interface CtaBandProps {
   title: string;
@@ -9,7 +8,7 @@ interface CtaBandProps {
   points?: string[];
 }
 
-/** The closing lime band: one next step, stated once. */
+/** The closing accent band: one next step, stated once. */
 export function CtaBand({ title, text, actions, points }: CtaBandProps) {
   return (
     <section className="site-wrap site-section">
@@ -29,7 +28,6 @@ export function CtaBand({ title, text, actions, points }: CtaBandProps) {
           ) : null}
         </div>
         <div className="site-actions">{actions}</div>
-        <WeekStrip current={15} />
       </div>
     </section>
   );

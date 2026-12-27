@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import styles from "./FormResponseStatsView.module.css";
+import { BarChart, EmptyState } from "@tapizlabs/ui";
 
 export function FormResponseStatsEmptyState() {
   const { t } = useTranslation("forms");
-  return <p className={styles.empty}>{t("statsView.empty")}</p>;
+  return <EmptyState size="compact" surface={false} icon={<BarChart size={20} />} title={t("statsView.noData")} description={t("statsView.empty")} />;
 }

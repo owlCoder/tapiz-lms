@@ -1,19 +1,14 @@
-// Drag-and-drop question builder for creating and editing survey forms.
+// Question builder for creating and editing survey forms.
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Select } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
-import { Form } from "../models/Form";
-import { FormQuestion } from "../models/FormQuestion";
-import { FormQuestionCard } from "./FormQuestionCard";
-import { Check, Edit, Plus, X } from "@tapizlabs/ui";
-import { FormError } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, EmptyState, FormError, FormIcon, HelpCircle, Plus, X } from "@tapizlabs/ui";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
-import { useMySubjects } from "../../subjects";
+import type { Form } from "../models/Form";
+import type { FormQuestion } from "../models/FormQuestion";
+import { FormBasicsFields, type FormBasics } from "./FormBasicsFields";
+import { FormQuestionCard } from "./FormQuestionCard";
 
 interface Props {
-  /** Controls the SidePanel open/close (drives the slide animation). */
-  isOpen: boolean;
   initialForm?: Form;
   onSave: (data: {
     title: string;
@@ -27,15 +22,16 @@ interface Props {
   onCancel: () => void;
 }
 
-export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
+export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
   const { t } = useTranslation("forms");
-  const { data: subjects = [] } = useMySubjects();
-  const [title, setTitle] = useState(initialForm?.title ?? "");
-  const [description, setDescription] = useState(initialForm?.description ?? "");
-  const [subjectId, setSubjectId] = useState<number | null>(initialForm?.subjectId ?? null);
+  const [basics, setBasics] = useState<FormBasics>(() => ({
+    title: initialForm?.title ?? "",
+    description: initialForm?.description ?? "",
+    subjectId: initialForm?.subjectId ?? null,
+    openAt: isoToLocalDatetimeInput(initialForm?.openAt),
+    closeAt: isoToLocalDatetimeInput(initialForm?.closeAt),
+  }));
   const [publicToken] = useState(initialForm?.publicToken ?? "");
-  const [openAt, setOpenAt] = useState(isoToLocalDatetimeInput(initialForm?.openAt));
-  const [closeAt, setCloseAt] = useState(isoToLocalDatetimeInput(initialForm?.closeAt));
   const [questions, setQuestions] = useState<FormQuestion[]>(
     initialForm?.questions?.map((q) => ({ ...q, options: q.options ?? [] })) ?? [],
   );
@@ -78,6 +74,7 @@ export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
   };
 
   const handleSave = async () => {
+    const { title, description, subjectId, openAt, closeAt } = basics;
     if (!title.trim()) { setError(t("builder.errorTitle")); return; }
     if (questions.some((q) => !q.label.trim())) { setError(t("builder.errorQuestion")); return; }
     const invalid = questions.find(
@@ -101,106 +98,54 @@ export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
   };
 
   return (
-    <SidePanel
-      isOpen={isOpen}
+    <BaseModal
+      isOpen
       onClose={onCancel}
+      // A stray press beside the dialog must not throw away the questions.
+      closeOnBackdrop={false}
+      size="2xl"
       title={initialForm ? t("builder.editTitle") : t("builder.newTitle")}
-      subtitle={t("builder.subtitle")}
-      width="lg"
-      icon={initialForm ? <Edit size={18} className="text-txt-3" /> : <Plus size={18} className="text-txt-3" />}
-      closeLabel={t("builder.cancel")}
+      icon={<FormIcon size={20} />}
       footer={
-        <div className="flex gap-2">
-          <Button variant="primary" fullWidth icon={<Check size={16} />} onClick={handleSave} loading={saving}>
-            {saving ? t("builder.saving") : t("builder.save")}
-          </Button>
-          <Button variant="secondary" fullWidth icon={<X size={16} />} onClick={onCancel} disabled={saving}>
+        <>
+          <Button type="button" variant="secondary" icon={<X size={14} />} onClick={onCancel} disabled={saving}>
             {t("builder.cancel")}
           </Button>
-        </div>
+          <Button type="button" variant="primary" icon={<Check size={14} />} onClick={() => void handleSave()} loading={saving}>
+            {saving ? t("builder.saving") : t("builder.save")}
+          </Button>
+        </>
       }
     >
-    <div className="space-y-5">
-      <FormError message={error ?? ""} />
-
-      {/* Form meta */}
-      <div className="card space-y-4">
-        <div>
-          <label className="label">{t("builder.titleLabel")}</label>
-          <input className="input-field" placeholder={t("builder.titlePlaceholder")}
-            value={title} onChange={(e) => setTitle(e.target.value)} />
-        </div>
-        <div>
-          <label className="label">{t("builder.descLabel")} <span className="text-txt-3 font-normal">({t("builder.optional")})</span></label>
-          <textarea className="input-field resize-none" rows={2} placeholder={t("builder.descPlaceholder")}
-            value={description} onChange={(e) => setDescription(e.target.value)} />
-        </div>
-        <div>
-          <label className="label">{t("builder.subjectLabel")} <span className="text-txt-3 font-normal">({t("builder.optional")})</span></label>
-          <Select
-            className="input-field"
-            value={subjectId ?? ""}
-            disabled={!!initialForm}
-            onChange={(e) => setSubjectId(Number(e.target.value) || null)}
-          >
-            <option value="">{t("builder.subjectNone")}</option>
-            {subjects.map((s) => (
-              <option key={s.id} value={s.id}>{s.academicYear} {s.name}</option>
+      <div className="flex flex-col gap-3">
+        <FormError message={error} />
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+          <FormBasicsFields value={basics} onChange={(patch) => setBasics((current) => ({ ...current, ...patch }))} subjectLocked={!!initialForm} />
+          <div className="flex min-w-0 flex-col gap-3">
+            {questions.length === 0 && (
+              <EmptyState size="compact" surface={false} icon={<HelpCircle size={20} />} title={t("builder.noQuestionsTitle")} description={t("builder.noQuestionsBody")} />
+            )}
+            {questions.map((q, idx) => (
+              <FormQuestionCard
+                key={q.id ?? `new-${idx}`}
+                question={q}
+                index={idx}
+                total={questions.length}
+                priorQuestions={questions.slice(0, idx)}
+                onUpdate={(patch) => updateQ(idx, patch)}
+                onRemove={() => removeQ(idx)}
+                onMove={(dir) => moveQ(idx, dir)}
+                onAddOption={() => addOption(idx)}
+                onUpdateOption={(oIdx, val) => updateOption(idx, oIdx, val)}
+                onRemoveOption={(oIdx) => removeOption(idx, oIdx)}
+              />
             ))}
-          </Select>
-          <p className="text-2xs text-txt-3 mt-1">
-            {initialForm ? t("builder.subjectLockedHint") : t("builder.subjectHint")}
-          </p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-          <div>
-            <label className="label">{t("builder.openAtLabel")} <span className="text-txt-3 font-normal">({t("builder.optional")})</span></label>
-            <input
-              type="datetime-local"
-              className="input-field text-sm"
-              value={openAt}
-              onChange={(e) => setOpenAt(e.target.value)}
-            />
-            <p className="text-2xs text-txt-3 mt-1">{t("builder.openAtHint")}</p>
-          </div>
-          <div>
-            <label className="label">{t("builder.closeAtLabel")} <span className="text-txt-3 font-normal">({t("builder.optional")})</span></label>
-            <input
-              type="datetime-local"
-              className="input-field text-sm"
-              value={closeAt}
-              onChange={(e) => setCloseAt(e.target.value)}
-            />
-            <p className="text-2xs text-txt-3 mt-1">{t("builder.closeAtHint")}</p>
+            <Button type="button" variant="secondary" fullWidth icon={<Plus size={14} />} onClick={addQuestion}>
+              {t("builder.addQuestion")}
+            </Button>
           </div>
         </div>
       </div>
-
-      {/* Questions */}
-      <div className="space-y-3">
-        {questions.map((q, idx) => (
-          <FormQuestionCard
-            key={q.id ?? `new-${idx}`}
-            question={q}
-            index={idx}
-            total={questions.length}
-            priorQuestions={questions.slice(0, idx)}
-            onUpdate={(patch) => updateQ(idx, patch)}
-            onRemove={() => removeQ(idx)}
-            onMove={(dir) => moveQ(idx, dir)}
-            onAddOption={() => addOption(idx)}
-            onUpdateOption={(oIdx, val) => updateOption(idx, oIdx, val)}
-            onRemoveOption={(oIdx) => removeOption(idx, oIdx)}
-          />
-        ))}
-
-        <button onClick={addQuestion}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border py-3 text-sm text-txt-3 transition-colors hover:border-(--tapiz-selected-border) hover:bg-(--tapiz-selected-soft) hover:text-txt-1">
-          <Plus size={16} />{t("builder.addQuestion")}
-        </button>
-      </div>
-    </div>
-    </SidePanel>
+    </BaseModal>
   );
 }
-

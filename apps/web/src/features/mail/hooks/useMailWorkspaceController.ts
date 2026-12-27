@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { MailboxMessageBodyDto, MailboxMessageDto } from "@tapizlabs/sdk/mailbox";
+import { dateLocale } from "../../../utils/date";
 import { quotePlainText, stripHtml } from "../utils/quoteText";
 import { useDeleteMailMessages, useMailAccounts, useMailFolders, useMailMessages, useSyncMailFolder } from "./useMailbox";
 import { useMailAutoSync } from "./useMailAutoSync";
@@ -19,9 +20,10 @@ export function useMailWorkspaceController() {
   const [composeState, setComposeState] = useState<{ accountId: number; to?: string; subject?: string; inReplyTo?: string; body?: string } | null>(null);
   const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
 
-  const selectedAccountId = explicitAccountId ?? accounts[0]?.id ?? null;
+  // A removed account or folder falls back to the first one.
+  const selectedAccountId = accounts.find((account) => account.id === explicitAccountId)?.id ?? accounts[0]?.id ?? null;
   const { data: folders = [] } = useMailFolders(selectedAccountId);
-  const selectedFolderId = explicitFolderId ?? folders[0]?.id ?? null;
+  const selectedFolderId = folders.find((folder) => folder.id === explicitFolderId)?.id ?? folders[0]?.id ?? null;
   const { data: messagesResult, isLoading: isLoadingMessages } = useMailMessages(selectedAccountId, selectedFolderId, page, MAIL_PAGE_SIZE);
   const { mutateAsync: syncFolder, isPending: isSyncing } = useSyncMailFolder();
   const { mutate: deleteMessages, isPending: isBulkDeleting } = useDeleteMailMessages();
@@ -44,7 +46,7 @@ export function useMailWorkspaceController() {
   const handleReply = (message: MailboxMessageDto, body: MailboxMessageBodyDto | undefined, mode: "reply" | "forward") => {
     if (selectedAccountId === null) return;
     const sender = message.fromName || message.fromAddress;
-    const when = message.messageDate ? new Date(message.messageDate).toLocaleString() : "";
+    const when = message.messageDate ? new Date(message.messageDate).toLocaleString(dateLocale()) : "";
     const originalText = body?.text || (body?.html ? stripHtml(body.html) : "") || message.snippet || "";
     setComposeState({ accountId: selectedAccountId, to: mode === "reply" ? message.fromAddress : "", subject: mode === "reply" ? (message.subject?.startsWith("Re:") ? message.subject : `Re: ${message.subject ?? ""}`) : (message.subject?.startsWith("Fwd:") ? message.subject : `Fwd: ${message.subject ?? ""}`), inReplyTo: mode === "reply" ? String(message.uid) : undefined, body: `\n\n${when ? `${when}, ` : ""}${sender} ${t("compose.wrote")}:\n${quotePlainText(originalText)}` });
   };

@@ -1,371 +1,188 @@
-import { useState, useDeferredValue, useMemo } from "react";
-import { useTranslation } from "react-i18next";
-import {
-  useAttendances,
-  useSessions,
-  SessionAttendancePanel,
-  AttendanceFilters,
-  AttendanceTable,
-  useAttendancePageActions,
-  ExportAttendancePdfDialog,
-  PrintRosterDialog,
-  type AttendanceExportScope,
-  attendanceService,
-} from "../../../features/attendance";
-import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
-import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
-import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { EmptyState } from "@tapizlabs/ui";
-import { ConfirmDialog } from "@tapizlabs/ui";
-import { ActionMenu } from "@tapizlabs/ui";
-import { usePdfExport } from "../../../features/analytics";
-import { useToast } from "../../../shared/hooks/useToast";
-import { useApiSuccess } from "../../../shared/hooks/useApiSuccess";
-import type { Attendance } from "../../../shared/models/Attendance";
-import { Button, CheckSquare, Pdf, Printer, QrCode, Trash, Calendar, Table } from "@tapizlabs/ui";
+// Attendance of a subject as one table: students down, terms across.
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ActionMenu, CheckSquare, EmptyState, InfoBanner, Pdf, Printer, QrCode, Button, Search, UserMinus, Users, Activity } from "@tapizlabs/ui";
 import { assistantRoutes } from "../../../app/routing/routeCatalog";
-import { SessionType } from "../../../constants/SessionTypes";
+import { usePdfExport } from "../../../features/analytics";
+import {
+  attendanceService, CellDialog, ExportAttendancePdfDialog, matchesFilter, MatrixTable, PrintRosterDialog, TermDialog,
+  useAttendanceBoard, useAttendancePageActions, useDeleteSession,
+  type AttendanceExportScope, type MatrixFilter, type MatrixRow, type Term,
+} from "../../../features/attendance";
+import { useAuth } from "../../../features/auth";
+import { NoSubjectsState, useMySubjects } from "../../../features/subjects";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { FilterChip } from "../../../shared/components/ui/FilterChip";
+import { ListSearchInput } from "../../../shared/components/ui/ListSearchInput";
+import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-import { SegmentedTabs } from "@tapizlabs/ui";
+import { useApiSuccess } from "../../../shared/hooks/useApiSuccess";
+import { useToast } from "../../../shared/hooks/useToast";
+import { useSubjectSwitcher } from "../../../shared/subject-switcher/useSubjectSwitcher";
+import { matchesQuery } from "../../../utils/search";
 
-const PAGE_SIZE = 50;
-
-type PageTab = "panel" | "table";
+const FILTERS: { id: MatrixFilter; icon: React.ReactNode }[] = [
+  { id: "all", icon: <Users size={13} /> },
+  { id: "none", icon: <UserMinus size={13} /> },
+  { id: "low", icon: <Activity size={13} /> },
+];
 
 export default function AttendancesPage() {
-  "use no memo";
-  const { t } = useTranslation("attendance");
-
-  const { data: rawSubjects = [], isLoading: subjectsLoading } = useMySubjects();
-  const sorted = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-  const subjects = sorted;
-
-  const [subjectId, setSubjectId] = useState<number | null>(null);
-  const resolvedId = subjectId ?? subjects[0]?.id ?? null;
-  const resolvedSubject = subjects.find(s => s.id === resolvedId) ?? null;
-
-  const [activeTab, setActiveTab] = useState<PageTab>("table");
-  const [search, setSearch] = useState("");
-  const [confirmDelete, setConfirmDelete] = useState<Attendance | null>(null);
-  const [deleting, setDeleting] = useState(false);
-  const [exporting, setExporting] = useState(false);
-  const [showExportDialog, setShowExportDialog] = useState(false);
-  const [exportingRoster, setExportingRoster] = useState(false);
-  const [showRosterDialog, setShowRosterDialog] = useState(false);
+  const { t } = useNamespace("attendance");
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const { showToast } = useToast();
   const { resolveApiSuccess } = useApiSuccess();
   const { exportAttendances, exportRosterSheet } = usePdfExport();
-  const [serverPage, setServerPage] = useState(1);
-  const [filterDate, setFilterDate] = useState<string>("");
-  const [filterSessionNumber, setFilterSessionNumber] = useState<number | null>(null);
-  const [filterSessionType, setFilterSessionType] = useState<SessionType | null>(null);
-  const [filterAssistantId, setFilterAssistantId] = useState<number | null>(null);
+  const { data: rawSubjects = [], isLoading: subjectsLoading } = useMySubjects();
+  const subjects = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  const [subjectId, setSubjectId] = useState<number | null>(null);
+  const subject = subjects.find((item) => item.id === subjectId) ?? subjects[0] ?? null;
+  const currentId = subject?.id ?? null;
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<MatrixFilter>("all");
+  const [cell, setCell] = useState<{ studentId: number; termKey: string } | null>(null);
+  const [termKey, setTermKey] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<"records" | "roster" | null>(null);
+  const [exporting, setExporting] = useState(false);
+  useSubjectSwitcher(subjects, currentId, (next) => { setSubjectId(next); setSearch(""); setFilter("all"); });
 
-  const { data: pageResult, isLoading } = useAttendances(resolvedId, serverPage, PAGE_SIZE);
-  const { data: sessions = [], isFetched: sessionsFetched } = useSessions(resolvedId);
-  const navigate = useNavigate();
-  const { data: enrolledRaw = [] } = useSubjectStudents(resolvedId);
-  const enrolledStudents = enrolledRaw.map((ss) => ss.student);
+  const board = useAttendanceBoard(currentId);
+  const { handleManualAdd, handleManualAddBulk, handleDeleteById } = useAttendancePageActions({ subjectId: currentId, t, showToast, resolveApiSuccess });
+  const deleteSession = useDeleteSession(currentId);
 
-  const { handleManualAdd, handleManualAddBulk, handleDeleteById } = useAttendancePageActions({
-    subjectId: resolvedId,
-    t,
-    showToast,
-    resolveApiSuccess,
+  const { terms, rows } = board;
+  const query = search.trim();
+  const shown = rows.filter((row) =>
+    matchesFilter(row, filter, terms.length)
+    && (!query || matchesQuery(query, `${row.student.firstName} ${row.student.lastName}`, `${row.student.lastName} ${row.student.firstName}`, `${row.student.smer} ${row.student.indexNumber}/${row.student.enrollmentYear}`)));
+  const marks = rows.reduce((sum, row) => sum + row.attended, 0);
+  const average = rows.length && terms.length ? Math.round((marks / (rows.length * terms.length)) * 100) : 0;
+
+  // A manual entry goes to the teacher's own session of the term, otherwise to the latest one.
+  const targetOf = (term: Term) => term.sessions.find((session) => session.assistant?.id === user?.sub) ?? term.sessions[term.sessions.length - 1]!;
+  const cellRow = rows.find((row) => row.student.id === cell?.studentId) ?? null;
+  const cellTerm = terms.find((term) => term.key === cell?.termKey) ?? null;
+  const openTerm = terms.find((term) => term.key === termKey) ?? null;
+  const visibleIds = new Set(shown.map((row: MatrixRow) => row.student.id));
+  const visibleRecords = board.attendances.filter((record) => visibleIds.has(record.student.id));
+
+  const guard = async (action: () => Promise<void>) => {
+    setExporting(true);
+    try { await action(); setDialog(null); }
+    catch { showToast(t("toasts.pdfError"), false); }
+    finally { setExporting(false); }
+  };
+
+  const exportRecords = (scope: AttendanceExportScope, sessionId: number | null) => guard(async () => {
+    if (!subject) return;
+    const all = scope === "visible" ? visibleRecords : (await attendanceService.getAllFlat(subject.id)).data;
+    await exportAttendances(scope === "session" ? all.filter((record) => record.session.id === sessionId) : all, subject);
   });
 
-  const attendances = useMemo(() => pageResult?.data ?? [], [pageResult]);
-  const totalItems = pageResult?.total ?? 0;
-  const totalPages = pageResult?.totalPages ?? 1;
+  const printRoster = (sessionId: number | null) => guard(async () => {
+    if (!subject) return;
+    const session = board.sessions.find((entry) => entry.id === sessionId) ?? null;
+    await exportRosterSheet(board.students, subject, session && { sessionNumber: session.sessionNumber, sessionType: session.sessionType });
+  });
 
-  const handleSelectSubject = (id: number) => {
-    setSubjectId(id);
-    setSearch("");
-    setFilterDate("");
-    setFilterSessionNumber(null);
-    setFilterSessionType(null);
-    setFilterAssistantId(null);
-    setServerPage(1);
-  };
-
-  const handlePageChange = (page: number) => {
-    setServerPage(page);
-    setSearch("");
-    setFilterDate("");
-    setFilterSessionNumber(null);
-    setFilterSessionType(null);
-    setFilterAssistantId(null);
-  };
-
-  const availableSessionTypes = useMemo(
-    () => new Set(sessions.map((s) => s.sessionType as SessionType)),
-    [sessions],
-  );
-
-  const assistantOptions = useMemo(() => {
-    const map = new Map<number, { id: number; firstName: string; lastName: string }>();
-    for (const s of sessions) {
-      if (s.assistant) map.set(s.assistant.id, s.assistant);
-    }
-    return [...map.values()].sort((a, b) => a.lastName.localeCompare(b.lastName));
-  }, [sessions]);
-
-  const handleDelete = async () => {
-    if (!confirmDelete) return;
-    setDeleting(true);
-    try { await handleDeleteById(confirmDelete.id, confirmDelete.session.id); }
-    finally { setDeleting(false); setConfirmDelete(null); }
-  };
-
-  const handleExportConfirm = async (scope: AttendanceExportScope, sessionId: number | null) => {
-    if (!resolvedSubject) return;
-    setExporting(true);
+  const removeSession = async (sessionId: number) => {
     try {
-      let records = filtered;
-      if (scope === "all") {
-        const r = await attendanceService.getAllFlat(resolvedId!);
-        records = r.data;
-      } else if (scope === "session" && sessionId !== null) {
-        const r = await attendanceService.getAllFlat(resolvedId!);
-        records = r.data.filter((a) => a.session.id === sessionId);
-      }
-      await exportAttendances(records, resolvedSubject);
-      setShowExportDialog(false);
+      await deleteSession.mutateAsync(sessionId);
+      showToast(t("sessions.toasts.deleted"), true);
     } catch {
-      showToast(t("toasts.pdfError"), false);
-    } finally {
-      setExporting(false);
+      showToast(t("sessions.toasts.deleteError"), false);
     }
   };
 
-  const handleRosterConfirm = async (sessionId: number | null) => {
-    if (!resolvedSubject) return;
-    setExportingRoster(true);
-    try {
-      const session = sessionId === null ? null : sessions.find((s) => s.id === sessionId) ?? null;
-      await exportRosterSheet(
-        enrolledStudents,
-        resolvedSubject,
-        session && { sessionNumber: session.sessionNumber, sessionType: session.sessionType },
-      );
-      setShowRosterDialog(false);
-    } catch {
-      showToast(t("toasts.pdfError"), false);
-    } finally {
-      setExportingRoster(false);
-    }
-  };
+  if (subjectsLoading) return <PageLoadingState />;
 
-  const deferredSearch = useDeferredValue(search);
-  // eslint-disable-next-line react-hooks/preserve-manual-memoization
-  const filtered = useMemo(() => {
-    const q = deferredSearch.toLowerCase();
-    return attendances.filter((a) => {
-      const matchesSearch =
-        a.student.lastName.toLowerCase().includes(q) ||
-        a.student.firstName.toLowerCase().includes(q) ||
-        String(a.student.indexNumber).includes(q);
-      if (!matchesSearch) return false;
-      if (filterDate) {
-        const attendanceDate = new Date(a.recordedAt).toISOString().split("T")[0];
-        if (attendanceDate !== filterDate) return false;
-      }
-      if (filterSessionNumber !== null && a.session.sessionNumber !== filterSessionNumber) return false;
-      if (filterSessionType && a.session.sessionType !== filterSessionType) return false;
-      if (filterAssistantId !== null && a.session.assistant?.id !== filterAssistantId) return false;
-      return true;
-    });
-  }, [attendances, deferredSearch, filterDate, filterSessionNumber, filterSessionType, filterAssistantId]);
-
-  const sessionOptions = useMemo(
-    () => sessions.map(s => s.sessionNumber).filter((v, i, self) => self.indexOf(v) === i).sort((a, b) => a - b),
-    [sessions],
-  );
-
-  const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null || filterSessionType !== null || filterAssistantId !== null;
-  const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); setFilterSessionType(null); setFilterAssistantId(null); };
+  const record = <Button variant="primary" icon={<QrCode size={16} />} onClick={() => navigate(assistantRoutes.attendanceQrCode)}>{t("panel.emptyAction")}</Button>;
 
   return (
-    <>
-      {showExportDialog && resolvedSubject && (
-        <ExportAttendancePdfDialog
-          sessions={sessions}
-          visibleCount={filtered.length}
-          totalCount={totalItems}
-          loading={exporting}
-          onConfirm={handleExportConfirm}
-          onCancel={() => setShowExportDialog(false)}
-        />
-      )}
-      {showRosterDialog && resolvedSubject && (
-        <PrintRosterDialog
-          sessions={sessions}
-          studentCount={enrolledStudents.length}
-          loading={exportingRoster}
-          onConfirm={handleRosterConfirm}
-          onCancel={() => setShowRosterDialog(false)}
-        />
-      )}
-      {confirmDelete && (
-        <ConfirmDialog
-          title={t("confirm.deleteTitle")}
-          description={t("confirm.deleteDesc", { name: `${confirmDelete.student.firstName} ${confirmDelete.student.lastName}`, number: confirmDelete.session.sessionNumber })}
-          confirmLabel={t("confirm.deleteTitle")}
-          loading={deleting}
-          onConfirm={handleDelete}
-          onCancel={() => setConfirmDelete(null)}
-          danger
-          icon={<Trash size={22} className="text-warn" />}
-        />
-      )}
-
-      <div className="space-y-5 animate-fade-in-up">
-        <PageHeader
-          icon={<CheckSquare size={18} />}
-          title={t("page.title")}
-          subtitle={subjectsLoading || isLoading ? "" : t("page.subtitle", { count: totalItems })}
-          aside={subjectsLoading
-            ? null
-            : subjects.length > 0
-              ? <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={handleSelectSubject} />
-              : null}
-        />
-
-        {!subjectsLoading && subjects.length === 0 ? (
-          <EmptyState glyph="attendance" icon={<Calendar size={22} />} message={t("page.selectSubject")} />
-        ) : null}
-
-        {resolvedId && (
-          <SegmentedTabs
+    <div className="w-full space-y-3">
+      <ScreenTitle
+        title={t("matrix.title")}
+        subtitle={subject && !board.isLoading ? [subject.name, t("matrix.students", { count: rows.length }), t("matrix.terms", { count: terms.length }), t("matrix.average", { percent: average })].join(" · ") : undefined}
+      >
+        {subject && (
+          <ActionMenu
+            label={t("exportPdf")}
+            icon={<Pdf size={16} />}
+            buttonVariant="secondary"
             items={[
-              { id: "table", label: t("page.tabTable"), icon: <Table size={14} /> },
-              { id: "panel", label: t("page.tabPanel"), icon: <Calendar size={14} /> },
+              { key: "records", label: t("exportMenu.records"), icon: <Pdf size={15} />, disabled: marks === 0, onSelect: () => setDialog("records") },
+              // The blank sheet is for the day scanning fails, so it only needs enrolled students.
+              { key: "roster", label: t("exportMenu.rosterSheet"), icon: <Printer size={15} />, disabled: board.students.length === 0, onSelect: () => setDialog("roster") },
             ]}
-            activeId={activeTab}
-            onChange={(id) => setActiveTab(id as PageTab)}
           />
         )}
+      </ScreenTitle>
 
-        {/* Session attendance panel */}
-        {activeTab === "panel" && subjects.length > 0 && resolvedId && !isLoading && sessionsFetched && sessions.length === 0 && (
-          <EmptyState
-            glyph="attendance"
-            icon={<Calendar size={22} />}
-            title={t("panel.emptyTitle")}
-            description={t("panel.emptyBody")}
-            action={<Button variant="primary" icon={<QrCode size={15} />} onClick={() => navigate(`/${assistantRoutes.attendanceQrCode}`)}>{t("panel.emptyAction")}</Button>}
-            size="large"
-          />
-        )}
-        {activeTab === "panel" && subjects.length > 0 && resolvedId && !isLoading && sessions.length > 0 && (
-          <SessionAttendancePanel
-            key={resolvedId}
-            sessions={sessions}
-            enrolledStudents={enrolledStudents}
-            onAdd={handleManualAdd}
-            onAddBulk={handleManualAddBulk}
-            onDeleteRequest={(att) => setConfirmDelete(att)}
-          />
-        )}
+      {!subject ? <NoSubjectsState /> : board.isLoading ? <PageLoadingState /> : board.failed ? (
+        <InfoBanner variant="warn" text={t("matrix.loadError")} />
+      ) : terms.length === 0 ? (
+        <EmptyState size="large" icon={<CheckSquare />} title={t("panel.emptyTitle")} description={t("panel.emptyBody")} action={record} />
+      ) : (
+        <>
+          <div className="flex flex-wrap items-center gap-2">
+            <ListSearchInput className="w-full sm:w-72" value={search} onChange={setSearch} placeholder={t("filters.searchPlaceholder")} />
+            {FILTERS.map(({ id, icon }) => (
+              <FilterChip key={id} icon={icon} active={filter === id} onClick={() => setFilter(id)} label={`${t(`matrix.filter.${id}`)} (${rows.filter((row) => matchesFilter(row, id, terms.length)).length})`} />
+            ))}
+          </div>
+          {/* The table scrolls both ways; names, headers and totals stay in place. */}
+          <div data-help="table" className="max-h-[calc(100dvh-15.5rem)] min-h-64 overflow-auto rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) shadow-(--tapiz-card-shadow)">
+            {shown.length === 0 ? (
+              <EmptyState size="compact" surface={false} icon={<Search />} title={t("page.noFilterResultsTitle")} />
+            ) : (
+              <MatrixTable terms={terms} rows={shown} onTerm={(term) => setTermKey(term.key)} onCell={(row, term) => setCell({ studentId: row.student.id, termKey: term.key })} />
+            )}
+          </div>
+        </>
+      )}
 
-        {/* Table section */}
-        {activeTab === "table" && (
-          subjectsLoading || isLoading ? (
-            <PageLoadingState />
-          ) : subjects.length === 0 ? (
-            null
-          ) : !resolvedId ? (
-            <EmptyState glyph="attendance" icon={<Calendar size={22} />} message={t("page.selectSubject")} />
-          ) : (
-            <>
-              {/* Filters + PDF button above table */}
-              <div className="flex flex-col md:flex-row md:items-start gap-3">
-                <div className="flex-1 min-w-0">
-                  <AttendanceFilters
-                    search={search}
-                    onSearchChange={(v) => setSearch(v)}
-                    filterDate={filterDate}
-                    onDateChange={(v) => setFilterDate(v)}
-                    filterSessionNumber={filterSessionNumber}
-                    onSessionNumberChange={(v) => setFilterSessionNumber(v)}
-                    sessionOptions={sessionOptions}
-                    filterSessionType={filterSessionType}
-                    onSessionTypeChange={(v) => setFilterSessionType(v)}
-                    availableSessionTypes={availableSessionTypes}
-                    filterAssistantId={filterAssistantId}
-                    onAssistantChange={(v) => setFilterAssistantId(v)}
-                    assistantOptions={assistantOptions}
-                    hasActiveFilters={hasActiveFilters}
-                    onClearFilters={clearFilters}
-                  />
-                </div>
-                {resolvedSubject && (
-                  <div className="shrink-0">
-                    <ActionMenu
-                      label={t("exportPdf")}
-                      icon={<Pdf size={14} />}
-                      buttonVariant="secondary"
-                      buttonClassName="whitespace-nowrap"
-                      menuStyle={{ minWidth: "15rem" }}
-                      items={[
-                        {
-                          key: "attendances",
-                          label: t("exportMenu.records"),
-                          icon: <Pdf size={14} />,
-                          // Nothing recorded yet means nothing to report on.
-                          disabled: totalItems === 0,
-                          loading: exporting,
-                          onSelect: () => setShowExportDialog(true),
-                        },
-                        {
-                          key: "roster",
-                          label: t("exportMenu.rosterSheet"),
-                          icon: <Printer size={14} />,
-                          /*
-                           * Deliberately not gated on `totalItems`: the blank sheet exists for the
-                           * session where scanning failed, so it is needed precisely when no
-                           * attendance has been recorded. It needs only an enrolled roster.
-                           */
-                          disabled: enrolledStudents.length === 0,
-                          loading: exportingRoster,
-                          onSelect: () => setShowRosterDialog(true),
-                        },
-                      ]}
-                    />
-                  </div>
-                )}
-              </div>
-
-              {filtered.length === 0 ? (
-                hasActiveFilters ? (
-                  <EmptyState
-                    glyph="search"
-                    icon={<CheckSquare size={22} />}
-                    title={t("page.noFilterResultsTitle")}
-                    description={t("page.noFilterResultsBody")}
-                  />
-                ) : (
-                  <EmptyState glyph="attendance" icon={<CheckSquare size={22} />} title={t("page.emptyTitle")} description={t("page.emptyBody")} size="large" />
-                )
-              ) : (
-                <div key={serverPage} className="animate-fade-in-up">
-                  <AttendanceTable
-                    attendances={filtered}
-                    onDeleteClick={setConfirmDelete}
-                    deleting={deleting}
-                    page={serverPage}
-                    totalPages={totalPages}
-                    onPageChange={handlePageChange}
-                    totalItems={totalItems}
-                    pageSize={PAGE_SIZE}
-                  />
-                </div>
-              )}
-            </>
-          )
-        )}
-      </div>
-    </>
+      {cellRow && cellTerm && (
+        <CellDialog
+          row={cellRow}
+          term={cellTerm}
+          defaultSession={targetOf(cellTerm)}
+          onAdd={handleManualAdd}
+          onDelete={handleDeleteById}
+          onClose={() => setCell(null)}
+        />
+      )}
+      {openTerm && (
+        <TermDialog
+          term={openTerm}
+          terms={terms}
+          rows={rows}
+          defaultSession={targetOf(openTerm)}
+          onAddMany={(ids, sessionId) => ids.length === 1 ? handleManualAdd(ids[0]!, sessionId) : handleManualAddBulk(ids, sessionId)}
+          onDeleteSession={removeSession}
+          onPrintRoster={(sessionId) => { void printRoster(sessionId); }}
+          onClose={() => setTermKey(null)}
+        />
+      )}
+      {dialog === "records" && subject && (
+        <ExportAttendancePdfDialog
+          sessions={board.sessions}
+          visibleCount={visibleRecords.length}
+          totalCount={board.attendances.length}
+          loading={exporting}
+          onConfirm={(scope, sessionId) => { void exportRecords(scope, sessionId); }}
+          onCancel={() => setDialog(null)}
+        />
+      )}
+      {dialog === "roster" && subject && (
+        <PrintRosterDialog
+          sessions={board.sessions}
+          studentCount={board.students.length}
+          loading={exporting}
+          onConfirm={(sessionId) => { void printRoster(sessionId); }}
+          onCancel={() => setDialog(null)}
+        />
+      )}
+    </div>
   );
 }

@@ -1,8 +1,10 @@
-import { Checkbox, Input, Trash } from "@tapizlabs/ui";
+import { Button, Checkbox, Input, Trash } from "@tapizlabs/ui";
+import { useTranslation } from "react-i18next";
 import type { ImportedOptionRowProps } from "./types";
 import { ensureValidOptions } from "./utils";
 
 export function ImportedOptionRow({ option, optionIndex, question, onQuestionChange }: ImportedOptionRowProps) {
+  const { t } = useTranslation("knowledge");
   return (
     <div className="flex items-center gap-2">
       <Checkbox
@@ -31,16 +33,16 @@ export function ImportedOptionRow({ option, optionIndex, question, onQuestionCha
         className="flex-1"
       />
       {question.type !== "truefalse" && question.options.length > 2 && (
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          icon={<Trash size={16} />}
+          aria-label={`${t("banks.removeOption")} ${optionIndex + 1}`}
           onClick={() => {
             const nextOptions = question.options.filter((_, currentIndex) => currentIndex !== optionIndex);
             onQuestionChange({ ...question, options: ensureValidOptions(question.type, nextOptions) });
           }}
-          className="text-warn"
-        >
-          <Trash size={12} />
-        </button>
+        />
       )}
     </div>
   );

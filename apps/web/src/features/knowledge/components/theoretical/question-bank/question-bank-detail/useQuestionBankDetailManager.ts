@@ -16,12 +16,11 @@ const PAGE_SIZE = 5;
 interface Params {
   bankId: number;
   subjectId: number;
-  autoOpenForm: boolean;
 }
 
-export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }: Params) {
+export function useQuestionBankDetailManager({ bankId, subjectId }: Params) {
   const qc = useQueryClient();
-  const [showForm, setShowForm] = useState(autoOpenForm);
+  const [showForm, setShowForm] = useState(false);
   const [editingQuestion, setEditingQuestion] = useState<QuestionWithTags | null>(null);
   const [form, setForm] = useState<QuestionFormState>(createEmptyQuestionForm());
   const [selectedTagIds, setSelectedTagIds] = useState<number[]>([]);

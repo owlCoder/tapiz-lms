@@ -1,6 +1,8 @@
 // Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export { adminInputClass,  AdminSearchInput, Field, FilterBar, InfoBanner, AssistantSkeletonRows, AssistantTableRow, AdminKpiCard, ChairCard, DepartmentCard,  FacultyLogoFormCell,    EMPTY_CREATE, EMPTY_EDIT, ManagerSkeletonRows, ManagerTableRow, StudentSkeletonRows, StudentTableRow,    } from "./components";
-export type { AssistantRow, Chair, Department, Faculty, FacultyManager, StudentRow, University } from "./components";
+export { FilterBar, InfoBanner, AssistantInstitutionDialog, UniversityPanel, FacultyStructure, FacultyLogoDialog, InstitutionFormDialog, InstitutionConfirmDialog, useInstitutionManagement, ManagerFormDialog, StudentFacultyDialog, institutionLabel } from "./components";
+export type { AssistantRow, Chair, Department, Faculty, FacultyManager, StudentRow, University, InstitutionActions } from "./components";
 export { adminService } from "@tapizlabs/sdk/admin";
 export { useAllFaculties, useUniversities, useFacultiesByUniversity, useDepartmentQuota, useDepartmentUsage } from "./hooks";
 export type { DepartmentUsageRowDto } from "@tapizlabs/sdk/contracts";
+export { InstitutionSummaryPanel } from "./components/overview/InstitutionSummaryPanel";
+export { AdminFacultyScope } from "./components/scope/AdminFacultyScope";

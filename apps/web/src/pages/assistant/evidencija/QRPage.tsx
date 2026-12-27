@@ -1,277 +1,140 @@
-// Assistant page that generates and displays a session check-in QR code.
-import { useState, useCallback, useMemo, useRef } from "react";
-import { useTranslation } from "react-i18next";
+// Staff page for taking attendance: the code on the screen, who has arrived, and the card scanner.
+import { useCallback, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { useActiveSessions } from "../../../features/attendance";
-import { qk } from "../../../shared/queryKeys";
-import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { ThemedSplitEmptyState } from "@/shared/components/ui/ThemedSplitEmptyState";
+import { Button, EmptyState, Plus, QrCode, Scan, Select } from "@tapizlabs/ui";
 import {
-  Button,
-  BookOpen,
-  CheckCircle,
-  EmptyState,
-  FormError,
-  Hash,
-  InfoBanner,
-  Input,
-  Monitor,
-  Plus,
-  QrCode,
-  RefreshCw,
-  Select,
-  Surface,
-  Users,
-} from "@tapizlabs/ui";
-import { sessionService } from "../../../features/attendance";
-import { QRGenerateResponse } from "../../../shared/models/QRGenerateResponse";
-import { RollingQRCard } from "../../../features/attendance";
-import { SESSION_TYPES, type SessionType } from "../../../shared/models/Session";
-import { useMySubjects } from "../../../features/subjects";
-import { useApiError } from "../../../shared/hooks/useApiError";
+  ArrivalsList, CardScanDialog, NewSessionDialog, RollingQRCard,
+  useActiveSessions, useSessions, type RecordedScan,
+} from "../../../features/attendance";
+import { sessionOptionDetails } from "../../../features/attendance/sessionOptionLabel";
+import { NoSubjectsState, useMySubjects } from "../../../features/subjects";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-
-const QR_SETUP_STEP_ICONS = [BookOpen, Hash, Monitor] as const;
-const QR_EMPTY_STEP_ICONS = [RefreshCw, Users, CheckCircle] as const;
+import type { QRGenerateResponse } from "../../../shared/models/QRGenerateResponse";
+import type { SessionType } from "../../../shared/models/Session";
+import { qk } from "../../../shared/queryKeys";
+import { useSubjectSwitcher } from "../../../shared/subject-switcher/useSubjectSwitcher";
 
 export default function QRPage() {
-  const { t } = useTranslation("attendance");
+  const { t } = useNamespace("attendance");
   const qc = useQueryClient();
-  const { resolveApiError } = useApiError();
-  const [subjectId, setSubjectId]         = useState<number | null>(null);
-  const [sessionNumber, setSessionNumber] = useState("");
-  const [sessionType, setSessionType]     = useState<SessionType>("Računarske vežbe");
-  const [loading, setLoading]             = useState(false);
-  const [error, setError]                 = useState<string | null>(null);
-  const setupCardRef = useRef<HTMLDivElement>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [subjectId, setSubjectId] = useState<number | null>(null);
+  const [chosenId, setChosenId] = useState<number | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [recorded, setRecorded] = useState<{ sessionId: number; scans: RecordedScan[] }>({ sessionId: 0, scans: [] });
   const { data: rawSubjects = [], isLoading: loadingSubjects } = useMySubjects();
   const subjects = useMemo(
-    () => [...rawSubjects].filter((subject) => subject.isActive !== false).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
+    () => rawSubjects.filter((subject) => subject.isActive !== false).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
     [rawSubjects],
   );
 
-  const effectiveSubjectId = subjectId ?? subjects[0]?.id ?? null;
+  const subject = subjects.find((item) => item.id === subjectId) ?? subjects[0] ?? null;
+  const currentId = subject?.id ?? null;
+  useSubjectSwitcher(subjects, currentId, (next) => { setSubjectId(next); setChosenId(null); });
 
-  const { data: activeQRs = [], isLoading: loadingActive } = useActiveSessions(effectiveSubjectId);
+  const { data: sessions = [], isLoading: loadingSessions } = useSessions(currentId);
+  const { data: codes = [] } = useActiveSessions(currentId);
+  const newest = useMemo(
+    () => [...sessions].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()),
+    [sessions],
+  );
+  // The session being taken now: the newest with a live code, otherwise simply the newest.
+  const session = newest.find((item) => item.id === chosenId)
+    ?? newest.find((item) => codes.some((code) => code.sessionId === item.id))
+    ?? newest[0] ?? null;
+  const code = codes.find((item) => item.sessionId === session?.id) ?? null;
+  const typeName = (type: string) => t(`sessionTypes.${type}`, { defaultValue: type });
+  const scanning = searchParams.has("scan") && session !== null;
 
-  // Stable sort by sessionId to prevent reordering on re-renders
-  const sortedActiveQRs = useMemo(() => {
-    return [...activeQRs].sort((a, b) => a.sessionId - b.sessionId);
-  }, [activeQRs]);
+  const showScanner = (show: boolean) => setSearchParams((current) => {
+    if (show) current.set("scan", "1");
+    else current.delete("scan");
+    return current;
+  }, { replace: true });
 
-  const handleGenerate = async () => {
-    if (!effectiveSubjectId || !subjects.some((subject) => subject.id === effectiveSubjectId)) {
-      setError(t("qr.page.errNoSubject"));
-      return;
-    }
-    const num = parseInt(sessionNumber);
-    if (!sessionNumber || isNaN(num) || num < 1) { setError(t("qr.page.errInvalidNumber")); return; }
-    setLoading(true); setError(null);
-    try {
-      const res = await sessionService.generate(effectiveSubjectId, num, sessionType);
-      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(effectiveSubjectId), (prev = []) => {
-        const filtered = prev.filter((q) => q.sessionNumber !== num || q.sessionType !== sessionType);
-        return [...filtered, res.data];
-      });
-      qc.invalidateQueries({ queryKey: qk.sessions(effectiveSubjectId) });
-      qc.invalidateQueries({ queryKey: qk.sessionsActive(effectiveSubjectId) });
-    } catch (e: unknown) {
-      setError(resolveApiError(e, t("qr.page.errGenerate")));
-    } finally { setLoading(false); }
+  const created = async (forSubjectId: number, sessionId: number) => {
+    await qc.invalidateQueries({ queryKey: qk.sessions(forSubjectId) });
+    await qc.invalidateQueries({ queryKey: qk.sessionsActive(forSubjectId) });
+    setChosenId(sessionId);
+    setCreating(false);
   };
 
-  const handleRotated = useCallback(
-    (next: QRGenerateResponse) => {
-      if (!effectiveSubjectId) return;
-      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(effectiveSubjectId), (prev = []) => [
-        ...prev.filter((q) => q.sessionId !== next.sessionId),
-        next,
-      ]);
-    },
-    [qc, effectiveSubjectId],
-  );
+  const rotated = useCallback((next: QRGenerateResponse) => {
+    if (!currentId) return;
+    qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(currentId), (previous = []) => [
+      ...previous.filter((item) => item.sessionId !== next.sessionId), next,
+    ]);
+  }, [qc, currentId]);
 
-  const handleInvalidated = useCallback(
-    (sessionId: number) => {
-      if (!effectiveSubjectId) return;
-      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(effectiveSubjectId), (prev = []) =>
-        prev.filter((q) => q.sessionId !== sessionId),
-      );
-      qc.invalidateQueries({ queryKey: qk.sessions(effectiveSubjectId) });
-    },
-    [qc, effectiveSubjectId],
-  );
+  const revoked = useCallback((sessionId: number) => {
+    if (!currentId) return;
+    qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(currentId), (previous = []) => previous.filter((item) => item.sessionId !== sessionId));
+    void qc.invalidateQueries({ queryKey: qk.sessions(currentId) });
+  }, [qc, currentId]);
+
+  if (loadingSubjects) return <PageLoadingState />;
+
+  const newSession = <Button variant="primary" icon={<Plus size={16} />} onClick={() => setCreating(true)}>{t("checkIn.newSession")}</Button>;
+  const card = "rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) shadow-(--tapiz-card-shadow)";
 
   return (
-      <div className="w-full space-y-5">
-        <PageHeader
-          icon={<QrCode size={18} />}
-          title={t("qr.page.title")}
-          subtitle={t("qr.page.subtitle")}
-          aside={<InfoBanner text={t("qr.page.info")} />}
-        />
+    <div className="w-full space-y-3">
+      {/* The subject is chosen in the top bar; attendance must not go to the wrong one. */}
+      <ScreenTitle title={t("checkIn.title")} subtitle={subject ? `${subject.name} · ${subject.academicYear}` : undefined}>
+        {subject && session && <>
+          <div className="w-full sm:w-80"><Select value={session.id} aria-label={t("scanStudents.page.sessionLabel")} onChange={(event) => setChosenId(Number(event.target.value))}>
+            {newest.map((item) => (
+              <option key={item.id} value={item.id}>{typeName(item.sessionType)} #{item.sessionNumber} · {sessionOptionDetails(item)}</option>
+            ))}
+          </Select></div>
+          <Button variant="secondary" icon={<Scan size={16} />} onClick={() => showScanner(true)}>{t("checkIn.scanCards")}</Button>
+          {newSession}
+        </>}
+      </ScreenTitle>
 
-        {loadingSubjects ? (
-          <Surface radius="xl" padding="none" className="overflow-hidden">
-            <PageLoadingState />
-          </Surface>
-        ) : subjects.length === 0 ? (
-          <EmptyState glyph="attendance" size="large" icon={<QrCode size={24} />} message={t("qr.page.noSubjects")} />
-        ) : (
-          <div ref={setupCardRef} className="scroll-mt-24">
-            <Surface radius="xl" padding="none" className="relative isolate overflow-hidden animate-fade-in-up">
-              <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-14 -left-10 -z-10 size-40 -rotate-12 tapiz-glyph-soft" />
-              <div className="grid min-h-72 grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
-                <div className="p-6 lg:p-7">
-                  <div className="flex items-center gap-3">
-                    <span className="tapiz-icon-tile grid size-12 shrink-0 place-items-center rounded-2xl">
-                      <QrCode size={20} />
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="font-display text-lg font-semibold text-txt-1">{t("qr.page.setupTitle")}</h2>
-                      <p className="mt-1 text-sm text-txt-3">{t("qr.page.setupDescription")}</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 grid grid-cols-1 items-end gap-4 md:grid-cols-2">
-                    <label className="space-y-1.5">
-                      <span className="text-sm font-medium text-txt-2">{t("qr.page.subjectLabel")}</span>
-                      <Select
-                        className="w-full"
-                        value={effectiveSubjectId ?? ""}
-                        onChange={(event) => setSubjectId(event.target.value ? Number(event.target.value) : null)}
-                      >
-                        {subjects.map((subject) => (
-                          <option key={subject.id} value={subject.id}>
-                            {subject.name} {subject.academicYear}
-                          </option>
-                        ))}
-                      </Select>
-                    </label>
-
-                    <label className="space-y-1.5">
-                      <span className="text-sm font-medium text-txt-2">{t("qr.page.typeLabel")}</span>
-                      <Select
-                        className="w-full"
-                        value={sessionType}
-                        onChange={(event) => setSessionType(event.target.value as SessionType)}
-                      >
-                        {SESSION_TYPES.map((type) => <option key={type} value={type}>{t(`sessionTypes.${type}`, { defaultValue: type })}</option>)}
-                      </Select>
-                    </label>
-
-                    <label className="space-y-1.5">
-                      <span className="text-sm font-medium text-txt-2">{t("qr.page.numberLabel")}</span>
-                      <Input
-                        id="qr-session-number"
-                        type="number"
-                        min="1"
-                        className="w-full"
-                        placeholder={t("qr.page.numberPlaceholder")}
-                        value={sessionNumber}
-                        onChange={(event) => setSessionNumber(event.target.value)}
-                        onKeyDown={(event) => {
-                          if (event.key === "Enter") void handleGenerate();
-                        }}
-                      />
-                    </label>
-
-                    <Button
-                      variant="primary"
-                      fullWidth
-                      size="md"
-                      onClick={() => void handleGenerate()}
-                      loading={loading}
-                      icon={<Plus size={15} />}
-                    >
-                      {loading ? t("qr.page.creating") : t("qr.page.createBtn")}
-                    </Button>
-                  </div>
-                  <div className="mt-3"><FormError message={error ?? ""} /></div>
-                </div>
-
-                <aside className="relative border-t border-border/55 bg-ink-200/58 p-5 lg:border-l lg:border-t-0">
-                  <QrCode aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-32 rotate-12 tapiz-glyph-soft" />
-                  <h3 className="relative font-display text-sm font-semibold text-txt-1">{t("qr.page.stepsTitle")}</h3>
-                  <div className="relative mt-4 grid gap-3">
-                    {QR_SETUP_STEP_ICONS.map((StepIcon, index) => (
-                      <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/38 px-3 py-3">
-                        <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-xl">
-                          <StepIcon size={15} />
-                        </span>
-                        <span className="text-sm font-medium text-txt-2">{t(`qr.page.steps.${index + 1}`)}</span>
-                        <span className="ml-auto text-xs tabular-nums text-txt-4">0{index + 1}</span>
-                      </div>
-                    ))}
-                  </div>
-                </aside>
+      {!subject ? <NoSubjectsState /> : loadingSessions ? <PageLoadingState /> : !session ? (
+        <EmptyState size="large" icon={<QrCode />} title={t("checkIn.noSessions")} description={t("checkIn.noSessionsBody")} action={newSession} />
+      ) : (
+        <div className="grid gap-3 lg:h-[calc(100dvh-11.5rem)] lg:min-h-128 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div data-help="code" className="min-h-128 lg:min-h-0">
+            {code ? (
+              <RollingQRCard
+                key={code.sessionId}
+                initial={code}
+                subjectId={subject.id}
+                sessionType={code.sessionType as SessionType}
+                onRotated={rotated}
+                onInvalidated={revoked}
+              />
+            ) : (
+              <div className={`flex h-full items-center justify-center ${card}`}>
+                <EmptyState size="compact" surface={false} icon={<QrCode />} title={t("checkIn.closed")} description={t("checkIn.closedBody")} action={newSession} />
               </div>
-            </Surface>
+            )}
           </div>
-        )}
+          <div data-help="arrived" className={`flex max-h-128 min-h-0 flex-col overflow-hidden lg:max-h-none ${card}`}>
+            <ArrivalsList key={session.id} sessionId={session.id} recent={recorded.sessionId === session.id ? recorded.scans : []} />
+          </div>
+        </div>
+      )}
 
-        {effectiveSubjectId && loadingActive && (
-          <PageLoadingState />
-        )}
-
-        {!loadingActive && sortedActiveQRs.length > 0 && (
-          <section className="space-y-4">
-            <h2 className="px-1 text-sm font-semibold text-txt-2">
-              {t("qr.page.activeQRs", { count: sortedActiveQRs.length })}
-            </h2>
-            <div className="grid grid-cols-1 gap-4 2xl:grid-cols-2">
-              {sortedActiveQRs.map((q) => (
-                <RollingQRCard
-                  key={q.sessionId}
-                  initial={q}
-                  subjectId={effectiveSubjectId!}
-                  sessionType={q.sessionType as SessionType}
-                  onRotated={handleRotated}
-                  onInvalidated={handleInvalidated}
-                />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {effectiveSubjectId && !loadingActive && sortedActiveQRs.length === 0 && (
-          <ThemedSplitEmptyState
-            icon={<QrCode size={24} />}
-            glyph="attendance"
-            title={t("qr.page.noActiveQRs")}
-            description={t("qr.page.noActiveQRsHint")}
-            action={(
-              <Button
-                variant="primary"
-                size="md"
-                icon={<Plus size={15} />}
-                onClick={() => {
-                  setupCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  const input = document.getElementById("qr-session-number") as HTMLInputElement | null;
-                  input?.focus({ preventScroll: true });
-                }}
-              >
-                {t("qr.page.noActiveQRsAction")}
-              </Button>
-            )}
-            aside={(
-              <div>
-                <h3 className="font-display text-sm font-semibold text-txt-1">{t("qr.page.emptyStepsTitle")}</h3>
-                <div className="mt-4 grid gap-3">
-                  {QR_EMPTY_STEP_ICONS.map((StepIcon, index) => (
-                    <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-200/55 px-3 py-3">
-                      <span className="tapiz-icon-tile grid size-9 shrink-0 place-items-center rounded-xl">
-                        <StepIcon size={15} />
-                      </span>
-                      <span className="text-sm font-medium text-txt-2">{t(`qr.page.emptySteps.${index + 1}`)}</span>
-                      <span className="ml-auto text-xs tabular-nums text-txt-4">0{index + 1}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          />
-        )}
-      </div>
+      {creating && subject && <NewSessionDialog subjectId={subject.id} sessions={sessions} onClose={() => setCreating(false)} onCreated={created} />}
+      {scanning && subject && (
+        <CardScanDialog
+          key={session.id}
+          subjectId={subject.id}
+          sessionId={session.id}
+          sessionLabel={`${subject.name} · ${typeName(session.sessionType)} #${session.sessionNumber}`}
+          onRecorded={(scan) => setRecorded((previous) => ({
+            sessionId: session.id,
+            scans: [scan, ...(previous.sessionId === session.id ? previous.scans : []).filter((row) => row.student.id !== scan.student.id)],
+          }))}
+          onClose={() => showScanner(false)}
+        />
+      )}
+    </div>
   );
 }

@@ -1,11 +1,9 @@
-import type { ChangeEvent, RefObject } from "react";
-import { useTranslation } from "react-i18next";
-import * as Icon from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
-import { MaterialAttachmentList } from "../MaterialAttachmentList";
-import { ALLOWED_ACCEPT, MATERIAL_LABEL_CLASSNAME } from "./constants";
-import { PendingFileList } from "./PendingFileList";
+import { FileDropzone } from "@tapizlabs/ui";
+import { useNamespace } from "../../../../i18n/useNamespace";
 import type { MaterialAttachmentDto } from "../../models/MaterialAttachmentDto";
+import { MaterialAttachmentList } from "../MaterialAttachmentList";
+import { MaterialFileRow } from "../MaterialFileRow";
+import { ALLOWED_ACCEPT } from "./constants";
 
 interface MaterialFormAttachmentsSectionProps {
   isEdit: boolean;
@@ -13,12 +11,10 @@ interface MaterialFormAttachmentsSectionProps {
   pendingFiles: File[];
   uploadingFile: boolean;
   deletingId: number | null;
-  fileInputRef: RefObject<HTMLInputElement | null>;
-  onFileSelect: (event: ChangeEvent<HTMLInputElement>) => Promise<void>;
+  onAddFiles: (files: File[]) => Promise<void>;
   onDeleteAttachment: (attachmentId: number) => Promise<void>;
   onDownloadAttachment: (attachmentId: number) => Promise<void>;
   onRemovePendingFile: (index: number) => void;
-  onOpenFilePicker: () => void;
 }
 
 export function MaterialFormAttachmentsSection({
@@ -27,49 +23,35 @@ export function MaterialFormAttachmentsSection({
   pendingFiles,
   uploadingFile,
   deletingId,
-  fileInputRef,
-  onFileSelect,
+  onAddFiles,
   onDeleteAttachment,
   onDownloadAttachment,
   onRemovePendingFile,
-  onOpenFilePicker,
 }: MaterialFormAttachmentsSectionProps) {
-  const { t } = useTranslation("subjects");
+  const { t } = useNamespace("subjects");
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center justify-between">
-        <label className={MATERIAL_LABEL_CLASSNAME}>{t("materials.labelFiles")}</label>
-        <Button
-          variant="secondary"
-          size="xs"
-          icon={uploadingFile ? undefined : <Icon.Plus size={12} />}
-          loading={uploadingFile}
-          onClick={onOpenFilePicker}
-        >
-          {uploadingFile ? t("materials.uploading") : t("materials.addFile")}
-        </Button>
-      </div>
-
-      <input ref={fileInputRef} type="file" accept={ALLOWED_ACCEPT} className="hidden" onChange={onFileSelect} />
+    <div className="space-y-2">
+      <span className="label">{t("materials.labelFiles")}</span>
+      <FileDropzone
+        multiple
+        accept={ALLOWED_ACCEPT}
+        disabled={uploadingFile}
+        title={uploadingFile ? t("materials.uploading") : t("materials.dropTitle")}
+        description={t("materials.allowedFormats")}
+        actionLabel={t("materials.addFile")}
+        onFilesSelected={(files) => void onAddFiles(Array.from(files))}
+      />
 
       {isEdit ? (
-        attachments.length > 0 ? (
-          <MaterialAttachmentList
-            attachments={attachments}
-            onDownload={onDownloadAttachment}
-            onDelete={onDeleteAttachment}
-            deletingId={deletingId}
-          />
-        ) : (
-          <p className="text-xs text-txt-4">{t("materials.noFiles")}</p>
-        )
+        <MaterialAttachmentList attachments={attachments} onDownload={onDownloadAttachment} onDelete={onDeleteAttachment} deletingId={deletingId} />
       ) : pendingFiles.length > 0 ? (
-        <PendingFileList files={pendingFiles} onRemove={onRemovePendingFile} />
-      ) : (
-        <p className="text-xs text-txt-4">{t("materials.noFiles")}</p>
-      )}
+        <ul className="flex flex-col gap-1.5">
+          {pendingFiles.map((file, index) => (
+            <MaterialFileRow key={`${file.name}-${index}`} name={file.name} size={file.size} onRemove={() => onRemovePendingFile(index)} />
+          ))}
+        </ul>
+      ) : null}
     </div>
   );
 }
-

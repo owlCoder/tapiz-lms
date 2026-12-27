@@ -24,20 +24,6 @@ export interface AttendanceMatrix {
   enrolledCount: number;
 }
 
-interface AttendanceWeeklyPoint {
-  weekStart: string;
-  sessionCount: number;
-  attendanceCount: number;
-  enrolledCount: number;
-  avgAttendancePct: number;
-}
-
-export interface AttendanceWeeklyTrend {
-  subjectId: number;
-  academicYear: string;
-  weeks: AttendanceWeeklyPoint[];
-}
-
 /**
  * One (weekday, hour) bucket. Buckets are computed on the server in a fixed timezone
  * (`AttendanceHeatmap.timezone`), never in the browser's zone, so every assistant sees the

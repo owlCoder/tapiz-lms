@@ -4,26 +4,6 @@
     "description": "Try Tapiz LMS as a student, assistant, faculty coordinator or admin. A live, click-around demo, no account needed."
   },
   "navLabel": "Product tour",
-  "hero": {
-    "pill": "Product tour",
-    "title": "Try Tapiz LMS live",
-    "description": "This is the real Tapiz LMS interface, filled with a sample semester. Change a grade, record a session or filter the change log and see what your week would look like.",
-    "note": "No registration. Nothing you do here is stored or sent.",
-    "stats": {
-      "roles": {
-        "value": "4",
-        "label": "Roles to explore"
-      },
-      "screens": {
-        "value": "14",
-        "label": "Live screens"
-      },
-      "setup": {
-        "value": "0",
-        "label": "Minutes of setup"
-      }
-    }
-  },
   "demoLabels": {
     "demoNavAria": "Choose a screen to explore",
     "passThreshold": "Pass at {{points}} pts",
@@ -96,135 +76,131 @@
     "student": {
       "label": "Student",
       "tabTitle": "What a student sees",
-      "description": "A clear picture of every subject: what is due, how they are graded, and what happened in the last session.",
+      "description": "What is next in a course, how many points you have and when you were absent.",
       "groups": [
-        "All subjects, materials and syllabus in one place",
-        "Grades that always match what the assistant sees",
-        "QR check-in and a full attendance history",
-        "Quizzes and practice tests with instant results",
-        "Office hours booked in a few taps"
+        "Courses, materials and the syllabus",
+        "Points for each part of the grade, with the pass mark",
+        "Checking in by scanning a QR code",
+        "Quizzes and study cards",
+        "Signing up for office hours"
       ],
       "demos": {
         "grades": {
           "tab": "Grades",
           "frameTitle": "My grades",
-          "caption": "Every point, broken down per assessment, with the pass mark drawn right on the bar. Open a subject to see where you stand."
+          "caption": "Points per activity, with the pass mark on the bar. Open a course."
         },
         "attendance": {
           "tab": "Attendance",
           "frameTitle": "Attendance history, Web Development",
-          "caption": "A complete record of every lecture and lab you attended, with who ran the session and when it was recorded."
+          "caption": "Every session, who held it and when attendance was recorded."
         },
         "officeHours": {
           "tab": "Office hours",
           "frameTitle": "Book office hours",
-          "caption": "See who is available, how many places are left, and book a slot in one click. Change your mind and cancel just as fast."
+          "caption": "Who has a slot and how many places are left. Booking and cancelling take one click."
         },
         "todos": {
           "tab": "To-dos",
           "frameTitle": "My to-dos",
-          "caption": "A personal checklist that lives beside your studies. Add a task, tick it off, keep the week under control."
+          "caption": "Your own to-dos. Add one and tick it off when it is done."
         }
       }
     },
     "assistant": {
       "label": "Assistant",
       "tabTitle": "What an assistant sees",
-      "description": "The daily teaching toolkit: mark attendance, grade quickly, and post an announcement in the same place.",
+      "description": "Attendance, points and posts for the courses you teach.",
       "groups": [
-        "Mark a whole session's attendance in seconds",
-        "One gradebook with formulas, not five spreadsheets",
-        "Bulk grade import, shared with the roster instantly",
-        "Posts, materials and quizzes, scheduled or instant",
-        "Office-hour slots students can book themselves"
+        "Attendance by scanning or by hand",
+        "A score table with formulas",
+        "Importing points from an Excel file",
+        "Posts, materials and quizzes, now or scheduled",
+        "Office hours that students sign up for"
       ],
       "demos": {
         "scoreSheet": {
           "tab": "Score sheet",
           "frameTitle": "Score sheet, Web Development",
-          "caption": "A real gradebook with formula columns, filters and live statistics. Edit a cell and watch the totals recalculate."
+          "caption": "A table with formulas and filters. Change a cell and the total is recalculated."
         },
         "roster": {
           "tab": "Attendance",
           "frameTitle": "Mark attendance",
-          "caption": "Tap a name to flip it between present and absent, or mark the whole group at once. The count updates as you go."
+          "caption": "Click a name to change the status, or mark the whole group."
         },
         "officeHours": {
           "tab": "Office hours",
           "frameTitle": "My office-hour slots",
-          "caption": "Publish the times you are available and let students fill them. You see how full every slot is at a glance."
+          "caption": "Publish your slots and see how many students signed up."
         }
       }
     },
     "facultyManager": {
       "label": "Faculty coordinator",
       "tabTitle": "What a faculty coordinator sees",
-      "description": "A department-wide view: who is teaching what, how the workload is distributed, and where attention is needed.",
+      "description": "The departments, courses and accounts of one faculty.",
       "groups": [
-        "The full faculty structure in one hierarchy",
-        "Department usage and cost dashboards",
-        "Weekly and monthly reports, generated automatically",
-        "Assistant and study-program management",
-        "Absence reports without compiling anything by hand"
+        "Departments with their courses and teaching staff",
+        "Accounts of students and teaching staff",
+        "Study programmes and the academic calendar",
+        "Attendance by department",
+        "The activity log"
       ],
       "demos": {
         "departments": {
           "tab": "Departments",
           "frameTitle": "Department overview",
-          "caption": "Switch between departments to compare staff, subjects, enrolment and attendance side by side."
+          "caption": "Compare departments by staff, courses, students and attendance."
         },
         "workload": {
           "tab": "Teaching load",
           "frameTitle": "Staff workload",
-          "caption": "See who is carrying the heaviest term at a glance. Sort by subjects, students or overall load to rebalance early."
+          "caption": "Who teaches how many courses and students. Sort by any column."
         },
         "trend": {
           "tab": "Trends",
           "frameTitle": "Attendance trends",
-          "caption": "Follow attendance week by week and catch a subject slipping long before the exam period."
+          "caption": "Attendance week by week, for each course."
         }
+      },
+      "demo": {
+        "assistants": "Teaching staff"
       }
     },
     "admin": {
       "label": "Admin",
       "tabTitle": "What an administrator sees",
-      "description": "Institution-wide control: faculties, accounts, storage and every sensitive action, logged and auditable.",
+      "description": "Institutions, accounts and storage for the whole installation.",
       "groups": [
-        "Universities, faculties and departments in one place",
-        "Structure and status of every institution, at a glance",
-        "A full audit trail for every sensitive action",
-        "Storage quotas and file-type policies",
-        "Coordinator and assistant account management"
+        "Universities, faculties and departments",
+        "Accounts of faculty leads and teaching staff",
+        "A log of every important change",
+        "Storage quotas and allowed file types",
+        "API keys for connecting other systems"
       ],
       "demos": {
         "institutions": {
           "tab": "Institutions",
           "frameTitle": "Faculties and universities",
-          "caption": "Every institution on the platform with its structure and status. Start typing to find one instantly."
+          "caption": "All institutions with their structure. Search by name."
         },
         "audit": {
           "tab": "Audit trail",
           "frameTitle": "Audit log",
-          "caption": "Every sensitive action, who performed it and when. Filter by role to answer the question that matters."
+          "caption": "Who changed what and when. Filter by role."
         },
         "storage": {
           "tab": "Storage",
           "frameTitle": "Storage and quotas",
-          "caption": "Watch how the institution's quota is spent across materials, submissions and documents before it runs out."
+          "caption": "How much space materials, submissions and documents take."
         }
       }
     }
   },
-  "cta": {
-    "eyebrow": "Next step",
-    "title": "Now do it with your own subject.",
-    "description": "You have seen the sample semester. The next one can be yours: your students, your grading formula, your first session marked before the day is out.",
-    "primary": "Create an account",
-    "secondary": "Talk to us",
-    "points": [
-      "Open source under AGPL-3.0",
-      "Every feature is unlocked",
-      "Ready in a few minutes"
-    ]
+  "section": {
+    "eyebrow": "Demo",
+    "title": "See the screens",
+    "text": "The real screens with made-up data. Change anything you like, nothing is saved."
   }
 }

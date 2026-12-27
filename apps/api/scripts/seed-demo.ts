@@ -69,7 +69,7 @@ const DEMO_CODE_PREFIX = "DEMO-";
  */
 const demoCredential = process.env.E2E_DEMO_PASSWORD ?? "DemoLozinka123!";
 
-const ACADEMIC_YEAR = "2026/27";
+const ACADEMIC_YEAR = "2026/2027";
 // Configurable so the VPS burst load test (ops/vps/loadtest/) can seed 500+ students without
 // changing the default used by local dev and the E2E suite.
 const STUDENT_COUNT = parseInt(process.env.SEED_STUDENT_COUNT ?? "24", 10);
@@ -174,7 +174,7 @@ async function seedInstitution(counts: SeedCounts) {
     program = await insertAndReturn(db, studyPrograms, {
       facultyId: faculty.id,
       name: progName,
-      shortName: "DEMO-SI",
+      shortName: "SI",
       fullName: progName,
       isActive: true,
     });
@@ -519,7 +519,7 @@ async function seedScoreSheets(
     if (existingSheets.length > 0) continue;
 
     const sheet = await insertAndReturn(db, scoreSheets, {
-      name: `${subject.name} — evidencija`,
+      name: `${subject.name}: evidencija`,
       academicYear: ACADEMIC_YEAR,
       subject_id: subject.id,
       assistant_id: assistantId,

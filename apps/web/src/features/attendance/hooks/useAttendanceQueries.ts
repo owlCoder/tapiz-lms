@@ -2,7 +2,6 @@
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { attendanceService } from "@tapizlabs/sdk/attendance";
 import { qk } from "../../../shared/queryKeys";
-import type { SortKey, SortDir } from "../../../shared/types/StatsRow";
 
 // Share the same cache shape with the scanner: request start time protects scans
 // accepted while an older roster request was in flight.
@@ -71,15 +70,6 @@ export function useAttendanceMatrix(subjectId: number | null) {
   });
 }
 
-export function useAttendanceWeeklyTrend(subjectId: number | null) {
-  return useQuery({
-    queryKey: qk.attendanceWeeklyTrend(subjectId!),
-    queryFn: () => attendanceService.getWeeklyTrend(subjectId!).then((r) => r.data),
-    enabled: subjectId !== null,
-    staleTime: 5 * 60 * 1000, // matches backend cache TTL
-  });
-}
-
 /**
  * Attendance bucketed by weekday/hour. `minSessions` is the server-side suppression threshold
  * and is part of the query key, so changing it refetches rather than reusing a differently
@@ -113,20 +103,3 @@ export function useMyAllAttendance() {
   });
 }
 
-export function useStudentStatsPaged(
-  subjectId: number | null,
-  page: number,
-  limit: number,
-  search: string | undefined,
-  sortKey: SortKey,
-  sortDir: SortDir,
-  absenceThreshold: number,
-) {
-  return useQuery({
-    queryKey: qk.attendanceStudentStats(subjectId!, page, limit, search, sortKey, sortDir, absenceThreshold),
-    queryFn: () => attendanceService.getStudentStatsPaged(subjectId!, page, limit, search, sortKey, sortDir, absenceThreshold).then((r) => r.data),
-    enabled: subjectId !== null,
-    staleTime: 2 * 60 * 1000,
-    placeholderData: keepPreviousData,
-  });
-}

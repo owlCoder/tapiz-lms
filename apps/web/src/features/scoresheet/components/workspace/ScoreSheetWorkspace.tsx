@@ -1,16 +1,15 @@
 import { useState, type ReactNode } from "react";
 import type { SheetSummary } from "../../../../shared/models/SheetSummary";
 import type { CellSaveState } from "../../hooks/useSpreadsheets";
-import { ScoreSheetCommandBar, type ScoreSheetCommandBarProps } from "./ScoreSheetCommandBar";
-import { ScoreSheetTabs } from "./ScoreSheetTabs";
 import { ScoreSheetStatusBar } from "./ScoreSheetStatusBar";
-import { ScoreSheetWorkspaceHeader } from "./ScoreSheetWorkspaceHeader";
+import { ScoreSheetToolbar } from "./ScoreSheetToolbar";
+import type { ScoreSheetToolbarProps } from "./scoreSheetToolbar.types";
+import { SheetTabsBar } from "./SheetTabsBar";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import "./scoresheetWorkspace.css";
 
 interface ScoreSheetWorkspaceProps {
   sheetName: string;
-  academicYear: string;
   sheets: SheetSummary[];
   activeSheetId: number | null;
   saveState: CellSaveState;
@@ -30,13 +29,14 @@ interface ScoreSheetWorkspaceProps {
   onUndo: () => void;
   onRedo: () => void;
   onSave: () => void;
-  commands: ScoreSheetCommandBarProps;
+  commands: Pick<ScoreSheetToolbarProps,
+    "searchQuery" | "onSearchChange" | "hiddenCount" | "isReadOnly" | "hasFilter"
+    | "onUnhideAll" | "onToggleFilter" | "onAddCol" | "onLockToggle" | "onToggleStats" | "actionBar">;
   children: ReactNode;
 }
 
 export function ScoreSheetWorkspace({
   sheetName,
-  academicYear,
   sheets,
   activeSheetId,
   saveState,
@@ -68,42 +68,37 @@ export function ScoreSheetWorkspace({
       data-scoresheet-workspace="true"
       aria-busy={contentLoading}
       className={`${fullscreenTransitionClassName} scoresheet-workspace relative flex min-h-0 w-full flex-col overflow-hidden bg-ink-100 ${
-        isFullscreen ? "scoresheet-workspace--viewport" : "tapiz-card rounded-2xl"
+        isFullscreen ? "scoresheet-workspace--viewport" : "tapiz-card rounded-xl"
       }`}
     >
-      <ScoreSheetWorkspaceHeader
-        name={sheetName}
-        academicYear={academicYear}
+      <ScoreSheetToolbar
+        {...commands}
+        filterActive={filterActive}
+        sheetName={sheetName}
+        onNewSheet={onNewSheet}
+        renaming={renaming && canRename}
+        onStartRename={startRename}
+        onCancelRename={() => setRenaming(false)}
+        onRename={(name) => { setRenaming(false); void onRenameSheet?.(name); }}
         saveState={saveState}
-        isLocked={isLocked}
-        fullscreenAvailable={fullscreenAvailable}
-        isFullscreen={isFullscreen}
-        nativeFullscreenSupported={nativeFullscreenSupported}
-        onToggleFullscreen={onToggleFullscreen}
         canUndo={canUndo}
         canRedo={canRedo}
         onUndo={onUndo}
         onRedo={onRedo}
         onSave={onSave}
-        renaming={renaming && canRename}
-        onStartRename={startRename}
-        onCancelRename={() => setRenaming(false)}
-        onRename={async (name) => { setRenaming(false); await onRenameSheet?.(name); }}
+        isLocked={isLocked}
+        fullscreenAvailable={fullscreenAvailable}
+        isFullscreen={isFullscreen}
+        nativeFullscreenSupported={nativeFullscreenSupported}
+        onToggleFullscreen={onToggleFullscreen}
       />
-      <ScoreSheetCommandBar {...commands} />
       <ScoreSheetStatusBar isLocked={isLocked} filterActive={filterActive} />
       <div className="scoresheet-workspace-canvas flex min-h-0 flex-1 flex-col">
         {contentLoading ? (
           <PageLoadingState size="compact" className="min-h-0 flex-1" />
         ) : children}
       </div>
-      <ScoreSheetTabs
-        sheets={sheets}
-        activeSheetId={activeSheetId}
-        onSelectSheet={onSelectSheet}
-        onNewSheet={onNewSheet}
-        onRenameActive={startRename}
-      />
+      <SheetTabsBar sheets={sheets} activeSheetId={activeSheetId} onSelectSheet={onSelectSheet} onNewSheet={onNewSheet} onStartRename={startRename} />
     </section>
   );
 }

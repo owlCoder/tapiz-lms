@@ -2,27 +2,30 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { releaseCalendarService } from "@tapizlabs/sdk/release-calendar";
 import {
+  BaseModal,
+  Button,
   Check,
   Clock,
+  Edit,
   FormError,
   Input,
   Plus,
   Select,
-  SidePanel,
   Textarea,
+  Trash,
   X,
 } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { useManagedSubjects } from "../../../shared/hooks/useContentSourceCatalog";
 import type {
   AcademicCalendarBlackout,
   AcademicCalendarCategory,
-  AcademicCalendarCopy,
   AcademicCalendarPeriod,
   AcademicPeriodKind,
   CalendarScope,
   ReleaseCalendarEntry,
 } from "../types";
+import { DateTimeField } from "../../../shared/components/ui/date/DateTimeField";
 
 type Action = "period" | "blackout" | "release";
 type EditableItem = AcademicCalendarPeriod | AcademicCalendarBlackout | null;
@@ -31,9 +34,9 @@ interface Props {
   action: Action | null;
   editing: EditableItem;
   scope: CalendarScope;
-  copy: AcademicCalendarCopy["modal"];
-  common: Pick<AcademicCalendarCopy, "editLabel" | "addEntryLabel">;
   onClose: () => void;
+  /** Asks to remove the entry being edited. */
+  onDelete: () => void;
   onCreatePeriod: (input: {
     scope: CalendarScope;
     academicYear: string;
@@ -85,6 +88,24 @@ interface Props {
   initialCategoryKey?: string;
 }
 
+const KINDS: AcademicPeriodKind[] = [
+  "semester",
+  "teaching",
+  "non_working",
+  "make_up",
+  "exam",
+  "important",
+];
+const CONTENT_TYPES: ReleaseCalendarEntry["contentType"][] = [
+  "material",
+  "post",
+  "form",
+  "quiz",
+  "practical",
+  "document",
+  "deck",
+];
+
 function dayStart(value: string) {
   return value ? new Date(`${value}T00:00:00`).toISOString() : "";
 }
@@ -99,9 +120,8 @@ export function AcademicCalendarActionModal({
   action,
   editing,
   scope,
-  copy,
-  common,
   onClose,
+  onDelete,
   onCreatePeriod,
   onUpdatePeriod,
   onCreateBlackout,
@@ -114,6 +134,7 @@ export function AcademicCalendarActionModal({
   categories = [],
   initialCategoryKey = "semester",
 }: Props) {
+  const { t } = useNamespace("common");
   const period = editing && "academicYear" in editing ? editing : null;
   const blackout = editing && "reason" in editing ? editing : null;
   const [name, setName] = useState(period?.name ?? blackout?.name ?? "");
@@ -122,7 +143,7 @@ export function AcademicCalendarActionModal({
   );
   const [kind, setKind] = useState<AcademicPeriodKind>(
     period?.kind ??
-      (initialCategoryKey in copy.kindOptions
+      (KINDS.includes(initialCategoryKey as AcademicPeriodKind)
         ? (initialCategoryKey as AcademicPeriodKind)
         : "custom"),
   );
@@ -221,55 +242,40 @@ export function AcademicCalendarActionModal({
   };
 
   const title =
-    action === "period"
-      ? isEditing
-        ? `${common.editLabel}: ${copy.periodTitle}`
-        : copy.periodTitle
-      : action === "blackout"
-        ? isEditing
-          ? `${common.editLabel}: ${copy.blackoutTitle}`
-          : copy.blackoutTitle
-        : copy.releaseTitle;
+    action === "release"
+      ? t("academicCalendar.releaseAction")
+      : isEditing
+        ? t(action === "blackout" ? "academicCalendar.dialog.editBlackout" : "academicCalendar.dialog.editPeriod")
+        : t(action === "blackout" ? "academicCalendar.blackoutAction" : "academicCalendar.addEntry");
   return (
-    <SidePanel
+    <BaseModal
       isOpen={action !== null}
       onClose={onClose}
       title={title}
-      subtitle={isEditing ? common.editLabel : common.addEntryLabel}
       icon={
         action === "release" ? (
           <Clock size={18} />
         ) : isEditing ? (
-          <Check size={18} />
+          <Edit size={18} />
         ) : (
           <Plus size={18} />
         )
       }
-      closeLabel={copy.cancel}
-      width="md"
+      closeLabel={t("common.cancel")}
       footer={
-        <div className="flex gap-2">
-          <Button
-            type="button"
-            fullWidth
-            variant="primary"
-            icon={<Check size={14} />}
-            loading={isPending}
-            disabled={!canSubmit}
-            onClick={submit}
-          >
-            {copy.submit}
+        <>
+          {isEditing && (
+            <Button type="button" variant="ghost-danger" className="sm:mr-auto" icon={<Trash size={14} />} onClick={onDelete}>
+              {t("common.delete")}
+            </Button>
+          )}
+          <Button type="button" variant="secondary" icon={<X size={14} />} onClick={onClose}>
+            {t("common.cancel")}
           </Button>
-          <Button
-            type="button"
-            fullWidth
-            variant="secondary"
-            icon={<X size={14} />}
-            onClick={onClose}
-          >
-            {copy.cancel}
+          <Button type="button" variant="primary" icon={<Check size={14} />} loading={isPending} disabled={!canSubmit} onClick={submit}>
+            {t("common.saveChanges")}
           </Button>
-        </div>
+        </>
       }
     >
       <form
@@ -280,7 +286,7 @@ export function AcademicCalendarActionModal({
         }}
       >
         <label className="block text-xs font-medium text-txt-2">
-          {copy.name}
+          {t("academicCalendar.modal.name")}
           <Input
             className="mt-1"
             value={name}
@@ -291,7 +297,7 @@ export function AcademicCalendarActionModal({
         {action === "period" && (
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-xs font-medium text-txt-2">
-              {copy.academicYear}
+              {t("academicCalendar.modal.academicYear")}
               <Input
                 className="mt-1"
                 placeholder="2026/2027"
@@ -300,7 +306,7 @@ export function AcademicCalendarActionModal({
               />
             </label>
             <label className="block text-xs font-medium text-txt-2 sm:col-span-2">
-              {copy.kind}
+              {t("academicCalendar.modal.kind")}
               <Select
                 className="mt-1"
                 value={categoryKey}
@@ -308,7 +314,7 @@ export function AcademicCalendarActionModal({
                   const next = event.target.value;
                   setCategoryKey(next);
                   setKind(
-                    next in copy.kindOptions
+                    KINDS.includes(next as AcademicPeriodKind)
                       ? (next as AcademicPeriodKind)
                       : "custom",
                   );
@@ -320,9 +326,9 @@ export function AcademicCalendarActionModal({
                         {category.label}
                       </option>
                     ))
-                  : Object.entries(copy.kindOptions).map(([value, label]) => (
+                  : KINDS.map((value) => (
                       <option key={value} value={value}>
-                        {label}
+                        {t(`academicCalendar.modal.kinds.${value}`)}
                       </option>
                     ))}
               </Select>
@@ -333,29 +339,29 @@ export function AcademicCalendarActionModal({
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-xs font-medium text-txt-2">
               {categoryKey === "semester"
-                ? copy.semesterStartsAt
-                : copy.startsAt}
-              <Input
+                ? t("academicCalendar.modal.semesterStartsAt")
+                : t("academicCalendar.rangeStart")}
+              <DateTimeField
                 className="mt-1"
-                type="date"
+                mode="date"
                 value={startsAt}
-                onChange={(event) => setStartsAt(event.target.value)}
+                onChange={setStartsAt}
               />
             </label>
             <label className="block text-xs font-medium text-txt-2">
-              {categoryKey === "semester" ? copy.semesterEndsAt : copy.endsAt}
-              <Input
+              {categoryKey === "semester" ? t("academicCalendar.modal.semesterEndsAt") : t("academicCalendar.rangeEnd")}
+              <DateTimeField
                 className="mt-1"
-                type="date"
+                mode="date"
                 value={endsAt}
-                onChange={(event) => setEndsAt(event.target.value)}
+                onChange={setEndsAt}
               />
             </label>
           </div>
         )}
         {action === "blackout" && (
           <label className="block text-xs font-medium text-txt-2">
-            {copy.reason}
+            {t("academicCalendar.modal.reason")}
             <Textarea
               className="mt-1"
               rows={3}
@@ -368,7 +374,7 @@ export function AcademicCalendarActionModal({
           <>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block text-xs font-medium text-txt-2">
-                {copy.subjectId}
+                {t("academicCalendar.modal.subjectId")}
                 <Select
                   className="mt-1"
                   value={subjectId}
@@ -387,7 +393,7 @@ export function AcademicCalendarActionModal({
                 </Select>
               </label>
               <label className="block text-xs font-medium text-txt-2">
-                {copy.contentType}
+                {t("academicCalendar.modal.contentType")}
                 <Select
                   className="mt-1"
                   value={contentType}
@@ -399,16 +405,16 @@ export function AcademicCalendarActionModal({
                     setName("");
                   }}
                 >
-                  {Object.entries(copy.contentTypes).map(([value, label]) => (
+                  {CONTENT_TYPES.map((value) => (
                     <option key={value} value={value}>
-                      {label}
+                      {t(`academicCalendar.contentTypes.${value}`)}
                     </option>
                   ))}
                 </Select>
               </label>
             </div>
             <label className="block text-xs font-medium text-txt-2">
-              {copy.contentId}
+              {t("academicCalendar.modal.contentId")}
               <Select
                 className="mt-1"
                 value={contentId}
@@ -434,18 +440,18 @@ export function AcademicCalendarActionModal({
               </Select>
             </label>
             <label className="block text-xs font-medium text-txt-2">
-              {copy.releaseAt}
-              <Input
+              {t("academicCalendar.modal.releaseAt")}
+              <DateTimeField
                 className="mt-1"
-                type="datetime-local"
                 value={releaseAt}
-                onChange={(event) => setReleaseAt(event.target.value)}
+                onChange={setReleaseAt}
               />
             </label>
           </>
         )}
         <FormError message={error} />
+        <button type="submit" className="hidden" aria-hidden="true" tabIndex={-1} />
       </form>
-    </SidePanel>
+    </BaseModal>
   );
 }

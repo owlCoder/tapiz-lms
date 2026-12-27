@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-import { Checkbox } from "@tapizlabs/ui";
+import { Avatar, Checkbox } from "@tapizlabs/ui";
 import { useSubjectAssistants } from "../hooks/useSubjectQueries";
 
 interface TemplateAssistantChecklistProps {
@@ -25,39 +25,25 @@ export function TemplateAssistantChecklist({ templateSubjectId, selectedAssistan
 
   return (
     <div>
-      <div className="mb-1.5 flex items-center justify-between">
-        <label className="label mb-0 block">{t("form.templateAssistantsLabel")}</label>
-        <span className="text-2xs font-semibold text-txt-4">
-          {selectedAssistantIds.size}/{assistants.length}
-        </span>
-      </div>
-      <div className="space-y-1.5">
+      <h4 className="flex items-center justify-between text-sm font-semibold text-txt-1">
+        {t("form.templateAssistantsLabel")}
+        <span className="text-xs tabular-nums text-txt-3">{selectedAssistantIds.size}/{assistants.length}</span>
+      </h4>
+      <ul className="mt-2 rounded-xl border border-border">
         {assistants.map((a) => {
-          const isSelected = selectedAssistantIds.has(a.id);
+          const name = `${a.firstName} ${a.lastName}`;
           return (
-            <label
-              key={a.id}
-              className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 transition-colors ${
-                isSelected ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-border bg-ink-200 hover:border-border-hi hover:bg-(--tapiz-selected-soft)"
-              }`}
-            >
-              <Checkbox checked={isSelected} onChange={() => onToggle(a.id)} size="md" />
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-[color-mix(in_srgb,var(--color-primary-300)_14%,var(--color-ink-100))]">
-                <span className="text-xs font-bold text-primary-300">
-                  {a.firstName[0]}
-                  {a.lastName[0]}
-                </span>
-              </div>
+            <li key={a.id} className="flex items-center gap-3 border-t border-border px-3 py-2 first:border-t-0">
+              <Checkbox checked={selectedAssistantIds.has(a.id)} onChange={() => onToggle(a.id)} aria-label={name} />
+              <Avatar name={name} size="sm" />
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-txt-1">
-                  {a.firstName} {a.lastName}
-                </p>
+                <p className="truncate text-sm font-semibold text-txt-1">{name}</p>
                 <p className="truncate text-xs text-txt-3">{a.email}</p>
               </div>
-            </label>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </div>
   );
 }

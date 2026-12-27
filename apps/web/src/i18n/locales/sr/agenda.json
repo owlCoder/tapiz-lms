@@ -1,11 +1,13 @@
 {
   "title": "Moja nedelja",
-  "subtitle": "Nastava, rokovi i zakazane konsultacije za narednih sedam dana.",
-  "info": "Rokovi i termini na jednom mestu.",
   "loadError": "Nedeljni plan nije učitan.",
   "retry": "Pokušaj ponovo",
-  "empty": { "title": "Nema zakazanih stavki", "description": "Narednih sedam dana je slobodno." },
-  "openItem": "Otvori: {{title}}",
-  "kind": { "lecture": "Predavanje", "quiz": "Kviz", "practical": "Praktični zadatak", "form": "Forma", "exam": "Ispit", "office_hours": "Konsultacije" },
-  "status": { "upcoming": "Predstoji", "open": "Otvoreno", "closed": "Zatvoreno", "completed": "Završeno", "registered": "Prijavljeno", "submitted": "Predato", "responded": "Popunjeno" }
+  "kind": {
+    "lecture": "Predavanje",
+    "quiz": "Kviz",
+    "practical": "Praktični zadatak",
+    "form": "Forma",
+    "exam": "Ispit",
+    "office_hours": "Konsultacije"
+  }
 }

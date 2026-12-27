@@ -16,7 +16,7 @@ describe("SDK config", () => {
     const config = getTapizSdkConfig();
 
     expect(config.baseUrls.restApi).toBe(baseUrls.restApi);
-    expect(config.auth.refreshThresholdSeconds).toBe(30 * 60);
+    expect(config.auth.refreshThresholdSeconds).toBe(5 * 60);
     expect(config.scoreSheets.maxVersions).toBe(30);
   });
 

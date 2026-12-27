@@ -7,11 +7,13 @@ import type {
   IntegrationHealthDetailCode,
   IntegrationHealthExternalComponent,
 } from "../../../Domain/ports/IIntegrationHealthProbe";
+import type { HealthHistoryEntry, IHealthHistory } from "../../../Domain/ports/IHealthHistory";
 
 export interface SystemHealthSnapshot {
   overall: "operational" | "degraded" | "outage" | "unknown";
   checkedAt: string;
   staleAfterSeconds: number;
+  history?: HealthHistoryEntry[];
   components: {
     api: IntegrationHealthComponent;
     database: IntegrationHealthComponent;
@@ -33,6 +35,7 @@ interface IntegrationHealthServiceDependencies {
   probe: IIntegrationHealthProbe;
   checkDatabase: () => Promise<void>;
   checkCache: () => Promise<boolean>;
+  history?: IHealthHistory;
   ttlSeconds?: number;
   staleAfterSeconds?: number;
   timeoutMs?: number;
@@ -44,6 +47,10 @@ const DEFAULT_STALE_AFTER_SECONDS = 180;
 const DEFAULT_TIMEOUT_MS = 2_000;
 const STATUS_CACHE_KEY = cacheKey("health", "status");
 const EXTERNAL_COMPONENTS: IntegrationHealthExternalComponent[] = ["email", "storage", "pdf", "excel"];
+
+function latency(latencyMs: number | null | undefined): { latencyMs?: number } {
+  return latencyMs === null || latencyMs === undefined ? {} : { latencyMs };
+}
 
 function unavailable(detailCode: IntegrationHealthDetailCode): IntegrationHealthComponent {
   return { status: "unavailable", checkMode: "readiness", detailCode };
@@ -103,22 +110,22 @@ export class IntegrationHealthService {
     const [core, externalResults] = await Promise.all([
       this.getCoreReadiness(),
       Promise.allSettled(
-        EXTERNAL_COMPONENTS.map((component) => withTimeout(this.deps.probe.check(component), timeoutMs, `${component} health check`)),
+        EXTERNAL_COMPONENTS.map((component) => this.measureCheck(() => this.deps.probe.check(component), timeoutMs, `${component} health check`)),
       ),
     ]);
 
     const database: IntegrationHealthComponent = core.database.status === "connected"
-      ? { status: "operational", checkMode: "readiness", detailCode: "connected" }
+      ? { status: "operational", checkMode: "readiness", detailCode: "connected", ...latency(core.database.latencyMs) }
       : unavailable("service_unreachable");
     const cache: IntegrationHealthComponent = core.cache.status === "connected"
-      ? { status: "operational", checkMode: "readiness", detailCode: "connected" }
+      ? { status: "operational", checkMode: "readiness", detailCode: "connected", ...latency(core.cache.latencyMs) }
       : { status: "degraded", checkMode: "readiness", detailCode: "db_fallback" };
 
     const external = Object.fromEntries(EXTERNAL_COMPONENTS.map((component, index) => {
       const result = externalResults[index];
       return [
         component,
-        result.status === "fulfilled" ? result.value : unknown(),
+        result.status === "fulfilled" ? { ...result.value.result, ...latency(result.value.latencyMs) } : unknown(),
       ];
     })) as Record<IntegrationHealthExternalComponent, IntegrationHealthComponent>;
 
@@ -130,12 +137,28 @@ export class IntegrationHealthService {
       calendar: { status: "operational" as const, checkMode: "built_in" as const, detailCode: "local_ics_export" as const },
     };
 
+    const checkedAt = (this.deps.now ?? (() => new Date()))().toISOString();
     return {
       overall: this.getOverallStatus(components),
-      checkedAt: (this.deps.now ?? (() => new Date()))().toISOString(),
+      checkedAt,
       staleAfterSeconds: this.deps.staleAfterSeconds ?? DEFAULT_STALE_AFTER_SECONDS,
       components,
+      ...(this.deps.history ? { history: await this.recordCheck(this.deps.history, checkedAt, components) } : {}),
     };
+  }
+
+  private async recordCheck(
+    history: IHealthHistory,
+    checkedAt: string,
+    components: SystemHealthSnapshot["components"],
+  ): Promise<HealthHistoryEntry[]> {
+    await history.append({
+      checkedAt,
+      components: Object.fromEntries(
+        Object.entries(components).map(([name, { status, latencyMs }]) => [name, { status, ...latency(latencyMs) }]),
+      ),
+    });
+    return history.read();
   }
 
   private async measureCheck<T>(

@@ -1,16 +1,11 @@
 {
   "contentLibrary": {
     "title": "Tartalomkönyvtár",
-    "subtitle": "Rendezze az oktatási tartalmakat közös gyűjteményekbe.",
-    "collection": "Gyűjtemény",
-    "references": "Hivatkozások",
-    "empty": "Még nincsenek gyűjtemények.",
-    "emptyDescription": "Hozzon létre egy gyűjteményt, amely dokumentumokat, prezentációkat, űrlapokat, anyagokat, kvízeket és tevékenységeket fog össze.",
+    "empty": "Nincs gyűjtemény",
+    "emptyDescription": "A gyűjtemény egy helyen fogja össze a dokumentumokat, bemutatókat, űrlapokat, tananyagokat, kvízeket és tevékenységeket.",
     "create": "Új gyűjtemény",
     "createTitle": "Gyűjtemény létrehozása",
-    "createSubtitle": "Hozzon létre strukturált gyűjteményt az oktatási tartalmakból.",
     "editTitle": "Gyűjtemény szerkesztése",
-    "editSubtitle": "A vázlat állapotában módosíthatja az adatokat, a tartalmat és a sorrendet.",
     "name": "Név",
     "description": "Leírás",
     "created": "A gyűjtemény létrejött.",
@@ -22,7 +17,6 @@
     "readOnly": "A hallgatók csak a közzétett gyűjteményeket érhetik el.",
     "searchPlaceholder": "Gyűjtemények keresése",
     "noSearchResults": "Nincs a kiválasztott szűrőknek megfelelő gyűjtemény.",
-    "noSearchResultsDescription": "Módosítsa a keresést, vagy töröljön egy szűrőt.",
     "states": {
       "draft": "Vázlat",
       "published": "Közzétéve",
@@ -32,12 +26,7 @@
       "quiz": "Kvíz",
       "practicalActivity": "Gyakorlati tevékenység"
     },
-    "stats": {
-      "collections": "Gyűjtemények",
-      "draft": "Vázlatok",
-      "published": "Közzétéve",
-      "references": "Hivatkozások"
-    },
+    "stats": {},
     "publishSuccess": "A gyűjtemény közzétéve.",
     "publishError": "A gyűjteményt nem sikerült közzétenni.",
     "archiveConfirm": "Archiválja ezt a gyűjteményt? Eltűnik a hallgatói nézetből.",
@@ -45,7 +34,6 @@
     "archiveError": "A gyűjteményt nem sikerült archiválni.",
     "archive": "Archiválás",
     "publish": "Közzététel",
-    "view": "Megnyitás",
     "noContent": "Nincs a kiválasztott szűrőknek megfelelő tartalom.",
     "filterState": "Állapot",
     "allStates": "Minden állapot",
@@ -66,25 +54,30 @@
     "moveUp": "Mozgatás fel",
     "moveDown": "Mozgatás le",
     "savePublish": "Mentés és közzététel",
-    "updatedAt": "Frissítve",
-    "loading": "Tartalomkönyvtár betöltése...",
     "loadError": "A tartalomkönyvtárat nem sikerült betölteni.",
     "filters": {
-      "clear": "Szűrők törlése"
+      "clear": "Szűrők törlése",
+      "title": "Szűrők"
     },
     "taxonomy": {
       "title": "Címkék és kategóriák",
-      "description": "Rendezze a tartalmat címkékkel és kategóriákkal, amelyek a gyűjtemények hivatkozásaihoz rendelhetők.",
+      "description": "A gyűjtemények tartalmának megjelölésére szolgálnak.",
       "name": "Név",
-      "kind": "Típus",
       "tag": "Címke",
       "category": "Kategória",
       "rename": "Átnevezés",
       "archiveConfirm": "Archiválja ezt a címkét vagy kategóriát?",
-      "empty": "Még nincsenek címkék vagy kategóriák.",
-      "tagsHeading": "Címkék",
-      "categoriesHeading": "Kategóriák",
-      "saveError": "A címkét vagy kategóriát nem sikerült menteni."
-    }
+      "empty": "Nincs címke vagy kategória.",
+      "saveError": "A címkét vagy kategóriát nem sikerült menteni.",
+      "kind": "Fajta"
+    },
+    "chooseSubject": "Válasszon tantárgyat",
+    "addItem": "Hozzáadás",
+    "removeItem": "Eltávolítás a gyűjteményből",
+    "emptyCollection": "A gyűjtemény üres.",
+    "itemCount_one": "{{count}} elem",
+    "itemCount_other": "{{count}} elem",
+    "backToList": "Vissza a listához",
+    "emptyCollectionHint": "A hozzáadott dokumentumok, bemutatók és űrlapok itt jelennek meg olvasási sorrendben."
   }
 }

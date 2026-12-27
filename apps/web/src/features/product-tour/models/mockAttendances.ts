@@ -1,34 +1,24 @@
 import type { Attendance } from "../../../shared/models/Attendance";
+import type { Session } from "../../../shared/models/Session";
+import type { Student } from "../../../shared/models/Student";
 
-const STUDENT = { id: 1, firstName: "Ana", lastName: "Petrović", indexNumber: 45, smer: "SI", enrollmentYear: 2022, grupa: 1 };
-const ASSISTANT = { id: 9, firstName: "Marko", lastName: "Ilić" };
+const DAY = 24 * 60 * 60 * 1000;
+const NAMES = [["Ana", "Petrović"], ["Marko", "Ilić"], ["Jelena", "Jović"], ["Stefan", "Kostić"], ["Milica", "Lazić"], ["Nikola", "Pavlović"]];
+const TERMS: Session["sessionType"][] = ["Predavanja", "Računarske vežbe", "Predavanja", "Računarske vežbe", "Predavanja", "Auditorne vežbe", "Predavanja", "Računarske vežbe"];
 
-const SESSIONS: { sessionNumber: number; sessionType: string; daysAgo: number }[] = [
-  { sessionNumber: 1, sessionType: "Predavanja", daysAgo: 42 },
-  { sessionNumber: 1, sessionType: "Računarske vežbe", daysAgo: 41 },
-  { sessionNumber: 2, sessionType: "Predavanja", daysAgo: 35 },
-  { sessionNumber: 2, sessionType: "Računarske vežbe", daysAgo: 34 },
-  { sessionNumber: 3, sessionType: "Predavanja", daysAgo: 28 },
-  { sessionNumber: 3, sessionType: "Auditorne vežbe", daysAgo: 27 },
-  { sessionNumber: 4, sessionType: "Predavanja", daysAgo: 21 },
-  { sessionNumber: 4, sessionType: "Računarske vežbe", daysAgo: 20 },
-  { sessionNumber: 5, sessionType: "Predavanja", daysAgo: 14 },
-  { sessionNumber: 5, sessionType: "Laboratorijske vežbe", daysAgo: 13 },
-  { sessionNumber: 6, sessionType: "Predavanja", daysAgo: 7 },
-  { sessionNumber: 6, sessionType: "Računarske vežbe", daysAgo: 6 },
-];
-
-export function buildMockAttendances(): Attendance[] {
+/** A small class with a few terms, for the attendance table of the product tour. */
+export function buildMockAttendance() {
   const now = Date.now();
-  return SESSIONS.map((session, index) => ({
+  const students = NAMES.map(([firstName, lastName], index) => ({ id: index + 1, firstName, lastName, indexNumber: 11 + index, smer: "SI", enrollmentYear: 2026 }) as Student);
+  const sessions = TERMS.map((sessionType, index) => ({
     id: index + 1,
-    recordedAt: new Date(now - session.daysAgo * 24 * 60 * 60 * 1000).toISOString(),
-    student: STUDENT,
-    session: {
-      id: index + 1,
-      sessionNumber: session.sessionNumber,
-      sessionType: session.sessionType,
-      assistant: ASSISTANT,
-    },
-  }));
+    sessionType,
+    sessionNumber: TERMS.slice(0, index + 1).filter((type) => type === sessionType).length,
+    createdAt: new Date(now - (TERMS.length - index) * 7 * DAY).toISOString(),
+  }) as Session);
+  const attendances = students.flatMap((student) => sessions
+    // A fixed pattern with a few gaps, so the table reads like a real one.
+    .filter((session) => (student.id * 7 + session.id * 3) % 5 !== 0)
+    .map((session) => ({ id: student.id * 100 + session.id, recordedAt: session.createdAt, student: { id: student.id }, session: { id: session.id } }) as Attendance));
+  return { students, sessions, attendances };
 }

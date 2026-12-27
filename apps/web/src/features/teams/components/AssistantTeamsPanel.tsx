@@ -1,173 +1,167 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { Button, ConfirmDialog, EmptyState, Plus, Repeat, Trash, Users } from "@tapizlabs/ui";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-import { useTranslation } from "react-i18next";
-import type { Team } from "@tapizlabs/sdk/teams";
-import { Button, ConfirmDialog, EmptyState, Surface } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
-import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
-import { DeferredPanel } from "../../../shared/components/overlays/DeferredPanel";
+import { useToast } from "../../../shared/hooks/useToast";
+import { useScoreColumnOptions } from "../../scoresheet";
 import { useSubjectStudents } from "../../subjects";
-import {
-  useAddTeamMembersBulk, useDeleteTeam, useRemoveTeamMember, useRenameTeam, useTeams,
-} from "../hooks/useTeams";
-import { TeamCard } from "./TeamCard";
-import { NewTeamPanel } from "./NewTeamPanel";
-import { RandomizeTeamsModal } from "./RandomizeTeamsModal";
-import { AddTeamMembersPanel } from "./AddTeamMembersPanel";
+import { useAddTeamMembersBulk, useDeleteTeam, useRemoveTeamMember, useTeams } from "../hooks/useTeams";
+import { byTeamName } from "../models/teams";
+import { AddMembersDialog } from "./AddMembersDialog";
+import { RandomizeTeamsDialog } from "./RandomizeTeamsDialog";
+import { TeamDetail } from "./TeamDetail";
+import { TeamFormDialog } from "./TeamFormDialog";
+import { TeamListPanel } from "./TeamListPanel";
+import { UnassignedPanel } from "./UnassignedPanel";
 
 interface AssistantTeamsPanelProps {
   subjectId: number;
-  createOpen?: boolean;
-  onCreateOpenChange?: (open: boolean) => void;
+  subjectName: string;
 }
 
-export function AssistantTeamsPanel({ subjectId, createOpen, onCreateOpenChange }: AssistantTeamsPanelProps) {
-  const { t } = useTranslation("subjects");
+type Dialog = "create" | "edit" | "add" | "delete" | "randomize" | null;
+
+/** The teams of one subject: the list on the left, the chosen team on the right. */
+export function AssistantTeamsPanel({ subjectId, subjectName }: AssistantTeamsPanelProps) {
+  const { t } = useNamespace("subjects");
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
-
-  const [internalShowNewTeam, setInternalShowNewTeam] = useState(false);
-  const [showRandomize, setShowRandomize] = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState<Team | null>(null);
-  const [addMembersTeam, setAddMembersTeam] = useState<Team | null>(null);
-
-  const { data: teams = [], isLoading } = useTeams(subjectId);
-  const { data: enrolledStudents = [] } = useSubjectStudents(subjectId);
-
-  const renameTeam = useRenameTeam(subjectId);
+  const { data: unsorted = [], isLoading } = useTeams(subjectId);
+  const { data: enrolled = [], isLoading: loadingStudents } = useSubjectStudents(subjectId);
+  const { scoreColumns } = useScoreColumnOptions(subjectId);
   const deleteTeam = useDeleteTeam(subjectId);
-  const addMembersBulk = useAddTeamMembersBulk(subjectId);
+  const addMembers = useAddTeamMembersBulk(subjectId);
   const removeMember = useRemoveTeamMember(subjectId);
-  const showNewTeam = createOpen ?? internalShowNewTeam;
-  const setShowNewTeam = onCreateOpenChange ?? setInternalShowNewTeam;
+  /** `null` until something is chosen: wide screens then show the first team, phones the list. */
+  const [selection, setSelection] = useState<number | "unassigned" | null>(null);
+  const [dialog, setDialog] = useState<Dialog>(null);
 
-  const assignedStudentIds = useMemo(
-    () => new Set(teams.flatMap((team) => team.members.map((m) => m.studentId))),
-    [teams],
-  );
-  const unassignedCount = enrolledStudents.filter((e) => !assignedStudentIds.has(e.student.id)).length;
+  const teams = [...unsorted].sort(byTeamName);
+  const assigned = new Set(teams.flatMap((team) => team.members.map((member) => member.studentId)));
+  const unassigned = enrolled.map((entry) => entry.student).filter((student) => !assigned.has(student.id));
+  const showUnassigned = selection === "unassigned" && unassigned.length > 0;
+  const team = showUnassigned ? null : teams.find((item) => item.id === selection) ?? teams[0] ?? null;
+  const chosen = showUnassigned || (team !== null && team.id === selection);
+  const loading = isLoading || loadingStudents;
 
-  const onApiError = (err: unknown, fallbackKey: string) =>
-    showToast(resolveApiError(err, t(fallbackKey)), false);
+  const report = (error: unknown, key: string) => showToast(resolveApiError(error, t(key)), false);
+  const close = () => setDialog(null);
+  const back = () => setSelection(null);
 
-  const handleDeleteConfirm = () => {
-    if (!confirmDelete) return;
-    deleteTeam.mutate(confirmDelete.id, {
-      onSuccess: () => {
-        showToast(t("teams.deleteSuccess"), true);
-        setConfirmDelete(null);
-      },
-      onError: (err) => {
-        onApiError(err, "teams.deleteError");
-        setConfirmDelete(null);
-      },
-    });
+  const confirmDelete = async () => {
+    if (!team) return;
+    try {
+      await deleteTeam.mutateAsync(team.id);
+      setSelection(null);
+      showToast(t("teams.deleteSuccess"), true);
+    } catch (error) {
+      report(error, "teams.deleteError");
+    }
+    close();
   };
 
   return (
-    <div className="space-y-5">
-      <Surface padding="sm" className="flex flex-wrap items-center justify-between gap-2">
-        <Button
-          variant="secondary"
-          icon={<Icon.Repeat size={15} />}
-          disabled={unassignedCount === 0}
-          onClick={() => setShowRandomize(true)}
-          title={unassignedCount === 0 ? t("teams.randomize.noUnassigned") : undefined}
-        >
-          {t("teams.randomize.button", { count: unassignedCount })}
+    <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <ScreenTitle
+        title={t("teamsPage.title")}
+        subtitle={loading ? subjectName : `${subjectName} · ${t("teamsPage.teamCount", { count: teams.length })} · ${t("teamsPage.unassignedCount", { value: unassigned.length })}`}
+      >
+        <Button variant="secondary" icon={<Repeat size={16} />} disabled={loading || unassigned.length === 0} onClick={() => setDialog("randomize")}>
+          {t("teams.randomize.open")}
         </Button>
-        <span className="text-sm text-txt-3">
-          <strong className="text-primary-300">{teams.length}</strong> {t("teamsPage.title")}
-        </span>
-      </Surface>
+        <Button variant="primary" icon={<Plus size={16} />} onClick={() => setDialog("create")}>{t("teams.newTeam")}</Button>
+      </ScreenTitle>
 
-      {isLoading && (
+      {loading ? (
         <PageLoadingState />
+      ) : teams.length === 0 ? (
+        <EmptyState
+          size="large"
+          icon={<Users />}
+          title={t("teams.emptyTitle")}
+          description={t(enrolled.length === 0 ? "teams.emptyNoStudents" : "teams.emptyBody")}
+          action={<Button variant="primary" icon={<Plus size={16} />} onClick={() => setDialog("create")}>{t("teams.newTeam")}</Button>}
+        />
+      ) : (
+        /* Phones show the list or the chosen team, never both. */
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[21rem_minmax(0,1fr)]">
+          <div className={chosen ? "hidden lg:block" : ""}>
+            <TeamListPanel teams={teams} unassignedCount={unassigned.length} selected={showUnassigned ? "unassigned" : team?.id ?? null} onSelect={setSelection} />
+          </div>
+          <div className={chosen ? "min-w-0" : "hidden min-w-0 lg:block"}>
+            {showUnassigned ? (
+              <UnassignedPanel students={unassigned} onBack={back} onRandomize={() => setDialog("randomize")} />
+            ) : team ? (
+              <TeamDetail
+                key={team.id}
+                team={team}
+                column={scoreColumns.find((column) => column.id === team.scoreColumnId) ?? null}
+                canAdd={unassigned.length > 0}
+                onBack={back}
+                onEdit={() => setDialog("edit")}
+                onDelete={() => setDialog("delete")}
+                onAdd={() => setDialog("add")}
+                onRemove={(studentId) => removeMember.mutate({ teamId: team.id, studentId }, { onError: (error) => report(error, "teams.removeMemberError") })}
+              />
+            ) : null}
+          </div>
+        </div>
       )}
 
-      {!isLoading && teams.length === 0 && (
-        <Surface padding="none" className="overflow-hidden">
-          <EmptyState glyph="people" icon={<Icon.Users size={22} />} title={t("teams.emptyTitle")} description={t("teams.emptyBody")} size="large" surface={false} />
-        </Surface>
+      {(dialog === "create" || (dialog === "edit" && team)) && (
+        <TeamFormDialog
+          subjectId={subjectId}
+          team={dialog === "edit" ? team ?? undefined : undefined}
+          onClose={close}
+          onSaved={(teamId) => {
+            setSelection(teamId);
+            showToast(t(dialog === "edit" ? "teams.form.updated" : "teams.form.created"), true);
+            close();
+          }}
+        />
       )}
-
-      <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-        {teams.map((team) => (
-          <TeamCard
-            key={team.id}
-            subjectId={subjectId}
-            team={team}
-            hasUnassigned={unassignedCount > 0}
-            onRename={(name) => renameTeam.mutate({ teamId: team.id, name }, { onError: (err) => onApiError(err, "teams.renameError") })}
-            onDelete={() => setConfirmDelete(team)}
-            onOpenAddMembers={() => setAddMembersTeam(team)}
-            onRemoveMember={(studentId) => removeMember.mutate({ teamId: team.id, studentId }, { onError: (err) => onApiError(err, "teams.removeMemberError") })}
-          />
-        ))}
-      </div>
-
-      <DeferredPanel value={showNewTeam ? true : null}>
-        {(_value, open) => (
-          <NewTeamPanel
-            subjectId={subjectId}
-            isOpen={open}
-            onDone={(ok) => {
-              setShowNewTeam(false);
-              if (ok) showToast(t("teams.createPanel.success"), true);
-            }}
-          />
-        )}
-      </DeferredPanel>
-
-      <DeferredPanel value={showRandomize ? true : null}>
-        {(_value, open) => (
-          <RandomizeTeamsModal
-            subjectId={subjectId}
-            unassignedCount={unassignedCount}
-            isOpen={open}
-            onDone={(ok) => {
-              setShowRandomize(false);
-              if (ok) showToast(t("teams.randomize.success"), true);
-            }}
-          />
-        )}
-      </DeferredPanel>
-
-      <DeferredPanel value={addMembersTeam}>
-        {(team, open) => (
-          <AddTeamMembersPanel
-            team={team}
-            unassigned={enrolledStudents.filter((e) => !assignedStudentIds.has(e.student.id))}
-            isOpen={open}
-            isPending={addMembersBulk.isPending}
-            onClose={() => setAddMembersTeam(null)}
-            onConfirm={(studentIds) => {
-              addMembersBulk.mutate(
-                { teamId: team.id, studentIds },
-                {
-                  onSuccess: () => {
-                    showToast(t("teams.addMembers.success"), true);
-                    setAddMembersTeam(null);
-                  },
-                  onError: (err) => onApiError(err, "teams.addMemberError"),
-                },
-              );
-            }}
-          />
-        )}
-      </DeferredPanel>
-
-      {confirmDelete && (
+      {dialog === "randomize" && (
+        <RandomizeTeamsDialog
+          subjectId={subjectId}
+          unassignedCount={unassigned.length}
+          onClose={close}
+          onDone={() => {
+            setSelection(null);
+            showToast(t("teams.randomize.success"), true);
+            close();
+          }}
+        />
+      )}
+      {dialog === "add" && team && (
+        <AddMembersDialog
+          teamName={team.name}
+          students={unassigned}
+          adding={addMembers.isPending}
+          onClose={close}
+          onAdd={async (studentIds) => {
+            try {
+              await addMembers.mutateAsync({ teamId: team.id, studentIds });
+              showToast(t("teams.addMembers.success"), true);
+              return true;
+            } catch (error) {
+              report(error, "teams.addMemberError");
+              return false;
+            }
+          }}
+        />
+      )}
+      {dialog === "delete" && team && (
         <ConfirmDialog
           title={t("teams.deleteTitle")}
-          description={t("teams.deleteDesc", { name: confirmDelete.name })}
-          confirmLabel={t("teams.delete")}
+          description={t("teams.deleteDesc", { name: team.name })}
+          confirmLabel={t("teams.deleteConfirm")}
           danger
-          icon={<Icon.Trash size={16} />}
+          icon={<Trash size={16} />}
           loading={deleteTeam.isPending}
-          onConfirm={handleDeleteConfirm}
-          onCancel={() => setConfirmDelete(null)}
+          onConfirm={() => void confirmDelete()}
+          onCancel={close}
         />
       )}
     </div>

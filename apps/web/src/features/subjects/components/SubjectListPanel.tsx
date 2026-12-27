@@ -1,96 +1,81 @@
-import { useState, useCallback } from "react";
-import { useTranslation } from "react-i18next";
-import {
-  DndContext, closestCenter, PointerSensor, useSensor, useSensors,
-  DragEndEvent, DragStartEvent, DragOverlay,
-} from "@dnd-kit/core";
-import {
-  SortableContext, verticalListSortingStrategy, arrayMove,
-} from "@dnd-kit/sortable";
-import { Subject } from "../../../shared/models/Subject";
-import { SubjectCard } from "./SubjectCard";
-import { EmptyState } from "@tapizlabs/ui";
-import { Book } from "@tapizlabs/ui";
-import { SortableSubjectCard } from "./SortableSubjectCard";
+import { useState } from "react";
+import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
+import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import { Package, Book, Button, ChevronDown, EmptyState, Plus } from "@tapizlabs/ui";
+import { useNamespace } from "../../../i18n/useNamespace";
+import type { Subject } from "../../../shared/models/Subject";
 import type { SubjectListPanelProps } from "./SubjectListPanel.types";
+import { SortableSubjectRow } from "./SortableSubjectRow";
+import { SubjectRow } from "./SubjectRow";
 
+/** The teacher's subjects in the order set by dragging, with the archived ones folded underneath. */
+export function SubjectListPanel({ subjects, inactiveSubjects, selectedSubjectId, onSelect, onHover, onCreate, onReorder }: SubjectListPanelProps) {
+  const { t } = useNamespace("subjects");
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
 
-export function SubjectListPanel({
-  subjects, inactiveSubjects, tab, selectedSubjectId,
-  onSelect, onEdit, onDeactivate, onActivate, onToggleSelfEnrollment, onHover, onReorder,
-  
-}: SubjectListPanelProps) {
-  const { t } = useTranslation("subjects");
-  const [localOrder, setLocalOrder] = useState<number[]>(() => subjects.map((s) => s.id));
-  const [activeId, setActiveId] = useState<number | null>(null);
-
-  // Sync localOrder when subjects list changes
-  const subjectsKey = subjects.map((s) => s.id).join(",");
-  const [prevKey, setPrevKey] = useState(subjectsKey);
-  if (subjectsKey !== prevKey) {
-    setPrevKey(subjectsKey);
-    setLocalOrder(subjects.map((s) => s.id));
+  // The dragged order shows at once; the list from the server replaces it when its ids change.
+  const [order, setOrder] = useState<number[]>(() => subjects.map((s) => s.id));
+  const key = subjects.map((s) => s.id).join(",");
+  const [seenKey, setSeenKey] = useState(key);
+  if (key !== seenKey) {
+    setSeenKey(key);
+    setOrder(subjects.map((s) => s.id));
   }
+  const archivedSelected = inactiveSubjects.some((s) => s.id === selectedSubjectId);
+  const [opened, setOpened] = useState(false);
+  const showArchived = opened || archivedSelected;
+  const ordered = order.map((id) => subjects.find((s) => s.id === id)).filter((s): s is Subject => s !== undefined);
 
-  const orderedSubjects = localOrder
-    .map((id) => subjects.find((s) => s.id === id))
-    .filter((s): s is Subject => s !== undefined);
-
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
-
-  const handleDragStart = useCallback((e: DragStartEvent) => setActiveId(e.active.id as number), []);
-
-  const handleDragEnd = useCallback((e: DragEndEvent) => {
-    setActiveId(null);
-    const { active, over } = e;
+  const handleDragEnd = ({ active, over }: DragEndEvent) => {
     if (!over || active.id === over.id) return;
-    setLocalOrder((prev) => {
-      const oldIdx = prev.indexOf(active.id as number);
-      const newIdx = prev.indexOf(over.id as number);
-      const next = arrayMove(prev, oldIdx, newIdx);
-      onReorder?.(next);
-      return next;
-    });
-  }, [onReorder]);
+    const next = arrayMove(order, order.indexOf(Number(active.id)), order.indexOf(Number(over.id)));
+    setOrder(next);
+    onReorder(next);
+  };
 
-  const activeDragSubject = activeId != null ? subjects.find((s) => s.id === activeId) : null;
+  const row = (subject: Subject) => ({
+    subject,
+    selected: selectedSubjectId === subject.id,
+    onSelect: () => onSelect(subject),
+    onHover: () => onHover(subject.id),
+  });
 
   return (
-    <div className="space-y-3">
-      {tab === "aktivni" ? (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-          <SortableContext items={localOrder} strategy={verticalListSortingStrategy}>
-            <div className="tapiz-stagger space-y-2">
-              {orderedSubjects.length === 0 && <EmptyState glyph="knowledge" message={t("list.emptyActive")} icon={<Book size={24} />} />}
-              {orderedSubjects.map((s) => {
-                return (
-                  <SortableSubjectCard key={s.id} subject={s} isSelected={selectedSubjectId === s.id}
-                    onSelect={() => onSelect(s)}
-                    onEdit={onEdit ? () => onEdit(s) : undefined}
-                    onDeactivate={onDeactivate ? () => onDeactivate(s) : undefined}
-                    onToggleSelfEnrollment={onToggleSelfEnrollment ? (enabled) => onToggleSelfEnrollment(s, enabled) : undefined}
-                    onHover={() => onHover(s.id)}
-                  />
-                );
-              })}
-            </div>
-          </SortableContext>
-          <DragOverlay>
-            {activeDragSubject ? <SubjectCard subject={activeDragSubject} isSelected={false} isDragging onSelect={() => {}} /> : null}
-          </DragOverlay>
-        </DndContext>
+    <section data-help="subjects" className="overflow-hidden rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) shadow-(--tapiz-card-shadow)">
+      {subjects.length === 0 ? (
+        <EmptyState
+          surface={false}
+          size="compact"
+          icon={<Book />}
+          title={t("list.emptyActive")}
+          description={t("list.emptyActiveHint")}
+          action={<Button size="sm" variant="primary" icon={<Plus size={15} />} onClick={onCreate}>{t("page.newSubject")}</Button>}
+        />
       ) : (
-        <div className="tapiz-stagger space-y-2">
-          {inactiveSubjects.length === 0 && <EmptyState glyph="knowledge" message={t("list.emptyInactive")} icon={<Book size={24} />} />}
-          {inactiveSubjects.map((s) => (
-            <SubjectCard key={s.id} subject={s} isSelected={selectedSubjectId === s.id}
-              onSelect={() => onSelect(s)}
-              onActivate={onActivate ? () => onActivate(s) : undefined}
-              onMouseEnter={() => onHover(s.id)}
-            />
-          ))}
-        </div>
+        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+          <SortableContext items={order} strategy={verticalListSortingStrategy}>
+            <ul>{ordered.map((subject) => <SortableSubjectRow key={subject.id} {...row(subject)} />)}</ul>
+          </SortableContext>
+        </DndContext>
       )}
-    </div>
+      {inactiveSubjects.length > 0 && (
+        <>
+          <button
+            type="button"
+            aria-expanded={showArchived}
+            onClick={() => setOpened((value) => !value)}
+            className="flex w-full cursor-pointer items-center gap-2 border-t border-(--tapiz-card-border) px-4 py-3 text-left text-sm font-semibold text-txt-2 hover:bg-(--tapiz-hover)"
+          >
+            <Package size={16} />
+            <span className="flex-1">{t("tabs.inactive")} ({inactiveSubjects.length})</span>
+            <ChevronDown size={16} aria-hidden className={showArchived ? "rotate-180" : ""} />
+          </button>
+          {showArchived && <ul>{inactiveSubjects.map((subject) => <SubjectRow key={subject.id} {...row(subject)} />)}</ul>}
+        </>
+      )}
+    </section>
   );
 }

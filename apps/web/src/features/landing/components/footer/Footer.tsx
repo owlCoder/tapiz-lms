@@ -1,7 +1,8 @@
 import { Activity, FileText, History, Key, Layers, Lock, Mail, Play, Shield, UserPlus } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { BRAND } from "../../../../config/brand";
-import { PoweredBy } from "../../../../shared/components/ui/PoweredBy";
+import { MakerLine } from "../../../../shared/components/ui/MakerLine";
+import { SiteButton } from "../site/SiteButton";
 import { Brand } from "../primitives/Brand";
 import { FooterLink } from "./FooterLink";
 
@@ -13,7 +14,7 @@ export function Footer() {
       key: "product",
       links: [
         { href: "/about#features", label: t("navbar.features"), Icon: Layers },
-        { href: "/product-tour", label: t("navbar.productTour"), Icon: Play },
+        { href: "/about#demo", label: t("navbar.productTour"), Icon: Play },
         { href: "/changelog", label: t("footer.links.changelog"), Icon: History },
       ],
     },
@@ -37,14 +38,17 @@ export function Footer() {
 
   return (
     <footer className="site-footer">
-      <div className="site-wrap site-footer__top">
+      <div className="site-wrap site-footer__panel">
         <div className="site-footer__about">
-          <Brand size={36} />
+          <Brand size={40} />
           <p>{t("footer.tagline")}</p>
-          <a href={`mailto:${BRAND.supportEmail}`} className="site-footer__mail">
-            <Mail size={15} aria-hidden="true" />
-            {BRAND.supportEmail}
-          </a>
+          <div className="site-footer__actions">
+            <SiteButton to="/login" variant="ink" className="is-compact" icon={<Lock size={15} />}>{t("footer.links.login")}</SiteButton>
+            <a href={`mailto:${BRAND.supportEmail}`} className="site-button is-compact">
+              <Mail size={15} aria-hidden="true" />
+              {BRAND.supportEmail}
+            </a>
+          </div>
         </div>
         <nav aria-label={t("footer.aria.systemLinks")} className="site-footer__groups">
           {groups.map((group) => (
@@ -54,7 +58,7 @@ export function Footer() {
                 {group.links.map(({ href, label, Icon }) => (
                   <li key={href}>
                     <FooterLink href={href} className="site-footer__link">
-                      <Icon size={15} aria-hidden="true" />
+                      <span aria-hidden="true"><Icon size={15} /></span>
                       {label}
                     </FooterLink>
                   </li>
@@ -63,10 +67,10 @@ export function Footer() {
             </div>
           ))}
         </nav>
-      </div>
-      <div className="site-wrap site-footer__bottom">
-        <PoweredBy />
-        <span>{t("footer.copyright")}</span>
+        <div className="site-footer__base">
+          <MakerLine rights />
+          <a href={BRAND.websiteUrl} target="_blank" rel="noopener noreferrer">{BRAND.websiteLabel}</a>
+        </div>
       </div>
     </footer>
   );

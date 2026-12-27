@@ -1,5 +1,7 @@
+import { BookOpen } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Subject } from "../../../shared/models/Subject";
+import { FilterChip } from "../../../shared/components/ui/FilterChip";
 
 interface SubjectSelectorProps {
   subjects: Subject[];
@@ -11,38 +13,21 @@ export function SubjectSelector({ subjects, selectedSubjectId, onSelect }: Subje
   const { t } = useNamespace("notifications");
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="text-2xs font-semibold text-txt-3">
-        {t("modal.subjectLabel")}
-      </p>
+    <div>
+      <p className="mb-1.5 text-xs font-semibold text-txt-2">{t("modal.subjectLabel")}</p>
       {subjects.length === 0 ? (
-        <p className="text-xs text-txt-4">{t("modal.noSubjects")}</p>
+        <p className="text-xs text-txt-3">{t("modal.noSubjects")}</p>
       ) : (
         <div className="flex flex-wrap gap-1.5">
-          {subjects.map((subject) => {
-            const isActive = selectedSubjectId === subject.id;
-            return (
-              <button
-                key={subject.id}
-                type="button"
-                onClick={() => onSelect(subject.id)}
-                className={`flex flex-col items-start rounded-md border px-3 py-1.5 text-left transition-colors duration-150 ${
-                  isActive
-                    ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
-                    : "border-border-hi bg-ink-300 text-txt-3 hover:border-border"
-                }`}
-              >
-                <span className="text-xs">{subject.name}</span>
-                <span
-                  className={`mt-0.5 text-2xs opacity-80 ${
-                    isActive ? "text-txt-1" : "text-txt-4"
-                  }`}
-                >
-                  {subject.academicYear}
-                </span>
-              </button>
-            );
-          })}
+          {subjects.map((subject) => (
+            <FilterChip
+              key={subject.id}
+              icon={<BookOpen size={13} />}
+              label={`${subject.name} · ${subject.academicYear}`}
+              active={selectedSubjectId === subject.id}
+              onClick={() => onSelect(subject.id)}
+            />
+          ))}
         </div>
       )}
     </div>

@@ -1,9 +1,6 @@
 {
   "page": {
-    "title": "Présentations",
-    "subtitle": "Créez une présentation et projetez-la en plein écran.",
-    "info": "Les présentations sont organisées par matière. Choisissez une présentation, puis modifiez la diapositive directement sur le canevas.",
-    "noSubjects": "Vous n'avez aucune matière active."
+    "title": "Présentations"
   },
   "desktopOnly": {
     "title": "Disponible sur un écran plus grand",
@@ -14,9 +11,9 @@
     "create": "Nouvelle présentation",
     "newPlaceholder": "Nom de la présentation",
     "loading": "Chargement…",
-    "empty": "Aucune présentation pour le moment.",
-    "emptyTitle": "Votre scène est prête",
-    "emptyDescription": "Créez une présentation ou partez de l’un des thèmes proposés.",
+    "empty": "Aucune présentation.",
+    "emptyTitle": "Aucune présentation",
+    "emptyDescription": "Créez une présentation vierge ou à partir d’un thème.",
     "sharedWithMe": "Partagé avec moi",
     "slideCount_one": "{{count}} diapositive",
     "slideCount_other": "{{count}} diapositives",
@@ -91,17 +88,9 @@
     "exportPdf": "Télécharger en PDF",
     "exportPdfBusy": "Préparation du PDF",
     "exportPdfHint": "Une diapositive par page, prête à imprimer et à partager",
-    "about": "À propos",
     "readOnlyGroup": "Mode lecture",
     "readOnlyTitle": "Cette présentation est en lecture seule",
     "readOnlyHint": "La modification est désactivée ; l’aperçu et la présentation restent disponibles.",
-    "tabs": {
-      "home": "Édition",
-      "insert": "Insertion",
-      "appearance": "Apparence",
-      "format": "Format",
-      "review": "Aperçu"
-    },
     "zoomIn": "Zoom avant",
     "zoomOut": "Zoom arrière",
     "zoomReset": "Réinitialiser le zoom",
@@ -133,26 +122,6 @@
     "addTable": "Tableau",
     "tableGroupHint": "Lignes et colonnes",
     "tableSize": "Tableau {{rows}} x {{cols}}"
-  },
-  "about": {
-    "panelTitle": "À propos",
-    "panelSubtitle": "Version, fonctionnalités et détails techniques",
-    "appName": "Tapiz Decks",
-    "badge": "Présentations",
-    "close": "Fermer",
-    "release": "v{{version}}",
-    "description": "Concevez, affinez et présentez sans quitter votre espace de travail Tapiz.",
-    "versionLabel": "Version Decks",
-    "editorLabel": "Éditeur",
-    "editorValue": "Canvas 1920 × 1080",
-    "platformLabel": "Plateforme",
-    "coreLabel": "Tapiz core",
-    "detailsTitle": "Détails",
-    "aboutTitle": "À propos de Tapiz Decks",
-    "aboutBody": "Un éditeur visuel pour les cours, soutenances et présentations internes, avec diapositives, thèmes, éléments et mode présentateur.",
-    "shortcutsBadge": "Travail rapide",
-    "shortcutsTitle": "Raccourcis",
-    "shortcutsBody": "Ctrl+Z/Y annule et rétablit, Ctrl+D duplique une diapositive, Ctrl+C/X/V agit sur les éléments et les flèches pilotent la présentation."
   },
   "inspector": {
     "slideTitle": "Diapositive",
@@ -302,17 +271,11 @@
     "deckSubject": "Matière"
   },
   "workspace": {
-    "kicker": "Powered by Stative Software Solutions",
-    "startTitle": "Créez une présentation mémorable",
-    "noDeckSelected": "Choisissez une présentation ou commencez avec l'un des plus de 60 thèmes.",
+    "startTitle": "Aucune présentation ouverte",
+    "noDeckSelected": "Choisissez une présentation dans la liste ou créez-en une.",
     "create": "Nouvelle présentation",
-    "themesIncluded": "Plus de 60 thèmes conçus",
-    "canvasIncluded": "Format 16:9",
-    "exportIncluded": "PDF et fichier portable",
-    "featuredThemes": "Thèmes à la une",
-    "featuredThemesHint": "Prévisualisez le style, puis choisissez les détails dans la galerie.",
-    "exploreThemes": "Voir tous les thèmes",
-    "previewTheme": "Ouvrir la galerie",
+    "featuredThemes": "Thèmes",
+    "exploreThemes": "Tous les thèmes",
     "replaceConfirm": "Toutes les diapositives seront remplacées par {{count}} diapositives de départ. Continuer ?",
     "ungroupedYear": "Sans année universitaire"
   },
@@ -330,7 +293,7 @@
     "action": "Partager",
     "title": "Partager la présentation",
     "sharedWith": "Partagé avec",
-    "noShares": "Personne n'a encore l'accès en modification.",
+    "noShares": "Personne n’a accès en modification.",
     "newShare": "Accorder l'accès",
     "member": "Membre de la matière",
     "choose": "Choisir...",
@@ -349,9 +312,7 @@
     "removeError": "Impossible de retirer l'accès.",
     "loadError": "Impossible de charger les partages. Réessayez."
   },
-  "tree": {
-    "empty": "Rien ici pour le moment."
-  },
+  "tree": {},
   "errors": {
     "generic": "Une erreur est survenue. Veuillez réessayer."
   },
@@ -428,5 +389,43 @@
     "replace": "Remplacer",
     "replaceAll": "Tout remplacer",
     "close": "Fermer la recherche"
+  },
+  "gallery": {
+    "deckCount_one": "{{count}} présentation",
+    "deckCount_other": "{{count}} présentations",
+    "search": "Rechercher des présentations...",
+    "path": "Chemin du dossier",
+    "moveTo": "Déplacer vers : {{name}}",
+    "noMatches": "Aucune présentation de ce nom",
+    "deckActions": "Actions pour {{title}}",
+    "folderActions": "Actions pour le dossier {{title}}",
+    "shapes": "Formes",
+    "properties": "Propriétés",
+    "more": "Autres actions"
+  },
+  "ribbon": {
+    "label": "Commandes",
+    "clipboard": "Presse-papiers",
+    "slides": "Diapositives",
+    "font": "Police",
+    "insert": "Insertion",
+    "design": "Conception",
+    "show": "Diaporama",
+    "view": "Affichage",
+    "allThemes": "Tous les thèmes",
+    "fromStart": "Depuis le début",
+    "fromCurrent": "Depuis celle-ci",
+    "formatPane": "Mise en forme",
+    "defaultColor": "Couleur par défaut",
+    "slideOf": "Diapositive {{n}} sur {{total}}",
+    "paste": "Coller",
+    "cut": "Couper",
+    "copy": "Copier",
+    "duplicate": "Dupliquer",
+    "delete": "Supprimer",
+    "notes": "Notes"
+  },
+  "start": {
+    "blank": "Présentation vide"
   }
 }

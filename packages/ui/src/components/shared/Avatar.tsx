@@ -12,6 +12,6 @@ export function Avatar({ src, name = "?", size = "md", className = "" }: AvatarP
   return src ? (
     <img src={src} alt={name} className={`rounded-full border border-(--tapiz-border-strong) object-cover ${sizes[size]} ${className}`} />
   ) : (
-    <span className={`inline-grid place-items-center rounded-full border border-(--tapiz-border-strong) bg-(--tapiz-accent-soft) font-semibold text-(--tapiz-accent) ${sizes[size]} ${className}`}>{initials}</span>
+    <span className={`inline-grid place-items-center rounded-full border border-(--tapiz-border-strong) bg-(--tapiz-accent-soft) font-semibold text-(--tapiz-accent-text) ${sizes[size]} ${className}`}>{initials}</span>
   );
 }

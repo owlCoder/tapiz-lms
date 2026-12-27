@@ -325,7 +325,7 @@ export function Select({
           style={menuStyle ?? { position: "fixed", top: -9999, left: -9999, maxHeight: 288, zIndex: 9999 }}
           /* Scrolling lives in a nested element so the scrollbar is clipped by the rounded
              border rather than painted across it. */
-          className="overflow-hidden rounded-xl border border-border/70 bg-ink-200/95 shadow-2xl backdrop-blur-lg"
+          className="tapiz-pop overflow-hidden rounded-xl border border-border/70 bg-ink-200/95 shadow-2xl backdrop-blur-lg"
         >
           {/* Inherits the measured cap from the wrapper so the list scrolls within the space the
               viewport actually has, instead of a fixed height that overflows small screens. */}
@@ -378,7 +378,7 @@ export function Select({
             })}
           </div>
         </div>,
-        document.body,
+        document.fullscreenElement ?? document.body,
       ) : null}
     </>
   );

@@ -1,51 +1,14 @@
 {
   "page": {
-    "title": "Dokumentumok",
-    "subtitle": "Hozzon létre és szerkesszen a tárgyaihoz kapcsolódó dokumentumokat, és exportálja PDF-be.",
-    "info": "A dokumentumok tantárgyak szerint vannak rendezve. Bal oldalon a tantárgyakat, mappákat és fájlokat böngészi, jobb oldalon pedig a tartalmat vagy a fejléc- és láblécszekciókat szerkeszti.",
-    "noSubjects": "Nincs aktív tárgya."
+    "title": "Dokumentumok"
   },
-  "desktopOnly": {
-    "title": "Nagyobb képernyőn érhető el",
-    "description": "A Tapiz Docs munkaterület jelenleg csak asztali és szélesebb képernyőkre van optimalizálva. Nyissa meg ezt az oldalt számítógépen, vagy növelje az ablak méretét a folytatáshoz."
-  },
-  "tree": {
-    "empty": "Még nincs dokumentum."
-  },
-  "emptySelection": "Írjon olyan dokumentumot, amit érdemes megosztani",
-  "emptySelectionHint": "Nyisson meg egy meglévő dokumentumot a tantárgyaiból, vagy kezdjen újat egy üres oldalon.",
-  "emptyState": {
-    "kicker": "Powered by Stative Software Solutions",
-    "templatesIncluded": "Oktatási és munka sablonok",
-    "structureIncluded": "Címek, táblázatok és listák",
-    "exportIncluded": "PDF és hordozható fájl",
-    "featuredTemplates": "Kezdjen világos szerkezettel",
-    "featuredTemplatesHint": "Válasszon kiindulópontot, majd alakítsa a tartalmat a szerkesztőben.",
-    "exploreTemplates": "Összes sablon",
-    "openGallery": "Galéria megnyitása"
-  },
+  "desktopOnly": {},
+  "tree": {},
+  "emptyState": {},
   "loading": "Betöltés...",
   "notFound": "A dokumentum nem található.",
-  "titlePlaceholder": "Dokumentum címe",
-  "workspace": {
-    "subjectsLabel": "Tárgyak és dokumentumok",
-    "emptySubject": "Ehhez a tárgyhoz még nincsenek dokumentumok.",
-    "editorSuite": "Dokumentum munkaterület",
-    "editorTab": "Dokumentum",
-    "pdfTab": "PDF beállítások",
-    "ungroupedYear": "Nincs tanév",
-    "autosave": "AutoSave",
-    "treeLabel": "Dokumentumok",
-    "emptyTitle": "A lap készen áll"
-  },
+  "workspace": {},
   "ribbon": {
-    "home": "Kezdőlap",
-    "insert": "Beszúrás",
-    "layout": "Elrendezés",
-    "references": "Hivatkozások",
-    "review": "Áttekintés",
-    "help": "Névjegy",
-    "comingSoon": "Ez a szakasz a v2-re van tervezve, jelenleg csak helyőrző munkaterületként látható.",
     "fullscreen": "Szerkesztés teljes képernyőn",
     "exitFullscreen": "Kilépés a teljes képernyőből"
   },
@@ -58,16 +21,12 @@
     "share": "Megosztás",
     "cancel": "Mégse",
     "saveNow": "Mentés most",
-    "open": "Dokumentum megnyitása",
     "back": "Vissza a dokumentumokhoz",
-    "exportPdf": "Letöltés PDF-ben",
-    "exportPdfBusy": "PDF előkészítése",
     "exportArchive": "Exportálás fájlba",
-    "exportArchiveBusy": "Exportálás...",
     "importArchive": "Importálás fájlból",
-    "importArchiveBusy": "Importálás...",
     "importFailed": "A fájlt nem sikerült importálni. Ellenőrizze, hogy Tapiz fájl-e.",
-    "importSucceeded": "Az importálás befejeződött."
+    "importSucceeded": "Az importálás befejeződött.",
+    "close": "Bezárás"
   },
   "dialogs": {
     "createDocumentTitle": "Új dokumentum",
@@ -98,29 +57,22 @@
     "saving": "Mentés...",
     "unsaved": "Nem mentett módosítások",
     "lockedElsewhere": "A dokumentum egy másik eszközön van megnyitva",
-    "viewOnly": "Csak megtekintési hozzáférése van.",
     "beingEdited": "A dokumentumot jelenleg szerkesztik.",
     "leaseLost": "A szerkesztési zárolás lejárt vagy átvették.",
     "contentChanged": "A dokumentum időközben máshol módosult. Töltse újra a szerkesztés folytatásához.",
     "leaseError": "Kapcsolati hiba. Kérjük, próbálja újra.",
-    "subjectReadOnly": "Ezt a dokumentumot azért látja, mert Ön is oktatja ezt a tantárgyat. Kérjen szerkesztési hozzáférést a tulajdonostól.",
-    "subjectReadOnlyBy": "Ezt a dokumentumot azért látja, mert Ön is oktatja ezt a tantárgyat. Kérjen szerkesztési hozzáférést {{name}} oktatótól.",
     "beingEditedBy": "{{name}} éppen most szerkeszti ezt a dokumentumot."
   },
   "editor": {
     "heading1": "Címsor 1",
     "heading2": "Címsor 2",
     "heading3": "Címsor 3",
-    "heading4": "Címsor 4",
-    "heading5": "Címsor 5",
-    "heading6": "Címsor 6",
     "bold": "Félkövér",
     "italic": "Dőlt",
     "underline": "Aláhúzott",
     "bulletList": "Felsorolás",
     "orderedList": "Számozott lista",
     "blockquote": "Idézet",
-    "horizontalRule": "Vízszintes vonal",
     "table": "Táblázat",
     "image": "Kép",
     "imageTooLarge": "A kép nagyobb 5 MB-nál. Válasszon kisebb fájlt.",
@@ -136,7 +88,6 @@
     "copyDone": "Szöveg másolva.",
     "cutDone": "Szöveg kivágva.",
     "pasteDone": "Szöveg beillesztve.",
-    "clearFormattingDone": "A formázás alapértelmezettre állítva.",
     "clipboardError": "A vágólap elérése sikertelen.",
     "noSelection": "Előbb jelöljön ki szöveget.",
     "contextMenu": "Dokumentumműveletek",
@@ -155,48 +106,36 @@
     "alignJustify": "Sorkizárás",
     "indent": "Behúzás növelése",
     "outdent": "Behúzás csökkentése",
-    "case": "Kisbetű/Nagybetű",
-    "caseTransform": "Kis-/nagybetű módosítása",
     "case_upper": "Nagybetűs",
     "case_lower": "kisbetűs",
     "case_title": "Szavankénti Nagybetű",
     "case_sentence": "Mondatkezdő nagybetű",
-    "page": "{{n}}. oldal",
     "tableSize": "{{rows}} × {{cols}} táblázat",
     "pageOf": "{{n}} / {{total}}. oldal",
-    "groupText": "Szöveg",
-    "groupClipboard": "Vágólap",
-    "groupFont": "Formázás",
-    "groupParagraph": "Bekezdés",
-    "groupInsert": "Beszúr",
     "zoomIn": "Nagyítás",
     "zoomOut": "Kicsinyítés",
     "zoomReset": "Nagyítás visszaállítása",
     "pageOfShort": "{{n}} / {{total}}",
     "placeholder": "Kezdjen el gépelni…",
-    "groupLinks": "Hivatkozások"
+    "textStyle": "Bekezdésstílus",
+    "bodyText": "Normál szöveg",
+    "defaultColor": "Alapértelmezett szín",
+    "noHighlight": "Nincs kiemelés",
+    "moreFormatting": "További formázás",
+    "link": "Hivatkozás",
+    "line": "Vonal"
   },
   "pdf": {
-    "config": "Beállítások",
-    "configTitle": "PDF fejléc és lábléc beállítások",
     "download": "PDF letöltése",
     "header": "Fejléc",
-    "headerDescription": "A lap felső részének és a tartalomtól való elválasztásának beállításai.",
     "footer": "Lábléc",
-    "footerDescription": "Az alsó rész, oldalszámok és a végső bélyeg beállításai.",
     "university": "Egyetem neve",
     "faculty": "Kar neve",
     "subject": "Tárgy neve",
     "academicYear": "Tanév",
     "customText": "Lábléc szövege",
     "pageNumber": "Oldalszám megjelenítése",
-    "logoComingSoon": "A fejléc logó hamarosan érkezik.",
-    "error": "A PDF létrehozása sikertelen.",
-    "stamp": "Generated by Tapiz LMS",
-    "footerText": "Lábléc szövege",
     "alignment": "Pozíció",
-    "show": "Megjelenítés",
-    "footerNote": "Az oldalbélyegző a fejlécben jelenik meg.",
     "align_left": "Balra",
     "align_center": "Középre",
     "align_right": "Jobbra",
@@ -207,27 +146,7 @@
     "clearHeader": "Fejléc törlése",
     "clearFooter": "Lábléc törlése"
   },
-  "help": {
-    "panelTitle": "Az alkalmazásról",
-    "panelSubtitle": "Alapadatok és releváns információk",
-    "appName": "Tapiz",
-    "description": "Dokumentszerkesztő tantárgyi űrlapokhoz, döntésekhez és oktatási anyagokhoz beépített automatikus mentéssel és PDF exporttal.",
-    "release": "v{{version}} · RELEASE · core {{core}}",
-    "versionLabel": "Verzió",
-    "environmentLabel": "Környezet",
-    "environmentValue": "Production",
-    "platformLabel": "Platform",
-    "platformValue": "Web (React + Vite)",
-    "authorLabel": "Szerző",
-    "updatedLabel": "Utolsó frissítés",
-    "updatedValue": "2026. június 5.",
-    "aboutTitle": "A Tapiz Docs névjegye",
-    "aboutBody": "A Tapiz Docs a Tapiz LMS beépített dokumentumszerkesztő alrendszere, amely a gyors munkára, az átlátható szerkezetre és a nyomtatásra kész exportra összpontosít.",
-    "releaseTitle": "Aktuális csomag",
-    "releaseBody": "Ez a kiadás szalagos munkafolyamatot, külön fejléc- és láblécszekciókat, bérletvédelemmel ellátott szerkesztést és automatikus mentést hoz.",
-    "docsBadge": "Docs",
-    "detailsTitle": "Részletek"
-  },
+  "help": {},
   "share": {
     "title": "Dokumentum megosztása",
     "subtitle": "Válasszon tárgytagot és hozzáférési szintet.",
@@ -241,12 +160,9 @@
     "removeAccess": "Hozzáférés eltávolítása",
     "removeSuccess": "Hozzáférés eltávolítva.",
     "removeError": "Nem sikerült eltávolítani a hozzáférést.",
-    "noShares": "Még senki sem fér hozzá.",
-    "newShare": "Felhasználó hozzáadása"
+    "noShares": "Még senki sem fér hozzá."
   },
   "prompts": {
-    "documentName": "Dokumentum neve:",
-    "folderName": "Mappa neve:",
     "confirmDeleteDocument": "Törli ezt a dokumentumot?",
     "confirmDeleteFolder": "Törli a mappát? A dokumentumok a tárgy gyökerébe kerülnek."
   },
@@ -272,18 +188,14 @@
     "marginNarrow": "Szűk",
     "marginWide": "Széles",
     "pageBreak": "Oldaltörés",
-    "groupPage": "Oldal",
-    "groupMargins": "Margók",
-    "groupInsert": "Beszúr"
+    "groupPage": "Oldal"
   },
   "review": {
     "words": "Szavak",
     "characters": "Karakterek",
     "paragraphs": "Bekezdések",
     "title": "Dokumentumstatisztika",
-    "empty": "Kezdjen el gépelni a statisztikák megtekintéséhez.",
     "sentences": "Mondatok",
-    "readingTitle": "Olvasás",
     "readingTime": "Olvasási idő",
     "readingMinutes_one": "{{count}} perc",
     "readingMinutes_other": "{{count}} perc"
@@ -292,24 +204,12 @@
     "toc": "Tartalomjegyzék",
     "empty": "Adjon címsorokat a dokumentumhoz a tartalomjegyzék generálásához.",
     "goTo": "Ugrás a címsorhoz",
-    "untitled": "Cím nélküli címsor",
-    "headingCount_one": "{{count}} címsor",
-    "headingCount_other": "{{count}} címsor"
+    "untitled": "Cím nélküli címsor"
   },
   "access": {
-    "canEdit": "Szerkesztheti ezt a dokumentumot",
-    "readOnly": "Ezt a dokumentumot csak olvashatja",
-    "canEditShort": "Szerkeszthető",
     "viewOnlyShort": "Csak olvasható"
   },
   "finder": {
-    "subjectsTitle": "Tantárgyak",
-    "back": "Vissza",
-    "itemCount_one": "{{count}} elem",
-    "itemCount_other": "{{count}} elem",
-    "newHere": "Új dokumentum itt",
-    "newFolderHere": "Új mappa itt",
-    "editedAt": "módosítva {{when}}",
     "downloadAllHere": "Összes letöltése ZIP-ként"
   },
   "templates": {
@@ -317,8 +217,6 @@
     "subtitle": "Válasszon kiindulópontot, nevet és tantárgyat.",
     "defaultTitle": "Névtelen dokumentum",
     "subjectLabel": "Tantárgy",
-    "galleryLabel": "Válasszon kiinduló struktúrát",
-    "galleryCount": "Megjelenített sablonok: {{count}}",
     "searchPlaceholder": "Sablonok keresése…",
     "noResults": "Nincs a keresésnek megfelelő sablon",
     "clearSearch": "Keresés törlése",
@@ -499,8 +397,7 @@
     "add": "Hivatkozás hozzáadása",
     "save": "Mentés",
     "cancel": "Mégse",
-    "remove": "Hivatkozás eltávolítása",
-    "open": "Hivatkozás megnyitása"
+    "remove": "Hivatkozás eltávolítása"
   },
   "find": {
     "title": "Keresés",
@@ -510,9 +407,41 @@
     "next": "Következő találat",
     "previous": "Előző találat",
     "caseSensitive": "Kis- és nagybetű megkülönböztetése",
-    "replaceTitle": "Csere",
     "replacePlaceholder": "Csere erre",
     "replace": "Csere",
     "replaceAll": "Összes cseréje"
+  },
+  "gallery": {
+    "documentCount_one": "{{count}} dokumentum",
+    "documentCount_other": "{{count}} dokumentum",
+    "documentActions": "Műveletek: {{title}}",
+    "folderActions": "Mappaműveletek: {{title}}",
+    "moveTo": "Áthelyezés ide: {{name}}",
+    "search": "Dokumentumok keresése",
+    "path": "Mappa útvonala",
+    "more": "További műveletek",
+    "noMatches": "Nincs a keresésnek megfelelő dokumentum",
+    "emptyTitle": "Nincs dokumentum",
+    "emptyDescription": "Hozzon létre egyet üres lapból vagy sablonból, vagy importáljon fájlt.",
+    "properties": "Oldaltulajdonságok"
+  },
+  "word": {
+    "group": {
+      "clipboard": "Vágólap",
+      "paragraph": "Bekezdés",
+      "styles": "Stílusok",
+      "insert": "Beszúrás"
+    },
+    "break": "Törés",
+    "pageSetup": "Oldalbeállítás",
+    "navigation": "Navigáció",
+    "pageShort": "Oldal",
+    "blank": "Üres dokumentum",
+    "moreTemplates": "Minden sablon",
+    "columnName": "Név",
+    "columnChanged": "Módosítva",
+    "columnAccess": "Hozzáférés",
+    "accessOwner": "Saját",
+    "accessEdit": "Szerkesztés"
   }
 }

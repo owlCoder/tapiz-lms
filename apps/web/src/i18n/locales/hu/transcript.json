@@ -1,7 +1,6 @@
 {
   "page": {
     "title": "Leckekönyv",
-    "subtitle": "Összesített tanulmányi áttekintés",
     "info": "Tekintse át a jelenlétet és a ponttáblákat minden felvett tantárgynál. Az összesítés bármikor PDF-be exportálható.",
     "empty": "Még nincs felvett tantárgy."
   },
@@ -12,14 +11,14 @@
     "overallAttendance": "Összesített jelenlét"
   },
   "subjectCard": {
-    "sheetsLabel": "Érdemjegy táblázatok",
-    "attendanceLabel": "Jelenlét",
     "examStatus": {
-      "registered": "{{count}} jelentkezett",
-      "passed": "{{count}} teljesített",
-      "upcoming": "{{count}} közelgő"
+      "upcoming": "{{count}} közelgő",
+      "past_one": "{{count}} lezajlott",
+      "past_other": "{{count}} lezajlott"
     },
-    "viewGrades": "Jegyek megtekintése"
+    "attendance": "Jelenlét: {{total}} alkalomból {{attended}} ({{pct}}%)",
+    "sheets_one": "{{count}} pontlap",
+    "sheets_other": "{{count}} pontlap"
   },
   "export": {
     "button": "PDF exportálása",

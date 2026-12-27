@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **status** | **string** |  | [default to undefined]
 **checkMode** | **string** |  | [default to undefined]
 **detailCode** | **string** |  | [default to undefined]
+**latencyMs** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +19,7 @@ const instance: HealthStatus200ResponseComponentsApi = {
     status,
     checkMode,
     detailCode,
+    latencyMs,
 };
 ```
 

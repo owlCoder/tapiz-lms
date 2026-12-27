@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { ScreenTitle } from "../../shared/components/ui/ScreenTitle";
 import { Pagination } from "../../shared/components/shared/Pagination";
-import { History, Select } from "@tapizlabs/ui";
-import { AuditLogTable, AuditActionFilter, auditService } from "../../features/audit";
+import { Select } from "@tapizlabs/ui";
+import { AuditActionFilter, AuditLogList, auditService } from "../../features/audit";
 import type { AuditPageResult } from "../../features/audit";
 import { useUniversities, useFacultiesByUniversity } from "../../features/admin";
 
@@ -37,49 +37,41 @@ export default function AdminAuditPage() {
   });
 
   return (
-      <div className="min-w-0 space-y-5">
-        <PageHeader
-          icon={<History size={18} />}
-          title={t("pageTitle")}
-          subtitle={t("subtitle", { count: data?.total ?? "-" })}
-        />
+    <div className="flex min-w-0 flex-col gap-3 pb-6">
+      <ScreenTitle title={t("pageTitle")} subtitle={t("subtitle")} />
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <AuditActionFilter value={action} onChange={(v) => { setAction(v); setPage(1); }} />
-
-          <Select
-            value={universityId ?? ""}
-            onChange={(e) => handleUniversityChange(e.target.value)}
-            aria-label={t("filter.allUniversities")}
-          >
-            <option value="">{t("filter.allUniversities")}</option>
-            {universities?.map((u) => (
-              <option key={u.id} value={u.id}>{u.shortName}</option>
-            ))}
-          </Select>
-
-          <Select
-            value={facultyId ?? ""}
-            onChange={(e) => handleFacultyChange(e.target.value)}
-            disabled={universityId === undefined}
-            aria-label={t("filter.allFaculties")}
-          >
-            <option value="">{t("filter.allFaculties")}</option>
-            {faculties?.map((f) => (
-              <option key={f.id} value={f.id}>{f.shortName}</option>
-            ))}
-          </Select>
-        </div>
-
-        <AuditLogTable entries={data?.data ?? []} isLoading={isLoading} />
-
-        <Pagination
-          page={page}
-          totalPages={data?.totalPages ?? 1}
-          totalItems={data?.total}
-          pageSize={50}
-          onChange={setPage}
-        />
-      </div>
+      <AuditLogList
+        entries={data?.data ?? []}
+        total={data?.total}
+        isLoading={isLoading}
+        filters={
+          <>
+            <AuditActionFilter value={action} onChange={(v) => { setAction(v); setPage(1); }} />
+            <Select
+              value={universityId ?? ""}
+              onChange={(e) => handleUniversityChange(e.target.value)}
+              aria-label={t("filter.allUniversities")}
+            >
+              <option value="">{t("filter.allUniversities")}</option>
+              {universities?.map((u) => (
+                <option key={u.id} value={u.id}>{u.shortName}</option>
+              ))}
+            </Select>
+            <Select
+              value={facultyId ?? ""}
+              onChange={(e) => handleFacultyChange(e.target.value)}
+              disabled={universityId === undefined}
+              aria-label={t("filter.allFaculties")}
+            >
+              <option value="">{t("filter.allFaculties")}</option>
+              {faculties?.map((f) => (
+                <option key={f.id} value={f.id}>{f.shortName}</option>
+              ))}
+            </Select>
+          </>
+        }
+      />
+      <Pagination page={page} totalPages={data?.totalPages ?? 1} totalItems={data?.total} pageSize={50} onChange={setPage} />
+    </div>
   );
 }

@@ -1,16 +1,6 @@
 {
   "page": {
-    "title": "Présences",
-    "subtitle": "{{count}} présences enregistrées",
-    "info": "Toutes les présences enregistrées pour la matière sélectionnée. Les enregistrements par séance sont conservés pour l'année universitaire en cours et la précédente ; les années plus anciennes ne sont conservées que sous forme de totaux par matière.",
-    "empty": "Aucune présence enregistrée.",
-    "selectSubject": "Sélectionnez une matière",
-    "tabPanel": "Par séance",
-    "tabTable": "Toutes les présences",
-    "emptyTitle": "Aucune présence enregistrée",
-    "emptyBody": "Les présences apparaissent ici dès que les étudiants scannent le QR code en cours.",
-    "noFilterResultsTitle": "Aucune présence pour ces filtres",
-    "noFilterResultsBody": "Modifiez la date, la séance ou la recherche, ou effacez les filtres pour tout afficher."
+    "noFilterResultsTitle": "Aucune présence pour ces filtres"
   },
   "toasts": {
     "added": "Présence ajoutée",
@@ -19,10 +9,6 @@
     "deleted": "Présence supprimée",
     "deleteError": "Erreur lors de la suppression de la présence",
     "pdfError": "Erreur lors de la génération du PDF"
-  },
-  "confirm": {
-    "deleteTitle": "Supprimer la présence",
-    "deleteDesc": "La présence de l'étudiant {{name}} pour la séance n°{{number}} sera définitivement supprimée."
   },
   "exportPdf": "Exporter",
   "exportDialog": {
@@ -49,25 +35,12 @@
     "absentBadge": "{{count}} absents",
     "allGroups": "Tous les groupes",
     "group": "Groupe {{number}}",
-    "searchPlaceholder": "Rechercher par nom, filière, numéro étudiant..."
+    "searchPlaceholder": "Rechercher par nom, filière, numéro étudiant...",
+    "summary": "{{present}} présents sur {{total}}"
   },
   "panel": {
-    "presentHeader": "Présents ({{count}})",
     "absentHeader": "Absents ({{count}})",
-    "tabPresent": "Présents ({{count}})",
-    "tabAbsent": "Absents ({{count}})",
-    "bulkAdd": "Inscrire ({{count}})",
-    "bulkAddTooltip": "Marque la présence pour les {{count}} étudiants absents en une fois",
-    "attendanceBtn": "Présence",
-    "absenceBtn": "Absence",
-    "noPresent": "Aucun étudiant présent",
     "allPresent": "Tous les étudiants sont présents",
-    "panelTitle": "Présence par séance",
-    "panelSubtitle": "Consulter et enregistrer les présences par séance et type",
-    "selectSession": "- Sélectionner une séance -",
-    "viewList": "Liste",
-    "viewGrid": "Grille",
-    "retry": "Réessayer",
     "pendingTitle": "Scan accepté, en attente d'enregistrement",
     "bufferPending_one": "{{count}} scan accepté attend l'enregistrement",
     "bufferPending_other": "{{count}} scans acceptés attendent l'enregistrement",
@@ -79,9 +52,7 @@
     "targetLabel": "Saisie manuelle dans",
     "emptyTitle": "Aucune séance tenue pour l'instant",
     "emptyBody": "Dès que vous lancez votre première séance et que les étudiants scannent le code QR, vous voyez ici qui était présent à chaque séance et pouvez compléter la liste à la main.",
-    "emptyAction": "Lancer une séance",
-    "pickTitle": "Choisissez une séance",
-    "pickBody": "Choisissez le type et le numéro d'une séance pour voir qui était présent et compléter la liste à la main."
+    "emptyAction": "Créer un code QR"
   },
   "filters": {
     "allSessions": "Toutes les séances",
@@ -134,13 +105,18 @@
     "kpiRegular": "Étudiants réguliers",
     "kpiSessions": "Total des séances",
     "kpiOfEnrolled": "% des inscrits",
-    "noSessionsTitle": "Aucune séance tenue pour l'instant",
-    "noSessionsBody": "Les absences proviennent des séances avec appel par QR code. Dès la première séance, vous verrez ici qui l'a manquée."
+    "noSessionsTitle": "Aucune séance tenue",
+    "noSessionsBody": "Les absences proviennent des séances avec appel par QR code. Dès la première séance, vous verrez ici qui l'a manquée.",
+    "tabAll": "Tous",
+    "noneZeroTitle": "Tous sont venus",
+    "noneZeroBody": "Aucun étudiant n'est sans présence enregistrée.",
+    "noneLowTitle": "Personne sous les 25 %",
+    "noneLowBody": "Chaque inscrit a assisté à au moins un quart des séances."
   },
   "sessionCard": {
     "active": "Actif",
     "inactive": "Inactif",
-    "deleting": "Suppression"
+    "deleting": "Supprimer"
   },
   "donut": {
     "present": "Présents",
@@ -159,36 +135,23 @@
     "rotateError": "Impossible d’actualiser le code QR. Réessayez manuellement.",
     "revokeError": "Erreur lors de la révocation du code QR.",
     "qrAlt": "Code QR",
-    "revokeBtnShort": "Révoquer le code",
+    "revokeBtnShort": "Révoquer",
     "revokeConfirmTitle": "Révoquer ce code QR ?",
     "revokeConfirmDescription": "Les étudiants ne pourront plus s'inscrire avec ce code. Les présences déjà enregistrées sont conservées.",
-    "rotateBtnShort": "Renouveler le code"
+    "rotateBtnShort": "Actualiser"
   },
   "shared": {
     "present": "Présent",
     "absent": "Absent",
     "allPresent": "Tous les étudiants sont présents.",
-    "allPresentExcl": "Tous les étudiants sont présents !",
+    "allPresentExcl": "Tout le monde est présent",
     "noStudents": "Aucun étudiant.",
     "noResults": "Aucun résultat pour \"{{search}}\".",
     "noAttendanceForSession": "Aucune présence enregistrée pour cette séance."
   },
   "sessions": {
     "page": {
-      "title": "Séances",
-      "subtitle": "{{filtered}} / {{total}} séances",
-      "subtitleAll": "{{total}} séances",
-      "info": "Liste de toutes les séances pour la matière sélectionnée avec vue des présences, saisie manuelle, suppression et export PDF.",
-      "searchPlaceholder": "Rechercher des séances...",
-      "emptySearch": "Aucune séance pour \"{{search}}\".",
-      "emptyType": "Aucune séance de type \"{{type}}\".",
-      "empty": "Aucune séance créée pour cette matière.",
-      "selectSubject": "Sélectionnez une matière",
-      "exportPdf": "Exporter en PDF",
-      "refresh": "Actualiser la liste",
-      "deleteConfirmLabel": "Supprimer",
-      "emptyTitle": "Aucune séance pour l'instant",
-      "emptyBody": "Les cours, TP et permanences de ce cours, avec horaires et présences, apparaissent ici dès leur création."
+      "deleteConfirmLabel": "Supprimer"
     },
     "toasts": {
       "deleted": "Séance supprimée avec succès",
@@ -202,66 +165,30 @@
   },
   "qr": {
     "page": {
-      "title": "Créer un code QR",
-      "subtitle": "Créez un code sécurisé pour le suivi des présences",
-      "info": "Générez un code QR pour une séance. Les étudiants le scannent pour enregistrer leur présence, tandis que le jeton change automatiquement pour plus de sécurité.",
       "setupTitle": "Nouveau code QR",
       "setupDescription": "Définissez la matière et les détails de la séance avant de générer le code.",
-      "stepsTitle": "Trois étapes pour la présence",
-      "steps": {
-        "1": "Sélectionnez une matière",
-        "2": "Définissez la séance",
-        "3": "Affichez le code aux étudiants"
-      },
-      "subjectLabel": "Matière",
       "typeLabel": "Type de séance",
       "numberLabel": "Numéro de séance",
-      "numberPlaceholder": "ex. 1, 2, 3...",
-      "creating": "Création...",
       "createBtn": "Créer le code QR",
       "errInvalidNumber": "Saisissez un numéro de séance valide",
       "errGenerate": "Erreur lors de la création du code QR",
-      "activeQRs": "Codes QR actifs ({{count}})",
-      "noActiveQRs": "Aucun code QR actif",
-      "noActiveQRsHint": "Les codes créés apparaîtront ici et seront actualisés automatiquement pendant la séance.",
-      "noActiveQRsAction": "Configurer un nouveau code",
-      "emptyStepsTitle": "Ce qui se passe ensuite",
-      "emptySteps": {
-        "1": "Le code s’actualise automatiquement",
-        "2": "Les étudiants scannent avec leur appareil",
-        "3": "La présence est enregistrée immédiatement"
-      },
       "noSubjects": "Vous n’avez aucune matière active pour créer un code QR.",
-      "errNoSubject": "Sélectionnez une matière avant de créer un code QR."
+      "newQR": "Nouveau code QR"
     }
   },
   "scanStudents": {
     "page": {
-      "title": "Présence : scanner les étudiants",
-      "subtitle": "Scannez les codes QR personnels des étudiants pour enregistrer les présences",
-      "info": "Sélectionnez une matière et une séance, puis scannez le QR personnel de chaque étudiant. La présence est enregistrée immédiatement et les doublons sont signalés.",
+      "title": "Scanner les étudiants",
       "sessionLabel": "Séance",
-      "startBtn": "Démarrer le scan",
-      "stopBtn": "Arrêter",
-      "noSessions": "Aucune séance. Créez-en une ici pour continuer.",
+      "startBtn": "Démarrer la caméra",
       "cameraIdle": "Caméra inactive",
-      "cameraHint": "Sélectionnez une séance et démarrez la caméra lorsque vous êtes prêt.",
+      "cameraHint": "Autorisez la caméra dans le navigateur, puis démarrez-la.",
       "cameraError": "Impossible d'accéder à la caméra",
-      "feedTitle": "L’étudiant présente « Mon QR »",
-      "feedEmpty": "Aucun scan pour l'instant.",
-      "scannedCount": "{{count}} enregistré(s)",
-      "steps": {
-        "1": "Sélectionnez la matière et la séance",
-        "2": "Démarrez la caméra",
-        "3": "Scannez le QR personnel de l’étudiant"
-      },
+      "feedEmpty": "Personne n'est enregistré",
       "recorded": "Présence enregistrée",
       "notRecorded": "Non enregistrée",
       "soundOn": "Activer le son",
       "soundOff": "Couper le son",
-      "createSession": "Nouvelle séance",
-      "createAndSelect": "Créer et sélectionner",
-      "rosterTitle": "Présences enregistrées",
       "rosterError": "La liste des présences est indisponible.",
       "rosterLoading": "Chargement des présences…",
       "alreadyRecorded": "Déjà enregistré"
@@ -288,5 +215,54 @@
     "noSession": "Sans séance (en-tête vierge)",
     "confirm": "Télécharger la feuille",
     "cancel": "Annuler"
+  },
+  "checkIn": {
+    "title": "Appel",
+    "arrived": "enregistrés",
+    "arrivedHint": "Les étudiants apparaissent dès qu'ils scannent le code ou que vous scannez le leur.",
+    "newSession": "Nouvelle séance",
+    "scanCards": "Scanner les étudiants",
+    "noSessions": "Aucune séance pour cette matière",
+    "noSessionsBody": "Créez une séance et affichez son code à l'écran.",
+    "closed": "Le code de cette séance n'est pas actif",
+    "closedBody": "Vous pouvez toujours scanner les étudiants ; créez une séance pour afficher un code.",
+    "cancel": "Annuler",
+    "done": "Terminé"
+  },
+  "matrix": {
+    "title": "Registre des présences",
+    "student": "Étudiant",
+    "total": "Présences",
+    "presentRow": "Présents",
+    "present": "Présent",
+    "absent": "Non enregistré",
+    "pending": "Scan en attente",
+    "record": "Enregistrer",
+    "remove": "Supprimer la présence",
+    "recordedAt": "Enregistré le {{when}}.",
+    "absentHint": "L'étudiant n'est pas enregistré à cette séance.",
+    "presentOf": "{{present}} présents sur {{total}}",
+    "deleteTerm": "Supprimer la séance",
+    "recordMany": "Enregistrer ({{count}})",
+    "chooseAll": "Tout choisir",
+    "clear": "Désélectionner",
+    "compareWith": "Comparer avec la séance",
+    "compareNone": "Sans comparaison",
+    "both": "Aux deux",
+    "only": "Seulement à : {{term}}",
+    "neither": "À aucune",
+    "nobody": "Personne",
+    "students_one": "{{count}} étudiant",
+    "students_other": "{{count}} étudiants",
+    "terms_one": "{{count}} séance",
+    "terms_other": "{{count}} séances",
+    "average": "{{percent}} % en moyenne",
+    "filter": {
+      "all": "Tous",
+      "none": "Jamais présents",
+      "low": "Un quart ou moins"
+    },
+    "loadError": "Les présences n'ont pas chargé. Actualisez la page.",
+    "printSheet": "Liste d'émargement"
   }
 }

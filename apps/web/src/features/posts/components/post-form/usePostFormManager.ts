@@ -51,10 +51,10 @@ export function usePostFormManager({
 
   const saveMutation = useMutation({
     mutationFn: async () => {
-      if (!title.trim()) throw new Error("Naslov je obavezan");
-      if (!content.trim() || content === "{}") throw new Error("Sadržaj je obavezan");
+      if (!title.trim()) throw new Error(t("posts.titleRequired"));
+      if (!content.trim() || content === "{}") throw new Error(t("posts.contentRequired"));
       if (publishAt && expiresAt && new Date(expiresAt) <= new Date(publishAt)) {
-        throw new Error("Datum isteka mora biti posle datuma objave");
+        throw new Error(t("posts.expiresAfterPublish"));
       }
 
       const trimmedPollOptions = hasPoll ? pollOptions.map((o) => o.trim()).filter(Boolean) : [];

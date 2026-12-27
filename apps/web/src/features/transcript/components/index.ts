@@ -1,2 +1,1 @@
-export { TranscriptSummaryHeader } from "./TranscriptSummaryHeader";
-export { TranscriptSubjectCard } from "./TranscriptSubjectCard";
+export { TranscriptSheet } from "./TranscriptSheet";

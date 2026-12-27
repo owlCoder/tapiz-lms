@@ -1,32 +1,23 @@
 {
   "scan": {
     "page": {
-      "title": "Skenirajte QR kod",
-      "subtitle": "Usmerite kameru prema QR kodu na ekranu asistenta",
-      "info": "Skenirajte QR kod sa ekrana asistenta i sačekajte potvrdu prisustva."
+      "title": "QR kod",
+      "subtitle": "Usmerite kameru ka kodu na ekranu u učionici",
+      "closeCode": "Zatvori"
     },
     "camera": {
       "inactive": "Kamera nije aktivna",
-      "emptyDescription": "Pokrenite kameru kada budete spremni. Skeniranje počinje tek nakon vaše potvrde.",
       "start": "Pokreni kameru",
       "stop": "Zaustavi kameru",
       "noAccess": "Nije moguće pristupiti kameri",
-      "starting": "Pokretanje kamere",
       "retry": "Pokušajte ponovo",
-      "stopping": "Zaustavljanje",
       "scanFailed": "Skeniranje nije uspelo. Pokušajte ponovo.",
-      "steps": {
-        "camera": "Dozvolite pristup kameri",
-        "point": "Usmerite uređaj prema QR kodu",
-        "confirmation": "Sačekajte potvrdu prisustva"
-      }
+      "again": "Skeniraj ponovo"
     }
   },
   "myQr": {
     "page": {
       "title": "Moj QR kod",
-      "subtitle": "Pokažite ovaj kod asistentu da evidentira vaše prisustvo",
-      "info": "Pokažite lični QR kod asistentu. Kod se automatski osvežava i ne može se ponovo koristiti.",
       "loadError": "Nije moguće učitati QR kod. Proverite konekciju i pokušajte ponovo.",
       "refreshesIn": "Osvežava se za {{seconds}}s",
       "refreshing": "Osvežavanje…",
@@ -34,9 +25,7 @@
     }
   },
   "status": {
-    "label": "// status sistema",
     "kicker": "Tapiz LMS · uživo",
-    "navLabel": "Status",
     "title": "Jasan status, bez nagađanja.",
     "intro": "Ovde proveravamo ključne LMS komponente. Kada postoji problem ili održavanje, objavljujemo šta je pogođeno i kada je dostupno novo obaveštenje.",
     "loading": "Učitavanje…",
@@ -87,7 +76,7 @@
         "impact": "Nastavni podaci ostaju dostupni; slanje poruka može kasniti."
       },
       "storage": {
-        "name": "Storage",
+        "name": "Fajlovi",
         "description": "Otpremanje, preuzimanje i prilozi nastavnih materijala.",
         "impact": "Tekst i sačuvani LMS podaci ostaju dostupni; rad sa fajlovima može biti pogođen."
       },
@@ -107,26 +96,16 @@
         "impact": "Učitani događaji mogu se izvesti lokalno, bez spoljne kalendarske veze."
       }
     },
-    "path": "/status",
-    "operational": "Radi normalno",
-    "app": "Aplikacija",
-    "appDescription": "Web aplikacija, prijava i osnovni nastavni tokovi.",
-    "database": "Baza podataka",
-    "databaseDescription": "Čuvanje i čitanje LMS podataka, evidencija i podešavanja.",
-    "fullStatusLink": "Status svih Tapiz servisa",
     "sections": {
-      "services": "Servisi",
-      "componentsKicker": "Komponente",
-      "components": "Šta trenutno proveravamo",
       "core": "Osnovni LMS",
       "integrations": "Pomoćni servisi"
     },
-    "componentsIntro": "Ovaj pregled prikazuje zdravlje ključnih komponenti koje Tapiz LMS koristi u ovom trenutku.",
-    "incidentsTitle": "Incidenti i istorija",
-    "incidentsDescription": "Za detaljniji pregled svih Tapiz proizvoda, prethodnih događaja i obaveštenja otvorite centralnu status stranicu.",
     "affected": "Pogođeno:",
     "autoRefresh": "Osvežava se automatski svakog minuta",
-    "refresh": "Osveži"
+    "refresh": "Osveži",
+    "groupCount": "{{up}} od {{total}} radi",
+    "uptime": "{{percent}}% uspešnih provera",
+    "historySummary": "Neuspešnih provera: {{failed}}, ukupno: {{total}}"
   },
   "attendance": {
     "status": {
@@ -138,11 +117,6 @@
   "session": {
     "comparisonPage": {
       "title": "Poređenje termina",
-      "subtitle": "Uporedite prisustvo studenata između dva termina",
-      "info": "Presek prisustva između dva odabrana termina - koji studenti su bili na oba, samo na jednom ili ni na jednom. Korisno za otkrivanje neravnomernog pohađanja nastave.",
-      "selectorTitle": "Odaberite predmet i termine",
-      "selectorSubtitle": "Studenti će biti grupisani prema prisustvu u odabranim terminima",
-      "subjectLabel": "Predmet",
       "termA": "Termin A",
       "termB": "Termin B",
       "tabBoth": "Oba termina",
@@ -153,16 +127,16 @@
       "tooltipOnlyA": "Studenti koji su bili na terminu A, ali nisu prisustvovali terminu B",
       "tooltipOnlyB": "Studenti koji su bili na terminu B, ali nisu prisustvovali terminu A",
       "tooltipNeither": "Studenti koji nisu prisustvovali ni terminu A ni terminu B",
-      "kpiBoth": "Oba termina",
-      "kpiOnlyA": "Samo termin A",
-      "kpiOnlyB": "Samo termin B",
-      "kpiNeither": "Ni jedan termin",
       "searchPlaceholder": "Pretraži studente...",
       "emptySearch": "Nema rezultata za unetu pretragu",
       "emptyGroup": "Nema studenata u ovoj grupi",
-      "selectBoth": "Odaberite predmet i dva termina da biste videli poređenje",
       "emptyTitle": "Izaberite dva termina",
-      "emptyBody": "Odaberite termin A i termin B iznad. Studenti se zatim grupišu prema prisustvu u ta dva termina."
+      "emptyBody": "Odaberite termin A i termin B iznad. Studenti se zatim grupišu prema prisustvu u ta dva termina.",
+      "total_one": "{{count}} prisustvo",
+      "total_few": "{{count}} prisustva",
+      "total_other": "{{count}} prisustava",
+      "tooFewTitle": "Potrebna su dva termina",
+      "tooFewBody": "Poređenje je moguće kada predmet ima bar dva termina."
     }
   },
   "shared": {
@@ -236,7 +210,8 @@
     "dismissButton": "Razumem",
     "back": "Nazad",
     "next": "Dalje",
-    "headline": "Novo u ovom izdanju"
+    "progress": "{{current}} od {{total}}",
+    "goTo": "Idi na izmenu {{number}}"
   },
   "offline": {
     "title": "Nema veze",
@@ -249,13 +224,10 @@
     }
   },
   "todos": {
-    "title": "Moje obaveze",
-    "subtitle": "Lična lista zadataka",
+    "title": "Obaveze",
     "subtitleProgress": "{{done}} / {{total}} završeno",
-    "placeholder": "Novi zadatak... (Enter za dodavanje)",
+    "placeholder": "Šta treba uraditi?",
     "add": "Dodaj",
-    "empty": "Nema zadataka. Dodaj prvi!",
-    "emptyPending": "Nema aktivnih zadataka",
     "emptyDone": "Nema završenih zadataka",
     "pending": "Na čekanju",
     "done": "Završeno",
@@ -263,40 +235,19 @@
     "ariaToggleOff": "Označi kao rešeno",
     "ariaEdit": "Izmeni",
     "ariaDelete": "Obriši",
-    "successCreate": "Zadatak dodat.",
-    "successEdit": "Zadatak izmenjen.",
-    "successDelete": "Zadatak obrisan.",
     "errorCreate": "Greška pri dodavanju zadatka.",
     "errorUpdate": "Greška pri ažuriranju zadatka.",
     "errorEdit": "Greška pri izmeni zadatka.",
     "errorDelete": "Greška pri brisanju zadatka.",
-    "info": "Pratite svoje obaveze, beleške i zadatke na jednom mestu.",
     "deleteTitle": "Obriši zadatak",
     "deleteDesc": "Da li ste sigurni da želite da obrišete zadatak \"{{content}}\"?",
     "save": "Sačuvaj",
     "cancel": "Odustani",
     "emptyTitle": "Nema otvorenih obaveza",
-    "emptyBody": "Zapišite zadatak u polje iznad i pritisnite Enter. Ostaje ovde dok ga ne označite kao završen."
-  },
-  "news": {
-    "metaTitle": "Vesti",
-    "metaDescription": "Tapiz najnovije vesti i najave održavanja.",
-    "label": "Novosti",
-    "title": "Vesti i obaveštenja",
-    "listIntro": "Kratak pregled vesti. Klik na karticu otvara celu objavu.",
-    "detailIntro": "Detaljan prikaz objave.",
-    "loading": "Učitavanje...",
-    "empty": "Trenutno nema objavljenih vesti.",
-    "readMore": "Pročitaj vest",
-    "notFound": "Vest nije pronađena.",
-    "backToList": "Povratak na listu",
-    "types": {
-      "maintenance": "Održavanje",
-      "news": "Vesti",
-      "info": "Informacije"
-    },
-    "searchPlaceholder": "Pretraga vesti...",
-    "noResults": "Nema rezultata za ovu pretragu."
+    "emptyBody": "Zapišite zadatak u polje iznad. Ostaje ovde dok ga ne označite kao završen.",
+    "emptyDoneHint": "Zadaci koje štiklirate sele se ovde.",
+    "doneEmptyTitle": "Ništa nije završeno",
+    "doneEmptyBody": "Označena obaveza prelazi u ovu kolonu."
   },
   "serverError": {
     "title": "Dostupna je nova verzija",
@@ -326,5 +277,35 @@
     "about": "Početna strana",
     "privacy": "Privatnost",
     "terms": "Uslovi korišćenja"
+  },
+  "exampleDays": {
+    "title": "Šta sledi",
+    "badge": "Primer",
+    "days": {
+      "today": "Danas",
+      "tomorrow": "Sutra",
+      "later": "Za 9 dana",
+      "exam": "22. januar"
+    },
+    "rows": {
+      "lab": {
+        "title": "Vežbe: Baze podataka",
+        "detail": "Sala 3, drugi sprat",
+        "chip": "QR prisustvo"
+      },
+      "quiz": {
+        "title": "Kviz 6: Transakcije",
+        "detail": "Baze podataka"
+      },
+      "project": {
+        "title": "Predaja projekta, faza 2",
+        "detail": "Softversko inženjerstvo"
+      },
+      "exam": {
+        "title": "Ispit: Baze podataka",
+        "detail": "Amfiteatar",
+        "chip": "Prijava otvorena"
+      }
+    }
   }
 }

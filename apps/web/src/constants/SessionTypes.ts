@@ -23,14 +23,6 @@ export const TYPE_COLORS: Record<SessionType, string> = {
   "Konsultacije":          "rounded-full border border-txt-1 text-txt-1 bg-txt-1/6",
 };
 
-export const TYPE_ACTIVE_COLORS: Record<SessionType, string> = {
-  "Predavanja":            "rounded-full border-2 border-txt-2 text-txt-1 bg-txt-2/8",
-  "Računarske vežbe":      "rounded-full border-2 border-primary-300 text-primary-300 bg-primary-300/15",
-  "Auditorne vežbe":       "rounded-full border-2 border-signal-400 text-signal-400 bg-signal-400/12",
-  "Laboratorijske vežbe":  "rounded-full border-2 border-cat-violet text-cat-violet bg-cat-violet/15",
-  "Konsultacije":          "rounded-full border-2 border-txt-1 text-txt-1 bg-txt-1/12",
-};
-
 export const TYPE_DOT_LEGEND: Record<SessionType, string> = {
   "Predavanja":            "bg-txt-3",
   "Računarske vežbe":      "bg-primary-300",

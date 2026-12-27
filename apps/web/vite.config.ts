@@ -37,6 +37,11 @@ export default defineConfig(({ mode }) => ({
   define: {
     __APP_VERSION__: JSON.stringify(version),
     __BUILD_DATE__: JSON.stringify(now.toISOString()),
+    // Web and API are different sites on vercel.app, so the session cookie goes through the
+    // rewrite in vercel.json.
+    ...(process.env.VERCEL && {
+      "import.meta.env.VITE_TAPIZ_AUTH_API_URL": JSON.stringify(process.env.VITE_TAPIZ_AUTH_API_URL ?? "/api"),
+    }),
   },
   plugins: [
     react(),

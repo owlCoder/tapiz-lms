@@ -1,17 +1,119 @@
 {
-  "page": { "title": "Course plan", "subtitle": "Shape the learning path, test changes before release, and balance student workload.", "emptyTitle": "Choose a course", "emptyDescription": "Select a course to review its structure, prepare a draft, and inspect weekly workload." },
-  "tabs": { "map": "Course map", "mapCompact": "Map", "changes": "Change preview", "changesCompact": "Changes", "workload": "Workload plan", "workloadCompact": "Workload" },
-  "status": { "draft": "Draft", "published": "Published", "changed": "Changed" },
-  "kinds": { "syllabus": "Course week", "material": "Material", "quiz": "Quiz", "activity": "Assignment" },
-  "summary": { "content": "Content units", "contentDescription": "Weeks, materials and assessments", "connections": "Prerequisites", "connectionsDescription": "Planned learning dependencies", "workload": "Total workload", "workloadDescription": "Estimated student effort", "signals": "Signals to review", "signalsDescription": "Structure and scheduling checks", "hours": "{{value}} h" },
-  "workspace": { "draftBanner": "A draft with {{count}} content changes is active. Published student content is unchanged until you release it.", "version": "Version {{value}}" },
-  "map": { "addTitle": "Add a prerequisite", "addDescription": "Connect content when one activity should be completed before another.", "from": "Required content", "to": "Content it unlocks", "chooseContent": "Choose content", "add": "Add connection", "title": "Learning path", "description": "Course weeks follow their syllabus order. Assessments without a week remain in a separate lane.", "week": "Week {{value}}", "emptyWeek": "This week has no linked materials.", "independent": "Independent activities", "assessments": "Assessments and assignments", "noIndependent": "There are no independent assessments or assignments.", "connectionsTitle": "Prerequisite rules", "connectionsDescription": "These links are part of the planned course path and are checked for cycles before publishing.", "noConnections": "No prerequisite rules have been defined yet.", "unlocks": "Unlocks: {{target}}", "remove": "Remove", "minutes": "{{value}} min", "emptyTitle": "The course has no mapped content", "emptyDescription": "Add syllabus weeks, materials, quizzes, or assignments and they will appear here automatically." },
-  "changes": { "draftInfo": "This view compares the live course with the current draft. Students continue to see the live version.", "publishedInfo": "There is no active draft. Create one by editing a content card in the map or workload view.", "title": "Before and after", "description": "Review every planned date and workload change before release.", "emptyTitle": "No pending content changes", "emptyDescription": "The published course and the current plan match.", "availableFrom": "Available from", "availableUntil": "Available until", "estimatedMinutes": "Estimated effort", "readinessTitle": "Release readiness", "readinessDescription": "Critical structural issues must be resolved before publishing.", "ready": "The draft is ready to publish." },
-  "workload": { "info": "A warning appears above {{hours}} estimated hours in one course week. The estimate guides planning and does not limit students.", "title": "Weekly effort", "description": "Compare the published schedule with the draft and open any item to refine its estimate.", "planned": "Planned", "current": "Published", "items": "{{count}} items", "hours": "{{value}} h", "minutes": "{{value}} min", "total": "Estimated effort", "limit": "Review threshold: {{value}} h", "distribution": "Effort distribution", "overloaded": "This week is above the review threshold. Consider moving a deadline or reducing the expected effort.", "unscheduledTitle": "Content without a date", "unscheduledDescription": "These items count toward total workload but cannot be placed in a calendar week yet.", "emptyTitle": "No dated workload yet", "emptyDescription": "Set availability dates or deadlines to distribute course work across weeks." },
-  "editor": { "info": "Saving creates or updates a draft. Live dates do not change until the draft is published.", "availableFrom": "Available from", "availableUntil": "Available until", "manualEstimate": "Set a manual effort estimate", "manualEstimateDescription": "Turn this on when the default or quiz duration does not represent the real student effort.", "minutes": "Estimated minutes", "invalidWindow": "The end must be after the start." },
-  "diagnostics": { "cycle": "Prerequisites form a cycle.", "orphan_material": "A material is not linked to a course week.", "empty_week": "Week {{value}} has no linked material.", "missing_node": "A prerequisite points to content that no longer exists.", "invalid_window": "An availability window ends before it starts.", "deadline_cluster": "{{value}} deadlines are grouped within 48 hours.", "weekly_overload": "Weekly effort reaches {{value}} minutes." },
-  "actions": { "edit": "Edit", "publish": "Publish draft", "discard": "Discard draft", "cancel": "Cancel", "close": "Close", "saveDraft": "Save draft" },
-  "confirm": { "publishTitle": "Publish course changes?", "publishDescription": "This will apply {{count}} planned content changes to the live course.", "discardTitle": "Discard this draft?", "discardDescription": "All unpublished dates, estimates, and prerequisite changes will be removed." },
-  "messages": { "saved": "Draft saved.", "published": "Course changes published.", "discarded": "Draft discarded." },
-  "errors": { "load": "The course plan could not be loaded.", "save": "The draft could not be saved.", "publish": "The draft could not be published.", "discard": "The draft could not be discarded." }
+  "page": {
+    "title": "Course plan"
+  },
+  "tabs": {
+    "mapCompact": "Map",
+    "changesCompact": "Changes",
+    "workloadCompact": "Workload"
+  },
+  "status": {
+    "draft": "Draft",
+    "published": "Published",
+    "changed": "Changed"
+  },
+  "kinds": {
+    "syllabus": "Course week",
+    "material": "Material",
+    "quiz": "Quiz",
+    "activity": "Assignment"
+  },
+  "summary": {
+    "content": "Content units",
+    "connections": "Prerequisites",
+    "workload": "Total workload",
+    "signals": "Signals to review",
+    "hours": "{{value}} h"
+  },
+  "workspace": {
+    "draftBanner": "A draft with {{count}} content changes is active. Published student content is unchanged until you release it.",
+    "version": "Version {{value}}"
+  },
+  "map": {
+    "addTitle": "Add a prerequisite",
+    "addDescription": "Connect content when one activity should be completed before another.",
+    "from": "Required content",
+    "to": "Content it unlocks",
+    "chooseContent": "Choose content",
+    "add": "Add connection",
+    "title": "Learning path",
+    "week": "Week {{value}}",
+    "emptyWeek": "This week has no linked materials.",
+    "independent": "Independent activities",
+    "noIndependent": "There are no independent assessments or assignments.",
+    "connectionsTitle": "Prerequisite rules",
+    "noConnections": "No prerequisite rules have been defined yet.",
+    "unlocks": "Unlocks: {{target}}",
+    "remove": "Remove",
+    "minutes": "{{value}} min",
+    "emptyTitle": "The course has no mapped content",
+    "emptyDescription": "Add syllabus weeks, materials, quizzes, or assignments and they will appear here automatically.",
+    "noWeeks": "No weeks",
+    "noWeeksHint": "Add them on the Work plan page."
+  },
+  "changes": {
+    "title": "Before and after",
+    "emptyTitle": "No pending content changes",
+    "emptyDescription": "The published course and the current plan match.",
+    "availableFrom": "Available from",
+    "availableUntil": "Available until",
+    "estimatedMinutes": "Estimated effort",
+    "readinessTitle": "Release readiness",
+    "ready": "The draft is ready to publish."
+  },
+  "workload": {
+    "info": "A warning appears above {{hours}} estimated hours in one course week. The estimate guides planning and does not limit students.",
+    "title": "Weekly effort",
+    "planned": "Planned",
+    "current": "Published",
+    "hours": "{{value}} h",
+    "minutes": "{{value}} min",
+    "overloaded": "This week is above the review threshold. Consider moving a deadline or reducing the expected effort.",
+    "unscheduledTitle": "Content without a date",
+    "unscheduledDescription": "These items count toward total workload but cannot be placed in a calendar week yet.",
+    "emptyTitle": "No dated workload yet",
+    "emptyDescription": "Set availability dates or deadlines to distribute course work across weeks."
+  },
+  "editor": {
+    "info": "Saving creates or updates a draft. Live dates do not change until the draft is published.",
+    "availableFrom": "Available from",
+    "availableUntil": "Available until",
+    "manualEstimate": "Set a manual effort estimate",
+    "manualEstimateDescription": "Turn this on when the default or quiz duration does not represent the real student effort.",
+    "minutes": "Estimated minutes",
+    "invalidWindow": "The end must be after the start."
+  },
+  "diagnostics": {
+    "cycle": "Prerequisites form a cycle.",
+    "orphan_material": "A material is not linked to a course week.",
+    "empty_week": "Week {{value}} has no linked material.",
+    "missing_node": "A prerequisite points to content that no longer exists.",
+    "invalid_window": "An availability window ends before it starts.",
+    "deadline_cluster": "{{value}} deadlines are grouped within 48 hours.",
+    "weekly_overload": "Weekly effort reaches {{value}} minutes."
+  },
+  "actions": {
+    "edit": "Edit",
+    "publish": "Publish draft",
+    "discard": "Discard draft",
+    "cancel": "Cancel",
+    "saveDraft": "Save draft"
+  },
+  "confirm": {
+    "publishTitle": "Publish course changes?",
+    "publishDescription": "This will apply {{count}} planned content changes to the live course.",
+    "discardTitle": "Discard this draft?",
+    "discardDescription": "All unpublished dates, estimates, and prerequisite changes will be removed."
+  },
+  "messages": {
+    "saved": "Draft saved.",
+    "published": "Course changes published.",
+    "discarded": "Draft discarded."
+  },
+  "errors": {
+    "load": "The course plan could not be loaded.",
+    "save": "The draft could not be saved.",
+    "publish": "The draft could not be published.",
+    "discard": "The draft could not be discarded."
+  }
 }

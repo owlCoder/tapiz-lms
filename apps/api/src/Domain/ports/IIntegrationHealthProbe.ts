@@ -22,6 +22,8 @@ export interface IntegrationHealthComponent {
   status: IntegrationHealthStatus;
   checkMode: IntegrationHealthCheckMode;
   detailCode: IntegrationHealthDetailCode;
+  /** How long the check took; absent where nothing is measured. */
+  latencyMs?: number;
 }
 
 export interface IIntegrationHealthProbe {

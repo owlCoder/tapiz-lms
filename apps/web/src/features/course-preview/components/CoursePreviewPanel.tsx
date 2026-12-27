@@ -1,20 +1,21 @@
 import { useMemo, useState } from "react";
-import { EmptyState, Eye, Surface } from "@tapizlabs/ui";
-import { useTranslation } from "react-i18next";
+import { EmptyState, FormError, Users } from "@tapizlabs/ui";
 import type { CoursePreviewQuery, CoursePreviewTargetType } from "@tapizlabs/sdk/course-preview";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { useCoursePreview, useCoursePreviewViewers } from "../hooks/useCoursePreview";
 import { CoursePreviewControls } from "./CoursePreviewControls";
 import { CoursePreviewList } from "./CoursePreviewList";
-import { CoursePreviewSummary } from "./CoursePreviewSummary";
-import { useCoursePreview, useCoursePreviewViewers } from "../hooks/useCoursePreview";
 
 function localDateTimeValue(date = new Date()): string {
   const offset = date.getTimezoneOffset() * 60_000;
   return new Date(date.getTime() - offset).toISOString().slice(0, 16);
 }
 
-export function CoursePreviewPanel({ subjectId }: { subjectId: number }) {
-  const { t } = useTranslation("coursePreview");
+/** The subject as one student, group or study direction sees it on a chosen day. */
+export function CoursePreviewPanel({ subjectId, subjectName }: { subjectId: number; subjectName: string }) {
+  const { t } = useNamespace("coursePreview");
   const viewers = useCoursePreviewViewers(subjectId);
   const [target, setTarget] = useState<CoursePreviewTargetType>("student");
   const [targetValues, setTargetValues] = useState<Record<CoursePreviewTargetType, string>>({ student: "", group: "", direction: "" });
@@ -43,38 +44,42 @@ export function CoursePreviewPanel({ subjectId }: { subjectId: number }) {
     };
   }, [asOf, subjectDirection, target, targetValue]);
   const preview = useCoursePreview(subjectId, query);
+  const header = <ScreenTitle title={t("page.title")} subtitle={`${subjectName} · ${t("results.readOnly")}`} />;
 
-  if (viewers.isLoading) return <PageLoadingState />;
+  if (viewers.isLoading) return <>{header}<PageLoadingState /></>;
   if (!options || options.students.length === 0) {
     return (
-      <Surface padding="none" className="overflow-hidden">
-        <EmptyState glyph="knowledge" icon={<Eye size={24} />} message={t("empty.noStudents")} />
-      </Surface>
+      <>
+        {header}
+        <EmptyState size="large" icon={<Users />} title={t("empty.noStudents")} description={t("empty.noStudentsHint")} />
+      </>
     );
   }
 
   return (
-    <div className="space-y-5">
-      <CoursePreviewControls
-        viewers={options}
-        target={target}
-        targetValue={targetValue}
-        asOf={asOf}
-        onTargetChange={setTarget}
-        onTargetValueChange={(value) => setTargetValues((current) => ({ ...current, [target]: value }))}
-        onAsOfChange={setAsOf}
-      />
-      {preview.isLoading ? <PageLoadingState size="compact" /> : null}
-      {preview.isError ? (
-        <Surface radius="xl" className="border-warn/30 text-sm text-warn">{t("error")}</Surface>
-      ) : null}
-      {preview.data ? (
-        <>
-          <div className="flex flex-col gap-2 rounded-xl border border-signal-400/20 bg-signal-400/6 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"><p className="text-xs-plus font-medium text-txt-2">{t("results.context", { target: preview.data.target.label, count: preview.data.target.studentCount })}</p><span className="w-fit rounded-full bg-signal-400/12 px-2.5 py-1 text-2xs font-semibold text-signal-400">{t("results.readOnly")}</span></div>
-          <CoursePreviewSummary result={preview.data} />
-          <CoursePreviewList items={preview.data.items} />
-        </>
-      ) : null}
-    </div>
+    <>
+      {header}
+      <div className="space-y-3">
+        <CoursePreviewControls
+          viewers={options}
+          target={target}
+          targetValue={targetValue}
+          asOf={asOf}
+          onTargetChange={setTarget}
+          onTargetValueChange={(value) => setTargetValues((current) => ({ ...current, [target]: value }))}
+          onAsOfChange={setAsOf}
+        />
+        <div className="min-w-0 space-y-4">
+          {preview.isLoading && <PageLoadingState size="compact" />}
+          {preview.isError && <FormError message={t("error")} />}
+          {preview.data && (
+            <CoursePreviewList
+              items={preview.data.items}
+              context={t("results.context", { target: preview.data.target.label, count: preview.data.target.studentCount })}
+            />
+          )}
+        </div>
+      </div>
+    </>
   );
 }

@@ -3,82 +3,44 @@ import { PageLoadingState } from "../../../../../../shared/components/ui/skeleto
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../../shared/queryKeys";
 import { quizService } from "@tapizlabs/sdk/knowledge";
-import { Check, CheckSquare, X } from "@tapizlabs/ui";
+import { Check, X } from "@tapizlabs/ui";
 import { MathText } from "../../../shared/MathText";
 
 interface AttemptAnswerPanelProps {
   attemptId: number;
-  onClose: () => void;
 }
 
-export function AttemptAnswerPanel({ attemptId, onClose }: AttemptAnswerPanelProps) {
+export function AttemptAnswerPanel({ attemptId }: AttemptAnswerPanelProps) {
   const { t } = useTranslation("knowledge");
   const { data, isLoading } = useQuery({
     queryKey: qk.quizAttemptResultAssistant(attemptId),
     queryFn: () => quizService.getAttemptResultForAssistant(attemptId).then((response) => response.data),
   });
 
+  if (isLoading) return <PageLoadingState />;
+  if (!data) return null;
+  if (!data.answers || data.answers.length === 0) {
+    return <p className="py-3 text-center text-sm text-txt-4">{t("quiz.answersUnavailable")}</p>;
+  }
+
   return (
-    <div className="rounded-lg border border-border-hi bg-ink-200">
-      <div className="flex items-center justify-between border-b border-border-hi px-4 py-2.5">
-        <div className="flex items-center gap-2">
-          <CheckSquare size={13} className="text-txt-3" />
-          <span className="text-xs font-semibold text-txt-2">
-            {t("quiz.colReview")}
-            {data && (
-              <span className={`ml-2 font-normal ${data.percentage >= 50 ? "text-good" : "text-warn"}`}>
-                {data.score}/{data.maxScore} bod. ({data.percentage}%)
-              </span>
-            )}
-          </span>
-        </div>
-        <button onClick={onClose} className="text-txt-4">
-          <X size={13} />
-        </button>
-      </div>
-
-      {isLoading && (
-        <PageLoadingState />
-      )}
-
-      {data && (!data.answers || data.answers.length === 0) && (
-        <p className="py-4 text-center text-xs text-txt-4">{t("quiz.answersUnavailable")}</p>
-      )}
-
-      {data?.answers && (
-        <div className="space-y-2 p-3">
-          {data.answers.map((answer, index) => {
-            const isCorrect = answer.isCorrect;
-            return (
-              <div
-                key={answer.questionId}
-                className={`space-y-1 border px-3 py-2 ${
-                  isCorrect ? "border-good/30 border-l-[3px] border-l-good" : "border-warn/30 border-l-[3px] border-l-warn"
-                } bg-ink-300`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex min-w-0 flex-1 items-start gap-2">
-                    <span className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${isCorrect ? "bg-good" : "bg-warn"}`}>
-                      {isCorrect ? <Check size={9} className="text-black" /> : <X size={9} className="text-black" />}
-                    </span>
-                    <p className="text-xs text-txt-1">
-                      {index + 1}. <MathText text={answer.questionText} />
-                    </p>
-                  </div>
-                  <span
-                    className={`shrink-0 border px-1.5 py-0.5 text-2xs ${
-                      isCorrect ? "border-good bg-good/10 text-good" : "border-warn bg-warn/10 text-warn"
-                    }`}
-                  >
-                    {isCorrect ? `+${answer.earnedPoints}` : `0/${answer.points}`} bod.
-                  </span>
-                </div>
-                {answer.explanation && <p className="pl-6 text-2xs italic text-txt-3">{answer.explanation}</p>}
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </div>
+    <ul className="space-y-2">
+      {data.answers.map((answer, index) => (
+        <li key={answer.questionId} className={`space-y-1 rounded-lg px-3 py-2 ${answer.isCorrect ? "bg-good/10" : "bg-warn/10"}`}>
+          <div className="flex items-start gap-2">
+            {answer.isCorrect
+              ? <Check size={15} className="mt-0.5 shrink-0 text-good" />
+              : <X size={15} className="mt-0.5 shrink-0 text-warn" />}
+            <p className="min-w-0 flex-1 text-sm text-txt-1">
+              {index + 1}. <MathText text={answer.questionText} />
+            </p>
+            <span className="shrink-0 font-mono text-xs font-semibold text-txt-2">
+              {answer.isCorrect ? answer.earnedPoints : 0} / {answer.points}
+            </span>
+          </div>
+          {answer.explanation && <p className="pl-6 text-xs text-txt-3">{answer.explanation}</p>}
+        </li>
+      ))}
+    </ul>
   );
 }

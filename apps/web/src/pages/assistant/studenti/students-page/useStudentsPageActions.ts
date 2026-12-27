@@ -3,8 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 import type { Student } from "../../../../shared/models/Student";
-import { useApproveStudent, useCreateStudent, useDeleteStudent, useResetStudentPassword, useUpdateStudent, type AddStudentPayload } from "../../../../features/students";
-import type { FMStudentRow } from "../../../../features/facultyManager";
+import { useApproveStudent, useCreateStudent, useDeleteStudent, useResetStudentPassword, useUpdateStudent, type AddStudentPayload, type PendingStudent } from "../../../../features/students";
 
 type ResetResult = {
   student: Student;
@@ -22,8 +21,8 @@ export function useStudentsPageActions() {
   const deleteStudent = useDeleteStudent();
 
   const [confirmStudent, setConfirmStudent] = useState<Student | null>(null);
-  const [confirmApprove, setConfirmApprove] = useState<FMStudentRow | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState<FMStudentRow | null>(null);
+  const [confirmApprove, setConfirmApprove] = useState<PendingStudent | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<PendingStudent | null>(null);
   const [editStudent, setEditStudent] = useState<Student | null>(null);
   const [addStudentOpen, setAddStudentOpen] = useState(false);
   const [resetResult, setResetResult] = useState<ResetResult | null>(null);
@@ -90,6 +89,10 @@ export function useStudentsPageActions() {
     approveStudent.mutate(confirmApprove.id, {
       onSuccess: () => {
         showToast(t("studentsPage.approveSuccess"), true);
+        setConfirmApprove(null);
+      },
+      onError: (error: unknown) => {
+        showToast(resolveApiError(error, t("studentsPage.approveError")), false);
         setConfirmApprove(null);
       },
     });

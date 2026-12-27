@@ -1,9 +1,11 @@
 {
   "institutions": {
     "title": "Intézmények",
-    "subtitle": "Egyetemek, karok, tanszékek és szakok - egy helyen.",
-    "info": "Bontson ki egy egyetemet a karok, tanszékek és szakok kezeléséhez.",
-    "section": "Egyetemek"
+    "subtitle": "Egyetemek, karok, intézetek és tanszékek.",
+    "actionsFor": "Műveletek: {{name}}",
+    "back": "Karok",
+    "pickTitle": "Válasszon kart",
+    "pickHint": "Itt jelennek meg az intézetei és tanszékei."
   },
   "universities": {
     "title": "Egyetemek",
@@ -21,9 +23,11 @@
     "empty": "Nincs egyetem",
     "confirm": {
       "deleteTitle": "\"{{name}}\" törlése?",
-      "deleteDesc": "Ez a művelet visszafordíthatatlan. Az egyetemhez kapcsolódó összes adat elvész.",
+      "deleteDesc": "Csak kar és fiók nélküli egyetem törölhető. Ez nem vonható vissza.",
       "delete": "Törlés"
-    }
+    },
+    "emptyHint": "Adja hozzá az első egyetemet, majd a karait.",
+    "editTitle": "Egyetem szerkesztése"
   },
   "shared": {
     "status": {
@@ -71,13 +75,16 @@
       "deactivate": "Deaktiválás",
       "activate": "Aktiválás",
       "create": "Létrehozás",
-      "change": "Módosítás"
+      "change": "Módosítás",
+      "add": "Hozzáadás"
     },
     "errors": {
       "createError": "Hiba a rekord létrehozásakor.",
       "createErrorCheck": "Hiba a rekord létrehozásakor. Ellenőrizze az adatokat.",
       "deleteDataLost": "Ez a művelet visszafordíthatatlan. A rekordhoz kapcsolódó összes adat elvész.",
-      "enrollmentWarn": "Ez a művelet törli a hallgató korábbi beiratkozási adatait."
+      "enrollmentWarn": "Ez a művelet törli a hallgató korábbi beiratkozási adatait.",
+      "saveError": "A mentés nem sikerült. Ellenőrizze az adatokat.",
+      "deleteError": "A művelet nem sikerült. A bejegyzés valószínűleg használatban van."
     },
     "forms": {
       "newUniversity": "Új egyetem",
@@ -87,7 +94,6 @@
   },
   "assistants": {
     "title": "Oktatók",
-    "subtitle": "Intézményi kapcsolat és aktiválás · {{count}} oktatói személyzet",
     "info": "Az összes tanársegéd áttekintése kereséssel, intézményváltással és fiókaktiválással.",
     "searchPlaceholder": "Keresés névvel vagy e-maillel...",
     "section": "Oktatók listája",
@@ -101,16 +107,18 @@
     "empty": "Nincs oktató",
     "confirm": {
       "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
-      "deactivateDesc": "Az oktató nem tud majd bejelentkezni a rendszerbe.",
+      "deactivateDesc": "Ez a fiók többé nem tud bejelentkezni.",
       "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
-      "activateDesc": "Az oktató ismét be tud majd jelentkezni.",
+      "activateDesc": "Ez a fiók újra be tud jelentkezni.",
       "deactivateLabel": "Deaktiválás",
       "activateLabel": "Aktiválás"
     },
     "toasts": {
-      "toggleError": "Nem sikerült frissíteni az asszisztens állapotát"
+      "toggleError": "A fiók állapota nem változott"
     },
-    "emptyDesc": "Adjon hozzá egy asszisztenst a tárgyak és az értékelés kezeléséhez."
+    "emptyDesc": "Vegyen fel fiókot a tárgyakat vezető és értékelő személynek.",
+    "subtitle_one": "{{count}} oktatói fiók",
+    "subtitle_other": "{{count}} oktatói fiók"
   },
   "faculties": {
     "title": "Karok",
@@ -130,46 +138,39 @@
     "empty": "Nincs kar",
     "confirm": {
       "deleteTitle": "Törli a \"{{name}}\"?",
-      "deleteDesc": "Ez a művelet visszafordíthatatlan. A karhoz tartozó összes adat elvész.",
+      "deleteDesc": "Csak fiók, tanszék és képzés nélküli kar törölhető. Ez nem vonható vissza.",
       "deleteLabel": "Törlés"
     },
     "logo": {
-      "section": "Branding - kar logója",
-      "hint": "Kattintson a PNG vagy JPG logó kiválasztásához (max. 2 MB)",
-      "selectFile": "Fájl kiválasztása",
-      "save": "Logó mentése",
-      "cancel": "Mégse",
+      "hint": "Válasszon PNG vagy JPG fájlt, legfeljebb 2 MB",
       "remove": "Eltávolítás",
       "errorUpload": "A logó feltöltése nem sikerült.",
       "errorDelete": "Hiba a logó törlésekor.",
       "errorFormat": "Engedélyezett formátumok: PNG és JPG/JPEG.",
       "errorSize": "Maximális méret: 2 MB.",
-      "toggleClose": "Bezárás",
-      "preview": "Előnézet",
-      "previewTitle": "Logó előnézete",
-      "previewNavbarLabel": "Felső navigációs sáv",
-      "previewSidebarLabel": "Oldalsáv"
-    }
+      "title": "Kari logó"
+    },
+    "emptyHint": "Adjon kart ehhez az egyetemhez.",
+    "editTitle": "Kar szerkesztése"
   },
   "departments": {
-    "title": "Tanszékek és székek",
-    "subtitle": "Szervezeti egységek hierarchiája",
+    "title": "Tanszékek és tanszéki csoportok",
+    "subtitle": "Hallgatók, kvóta, csoportok és tárgyak tanszékenként",
     "sectionContext": "Kontextus kiválasztása",
-    "sectionDepts": "Tanszékek",
+    "sectionDepts": "Intézetek",
     "sectionChairs": "Székek",
-    "sectionSelectDept": "Válasszon tanszéket",
+    "sectionSelectDept": "Válasszon intézetet",
     "universityLabel": "Egyetem",
     "facultyLabel": "Kar",
     "newDept": "Új tanszék",
     "newChair": "Új szék",
     "newDeptSubtitle": "Tanszék hozzáadása a kar szervezeti struktúrájához",
     "newChairSubtitle": "Szék hozzáadása a kiválasztott tanszékhez",
-    "formNewDept": "Új tanszék",
+    "formNewDept": "Új intézet",
     "formNewChair": "Új szék",
     "formEditDept": "Szerkesztés - {{name}}",
     "formEditChair": "Szerkesztés - {{name}}",
-    "emptyDepts": "Nincs tanszék",
-    "emptyChairs": "Kattintson egy tanszékre a székek megtekintéséhez",
+    "emptyDepts": "Nincsenek intézetek",
     "emptyChairsNone": "Nincs szék",
     "info": "Tanszékek és székek kezelése. Törlés nem engedélyezett - az adatkohézió megőrzéséhez használja az archiválást.",
     "nameLabel": "Név",
@@ -178,12 +179,21 @@
     "saveLabel": "Mentés",
     "confirm": {
       "archiveTitle": "Archiválja a \"{{name}}\"?",
-      "restoreTitle": "Visszaállítja a \"{{name}}\"?"
-    }
+      "restoreTitle": "Visszaállítja a \"{{name}}\"?",
+      "archiveDesc": "A bejegyzés megmarad, és visszaállítható.",
+      "restoreDesc": "Újra használatban lesz."
+    },
+    "emptyDeptsHint": "Adja hozzá a kar első intézetét.",
+    "emptyChairsHint": "Ennek az intézetnek nincs tanszéke.",
+    "chairsOf": "Tanszékek: {{name}}",
+    "editDeptTitle": "Intézet szerkesztése",
+    "editChairTitle": "Tanszék szerkesztése",
+    "archive": "Archiválás",
+    "restore": "Visszaállítás",
+    "emptyChairs": "A csoportok a tanszék kiválasztása után jelennek meg."
   },
   "students": {
     "title": "Hallgatók",
-    "subtitle": "Aktiválás és kar · {{count}} hallgató",
     "info": "Az összes regisztrált hallgató áttekintése kereséssel, adatszerkesztéssel és fiókstátusz-változtatással.",
     "searchPlaceholder": "Keresés névvel vagy e-maillel...",
     "section": "Hallgatók listája",
@@ -204,7 +214,9 @@
       "deactivateLabel": "Deaktiválás",
       "activateLabel": "Aktiválás"
     },
-    "emptyDesc": "Importálja a hallgatói listát, vagy várjon a fiókok jóváhagyására."
+    "emptyDesc": "Importálja a hallgatói listát, vagy várjon a fiókok jóváhagyására.",
+    "subtitle_one": "Aktiválás és kar · {{count}} hallgató",
+    "subtitle_other": "Aktiválás és kar · {{count}} hallgató"
   },
   "facultyManagers": {
     "title": "Kari felelősök",
@@ -242,27 +254,18 @@
     }
   },
   "departmentUsage": {
-    "title": "Tanszéki használat",
-    "subtitle": "Kiosztott tárhely-/hely-kvóta és aktív hallgatók tanszékenként.",
-    "info": "Az aktív hallgatói létszám a tanszék asszisztensein keresztüli tantárgyi beiratkozásokból közelített érték - nem a tanszék közvetlen névsora.",
     "columns": {
-      "name": "Tanszék",
       "activeStudents": "Aktív hallgatók",
       "maxStorage": "Tárhelykvóta"
     },
     "noQuota": "Nincs beállítva",
-    "empty": "Nem található tanszék.",
-    "smer": "Szak",
     "studentCountCaveat": "Az aktív hallgatói létszám tantárgyi beiratkozáson alapuló közelítés, nem a tanszék közvetlen névsora.",
-    "errors": {
-      "generic": "A tanszéki használati adatok betöltése sikertelen."
-    },
-    "emptyDesc": "A tanszékek akkor jelennek meg itt, ha kvótát kapnak."
+    "errors": {}
   },
   "fm": {
     "assistantForm": {
-      "sectionTitle": "Új asszisztens",
-      "subtitle": "Asszisztensi fiók és tanszéki besorolás",
+      "sectionTitle": "Új oktatói fiók",
+      "subtitle": "Belépési adatok és tanszék",
       "firstName": "Keresztnév",
       "lastName": "Vezetéknév",
       "email": "E-mail",
@@ -275,7 +278,7 @@
       "create": "Létrehozás"
     },
     "assistants": {
-      "title": "Kari asszisztensek",
+      "title": "Oktatók",
       "section": "Oktatók listája",
       "columns": {
         "name": "NÉV",
@@ -283,27 +286,27 @@
         "status": "Státusz",
         "actions": "Műveletek"
       },
-      "subtitle": "Oktatói személyzet · {{count}} asszisztens",
-      "info": "Asszisztensek áttekintése és kezelése - fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
-      "toggleOpen": "Új asszisztens",
+      "info": "Oktatói fiókok: létrehozás, szerkesztés és hozzáférés.",
+      "toggleOpen": "Új fiók",
       "toggleClose": "Bezárás",
       "viewSubjects": "Tantárgyak",
-      "noSubjects": "Ez az asszisztens nincs hozzárendelve egyetlen tantárgyhoz sem.",
+      "noSubjects": "Ez a fiók egyetlen tárgyhoz sincs rendelve.",
       "confirm": {
         "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
-        "deactivateDesc": "Az asszisztens nem tud majd bejelentkezni a rendszerbe.",
+        "deactivateDesc": "Ez a fiók többé nem tud bejelentkezni.",
         "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
-        "activateDesc": "Az asszisztens ismét be tud majd jelentkezni.",
+        "activateDesc": "Ez a fiók újra be tud jelentkezni.",
         "deactivateLabel": "Deaktiválás",
         "activateLabel": "Aktiválás"
       },
       "toasts": {
-        "toggleError": "Nem sikerült frissíteni az asszisztens állapotát"
-      }
+        "toggleError": "A fiók állapota nem változott"
+      },
+      "subtitle_one": "{{count}} fiók",
+      "subtitle_other": "{{count}} fiók"
     },
     "students": {
       "title": "Kari hallgatók",
-      "subtitle": "Áttekintés és aktiválás · {{count}} hallgató",
       "info": "Az összes kari hallgató áttekintése kereséssel és fiókstátusz-változtatással.",
       "columns": {
         "name": "NÉV",
@@ -396,7 +399,9 @@
         "errors": {
           "generic": "A fájlt nem sikerült feldolgozni"
         }
-      }
+      },
+      "subtitle_one": "{{count}} hallgató",
+      "subtitle_other": "{{count}} hallgató"
     },
     "departments": {
       "info": "Kezelje a tanszékeket és székeket - hozzon létre, tekintsen meg és töröljön szervezeti egységeket.",
@@ -418,13 +423,15 @@
         "deleteLabel": "Törlés"
       },
       "chairAssistants": {
-        "title": "Szék asszisztensei",
-        "assign": "Asszisztens hozzárendelése",
+        "title": "A tanszéki csoport oktatói",
+        "assign": "Hozzárendelés",
         "unassign": "Eltávolítás",
-        "empty": "Nincs hozzárendelt asszisztens",
-        "noOptions": "Minden asszisztens már hozzá van rendelve",
+        "empty": "Nincs hozzárendelt személy",
+        "noOptions": "Már mindenki hozzá van rendelve",
         "viewAll": "Személyzet",
-        "searchPlaceholder": "Asszisztensek keresése..."
+        "searchPlaceholder": "Oktató keresése...",
+        "assigned": "A csoportban",
+        "available": "További oktatók"
       },
       "quota": {
         "action": "Kvóta",
@@ -441,12 +448,15 @@
         "action": "Tantárgyak",
         "title": "Tantárgy hozzárendelés",
         "subtitle": "{{name}} - tantárgyak hozzárendelése ehhez a tanszékhez",
-        "assign": "Tantárgy hozzárendelése",
+        "assign": "Hozzárendelés",
         "unassign": "Eltávolítás",
         "empty": "Nincs hozzárendelt tantárgy",
         "searchPlaceholder": "Tantárgyak keresése...",
         "toastSaved": "Tantárgy tanszéke frissítve",
-        "toastError": "A tantárgy tanszékének frissítése sikertelen"
+        "toastError": "A tantárgy tanszékének frissítése sikertelen",
+        "assigned": "A tanszéken",
+        "available": "Többi tárgy",
+        "noOptions": "Nincs több tárgy"
       },
       "searchDepts": "Tanszékek keresése",
       "searchChairs": "Szekciók keresése",
@@ -462,7 +472,6 @@
       "newSubtitle": "Adja meg a szakirány adatait a kari felvételéhez.",
       "editTitle": "Szerkesztés - {{name}}",
       "editSubtitle": "Frissítse a szak adatait",
-      "section": "Szakirányok",
       "empty": "Nincs meghatározott szakirány",
       "fields": {
         "name": "Szakirány neve",
@@ -477,7 +486,9 @@
         "fullName": "Teljes név",
         "english": "Angol",
         "status": "Állapot",
-        "actions": "Műveletek"
+        "actions": "Műveletek",
+        "students": "Hallgatók",
+        "code": "Kód"
       },
       "confirm": {
         "deactivateTitle": "Deaktiválja: \"{{name}}\"?",
@@ -492,33 +503,33 @@
     },
     "kpiDashboard": {
       "absencesSuffix": "hiányzás",
-      "activeAssistants": "Aktív asszisztensek",
-      "activeStudents": "Aktív hallgatók",
-      "atRiskStudents": "Veszélyeztetett hallgatók",
       "atRiskStudentsTitle": "Veszélyeztetett hallgatók",
-      "colPosts": "Bejegyzések",
-      "colQuizzes": "Kvízek",
-      "colSubject": "Tantárgy",
-      "loading": "Elemzések betöltése...",
-      "subjectActivityTitle": "Aktivitás tantárgyanként (elmúlt 30 nap)",
-      "subjects": "Tantárgyak",
-      "workloadTitle": "Asszisztensek terhelése (elmúlt 30 nap)",
-      "colAssistant": "Asszisztens",
-      "colSubjects": "Tantárgyak",
-      "colSessions": "Terminók",
-      "colStudents": "Hallgatók",
-      "departmentComparisonTitle": "Tanszékek (elmúlt 30 nap)",
-      "colDepartment": "Tanszék",
-      "colAssistants": "Asszisztensek",
+      "subjectActivityTitle": "Tárgyak az elmúlt 30 napban",
+      "workloadTitle": "Terhelés az elmúlt 30 napban",
+      "departmentComparisonTitle": "Intézetek az elmúlt 30 napban",
       "colAvgAttendance": "Átl. részvétel",
       "colAvgGrade": "Átl. sikeres arány",
       "unassigned": "Nincs hozzárendelve",
-      "noData": "-",
-      "colBalance": "Relatív terhelés",
       "balanceHigh": "Átlag feletti",
       "balanceLow": "Átlag alatti",
-      "balanceTypical": "Szokásos",
-      "balanceCaption": "A kar {{count}} alkalmas mediánjához viszonyítva."
+      "balanceCaption": "A kar {{count}} alkalmas mediánjához viszonyítva.",
+      "noSubjects": "Nincs tárgy",
+      "noAtRisk": "Senki sincs közel a hiányzási határhoz",
+      "showAll": "Mind a(z) {{count}} megjelenítése",
+      "showFewer": "Kevesebb",
+      "quizCount_one": "{{count}} kvíz",
+      "quizCount_other": "{{count}} kvíz",
+      "postCount_one": "{{count}} bejegyzés",
+      "postCount_other": "{{count}} bejegyzés",
+      "subjectCount_one": "{{count}} tárgy",
+      "subjectCount_other": "{{count}} tárgy",
+      "sessionCount_one": "{{count}} alkalom",
+      "sessionCount_other": "{{count}} alkalom",
+      "studentCount_one": "{{count}} hallgató",
+      "studentCount_other": "{{count}} hallgató",
+      "assistantCount_one": "{{count}} oktató",
+      "assistantCount_other": "{{count}} oktató",
+      "assistantCount_few": "{{count}} oktató"
     },
     "healthScore": {
       "activity": "Aktivitás",
@@ -530,56 +541,8 @@
       "bandYellow": "Figyelmet igényel",
       "grades": "Jegyek",
       "gradesDetail": "Átmenési arány az értékelt osztályzási oszlopokban",
-      "loading": "Egészségi pontszám számítása...",
-      "noData": "Még nincs adat",
-      "subtitle": "Egyetlen 0–100 közötti pontszám, amely a jelenlét, a jegyek és az aktivitás alapján összegzi a kar aktuális állapotát.",
       "title": "Intézményi egészségi pontszám"
     }
-  },
-  "news": {
-    "pageTitle": "Hírek kezelése",
-    "subtitle": "Hozzon létre és tegyen közzé híreket a nyilvános /news oldalon.",
-    "sectionKicker": "Nyilvános newsroom vezérlés",
-    "banner": "A nyilvános bejegyzések, tervezett karbantartások és szolgáltatási tájékoztatók áttekintése.",
-    "openComposer": "Új bejegyzés",
-    "closeComposer": "Szerkesztő bezárása",
-    "newPost": "Új bejegyzés",
-    "titlePlaceholder": "Cím",
-    "summaryPlaceholder": "Rövid összefoglaló",
-    "contentPlaceholder": "Markdown tartalom...",
-    "compressing": "Tömörítés...",
-    "addImage": "Kép hozzáadása",
-    "saving": "Mentés...",
-    "saveDraft": "Piszkozat mentése",
-    "postsTitle": "Bejegyzések",
-    "loading": "Betöltés...",
-    "empty": "Nincs bejegyzés.",
-    "publish": "Közzététel",
-    "unpublish": "Eltávolítás a news oldalról",
-    "delete": "Törlés",
-    "types": {
-      "maintenance": "Karbantartás",
-      "news": "Hír",
-      "info": "Információ"
-    },
-    "editPost": "Bejegyzés szerkesztése",
-    "updatePost": "Változtatások mentése",
-    "edit": "Szerkesztés",
-    "cancel": "Mégse",
-    "requiredError": "A cím, a rövid leírás és a tartalom kötelező.",
-    "toastCreated": "A bejegyzés mentve.",
-    "toastUpdated": "A bejegyzés frissítve.",
-    "toastDeleted": "A bejegyzés törölve.",
-    "toastDeleteError": "Nem sikerült törölni a bejegyzést.",
-    "toastPublished": "A bejegyzés közzétéve.",
-    "toastUnpublished": "A bejegyzés eltávolítva a nyilvános oldalról.",
-    "toastPublishError": "Nem sikerült frissíteni a közzétételi állapotot.",
-    "toastCreateError": "Nem sikerült menteni a bejegyzést.",
-    "toastUpdateError": "Nem sikerült frissíteni a bejegyzést.",
-    "toastLoadError": "Nem sikerült betölteni a bejegyzéseket.",
-    "create": "Létrehozás",
-    "searchPlaceholder": "Bejegyzések keresése...",
-    "noResults": "Nincs a keresésnek megfelelő bejegyzés."
   },
   "dataQuality": {
     "title": "Adatminőségi kivételközpont",
@@ -725,7 +688,6 @@
   },
   "apiKeys": {
     "title": "API kulcsok",
-    "subtitle": "Gép-gép hozzáférési kulcsok kezelése · {{count}} rekord",
     "info": "Az API kulcsokkal külső rendszerek (pl. egy egyetem hallgatói nyilvántartó irodája) emberi bejelentkezés nélkül olvashatnak adatokat az LMS-ből. A nyílt szöveges kulcs csak egyszer, közvetlenül a létrehozás után jelenik meg.",
     "createSection": "Új API kulcs",
     "createSectionSubtitle": "Nevezze el a kulcsot és válassza ki az elérhető hatásköröket.",
@@ -772,8 +734,33 @@
       "intro": "Adja át a kulcsot a külső rendszer fejlesztőjének az alábbi alap URL-lel együtt. A hitelesítés a kulcs Bearer tokenként való elküldésével történik - bejelentkezés, munkamenet vagy sütik nélkül.",
       "authHeader": "Minden kérésnek tartalmaznia kell ezt a fejlécet:",
       "endpoints": "Az egyes engedélyekkel elérhető adatok:",
-      "note": "A tantárgy- és hallgatóazonosítók a Tapiz belső azonosítói. Keresse meg őket egy meglévő jelentésben, vagy kérje el a tanársegédtől vagy a kari felelőstől.",
+      "note": "A tárgy- és hallgatói azonosítók a Tapiz belső azonosítói. Keresse meg őket egy meglévő jelentésben, vagy kérje az oktatóktól, illetve a kar felelős személyétől.",
       "tryIt": "Próbálja ki most:"
-    }
+    },
+    "show": "Megjelenítés",
+    "hide": "Elrejtés",
+    "subtitle_one": "{{count}} kulcs más rendszereknek",
+    "subtitle_other": "{{count}} kulcs más rendszereknek"
+  },
+  "directory": {
+    "name": "Név",
+    "status": "Állapot",
+    "back": "Vissza a listához",
+    "index": "Indexszám",
+    "institution": "Intézmény",
+    "department": "Tanszékcsoport",
+    "chair": "Tanszék",
+    "lastLogin": "Utolsó bejelentkezés",
+    "never": "Soha",
+    "created": "Fiók létrehozva",
+    "twoFactor": "Kétlépcsős bejelentkezés",
+    "on": "Bekapcsolva",
+    "off": "Kikapcsolva",
+    "sessionsHeld": "Megtartott alkalmak",
+    "studentsTaught": "Oktatott hallgatók",
+    "studyProgram": "Szak",
+    "enrollmentYear": "Beiratkozás éve",
+    "group": "Csoport",
+    "absences": "Hiányzás a határ közelében"
   }
 }

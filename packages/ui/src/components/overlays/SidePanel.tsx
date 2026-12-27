@@ -13,7 +13,7 @@ export interface SidePanelProps {
   footer?: ReactNode;
   children: ReactNode;
   width?: "md" | "lg" | "xl";
-  /** Side the panel slides in from. Defaults to "right". */
+  /** Kept for callers from the time the panel slid in from a side. */
   side?: "left" | "right";
   closeLabel?: string;
   /** Hide the header's X button — set false when the footer already has its own cancel/close action. Defaults to true. */
@@ -40,10 +40,8 @@ const TRANSITION_MS = 240;
 const TRANSITION_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /**
- * Right-side slide-in panel for create/edit forms — the panel counterpart to BaseModal.
- * Enter/exit use CSS transitions (translate + opacity): deterministic, no keyframe replay
- * flash; the panel unmounts after the exit transition. On mobile it goes full-width and
- * locks body scroll. Decoupled from app i18n — pass `closeLabel` for the close button.
+ * A dialog for create and edit forms that stays mounted through its exit: centred on wide
+ * screens, a sheet from the bottom on phones. Pass `closeLabel` for the close button.
  */
 export function SidePanel({
   isOpen,
@@ -54,7 +52,6 @@ export function SidePanel({
   footer,
   children,
   width = "md",
-  side = "right",
   closeLabel = "Close panel",
   showCloseButton = true,
 }: SidePanelProps) {
@@ -112,17 +109,12 @@ export function SidePanel({
 
   if (!mounted) return null;
 
-  // Transform/transition applied inline (not Tailwind) so the GPU-composited slide works
-  // in any consumer regardless of its Tailwind `@source` scan; reduced-motion disables it.
-  // On desktop the panel floats inside the viewport like the app sheet, so it has to
-  // travel its own width plus the inset to leave the screen completely.
-  const inset = isMobile ? "0px" : "0.75rem";
-  const hiddenOffset = side === "right" ? `calc(100% + ${inset})` : `calc(-100% - ${inset})`;
+  // Applied inline so it works in any consumer regardless of its Tailwind `@source` scan.
   const panelStyle: React.CSSProperties = {
     maxWidth: isMobile ? "100%" : `${widthRem[width]}rem`,
-    transform: shown ? "translateX(0)" : `translateX(${hiddenOffset})`,
+    maxHeight: isMobile ? "92dvh" : "min(86vh, 52rem)",
+    transform: shown ? "none" : isMobile ? "translateY(100%)" : "translateY(0.75rem) scale(0.98)",
     transition: reduceMotion ? "none" : `transform ${TRANSITION_MS}ms ${TRANSITION_EASE}`,
-    willChange: "transform",
   };
 
   return createPortal(
@@ -130,15 +122,13 @@ export function SidePanel({
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      className={`tapiz-backdrop fixed inset-0 z-50 flex ${
-        side === "right" ? "justify-end" : "justify-start"
-      } ${shown ? "opacity-100" : "opacity-0"}`}
+      className={`tapiz-backdrop fixed inset-0 z-50 flex items-end justify-center sm:items-center ${shown ? "opacity-100" : "opacity-0"}`}
       style={{
-        padding: inset,
+        padding: isMobile ? 0 : "1rem",
         transition: reduceMotion ? "none" : `opacity ${TRANSITION_MS}ms ${TRANSITION_EASE}`,
         // Chromium insets fixed elements by the root's reserved scrollbar gutter
-        // (scrollbar-gutter: stable in theme.css) — extend past it so the panel
-        // hugs the true viewport edge. Var is set by the body scroll lock.
+        // (scrollbar-gutter: stable in theme.css): extend past it so the backdrop
+        // reaches the true viewport edge. The var is set by the body scroll lock.
         right: "calc(-1 * var(--tapiz-scrollbar-comp, 0px))",
       }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
@@ -146,20 +136,9 @@ export function SidePanel({
       onTouchMove={(e) => e.preventDefault()}
     >
       <div
-        className="tapiz-dialog relative isolate flex h-full max-sm:h-dvh w-full flex-col overflow-hidden max-sm:rounded-none max-sm:border-0"
+        className="tapiz-dialog relative isolate flex w-full flex-col overflow-hidden max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0"
         style={panelStyle}
       >
-        {icon ? (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <span className="absolute -right-8 bottom-24 h-28 w-28 rotate-12 tapiz-glyph [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{icon}</span>
-            <span className="absolute -right-6 -top-9 h-20 w-20 -rotate-12 tapiz-glyph-soft [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{icon}</span>
-          </div>
-        ) : (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <span className="absolute -right-8 bottom-24 h-24 w-24 rotate-12 rounded-3xl border-2 border-current tapiz-glyph-soft" />
-            <span className="absolute -right-6 -top-9 h-20 w-20 rounded-full border-2 border-current tapiz-glyph-soft" />
-          </div>
-        )}
         <div className="tapiz-dialog-head relative z-10 flex shrink-0 items-center justify-between gap-3 px-4 py-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             {icon && (
@@ -193,7 +172,7 @@ export function SidePanel({
         >
           {children}
         </div>
-        {footer && <div className="tapiz-dialog-foot relative z-10 shrink-0 px-4 py-3.5 sm:px-5">{footer}</div>}
+        {footer && <div className="tapiz-dialog-foot relative z-10 shrink-0 px-4 py-3.5 max-sm:pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-5">{footer}</div>}
       </div>
     </div>,
     document.body,

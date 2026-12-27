@@ -18,6 +18,7 @@ export interface HealthStatus200ResponseComponentsApi {
     'status': HealthStatus200ResponseComponentsApiStatusEnum;
     'checkMode': HealthStatus200ResponseComponentsApiCheckModeEnum;
     'detailCode': HealthStatus200ResponseComponentsApiDetailCodeEnum;
+    'latencyMs'?: number;
 }
 
 export const HealthStatus200ResponseComponentsApiStatusEnum = {

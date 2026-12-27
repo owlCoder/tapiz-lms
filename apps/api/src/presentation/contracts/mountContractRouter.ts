@@ -1,5 +1,5 @@
 import type { Hono, MiddlewareHandler } from "hono";
-import { authenticate, authorize, optionalAuthenticate, requireBasicAuthHeader, requireHeader } from "../middleware/auth";
+import { actingFaculty, authenticate, authorize, optionalAuthenticate, requireBasicAuthHeader, requireHeader } from "../middleware/auth";
 import { authenticateApiKey, requireScope } from "../middleware/apiKeyAuth";
 import type { IApiKeyService } from "../../Domain/services/apiKey/IApiKeyService";
 import type { ApiKeyScope } from "../../Domain/models/ApiKey";
@@ -17,6 +17,7 @@ function middlewareFor(contract: RouteContract, apiKeyService?: IApiKeyService):
       break;
     case "bearer":
       chain.push(authenticate, authorize(...contract.security.roles));
+      if (contract.security.facultyScoped) chain.push(actingFaculty);
       break;
     case "basic":
       chain.push(requireBasicAuthHeader);

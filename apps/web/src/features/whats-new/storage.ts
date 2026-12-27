@@ -14,3 +14,10 @@ export function shouldShowWhatsNew(release: Release): boolean {
 export function markWhatsNewSeen(version: string) {
   localStorage.setItem(WHATS_NEW_KEY, version);
 }
+
+/** Marks the menu entry until the slides of this version have been closed once. */
+export function hasUnseenWhatsNew(version: string): boolean {
+  // Releases carry the platform suffix ("-w"), the running app's version does not.
+  const bare = (value: string) => value.replace(/-[wa]$/, "");
+  return bare(localStorage.getItem(WHATS_NEW_KEY) ?? "") !== bare(version);
+}

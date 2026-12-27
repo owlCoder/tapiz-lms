@@ -1,6 +1,6 @@
+/** Exam terms the student registered for: the ones already held and the ones still ahead. */
 interface TranscriptExamStatus {
-  registered: number;
-  passed: number;
+  past: number;
   upcoming: number;
 }
 

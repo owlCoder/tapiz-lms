@@ -1,8 +1,13 @@
 {
   "title": "My week",
-  "subtitle": "Your teaching, deadlines and booked appointments for the next seven days.", "info": "Deadlines and class times are shown in one chronological view.", "loadError": "Could not load your agenda.", "retry": "Retry",
-  "empty": { "title": "Nothing scheduled", "description": "Your next seven days are clear." },
-  "openItem": "Open {{title}}",
-  "kind": { "lecture": "Lecture", "quiz": "Quiz", "practical": "Practical task", "form": "Form", "exam": "Exam", "office_hours": "Office hours" },
-  "status": { "upcoming": "Upcoming", "open": "Open", "closed": "Closed", "completed": "Completed", "registered": "Registered", "submitted": "Submitted", "responded": "Responded" }
+  "loadError": "Could not load your agenda.",
+  "retry": "Retry",
+  "kind": {
+    "lecture": "Lecture",
+    "quiz": "Quiz",
+    "practical": "Practical task",
+    "form": "Form",
+    "exam": "Exam",
+    "office_hours": "Office hours"
+  }
 }

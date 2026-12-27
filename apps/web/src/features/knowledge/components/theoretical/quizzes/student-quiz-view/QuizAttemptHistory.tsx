@@ -41,7 +41,7 @@ export function QuizAttemptHistory({ quizId }: QuizAttemptHistoryProps) {
         <span className={`text-xs font-bold ${bestAttempt.percentage >= 50 ? "text-good" : "text-warn"}`}>
           {bestAttempt.score}/{bestAttempt.maxScore} ({formatScorePercent(bestAttempt.score, bestAttempt.maxScore)})
         </span>
-        <span className="ml-auto text-xs text-txt-4">{t("quiz.attempts_other", { count: attempts.length })}</span>
+        <span className="ml-auto text-xs text-txt-4">{t("quiz.attempts", { count: attempts.length })}</span>
       </div>
 
       {attempts.map((attempt, index) => {
@@ -50,11 +50,14 @@ export function QuizAttemptHistory({ quizId }: QuizAttemptHistoryProps) {
 
         return (
           <div key={attempt.attemptId}>
-            <div
-              className={`flex items-center gap-3 border-t border-border/70 px-4 py-2 text-xs ${
+            <button
+              type="button"
+              disabled={!hasAnswers}
+              aria-expanded={hasAnswers ? isExpanded : undefined}
+              className={`flex min-h-10 w-full items-center gap-3 border-t border-border/70 px-4 py-2 text-left text-xs ${
                 hasAnswers ? "cursor-pointer" : ""
               }`}
-              onClick={() => hasAnswers && setExpandedAttemptId(isExpanded ? null : attempt.attemptId)}
+              onClick={() => setExpandedAttemptId(isExpanded ? null : attempt.attemptId)}
             >
               <span className="shrink-0 text-txt-4">#{index + 1}</span>
               <span className={`font-bold ${attempt.percentage >= 50 ? "text-good" : "text-warn"}`}>
@@ -67,7 +70,7 @@ export function QuizAttemptHistory({ quizId }: QuizAttemptHistoryProps) {
                   className={`shrink-0 text-txt-4 transition-transform ${isExpanded ? "rotate-90" : ""}`}
                 />
               )}
-            </div>
+            </button>
 
             {hasAnswers && (
               <div

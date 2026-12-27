@@ -42,7 +42,7 @@ function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: Inline
           if (e.key === "Enter") commit();
           if (e.key === "Escape") { setDraft(value ?? ""); setEditing(false); }
         }}
-        className={`w-full px-3 py-2.5 bg-ink-200 border-2 border-primary-300 rounded-sm outline-none text-txt-1 text-xs${mono ? "" : ""}`}
+        className={`w-full px-2 py-1 bg-ink-200 border-2 border-primary-300 rounded-sm outline-none text-txt-1 text-xs${mono ? "" : ""}`}
         style={{ minWidth: 80 }}
       />
     );
@@ -51,7 +51,7 @@ function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: Inline
   return (
     <div
       onDoubleClick={() => { if (!isReadOnly) setEditing(true); }}
-      className={`px-3 py-2.5 min-h-9 cursor-default text-xs${mono ? " whitespace-nowrap" : ""} ${value ? "text-txt-1" : "text-txt-3 italic"}`}
+      className={`px-2 py-1 min-h-7 cursor-default text-xs${mono ? " whitespace-nowrap" : ""} ${value ? "text-txt-1" : "text-txt-3 italic"}`}
       title={isReadOnly ? undefined : t("grid.editCellHint")}
     >
       {value || (placeholder ?? "-")}
@@ -102,7 +102,7 @@ export function SheetVirtualRows({
 
   const lastItem = virtualItems[virtualItems.length - 1];
   const bottomSpacerHeight = totalHeight - (lastItem.start + lastItem.size);
-  const colCount = (deleteEnabled ? 3 : 2) + visibleCols.length;
+  const colCount = (deleteEnabled ? 4 : 3) + visibleCols.length;
 
   return (
     <tbody>
@@ -114,20 +114,22 @@ export function SheetVirtualRows({
 
       {virtualItems.map((virtualRow) => {
         const row = rows[virtualRow.index];
-        const isOdd = virtualRow.index % 2 === 1;
         return (
           <tr
             key={row.id}
             data-index={virtualRow.index}
             ref={virtualizer.measureElement}
-            className={`group ${isOdd ? "is-odd" : ""}`}
+            className="group"
           >
-            <td className="scoresheet-frozen-student px-0 py-0 font-bold">
+            <th scope="row" className="sheet-row-head" aria-hidden="true" data-current={selectedCell?.rowId === row.id ? "true" : undefined}>
+              {virtualRow.index + 2}
+            </th>
+            <td className="scoresheet-frozen-student px-0 py-0">
               <div className="flex items-center gap-1.5">
                 {row.transferredFromYear && (
                   <span
                     title={t("grid.transferredFrom", { year: row.transferredFromYear })}
-                    className="ml-3 w-2 h-2 rounded-full bg-signal-400 shrink-0"
+                    className="ml-2 w-2 h-2 rounded-full bg-signal-400 shrink-0"
                   />
                 )}
                 <InlineTextCell
@@ -158,7 +160,6 @@ export function SheetVirtualRows({
                 isReadOnly={isReadOnly}
                 isEditing={editCell?.rowId === row.id && editCell?.colId === col.id}
                 isSelected={selectedCell?.rowId === row.id && selectedCell?.colId === col.id}
-                maxPoints={col.maxPoints}
                 passThreshold={col.passThreshold}
                 onSave={onCellSave}
                 onStartEdit={onStartEditCell}
@@ -168,7 +169,7 @@ export function SheetVirtualRows({
               />
             ))}
             {deleteEnabled && (
-              <td className="px-2 py-2 text-center">
+              <td className="px-2 py-0.5 text-center">
                 <button
                   type="button"
                   onClick={() => onDeleteRow(row.id)}

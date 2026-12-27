@@ -1,9 +1,9 @@
 {
   "page": {
     "title": "Matières",
-    "subtitle": "{{count}} matière active",
-    "info": "Gérer les matières - ajouter, archiver ou réactiver des matières existantes.",
-    "newSubject": "Nouvelle matière"
+    "newSubject": "Nouvelle matière",
+    "subtitle_one": "{{count}} matière active",
+    "subtitle_other": "{{count}} matières actives"
   },
   "toasts": {
     "created": "Matière créée",
@@ -24,34 +24,26 @@
     "orderError": "Erreur lors de l'enregistrement de l'ordre des matières"
   },
   "confirm": {
-    "archiveTitle": "Archivage du cours",
-    "archiveDescBefore": "Le cours",
-    "archiveDescAfter": "deviendra inactif et sera retiré de la liste des cours jusqu'à sa réactivation.",
-    "activateTitle": "Activation du cours",
-    "activateDescBefore": "Le cours",
-    "activateDescAfter": "sera réactivé et visible par les participants du cours.",
-    "activating": "Activation",
-    "archiving": "Archivage"
+    "archiveTitle": "Archiver la matière ?",
+    "activateTitle": "Réactiver la matière ?",
+    "archiveDesc": "« {{name}} » passe dans Inactives. Les étudiants inscrits, les points et la présence sont conservés ; vous pourrez la réactiver.",
+    "archive": "Archiver",
+    "activateDesc": "« {{name}} » revient parmi les matières actives et redevient visible pour les étudiants et les enseignants.",
+    "activate": "Activer"
   },
   "tabs": {
     "active": "Actives",
     "inactive": "Inactives"
   },
   "form": {
-    "savingChanges": "Enregistrement des modifications",
-    "confirm": "Confirmer",
     "nameLabel": "Nom de la matière",
     "namePlaceholder": "ex. Introduction à la programmation",
     "codeLabel": "Code de la matière",
     "codePlaceholder": "ex. IP1",
     "academicYearLabel": "Année académique",
     "currentYear": "(actuelle)",
-    "absenceThresholdLabel": "Max. absences",
-    "sessionTypeLimitsLabel": "Absences par type de séance",
-    "absencePlaceholder": "ex. 5",
-    "limitsHint": "0 ou vide = illimité",
-    "weeklyHoursLabel": "Charge hebdomadaire (fond)",
-    "weeklyHoursHint": "Heures par semaine, ex. 2+2+0.",
+    "absenceThresholdLabel": "Absences autorisées",
+    "sessionTypeLimitsLabel": "Absences par type de cours",
     "studyProgramLabel": "Filière",
     "studyProgramNone": "Aucune filière",
     "studyProgramHint": "Sert à regrouper cette matière avec les autres de la même filière.",
@@ -60,16 +52,13 @@
       "exercise_auditory": "TD",
       "exercise_computer": "TP informatique"
     },
-    "minAttendancePctLabel": "Présence min. % pour l'examen",
-    "minAttendancePctPlaceholder": "ex. 75 (facultatif)",
-    "minAttendancePctHint": "Laisser vide pour aucune règle d'éligibilité",
-    "qrRotateIntervalLabel": "Intervalle de renouvellement du QR (secondes)",
-    "qrRotateIntervalPlaceholder": "ex. 30 (facultatif)",
-    "qrRotateIntervalHint": "Fréquence de changement du code pendant le cours. Un intervalle court complique le partage, un intervalle long facilite le scan dans une grande salle. Laisser vide pour les 30 secondes standard.",
+    "minAttendancePctLabel": "Présence requise pour l'examen",
+    "minAttendancePctHint": "Vide : aucune condition.",
+    "qrRotateIntervalLabel": "Le code QR change toutes les",
+    "qrRotateIntervalHint": "De 10 à 300 secondes, vide vaut 30. Un délai court rend le partage du code plus difficile.",
     "majorLabel": "Filière",
     "createTitle": "Nouvelle matière",
     "editTitle": "Modifier la matière",
-    "subtitle": "Saisissez les informations de la matière",
     "majorReadonly": "impossible de modifier",
     "cancel": "Annuler",
     "templateLabel": "Copier depuis une matière existante (optionnel)",
@@ -94,39 +83,34 @@
       "copyMaterials": "Supports sans fichiers joints",
       "copyPostTemplates": "Modèles de publications",
       "shiftDeadlines": "Déplacer les dates planifiées vers la nouvelle année universitaire"
-    }
+    },
+    "save": "Enregistrer",
+    "create": "Ajouter la matière",
+    "zeroUnlimited": "0 signifie sans limite.",
+    "less": "Moins",
+    "more": "Plus",
+    "weeklyTotal": "Total par semaine",
+    "tabBasics": "Matière",
+    "tabAttendance": "Présence",
+    "tabHours": "Heures",
+    "tabCopy": "Reprise"
   },
   "students": {
-    "page": {
-      "title": "Étudiants",
-      "subtitle": "{{count}} étudiant",
-      "info": "Gérer les étudiants inscrits à la matière."
-    },
     "table": {
       "index": "N° étudiant",
       "name": "Nom complet",
-      "email": "E-mail",
       "group": "Groupe",
-      "actions": "Actions",
       "editData": "Modifier les données",
-      "resetPassword": "Réinitialiser le mot de passe",
-      "groupLabel": "Groupe {{number}}",
-      "active": "Actif",
+      "resetPassword": "Nouveau mot de passe",
       "inactive": "Inactif",
-      "empty": "Aucun étudiant inscrit."
+      "empty": "Aucun étudiant inscrit.",
+      "edit": "Modifier",
+      "emptyHint": "Les étudiants s'inscrivent eux-mêmes, ou ajoutez-les à la main."
     },
     "edit": {
-      "title": "Modifier les données de l'étudiant",
       "accountStatus": "Statut du compte",
       "canLogin": "L'étudiant peut se connecter",
       "accessBlocked": "L'accès est bloqué",
-      "firstNameLabel": "Prénom",
-      "lastNameLabel": "Nom",
-      "emailLabel": "E-mail",
-      "majorLabel": "Filière",
-      "indexLabel": "N° étudiant",
-      "yearLabel": "Année d'inscription",
-      "groupLabel": "Groupe",
       "cancel": "Annuler",
       "save": "Enregistrer",
       "errFirstName": "Le prénom est requis.",
@@ -140,15 +124,12 @@
       "errYearNum": "L'année d'inscription doit être un nombre.",
       "errYearRange": "L'année d'inscription n'est pas valide.",
       "errGroup": "Le numéro de groupe doit être compris entre 1 et 100.",
-      "emailPlaceholder": "email@exemple.com",
-      "majorPlaceholder": "Info",
-      "indexPlaceholder": "123",
-      "yearPlaceholder": "2023",
-      "groupPlaceholder": "-"
+      "passwordHint": "Un mot de passe temporaire à transmettre à l'étudiant.",
+      "passwordDirty": "Enregistrez d'abord vos modifications, puis demandez un nouveau mot de passe."
     },
     "add": {
-      "title": "Ajouter un étudiant",
-      "subtitle": "Création manuelle de compte étudiant",
+      "title": "Nouvel étudiant",
+      "subtitle": "Un compte pour un étudiant qui ne s'est pas inscrit",
       "majorLabel": "Filière",
       "indexLabel": "N° étudiant",
       "yearLabel": "Année d'inscription",
@@ -163,10 +144,9 @@
       "hidePassword": "Masquer le mot de passe",
       "revertEmail": "Revenir à l'auto-génération",
       "emailManual": "L'e-mail a été modifié manuellement",
-      "emailAuto": "L'e-mail est auto-généré - vous pouvez le modifier",
+      "emailAuto": "E-mail proposé, vous pouvez le modifier.",
       "emailHint": "Remplissez le nom, la filière et le numéro étudiant pour l'e-mail auto-généré",
-      "confirm": "Confirmer",
-      "creating": "Création...",
+      "confirm": "Ajouter l'étudiant",
       "cancel": "Annuler",
       "errLastName": "Le nom est requis.",
       "errFirstName": "Le prénom est requis.",
@@ -176,20 +156,19 @@
       "errGroup": "Le numéro de groupe doit être compris entre 1 et 100.",
       "errEmail": "L'adresse e-mail n'est pas valide.",
       "errPassword": "Le mot de passe doit comporter au moins 8 caractères.",
-      "indexPlaceholder": "ex. 55",
-      "groupPlaceholder": "1–100",
-      "lastNamePlaceholder": "Dupont",
-      "firstNamePlaceholder": "Jean",
-      "emailPlaceholder": "dupont.info55.2020@exemple.com"
+      "majorPlaceholder": "Choisissez une filière"
     }
   },
   "grades": {
     "page": {
       "title": "Mes points",
-      "subtitle": "{{count}} matière · {{count}} feuille",
       "noSheets": "Aucune feuille de notes",
       "info": "Consultez vos points par matière et toutes les feuilles de notes créées par l'assistant.",
-      "empty": "Les assistants n'ont pas encore créé de feuilles de notes pour vos matières."
+      "empty": "Les assistants n'ont pas encore créé de feuilles de notes pour vos matières.",
+      "subjects_one": "{{count}} cours",
+      "subjects_other": "{{count}} cours",
+      "sheets_one": "{{count}} feuille",
+      "sheets_other": "{{count}} feuilles"
     },
     "card": {
       "evidented": "Points enregistrés",
@@ -200,7 +179,9 @@
       "passReq": "Réussite : ≥{{threshold}}",
       "total": "Total",
       "requirementsMet": "Toutes les conditions sont remplies",
-      "requirementsMissing": "Conditions non remplies : {{failed}} sur {{total}}"
+      "requirementsMissing": "Conditions non remplies : {{failed}} sur {{total}}",
+      "details": "Détails",
+      "less": "Masquer les détails"
     },
     "path": {
       "outOf": "sur {{max}} points",
@@ -236,17 +217,15 @@
     "delete": "Supprimer",
     "deleteTitle": "Supprimer le document",
     "deleteDesc": "Êtes-vous sûr ? Cette action est irréversible et supprime tous les fichiers joints.",
-    "emptyState": "Aucun document. Créez le premier.",
-    "studentEmpty": "Aucun document pour cette matière.",
-    "item_one": "{{count}} élément",
-    "item_other": "{{count}} éléments",
+    "studentEmpty": "Aucun document",
+    "item_one": "{{count}} document",
+    "item_other": "{{count}} documents",
     "moveUp": "Monter",
     "moveDown": "Descendre",
     "scheduled": "Planifié",
     "uploadError": "Erreur lors du téléversement",
     "deleteFileError": "Erreur lors de la suppression du fichier",
     "downloadError": "Erreur lors du téléchargement",
-    "scheduleInlineLabel": "Planification",
     "scheduleTitle": "Publication planifiée",
     "scheduleHint": "Choisissez quand ce matériel devient visible pour les étudiants et quand il expire.",
     "publishAtLabel": "Publier le",
@@ -266,7 +245,6 @@
     "labelDesc": "Description",
     "labelFolder": "Dossier",
     "labelFiles": "Fichiers joints",
-    "noFiles": "Aucun fichier joint.",
     "publicLink": {
       "button": "Lien public",
       "title": "Lien public vers le document",
@@ -297,8 +275,21 @@
     "allowedFormats": "Formats pris en charge : PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT.",
     "deleteFileTitle": "Supprimer ce fichier ?",
     "deleteFileDesc": "Le fichier est supprimé immédiatement, même si vous fermez le formulaire sans enregistrer.",
-    "emptyTitle": "Aucun support pour l'instant",
-    "emptyBody": "Ajoutez des fichiers et des liens pour ce cours. Les étudiants les voient dès leur publication."
+    "emptyTitle": "Aucun document",
+    "emptyBody": "Ajoutez des fichiers pour cette matière. Les étudiants les voient dès la publication.",
+    "studentEmptyHint": "Les documents du cours apparaissent ici.",
+    "otherFolder": "Autres",
+    "itemCount_one": "{{count}} élément",
+    "itemCount_other": "{{count}} éléments",
+    "fileCount_one": "{{count}} fichier",
+    "fileCount_other": "{{count}} fichiers",
+    "search": "Rechercher des supports",
+    "noMatches": "Aucun support pour cette recherche",
+    "expired": "Expiré",
+    "visible": "Visible par les étudiants",
+    "backToList": "Retour à la liste",
+    "noFiles": "Ce support n'a pas de fichiers.",
+    "dropTitle": "Déposez des fichiers ici"
   },
   "posts": {
     "actions": "Actions",
@@ -332,7 +323,7 @@
     "count_one": "{{count}} publication",
     "count_other": "{{count}} publications",
     "emptyAssistant": "Aucune publication. Créez la première.",
-    "emptyStudent": "Aucune publication pour cette matière.",
+    "emptyStudent": "Les annonces de cette matière s’affichent ici.",
     "attachments": "Pièces jointes ({{count}})",
     "deleteTitle": "Supprimer la publication",
     "deleteDesc": "Êtes-vous sûr ? Cette action est irréversible et supprime tous les fichiers joints.",
@@ -345,7 +336,6 @@
     "dropzoneDescription": "ou cliquez pour parcourir votre appareil",
     "dropzoneDragActive": "Déposez pour envoyer",
     "uploading": "Envoi en cours...",
-    "noAttachments": "Aucun fichier joint.",
     "visibleToStudents": "Visible par les étudiants",
     "draftNotVisible": "Brouillon (non visible par les étudiants)",
     "cancel": "Annuler",
@@ -353,15 +343,11 @@
     "createPost": "Créer",
     "editModalTitle": "Modifier la publication",
     "newModalTitle": "Nouvelle publication",
-    "editEyebrow": "Modifier",
-    "createEyebrow": "Créer",
     "titleRequired": "Le titre est obligatoire",
     "contentRequired": "Le contenu est obligatoire",
     "uploadError": "Erreur lors du téléversement",
     "deleteFileError": "Erreur lors de la suppression du fichier",
-    "scheduleInlineLabel": "Planification",
-    "scheduleTitle": "Publication planifiée",
-    "scheduleHint": "Choisissez quand cette publication devient visible pour les étudiants et quand elle expire.",
+    "scheduleHint": "Choisissez quand l’annonce paraît et quand elle expire.",
     "publishAtLabel": "Publier le",
     "expiresAtLabel": "Expire le",
     "notifyOnPublish": "Envoyer une notification à la publication",
@@ -369,7 +355,6 @@
     "clearSchedule": "Effacer la planification",
     "allowedFormats": "Formats autorisés : PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT",
     "titlePlaceholder": "Entrez le titre de la publication",
-    "preview": "Aperçu",
     "editor": {
       "bold": "Gras (Ctrl+B)",
       "italic": "Italique (Ctrl+I)",
@@ -390,23 +375,24 @@
     "pinned": "Épinglé",
     "templates": {
       "heading": "Modèles",
-      "empty": "Aucun modèle pour l'instant. Enregistrez ce message comme modèle pour le réutiliser.",
       "pickLabel": "Choisir un modèle",
       "pickPlaceholder": "Choisir un modèle...",
-      "applyBtn": "Utiliser",
       "deleteBtn": "Supprimer",
       "saveCurrentBtn": "Enregistrer comme modèle",
       "confirmSaveBtn": "Enregistrer",
       "namePlaceholder": "Nom du modèle",
-      "needContentHint": "Rédigez d'abord le message, puis enregistrez-le comme modèle.",
       "saveError": "Impossible d'enregistrer le modèle. Réessayez.",
       "deleteError": "Impossible de supprimer le modèle. Réessayez.",
       "deleteConfirmTitle": "Supprimer le modèle ?",
-      "deleteConfirmDescription": "\"{{name}}\" sera supprimé. Les messages déjà créés à partir de ce modèle restent inchangés."
+      "deleteConfirmDescription": "\"{{name}}\" sera supprimé. Les messages déjà créés à partir de ce modèle restent inchangés.",
+      "none": "Aucun modèle enregistré"
     },
     "emptyAssistantTitle": "Aucune annonce pour l'instant",
     "emptyAssistantBody": "Les annonces parviennent aux étudiants de ce cours sur le web et dans l'application Android.",
-    "contentPlaceholder": "Rédigez l'annonce..."
+    "contentPlaceholder": "Rédigez l'annonce...",
+    "publishingTab": "Publication",
+    "expiresAfterPublish": "La date d’expiration doit suivre la date de publication.",
+    "emptyStudentTitle": "Aucune annonce"
   },
   "selfEnrollment": {
     "title": "Inscription aux cours",
@@ -419,31 +405,29 @@
     "codeTitle": "Rejoindre avec un code",
     "codePlaceholder": "Entrez le code d'inscription",
     "codeSubmit": "Rejoindre",
-    "codeError": "Code d'inscription invalide ou inconnu"
+    "codeError": "Code d'inscription invalide ou inconnu",
+    "emptyAvailableHint": "Une matière apparaît ici dès que l'enseignant ouvre l'inscription.",
+    "emptyEnrolledHint": "Les matières auxquelles vous vous êtes inscrit apparaissent ici."
   },
   "enrollCode": {
-    "title": "Code d'invitation étudiant",
-    "description": "Partagez ce code pour que les étudiants puissent rejoindre sans attendre d'approbation",
     "copy": "Copier",
     "copied": "Copié",
-    "generate": "Nouveau code",
-    "regenerate": "Régénérer"
+    "generate": "Nouveau code"
   },
   "detailPanel": {
     "tabStudents": "Étudiants",
     "tabAssistants": "Personnel enseignant",
-    "selectSubject": "Sélectionnez une matière pour plus de détails",
-    "selectInactive": "Sélectionnez une matière inactive pour plus de détails",
-    "inactiveMsgBefore": "La matière",
-    "inactiveMsgAfter": "est inactive.",
-    "activateBtn": "Activer la matière"
+    "activateBtn": "Activer la matière",
+    "back": "Toutes les matières",
+    "inactiveMsg": "La matière est archivée. Activez-la pour inscrire des étudiants.",
+    "weeklyHours": "Heures par semaine : {{value}}",
+    "maxAbsences": "Absences autorisées : {{value}}",
+    "minAttendance": "Présence exigée : {{value}} %"
   },
   "selector": {
     "emptyStudent": "Vous n'êtes inscrit à aucune matière",
     "emptyAssistant": "Vous n'avez aucune matière",
     "activeLabel": "Matière active",
-    "change": "Changer",
-    "close": "Fermer",
     "pickTitle": "Choisir une matière",
     "searchPlaceholder": "Rechercher une matière, un code ou une année",
     "noResults": "Aucune matière ne correspond à la recherche."
@@ -453,17 +437,13 @@
     "emptyInactive": "Vous n'avez aucune matière inactive.",
     "dragTooltip": "Glisser pour réorganiser",
     "hiddenSubjects_one": "+{{count}} matière masquée",
-    "hiddenSubjects_other": "+{{count}} matières masquées"
+    "hiddenSubjects_other": "+{{count}} matières masquées",
+    "emptyActiveHint": "Créez une matière, puis inscrivez-y des étudiants.",
+    "emptyInactiveHint": "Les matières archivées restent ici avec toutes les notes."
   },
   "card": {
-    "inactive": "inactive",
-    "absenceTooltip": "Nombre maximum d'absences autorisées",
-    "selfEnrollOn": "Auto-inscription activée - cliquez pour désactiver",
-    "selfEnrollOff": "Cliquez pour permettre aux étudiants de s'inscrire eux-mêmes",
-    "enroll": "S'inscrire",
-    "editTooltip": "Modifier la matière",
-    "archiveTooltip": "Archiver la matière",
-    "activateTooltip": "Activer la matière"
+    "edit": "Modifier",
+    "archive": "Archiver"
   },
   "assistants": {
     "title": "Personnel enseignant de la matière",
@@ -478,7 +458,8 @@
     "toastNotFound": "Aucun utilisateur trouvé avec cet e-mail",
     "toastAddError": "Erreur lors de l'ajout de l'assistant",
     "toastRemoveError": "Erreur lors du retrait de l'assistant",
-    "toastRemoved": "Membre retiré"
+    "toastRemoved": "Membre retiré",
+    "add": "Ajouter"
   },
   "storageUsage": {
     "usedUnlimited": "{{used}} utilisé",
@@ -487,41 +468,33 @@
   },
   "materialsPage": {
     "title": "Documents",
-    "subtitle": "Documents pédagogiques et fichiers organisés par matière",
-    "info": "Ajoutez des supports de cours, présentations et fichiers pour la matière. Les étudiants peuvent télécharger les documents des matières auxquelles ils sont inscrits.",
-    "noSubjects": "Vous n'avez aucune matière active."
+    "noFolder": "Sans dossier",
+    "actionError": "L’action a échoué.",
+    "fileNotUploaded": "Le document a été enregistré, mais le fichier n’a pas été envoyé. Ajoutez-le via Modifier."
   },
   "postsPage": {
-    "title": "Publications",
-    "subtitle": "Annonces et informations pour les étudiants, par matière",
-    "info": "Créez des publications et annonces pour les étudiants inscrits à la matière. Les publications peuvent contenir du texte et des fichiers stockés dans le cloud.",
-    "noSubjects": "Vous n'avez aucune matière active."
+    "title": "Publications"
   },
   "officeHoursPage": {
     "title": "Consultations",
-    "subtitle": "Créneaux de consultation pour les étudiants par matière",
-    "info": "Créez des créneaux de consultation, définissez la capacité et permettez aux étudiants de réserver un créneau libre directement dans leur matière."
+    "upcomingCount_one": "{{count}} créneau à venir",
+    "upcomingCount_other": "{{count}} créneaux à venir"
   },
   "officeHours": {
-    "title": "Créneaux de consultation",
-    "count_one": "{{count}} créneau",
-    "count_other": "{{count}} créneaux",
     "newSlot": "Nouveau créneau",
-    "loading": "Chargement des créneaux de consultation...",
     "empty": {
-      "upcoming": "Aucun créneau à venir. Créez le premier.",
-      "past": "Aucun créneau passé.",
+      "past": "Les créneaux terminés restent ici.",
       "upcomingTitle": "Aucune permanence prévue",
-      "upcomingBody": "Créez un créneau et fixez sa capacité. Les étudiants réservent une place libre dans le cours."
+      "upcomingBody": "Créez un créneau et fixez sa capacité. Les étudiants réservent une place libre dans le cours.",
+      "pastTitle": "Aucun créneau passé"
     },
-    "emptyStudent": "Aucun créneau de consultation disponible pour cette matière.",
+    "emptyStudent": "Les créneaux de permanence de cette matière s’afficheront ici.",
     "tab": {
       "upcoming": "À venir",
       "past": "Passés"
     },
     "capacity": "{{booked}} / {{total}} réservé(s)",
     "full": "Complet",
-    "actions": "Actions",
     "edit": "Modifier",
     "delete": "Supprimer",
     "deleteTitle": "Supprimer le créneau",
@@ -532,15 +505,10 @@
     "updateSuccess": "Créneau modifié avec succès.",
     "book": "Réserver",
     "cancelBooking": "Annuler la réservation",
-    "viewAttendees": "Qui vient",
-    "noAttendees": "Aucune réservation pour ce créneau.",
+    "noAttendees": "Aucun étudiant inscrit",
     "attendeesTitle": "Étudiants inscrits",
-    "attendeesSubtitle_one": "{{count}} réservation confirmée pour ce créneau",
-    "attendeesSubtitle_other": "{{count}} réservations confirmées pour ce créneau",
-    "attendeeLabel": "Réservation {{index}}",
     "form": {
-      "title": "Créer un créneau de consultation",
-      "subtitle": "Choisissez une matière, l'heure et des détails facultatifs",
+      "title": "Nouveau créneau de permanence",
       "subjectLabel": "Matière",
       "subjectPlaceholder": "Sélectionnez une matière",
       "startsAtLabel": "Début",
@@ -550,7 +518,6 @@
       "maxBookingsLabel": "Réservations max",
       "notesLabel": "Note",
       "save": "Créer le créneau",
-      "saving": "Création...",
       "cancel": "Annuler",
       "subjectRequired": "Veuillez sélectionner une matière.",
       "dateRequired": "L'heure de début et de fin est obligatoire.",
@@ -559,24 +526,26 @@
       "createError": "Échec de la création du créneau de consultation.",
       "editTitle": "Modifier le créneau de consultation",
       "saveEdit": "Enregistrer les modifications",
-      "savingEdit": "Enregistrement...",
-      "updateError": "Échec de la modification du créneau de consultation."
-    }
+      "updateError": "Échec de la modification du créneau de consultation.",
+      "decrease": "Diminuer",
+      "increase": "Augmenter"
+    },
+    "emptyStudentTitle": "Aucun créneau",
+    "booked": "Réservé",
+    "noAttendeesHint": "Les étudiants apparaissent ici dès qu'ils réservent une place.",
+    "period": "Période"
   },
   "studentsPage": {
-    "title": "Étudiants inscrits",
-    "subtitleSearch": "{{count}} résultat(s) pour \"{{search}}\"",
-    "subtitleAll": "{{count}} étudiant(s) au total",
-    "info": "Aperçu de tous les étudiants inscrits avec recherche, édition des données, ajout de nouveaux étudiants et réinitialisation du mot de passe.",
+    "title": "Étudiants",
     "newStudent": "Nouvel étudiant",
-    "refresh": "Actualiser la liste",
+    "refresh": "Actualiser",
     "searchPlaceholder": "Rechercher des étudiants...",
     "empty": "Aucun étudiant ne correspond à la recherche.",
     "resetTitle": "Réinitialiser le mot de passe",
     "resetDesc": "Le mot de passe de l'étudiant {{name}} sera réinitialisé. Un mot de passe temporaire s'affichera pour être transmis à l'étudiant.",
-    "resetConfirm": "Confirmer",
+    "resetConfirm": "Réinitialiser",
     "resetSuccessTitle": "Mot de passe réinitialisé",
-    "resetSuccessDesc": "Mot de passe temporaire pour l'étudiant {{name}} :",
+    "resetSuccessDesc": "Transmettez ce mot de passe temporaire à l'étudiant. Il ne sera plus affiché après la fermeture.",
     "resetPasswordCopy": "Copier le mot de passe",
     "resetPasswordCopied": "Copié !",
     "resetPasswordClose": "Fermer",
@@ -588,9 +557,7 @@
     "pendingTab": "En attente",
     "activeTab": "Actifs",
     "pendingEmpty": "Aucun compte en attente",
-    "pendingInfo": "Nouveaux étudiants inscrits en attente d'approbation de la faculté.",
     "approveLabel": "Approuver",
-    "approving": "Approbation...",
     "approveSuccess": "Compte étudiant approuvé",
     "approveTitle": "Approuver le compte de {{firstName}} {{lastName}} ?",
     "approveDesc": "L'étudiant pourra se connecter après l'approbation.",
@@ -598,34 +565,27 @@
     "deleteTitle": "Supprimer le compte de {{firstName}} {{lastName}} ?",
     "deleteDesc": "Le compte sera définitivement supprimé de la base de données. Cette action est irréversible.",
     "deleteSuccess": "Compte étudiant supprimé",
-    "deleteError": "Erreur lors de la suppression du compte"
+    "deleteError": "Erreur lors de la suppression du compte",
+    "panelTitle": "Étudiants inscrits",
+    "pendingTitle": "En attente d'approbation",
+    "approveError": "Impossible d'approuver le compte",
+    "count_one": "{{count}} étudiant",
+    "count_other": "{{count}} étudiants",
+    "pendingEmptyHint": "Un étudiant qui s'inscrit apparaît ici."
   },
   "trendPage": {
-    "title": "Vue détaillée de l'étudiant",
-    "subtitle": "Présence par séances, semaines et progression dans la matière",
-    "info": "Vue détaillée de la présence et de la progression par étudiant - activité hebdomadaire, points par matière et historique des présences. Sélectionnez un étudiant sur la gauche.",
-    "panelTitle": "Étudiants",
-    "panelSubtitle": "Sélectionnez un étudiant pour voir son activité",
-    "filterHint": "Filtrer par filière, année d'inscription, matière ou recherche",
+    "title": "Activité des étudiants",
+    "subtitle": "La présence d'un étudiant par matière et par séance",
     "searchPlaceholder": "Ex: PR 5 ou PR 5/2025",
     "clearSearch": "Effacer la recherche",
     "allMajors": "Toutes les filières",
     "allYears": "Toutes les années",
     "allSubjects": "Toutes les matières",
-    "loadingSubject": "Chargement des données de la matière...",
-    "subjectsCount": "{{count}} matière(s) dans le système",
-    "selectStudent": "Sélectionnez un étudiant dans la liste",
-    "selectStudentHint": "Vous verrez un aperçu détaillé de la présence par matière",
-    "loadingSubjects": "Chargement des matières...",
     "noSubjects": "Vous n'avez aucune matière",
-    "pickerShown": "Affichage de {{shown}} sur {{total}} étudiants",
-    "pickerEmpty": "Aucun étudiant ne correspond aux filtres"
+    "pickerEmpty": "Aucun étudiant ne correspond aux filtres",
+    "back": "Retour à la liste"
   },
   "enrollment": {
-    "enrolledTitle": "Inscrits",
-    "availableTitle": "Disponibles",
-    "unenrollVisible": "Désinscription visible",
-    "enrollVisible": "Inscription visible",
     "clearFilter": "Effacer le filtre",
     "unenroll": "Désinscrire",
     "enroll": "Inscrire",
@@ -633,42 +593,59 @@
     "emptyEnrolled": "Aucun étudiant inscrit.",
     "emptyAvailable": "Tous les étudiants actifs sont déjà inscrits.",
     "searchPlaceholder": "Rechercher des étudiants...",
-    "unenrollVisibleConfirmTitle_one": "Désinscrire {{count}} étudiant de ce cours ?",
-    "unenrollVisibleConfirmTitle_other": "Désinscrire {{count}} étudiants de ce cours ?",
-    "unenrollVisibleConfirmDescription": "Ils perdent l'accès à ce cours. Leurs notes et leurs présences sont conservées et vous pourrez les réinscrire plus tard."
+    "panelTitle": "Étudiants inscrits",
+    "add": "Inscrire des étudiants",
+    "dialogTitle": "Inscription d'étudiants",
+    "close": "Annuler",
+    "availableCount": "Peuvent être inscrits : {{value}}",
+    "unenrollConfirmTitle_one": "Désinscrire {{count}} étudiant de ce cours ?",
+    "unenrollConfirmTitle_other": "Désinscrire {{count}} étudiants de ce cours ?",
+    "unenrollConfirmDescription": "Ils perdent l'accès à ce cours. Leurs notes et leurs présences sont conservées et vous pourrez les réinscrire plus tard.",
+    "picked": "Sélectionnés : {{value}}",
+    "clearPicked": "Annuler la sélection",
+    "unenrollPicked": "Désinscrire la sélection",
+    "pickAll": "Tout sélectionner",
+    "pickedTitle": "Sélection",
+    "pickedEmpty": "Cliquez sur un étudiant pour le sélectionner. La sélection reste pendant la recherche et le changement de page.",
+    "removePicked": "Retirer de la sélection",
+    "enrollPicked": "Inscrire la sélection ({{value}})",
+    "columns": {
+      "student": "Étudiant",
+      "index": "Matricule",
+      "enrolledAt": "Inscrit le"
+    },
+    "emptyEnrolledHint": "Inscrivez-les depuis la liste ou activez l'auto-inscription.",
+    "emptyFilteredHint": "Modifiez la recherche ou les filtres.",
+    "emptyAvailableHint": "Les nouveaux étudiants s'ajoutent sur la page Étudiants.",
+    "pickedNone": "Personne n'est choisi"
   },
   "examsPage": {
     "title": "Sessions d'examen",
-    "subtitle": "Créez des sessions et suivez les inscriptions",
-    "info": "Les étudiants s'inscrivent depuis leur tableau de bord. Les inscriptions ferment à la date limite, ou au début de l'examen si aucune limite n'est fixée.",
-    "noSubjects": "Vous n'avez aucune matière active."
+    "info": "Les étudiants s'inscrivent depuis leur tableau de bord. Les inscriptions ferment à la date limite, ou au début de l'examen si aucune limite n'est fixée."
   },
   "teamsPage": {
-    "title": "Équipes de projet",
-    "subtitle": "Formez des équipes manuellement ou répartissez au hasard",
-    "info": "Un étudiant ne peut appartenir qu'à une seule équipe par matière. La répartition aléatoire ne concerne que les étudiants sans équipe.",
-    "noSubjects": "Vous n'avez aucune matière active."
+    "title": "Équipes",
+    "teamCount_one": "{{count}} équipe",
+    "teamCount_other": "{{count}} équipes",
+    "unassignedCount": "sans équipe : {{value}}"
   },
   "syllabusPage": {
     "title": "Plan de travail",
-    "subtitle": "Plan hebdomadaire des thèmes avec supports liés",
-    "info": "Les étudiants voient le plan de travail sur leur tableau de bord. Liez des supports à chaque semaine.",
-    "noSubjects": "Vous n'avez aucune matière active."
+    "panelTitle": "Semaines",
+    "weekCount_one": "{{count}} semaine",
+    "weekCount_other": "{{count}} semaines"
   },
   "exams": {
     "newTerm": "Nouvelle session",
     "tabs": {
-      "terms": "Sessions d'examen",
       "assembly": "Assemblage du sujet"
     },
     "paper": {
-      "title": "Assemblage du sujet d'examen",
       "subtitle": "Créez des variantes fixes et vérifiez la couverture avant la finalisation.",
       "packageTitle": "Dossier d'examen",
       "titlePlaceholder": "Par exemple, examen de mi-semestre",
       "questionBank": "Banque de questions",
       "variants": "Variantes",
-      "questions": "Questions sélectionnées",
       "questionSearch": "Rechercher des questions...",
       "selectedCount": "{{count}} sélectionnées",
       "questionType": {
@@ -684,34 +661,26 @@
       "finalize": "Finaliser le dossier",
       "draft": "Brouillon",
       "finalized": "Finalisé",
-      "emptyPackages": "Aucun dossier d'examen n'a encore été créé.",
-      "emptyQuestions": "Cette banque ne contient encore aucune question.",
+      "emptyPackages": "Aucun lot enregistré",
+      "emptyQuestions": "Cette banque ne contient aucune question",
       "blueprint": "Matrice d'évaluation",
       "createSuccess": "Le brouillon a été créé.",
       "createError": "Le dossier d'examen n'a pas pu être créé.",
       "finalizeSuccess": "Le dossier a été finalisé et verrouillé.",
       "finalizeError": "Le dossier n'a pas pu être finalisé.",
       "packageMeta": "{{questionCount}} questions · {{variantCount}} variantes",
-      "setupTitle": "Informations principales",
-      "setupDescription": "Associez le dossier à une session, choisissez une banque de questions et le nombre de variantes.",
       "examTerm": "Session d'examen",
       "noExamTerm": "Aucune session associée",
       "seed": "Clé des variantes",
       "seedPlaceholder": "Laisser vide pour une génération automatique",
       "seedHint": "La même clé produit toujours le même ordre de questions et de réponses.",
       "catalogTitle": "Banque de questions",
-      "catalogDescription": "Recherchez dans la banque et ajoutez des questions à l'examen.",
-      "availableCount": "{{count}} questions dans la banque",
       "selectedTitle": "Questions de l'examen",
-      "selectedDescription": "Définissez les résultats, thèmes et difficultés avant de créer le dossier.",
-      "selectedEmpty": "Choisissez des questions dans la banque à gauche.",
-      "selectedPoints": "{{points}} points au total",
+      "selectedEmpty": "Choisissez des questions dans la banque",
+      "selectedPoints": "Points : {{points}}",
       "editMetadata": "Modifier les détails",
       "removeQuestion": "Retirer la question",
       "metadataConfigured": "Détails renseignés",
-      "packagesTitle": "Dossiers enregistrés",
-      "packagesDescription": "Consultez les brouillons et les dossiers finalisés de ce cours.",
-      "selectPackage": "Sélectionnez un dossier pour consulter sa matrice d'évaluation.",
       "requiredTitle": "Saisissez le nom du dossier.",
       "requiredBank": "Choisissez une banque de questions.",
       "requiredQuestions": "Choisissez au moins une question.",
@@ -731,9 +700,9 @@
       "unspecified": "Non précisé",
       "easy": "Facile",
       "medium": "Moyenne",
-      "hard": "Difficile"
+      "hard": "Difficile",
+      "new": "Nouvel examen"
     },
-    "empty": "Aucune session d'examen pour le moment.",
     "createSuccess": "Session créée.",
     "updateSuccess": "Session modifiée.",
     "deleteSuccess": "Session supprimée.",
@@ -748,9 +717,7 @@
       "registered": "{{count}} inscrits",
       "edit": "Modifier",
       "delete": "Supprimer",
-      "noRegistrations": "Aucune inscription pour le moment.",
-      "registeredStudentsTitle": "Étudiants inscrits",
-      "registeredStudentsSubtitle": "{{count}} inscrits",
+      "noRegistrations": "Aucune inscription",
       "close": "Fermer",
       "exportExcel": "Exporter en Excel",
       "exporting": "Exportation…",
@@ -765,7 +732,8 @@
       "generatingSeating": "Génération…",
       "seatingSuccess": "Plan de placement généré.",
       "seatingError": "Échec de la génération du plan de placement.",
-      "seatLabel": "Place"
+      "seatLabel": "Place",
+      "noRegistrationsHint": "Les étudiants peuvent s’inscrire jusqu’à la date limite."
     },
     "form": {
       "title": "Nouvelle session",
@@ -800,7 +768,7 @@
       }
     },
     "student": {
-      "empty": "Aucune session d'examen à venir.",
+      "empty": "Aucune session d'examen ouverte",
       "register": "S'inscrire",
       "unregister": "Se désinscrire",
       "registered": "Inscrit",
@@ -816,91 +784,110 @@
       "registerAnyway": "S'inscrire quand même"
     },
     "emptyTitle": "Aucune session d'examen",
-    "emptyBody": "Ajoutez une session avec sa date et sa salle, puis suivez les inscriptions au même endroit."
+    "emptyBody": "Ajoutez une session avec sa date et sa salle, puis suivez les inscriptions au même endroit.",
+    "backToList": "Retour à la liste"
   },
   "teams": {
-    "newTeam": "Ajouter une équipe",
-    "newTeamPlaceholder": "Nom de l'équipe",
-    "empty": "Aucune équipe pour le moment. Créez-en une ou répartissez les étudiants au hasard.",
-    "createError": "Échec de la création de l'équipe.",
-    "renameError": "Échec du renommage de l'équipe.",
-    "deleteSuccess": "Équipe supprimée.",
-    "deleteError": "Échec de la suppression de l'équipe.",
-    "deleteTitle": "Supprimer l'équipe ?",
-    "deleteDesc": "L'équipe « {{name}} » et ses membres seront supprimés.",
+    "newTeam": "Nouvelle équipe",
+    "cancel": "Annuler",
+    "back": "Toutes les équipes",
+    "edit": "Modifier",
     "delete": "Supprimer",
-    "addMemberError": "Échec de l'ajout du membre.",
-    "removeMemberError": "Échec du retrait du membre.",
-    "card": {
-      "memberCount": "{{count}} membres",
-      "noMembers": "Aucun membre pour le moment.",
-      "delete": "Supprimer",
-      "removeMember": "Retirer de l'équipe",
-      "addMember": "Ajouter des étudiants",
-      "addMemberPlaceholder": "Ajouter un étudiant…",
-      "close": "Fermer"
+    "listTitle": "Liste des équipes",
+    "searchPlaceholder": "Équipe ou étudiant",
+    "noMatch": "Aucune équipe trouvée",
+    "noMatchHint": "Essayez le nom de l’équipe ou d’un membre.",
+    "noMembers": "Aucun membre",
+    "memberCount_one": "{{count}} membre",
+    "memberCount_other": "{{count}} membres",
+    "noColumnFact": "Sans colonne de points",
+    "emptyTitle": "Aucune équipe",
+    "emptyBody": "Créez une équipe à la main ou répartissez tous les étudiants d’un coup.",
+    "emptyNoStudents": "Aucun étudiant n’est encore inscrit. Vous pouvez préparer une équipe à l’avance.",
+    "deleteTitle": "Supprimer l’équipe ?",
+    "deleteDesc": "L’équipe « {{name}} » sera supprimée. Les étudiants restent inscrits et leurs points restent dans la feuille.",
+    "deleteConfirm": "Supprimer l’équipe",
+    "deleteSuccess": "Équipe supprimée.",
+    "deleteError": "La suppression de l’équipe a échoué.",
+    "addMemberError": "L’ajout à l’équipe a échoué.",
+    "removeMemberError": "Le retrait de l’équipe a échoué.",
+    "unassigned": {
+      "title": "Sans équipe"
+    },
+    "members": {
+      "title": "Membres",
+      "add": "Ajouter des étudiants",
+      "remove": "Retirer de l’équipe",
+      "emptyTitle": "L’équipe n’a aucun membre",
+      "emptyHint": "Ajoutez des étudiants qui n’ont pas encore d’équipe.",
+      "emptyFullHint": "Tous les étudiants sont déjà dans d’autres équipes."
+    },
+    "points": {
+      "title": "Points",
+      "link": "Lier une colonne",
+      "noColumn": "Aucune colonne de points",
+      "noColumnHint": "Liez l’équipe à une colonne d’une feuille de points pour saisir les points ici.",
+      "noMembers": "Aucun membre",
+      "noMembersHint": "Les points se saisissent quand l’équipe a des membres.",
+      "missingRows": "Certains membres n’ont pas encore de ligne dans « {{sheet}} ».",
+      "prepare": "Préparer les lignes",
+      "prepareError": "La préparation des lignes a échoué.",
+      "saveError": "Les points n’ont pas été enregistrés.",
+      "autosave": "Les points sont enregistrés dès que vous quittez le champ."
+    },
+    "form": {
+      "createTitle": "Nouvelle équipe",
+      "editTitle": "Modifier l’équipe",
+      "nameLabel": "Nom de l’équipe",
+      "namePlaceholder": "p. ex. Équipe 1",
+      "columnLabel": "Colonne de points",
+      "noColumn": "Ne pas noter de points",
+      "maxPoints": "sur {{value}}",
+      "newColumn": "Nouvelle colonne",
+      "noSheets": "Aucune feuille de points",
+      "noSheetsHint": "Créez-en une dans les feuilles de points, puis liez l’équipe.",
+      "create": "Créer l’équipe",
+      "save": "Enregistrer",
+      "created": "Équipe créée.",
+      "updated": "Équipe modifiée.",
+      "createError": "L’équipe n’a pas été créée.",
+      "updateError": "La modification de l’équipe a échoué."
     },
     "addMembers": {
       "title": "Ajouter des étudiants",
-      "subtitle": "Équipe \"{{name}}\"",
-      "info": "Seuls les étudiants pas encore affectés à une équipe sont listés ici. Sélectionnez-en un ou plusieurs, puis confirmez pour les ajouter à cette équipe.",
-      "searchPlaceholder": "Rechercher des étudiants…",
-      "selectedCount": "{{count}} sélectionné(s)",
-      "noResults": "Aucun étudiant correspondant trouvé.",
-      "confirm": "Ajouter ({{count}})",
-      "success": "Étudiants ajoutés à l'équipe."
+      "searchPlaceholder": "Nom ou numéro",
+      "noResults": "Aucun étudiant trouvé",
+      "noResultsHint": "Essayez un nom ou un numéro.",
+      "available": "Sans équipe : {{value}}",
+      "confirm": "Ajouter à l’équipe",
+      "confirmCount": "Ajouter la sélection ({{value}})",
+      "success": "Étudiants ajoutés à l’équipe."
     },
     "randomize": {
-      "button": "Répartition aléatoire ({{count}})",
+      "open": "Répartition aléatoire",
       "title": "Répartition aléatoire",
-      "subtitle": "{{count}} étudiants non affectés seront répartis",
-      "info": "Seuls les étudiants non affectés sont répartis. Choisissez de répartir par taille d'équipe fixe ou par nombre d'équipes fixe, puis confirmez.",
-      "bySize": "Par taille d'équipe",
-      "byCount": "Par nombre d'équipes",
+      "subtitle": "Étudiants sans équipe : {{value}}. Les équipes existantes ne changent pas.",
+      "bySize": "Par taille d’équipe",
+      "byCount": "Par nombre d’équipes",
       "sizeLabel": "Membres par équipe",
-      "countLabel": "Nombre d'équipes",
-      "prefixLabel": "Préfixe du nom d'équipe (facultatif)",
-      "prefixPlaceholder": "ex. Équipe",
-      "valueInvalid": "Saisissez un nombre valide.",
-      "error": "Échec de la répartition.",
-      "confirm": "Répartir",
-      "cancel": "Annuler",
-      "success": "Étudiants répartis en équipes.",
-      "noUnassigned": "Tous les étudiants sont déjà en équipe."
+      "countLabel": "Nombre d’équipes",
+      "prefixLabel": "Nom des équipes (facultatif)",
+      "prefixPlaceholder": "Équipe",
+      "preview_one": "{{count}} équipe sera créée",
+      "preview_other": "{{count}} équipes seront créées",
+      "previewHint": "Chaque nombre est la taille d’une équipe. Les étudiants sont tirés au sort.",
+      "confirm_one": "Créer {{count}} équipe",
+      "confirm_other": "Créer {{count}} équipes",
+      "error": "La répartition a échoué.",
+      "success": "Étudiants répartis en équipes."
     },
     "student": {
-      "noTeam": "Vous n'êtes pas encore dans une équipe pour cette matière."
-    },
-    "scoreColumn": {
-      "label": "Enregistrer dans le carnet de notes",
-      "optional": "(facultatif)",
-      "noSheets": "Aucun carnet de notes pour cette matière.",
-      "none": "Ne pas enregistrer",
-      "newColumn": "Nouvelle colonne dans le carnet"
-    },
-    "createPanel": {
-      "title": "Nouvelle équipe",
-      "info": "Donnez un nom à l'équipe et, en option, associez-la à une colonne du carnet de notes pour pouvoir la noter plus tard.",
-      "nameLabel": "Nom de l'équipe",
-      "namePlaceholder": "Nom de l'équipe",
-      "confirm": "Créer",
-      "cancel": "Annuler",
-      "success": "Équipe créée."
-    },
-    "grading": {
-      "openGrading": "Noter l'équipe",
-      "info": "Saisissez un nombre de points puis cliquez en dehors du champ - il est enregistré immédiatement dans la colonne du carnet de notes, sans bouton de sauvegarde séparé.",
-      "prepareRows": "Préparer les lignes du carnet",
-      "prepareRowsHint": "Certains membres n'ont pas encore de ligne dans \"{{sheet}}\".",
-      "prepareRowsError": "Échec de la préparation des lignes du carnet.",
-      "saveError": "Échec de l'enregistrement des points."
-    },
-    "emptyTitle": "Aucune équipe pour l'instant",
-    "emptyBody": "Créez une équipe à la main, ou répartissez au hasard tous les étudiants en une fois."
+      "noTeam": "Vous n’avez pas d’équipe",
+      "noTeamHint": "Quand votre enseignant vous ajoutera, les membres apparaîtront ici."
+    }
   },
   "syllabus": {
-    "newWeek": "Ajouter une semaine",
-    "empty": "Aucun plan de travail pour le moment.",
+    "newWeek": "Nouvelle semaine",
     "edit": "Modifier",
     "delete": "Supprimer",
     "createSuccess": "Semaine ajoutée.",
@@ -908,17 +895,14 @@
     "deleteSuccess": "Semaine supprimée.",
     "deleteError": "Échec de la suppression de la semaine.",
     "deleteTitle": "Supprimer la semaine ?",
-    "deleteDesc": "La semaine {{week}} sera retirée du plan de travail.",
+    "deleteDesc": "La semaine {{week}} sera retirée du plan. Les supports liés sont conservés.",
     "form": {
       "title": "Nouvelle semaine",
       "editTitle": "Modifier la semaine",
-      "subtitle": "Thème, description et supports liés",
       "cancel": "Annuler",
       "save": "Enregistrer",
-      "saving": "Enregistrement…",
       "saveError": "Échec de l'enregistrement de la semaine.",
       "weekLabel": "Semaine",
-      "weekInvalid": "Le numéro de semaine doit être entre 1 et 52.",
       "titleLabel": "Thème",
       "titlePlaceholder": "ex. Introduction aux bases de données",
       "titleRequired": "Le thème est obligatoire.",
@@ -926,9 +910,15 @@
       "materialsLabel": "Supports liés"
     },
     "student": {
-      "empty": "Le plan de travail n'a pas encore été publié."
+      "empty": "Le plan de cours n'est pas publié",
+      "emptyHint": "Les sujets par semaine s’affichent dès leur publication."
     },
-    "emptyTitle": "Aucun plan de cours pour l'instant",
-    "emptyBody": "Ajoutez des semaines avec leurs thèmes et reliez-les aux supports pour que les étudiants sachent ce qui les attend."
+    "emptyTitle": "Le plan de travail est vide",
+    "emptyBody": "Ajoutez des semaines avec des thèmes et des supports. Les étudiants les voient dans la matière."
+  },
+  "selfEnrollRow": {
+    "title": "Inscription libre",
+    "on": "Les étudiants s'inscrivent eux-mêmes, avec un code ou depuis la liste des matières.",
+    "off": "C'est vous qui inscrivez les étudiants."
   }
 }

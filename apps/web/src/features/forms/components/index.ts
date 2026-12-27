@@ -2,9 +2,8 @@
 ;
 export { FormBuilder } from "./FormBuilder";
 ;
-export { FormList } from "./FormList";
+export { FormWorkspace } from "./FormWorkspace";
 ;
-export { FormResponsesView } from "./FormResponsesView";
 export { PublicFormContent, PublicFormLoading, PublicFormUnavailable,    } from "./public-form";
 ;
 export { DetailModal,    FormResponseStatsView,  ResponsesStats, ResponsesTable,       } from "./responses";

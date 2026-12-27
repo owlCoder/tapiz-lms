@@ -1,6 +1,5 @@
 import { sql } from "drizzle-orm";
 import { mysqlTable, int, boolean, longtext, datetime, varchar } from "drizzle-orm/mysql-core";
-import { licenses } from "./license.schema";
 
 export const universities = mysqlTable("universities", {
   id:               int("id").autoincrement().primaryKey(),
@@ -12,7 +11,6 @@ export const universities = mysqlTable("universities", {
   website:          longtext("website"),
   plan:             longtext("plan").notNull().default(sql`('starter')`).$defaultFn(() => "starter"),
   licenseActive:    boolean("license_active").default(false),
-  licenseId:        int("license_id").references(() => licenses.id, { onDelete: "set null" }),
   licenseExpiresAt: datetime("license_expires_at", { mode: "date", fsp: 6 }),
   licenseUpdatedAt: datetime("license_updated_at", { mode: "date", fsp: 6 }),
   isActive:         boolean("is_active").default(true),
@@ -44,7 +42,6 @@ export const faculties = mysqlTable("faculties", {
   website:          longtext("website"),
   plan:             longtext("plan").notNull().default(sql`('starter')`).$defaultFn(() => "starter"),
   licenseActive:    boolean("license_active").default(false),
-  licenseId:        int("license_id").references(() => licenses.id, { onDelete: "set null" }),
   licenseExpiresAt: datetime("license_expires_at", { mode: "date", fsp: 6 }),
   licenseUpdatedAt: datetime("license_updated_at", { mode: "date", fsp: 6 }),
   isActive:         boolean("is_active").default(true),

@@ -1,13 +1,9 @@
 {
   "page": {
     "title": "Форме",
-    "subtitle": "{{count}} форми · Креирајте анкете и прикупљајте одговоре",
-    "subtitle_one": "{{count}} форма · Креирајте анкете и прикупљајте одговоре",
-    "subtitle_few": "{{count}} форме · Креирајте анкете и прикупљајте одговоре",
-    "subtitle_other": "{{count}} форми · Креирајте анкете и прикупљајте одговоре",
-    "info": "Креирајте анкете и упитнике које студенти попуњавају путем јавног линка. Форма мора бити активна да би студенти могли да је попуне - неактивне форме не прихватају нове одговоре.",
-    "backToForms": "Назад на форме",
-    "close": "Затвори",
+    "subtitle_one": "{{count}} форма",
+    "subtitle_few": "{{count}} форме",
+    "subtitle_other": "{{count}} форми",
     "newForm": "Нова форма",
     "toastUpdated": "Форма ажурирана!",
     "toastCreated": "Форма креирана!",
@@ -15,17 +11,18 @@
     "toastDeactivated": "Форма деактивирана",
     "toastToggleError": "Грешка",
     "toastDeleted": "Форма обрисана",
-    "toastDeleteError": "Грешка при брисању"
+    "toastDeleteError": "Грешка при брисању",
+    "search": "Претражи форме…",
+    "noMatches": "Нема форме са тим називом.",
+    "back": "Назад на листу"
   },
   "builder": {
     "newTitle": "Нова форма",
     "editTitle": "Уређивање форме",
-    "subtitle": "Додајте питања и поделите јавни линк",
-    "titleLabel": "Наслов форме *",
+    "titleLabel": "Наслов форме",
     "titlePlaceholder": "нпр. Анкета о квалитету наставе",
     "descLabel": "Опис",
     "descPlaceholder": "Кратко објашњење сврхе форме...",
-    "optional": "опционо",
     "openAtLabel": "Датум отварања",
     "openAtHint": "Форма неће бити доступна пре овог тренутка.",
     "closeAtLabel": "Датум затварања",
@@ -39,10 +36,11 @@
     "errorOptions": "Питање које користи опције мора имати бар једну опцију.",
     "errorToken": "Овај јавни идентификатор је већ заузет. Изаберите други.",
     "subjectLabel": "Предмет",
-    "subjectNone": "- без предмета -",
+    "subjectNone": "Без предмета",
     "subjectHint": "Изаберите предмет да бисте могли да поделите форму са његовим асистентима.",
     "subjectLockedHint": "Предмет се не може мењати након креирања.",
-    "subjectLabelShort": "Предмет"
+    "noQuestionsTitle": "Нема питања",
+    "noQuestionsBody": "Додајте прво питање дугметом испод."
   },
   "card": {
     "active": "Активна",
@@ -52,16 +50,6 @@
     "responses_other": "{{count}} одговора",
     "from": "од",
     "to": "до",
-    "tooltipLink": "Копирај јавни линк за дељење форме са студентима",
-    "tooltipResponses": "Прегледај све пристигле одговоре на ову форму",
-    "tooltipEdit": "Измени питања и поставке форме",
-    "tooltipEditDisabled": "Ова форма је подељена само за преглед",
-    "tooltipActivate": "Активирај форму - дозволи слање одговора",
-    "tooltipDeactivate": "Деактивирај форму - затвори примање нових одговора",
-    "tooltipDeactivateDisabled": "Само власник или асистент са дозволом за измену може мењати статус форме",
-    "tooltipDelete": "Трајно обриши форму и све њене одговоре",
-    "btnLink": "Линк",
-    "btnResponses": "Одговори",
     "btnEdit": "Измени",
     "btnActivate": "Активирај",
     "btnDeactivate": "Деактивирај",
@@ -80,7 +68,6 @@
     "lastResponse": "Последњи одговор"
   },
   "statsView": {
-    "responses": "одговора",
     "noData": "Нема одговора",
     "empty": "Нема статистичких података за ову форму.",
     "showMore": "Прикажи још {{count}}",
@@ -98,7 +85,7 @@
   "modal": {
     "responseTitle": "Одговор #{{index}}",
     "edit": "Измени",
-    "cancel": "Откажи",
+    "cancel": "Одустани",
     "save": "Сачувај",
     "saving": "Чување...",
     "prev": "Претходни",
@@ -107,7 +94,6 @@
     "noAnswer": "Без одговора"
   },
   "responses": {
-    "subtitle": "Одговори · {{count}} уноса",
     "actions": "Акције",
     "toastUpdated": "Одговор измењен",
     "toastDeleted": "Одговор обрисан",
@@ -117,7 +103,10 @@
     "toastExcelError": "Грешка при извозу у Excel",
     "toastPdfOk": "PDF са подацима креиран",
     "toastPdfError": "Грешка при извозу у PDF",
-    "loadError": "Грешка при учитавању одговора."
+    "loadError": "Грешка при учитавању одговора.",
+    "subtitle_one": "{{count}} одговор",
+    "subtitle_few": "{{count}} одговора",
+    "subtitle_other": "{{count}} одговора"
   },
   "public": {
     "requiredField": "Ово поље је обавезно",
@@ -170,7 +159,11 @@
     "conditionShowIf": "Прикажи ако",
     "conditionEquals": "је једнако",
     "conditionNotEquals": "није једнако",
-    "conditionValuePlaceholder": "Очекивани одговор"
+    "conditionValuePlaceholder": "Очекивани одговор",
+    "textPlaceholder": "Текст питања",
+    "type": "Врста одговора",
+    "removeOption": "Уклони опцију",
+    "conditionOperator": "Поређење"
   },
   "publicResults": {
     "title": "Резултати анкете",
@@ -185,7 +178,6 @@
     "unshareToast": "Дељење резултата је повучено.",
     "toggleError": "Грешка при промени видљивости резултата.",
     "noResponses": "Нема одговора.",
-    "tabTable": "Табела",
     "tabStats": "Статистика",
     "generatedBy": "Генерисано преко"
   },
@@ -193,7 +185,7 @@
     "title": "Дељење форме",
     "subtitle": "Поделите форму са асистентима предмета",
     "member": "Асистент",
-    "choose": "- изаберите -",
+    "choose": "Изаберите асистента",
     "permission": "Дозвола",
     "view": "Преглед",
     "edit": "Измена",
@@ -207,9 +199,9 @@
     "error": "Грешка при дељењу",
     "noSubject": "Форма није везана за предмет па се не може делити. Доделите предмет при креирању.",
     "btn": "Подели",
-    "tooltip": "Подели форму са асистентима предмета",
     "badgeView": "Преглед",
-    "badgeEdit": "Измена"
+    "badgeEdit": "Измена",
+    "noSubjectTitle": "Форма нема предмет"
   },
   "student": {
     "title": "Форме",
@@ -229,6 +221,7 @@
     "textPlaceholder": "Ваш одговор",
     "numberPlaceholder": "Унесите број",
     "selectPlaceholder": "Изаберите опцију",
-    "submittedThanks": "Хвала, ваш одговор је сачуван."
+    "submittedThanks": "Хвала, ваш одговор је сачуван.",
+    "emptyHint": "Форма се појављује овде када је наставник отвори."
   }
 }

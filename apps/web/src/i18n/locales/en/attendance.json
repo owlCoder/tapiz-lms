@@ -1,16 +1,6 @@
 {
   "page": {
-    "title": "Attendance",
-    "subtitle": "{{count}} recorded attendances",
-    "info": "All recorded attendances for the selected subject. Per-session records are kept for the current and previous academic year; older years are stored as per-subject totals only.",
-    "empty": "No recorded attendances.",
-    "selectSubject": "Select a subject",
-    "tabPanel": "By session",
-    "tabTable": "All attendances",
-    "emptyTitle": "No attendance recorded yet",
-    "emptyBody": "Attendance shows up here once students scan the QR code in class.",
-    "noFilterResultsTitle": "No attendance matches these filters",
-    "noFilterResultsBody": "Change the date, session or search, or clear the filters to see all attendance."
+    "noFilterResultsTitle": "No attendance matches these filters"
   },
   "toasts": {
     "added": "Attendance added",
@@ -19,10 +9,6 @@
     "deleted": "Attendance deleted",
     "deleteError": "Error deleting attendance",
     "pdfError": "Error generating PDF"
-  },
-  "confirm": {
-    "deleteTitle": "Delete attendance",
-    "deleteDesc": "Attendance for student {{name}} for Session #{{number}} will be permanently deleted."
   },
   "exportPdf": "Export",
   "exportDialog": {
@@ -49,25 +35,12 @@
     "absentBadge": "{{count}} absent",
     "allGroups": "All groups",
     "group": "Group {{number}}",
-    "searchPlaceholder": "Search by name, major, student ID..."
+    "searchPlaceholder": "Search by name, major, student ID...",
+    "summary": "{{present}} of {{total}} present"
   },
   "panel": {
-    "presentHeader": "Present ({{count}})",
     "absentHeader": "Absent ({{count}})",
-    "tabPresent": "Present ({{count}})",
-    "tabAbsent": "Absent ({{count}})",
-    "bulkAdd": "Enroll ({{count}})",
-    "bulkAddTooltip": "Marks attendance for all {{count}} absent students at once",
-    "attendanceBtn": "Attendance",
-    "absenceBtn": "Absence",
-    "noPresent": "No present students",
     "allPresent": "All students are present",
-    "panelTitle": "Attendance by session",
-    "panelSubtitle": "View and record attendance by session and type",
-    "selectSession": "- Select session -",
-    "viewList": "List",
-    "viewGrid": "Grid",
-    "retry": "Try again",
     "pendingTitle": "Scan accepted, waiting to be saved",
     "bufferPending_one": "{{count}} accepted scan is waiting to be saved",
     "bufferPending_other": "{{count}} accepted scans are waiting to be saved",
@@ -79,9 +52,7 @@
     "targetLabel": "Manual entries go to",
     "emptyTitle": "No classes held yet",
     "emptyBody": "Once you start your first class and students scan the QR code, you can see who attended each class here and complete the list by hand.",
-    "emptyAction": "Start a class",
-    "pickTitle": "Choose a class",
-    "pickBody": "Pick the type and number of a class to see who attended and complete the list by hand."
+    "emptyAction": "Create a QR code"
   },
   "filters": {
     "allSessions": "All sessions",
@@ -134,13 +105,18 @@
     "kpiRegular": "Regular students",
     "kpiSessions": "Total sessions",
     "kpiOfEnrolled": "% of enrolled",
-    "noSessionsTitle": "No sessions held yet",
-    "noSessionsBody": "Absences come from sessions with QR attendance. Once you hold the first one, you will see here who missed it."
+    "noSessionsTitle": "No sessions held",
+    "noSessionsBody": "Absences come from sessions with QR attendance. Once you hold the first one, you will see here who missed it.",
+    "tabAll": "All",
+    "noneZeroTitle": "Everyone has attended",
+    "noneZeroBody": "No student is without a single recorded attendance.",
+    "noneLowTitle": "Nobody is below 25%",
+    "noneLowBody": "Every enrolled student attended at least a quarter of the sessions."
   },
   "sessionCard": {
     "active": "Active",
     "inactive": "Inactive",
-    "deleting": "Deleting"
+    "deleting": "Delete"
   },
   "donut": {
     "present": "Present",
@@ -153,7 +129,7 @@
     "revokeConfirmTitle": "Revoke this QR code?",
     "revokeConfirmDescription": "Students will no longer be able to check in with this code. Attendance already recorded is kept.",
     "rotateBtn": "Rotate QR code",
-    "rotateBtnShort": "Rotate code",
+    "rotateBtnShort": "Refresh code",
     "rotateTitle": "Manually refresh QR code",
     "sessionExpired": "Session expired",
     "sessionNumber": "Session #{{number}}",
@@ -168,27 +144,14 @@
     "present": "Present",
     "absent": "Absent",
     "allPresent": "All students are present.",
-    "allPresentExcl": "All students are present!",
+    "allPresentExcl": "Everyone is present",
     "noStudents": "No students.",
     "noResults": "No results for \"{{search}}\".",
     "noAttendanceForSession": "No recorded attendance for this session."
   },
   "sessions": {
     "page": {
-      "title": "Sessions",
-      "subtitle": "{{filtered}} / {{total}} sessions",
-      "subtitleAll": "{{total}} sessions",
-      "info": "List of all sessions for the selected subject with attendance view, manual entry, delete and PDF export.",
-      "searchPlaceholder": "Search sessions...",
-      "emptySearch": "No sessions for \"{{search}}\".",
-      "emptyType": "No sessions of type \"{{type}}\".",
-      "empty": "No sessions created for this subject.",
-      "selectSubject": "Select a subject",
-      "exportPdf": "Export to PDF",
-      "refresh": "Refresh list",
-      "deleteConfirmLabel": "Delete",
-      "emptyTitle": "No sessions yet",
-      "emptyBody": "Lectures, labs and office hours for this course, with time and attendance, appear here as soon as you create them."
+      "deleteConfirmLabel": "Delete"
     },
     "toasts": {
       "deleted": "Session successfully deleted",
@@ -202,66 +165,30 @@
   },
   "qr": {
     "page": {
-      "title": "Create QR code",
-      "subtitle": "Create a secure code for attendance tracking",
-      "info": "Generate a QR code for a session. Students scan it to record attendance while the token rotates automatically for security.",
       "setupTitle": "New QR code",
       "setupDescription": "Set the subject and session details before generating the code.",
-      "stepsTitle": "Three steps to attendance",
-      "steps": {
-        "1": "Select a subject",
-        "2": "Define the session",
-        "3": "Show the code to students"
-      },
-      "subjectLabel": "Subject",
       "typeLabel": "Session type",
       "numberLabel": "Session number",
-      "numberPlaceholder": "e.g. 1, 2, 3...",
-      "creating": "Creating...",
       "createBtn": "Create QR code",
       "errInvalidNumber": "Enter a valid session number",
       "errGenerate": "Error creating QR code",
-      "activeQRs": "Active QR codes ({{count}})",
-      "noActiveQRs": "No active QR codes",
-      "noActiveQRsHint": "Created codes will appear here and refresh automatically while the session is active.",
-      "noActiveQRsAction": "Set up a new code",
-      "emptyStepsTitle": "What happens next",
-      "emptySteps": {
-        "1": "The code refreshes automatically",
-        "2": "Students scan from their device",
-        "3": "Attendance is recorded immediately"
-      },
       "noSubjects": "You have no active subjects for creating a QR code.",
-      "errNoSubject": "Select a subject before creating a QR code."
+      "newQR": "New QR code"
     }
   },
   "scanStudents": {
     "page": {
-      "title": "Attendance: scan students",
-      "subtitle": "Scan students' personal QR codes to record attendance",
-      "info": "Select a subject and session, then scan each student's personal QR code. Attendance is recorded immediately and duplicates are reported.",
+      "title": "Scan students",
       "sessionLabel": "Session",
-      "startBtn": "Start scanning",
-      "stopBtn": "Stop",
-      "noSessions": "No session listed. Create one here and continue scanning.",
+      "startBtn": "Start camera",
       "cameraIdle": "Camera not active",
-      "cameraHint": "Select a session and start the camera when you are ready.",
+      "cameraHint": "Allow camera access in the browser, then start the camera.",
       "cameraError": "Unable to access camera",
-      "feedTitle": "Student shows “My QR”",
-      "feedEmpty": "No scans yet.",
-      "scannedCount": "{{count}} recorded",
-      "steps": {
-        "1": "Select a subject and session",
-        "2": "Start the camera",
-        "3": "Scan the student's personal QR"
-      },
+      "feedEmpty": "Nobody is recorded",
       "recorded": "Attendance recorded",
       "notRecorded": "Not recorded",
       "soundOn": "Turn sound on",
       "soundOff": "Turn sound off",
-      "createSession": "New session",
-      "createAndSelect": "Create and select",
-      "rosterTitle": "Recorded for this session",
       "rosterError": "The attendance list is currently unavailable.",
       "rosterLoading": "Loading recorded students…",
       "alreadyRecorded": "Already recorded"
@@ -288,5 +215,54 @@
     "noSession": "No session (blank header)",
     "confirm": "Download sheet",
     "cancel": "Cancel"
+  },
+  "checkIn": {
+    "title": "Check-in",
+    "arrived": "recorded",
+    "arrivedHint": "Students appear as soon as they scan the code or you scan theirs.",
+    "newSession": "New session",
+    "scanCards": "Scan students",
+    "noSessions": "No sessions for this subject",
+    "noSessionsBody": "Create a session and show its code on the screen.",
+    "closed": "This session's code is not active",
+    "closedBody": "You can still scan students; create a new session to show a code.",
+    "cancel": "Cancel",
+    "done": "Done"
+  },
+  "matrix": {
+    "title": "Attendance record",
+    "student": "Student",
+    "total": "Attended",
+    "presentRow": "Present",
+    "present": "Present",
+    "absent": "Not recorded",
+    "pending": "Scan waiting to be saved",
+    "record": "Record attendance",
+    "remove": "Delete attendance",
+    "recordedAt": "Recorded {{when}}.",
+    "absentHint": "The student is not recorded at this session.",
+    "presentOf": "{{present}} of {{total}} present",
+    "deleteTerm": "Delete session",
+    "recordMany": "Record ({{count}})",
+    "chooseAll": "Choose all",
+    "clear": "Clear selection",
+    "compareWith": "Compare with session",
+    "compareNone": "No comparison",
+    "both": "At both",
+    "only": "Only at: {{term}}",
+    "neither": "At neither",
+    "nobody": "Nobody",
+    "students_one": "{{count}} student",
+    "students_other": "{{count}} students",
+    "terms_one": "{{count}} session",
+    "terms_other": "{{count}} sessions",
+    "average": "{{percent}}% on average",
+    "filter": {
+      "all": "All",
+      "none": "Never attended",
+      "low": "A quarter or less"
+    },
+    "loadError": "Attendance did not load. Refresh the page.",
+    "printSheet": "Sign-in sheet"
   }
 }

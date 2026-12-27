@@ -1,9 +1,8 @@
 {
   "page": {
     "title": "Uverenje",
-    "subtitle": "Objedinjen akademski pregled",
     "info": "Pregledajte prisustvo i tabele poena za sve upisane predmete. Izvezite PDF u bilo kom trenutku.",
-    "empty": "Još uvek nema upisanih predmeta."
+    "empty": "Nema upisanih predmeta."
   },
   "summary": {
     "subjectsCount": "Predmeti",
@@ -12,14 +11,16 @@
     "overallAttendance": "Ukupno prisustvo"
   },
   "subjectCard": {
-    "sheetsLabel": "Tabele ocena",
-    "attendanceLabel": "Prisustvo",
     "examStatus": {
-      "registered": "{{count}} prijavljeno",
-      "passed": "{{count}} položeno",
-      "upcoming": "{{count}} predstojeće"
+      "upcoming": "{{count}} predstojeće",
+      "past_one": "{{count}} održan",
+      "past_few": "{{count}} održana",
+      "past_other": "{{count}} održanih"
     },
-    "viewGrades": "Pogledaj ocene"
+    "attendance": "Prisustvo: {{attended}} od {{total}} ({{pct}}%)",
+    "sheets_one": "{{count}} tabela poena",
+    "sheets_few": "{{count}} tabele poena",
+    "sheets_other": "{{count}} tabela poena"
   },
   "export": {
     "button": "Izvezi PDF",

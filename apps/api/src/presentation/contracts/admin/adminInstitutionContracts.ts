@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
 import { withErrors } from "../envelopes";
 import {
@@ -66,7 +67,7 @@ export const adminInstitutionDeleteUniversityContract = defineContract({
   request: { params: entityIdParamSchema },
   responses: withErrors({
     200: { json: adminInstitutionMessageResultSchema },
-  }, [400, 401, 403, 404, 500]),
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 // ── Faculties (adminFacultyManagementRoutes.ts) ─────────────────────────────────
@@ -107,7 +108,7 @@ export const adminInstitutionDeleteFacultyContract = defineContract({
   request: { params: entityIdParamSchema },
   responses: withErrors({
     200: { json: adminInstitutionMessageResultSchema },
-  }, [400, 401, 403, 404, 500]),
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 // ── Departments (adminDepartmentManagementRoutes.ts) ────────────────────────────
@@ -218,6 +219,36 @@ export const adminInstitutionDeleteChairContract = defineContract({
   }, [400, 401, 403, 404, 500]),
 });
 
+// ── Archiving ───────────────────────────────────────────────────────────────────
+
+const archiveBodySchema = z.object({ isActive: z.boolean() });
+
+export const adminInstitutionArchiveDepartmentContract = defineContract({
+  operationId: "adminInstitutionArchiveDepartment",
+  tags: ["admin", "institutions"],
+  method: "patch",
+  path: "/departments/:id/archive",
+  security: adminInstitutionSecurity,
+  clientTargets: ["typescript", "android"],
+  request: { params: entityIdParamSchema, body: archiveBodySchema, contentType: "application/json" },
+  responses: withErrors({
+    200: { json: departmentSchema },
+  }, [400, 401, 403, 404, 500]),
+});
+
+export const adminInstitutionArchiveChairContract = defineContract({
+  operationId: "adminInstitutionArchiveChair",
+  tags: ["admin", "institutions"],
+  method: "patch",
+  path: "/chairs/:id/archive",
+  security: adminInstitutionSecurity,
+  clientTargets: ["typescript", "android"],
+  request: { params: entityIdParamSchema, body: archiveBodySchema, contentType: "application/json" },
+  responses: withErrors({
+    200: { json: chairSchema },
+  }, [400, 401, 403, 404, 500]),
+});
+
 /**
  * Mounted at `/institutions/admin` by `institutionRoutes.ts` — `manifest.prefix` documents the
  * full path for `buildOpenApiDocument` (NOT used here to register routes; see `mountContractRouter`).
@@ -239,5 +270,7 @@ export const adminInstitutionContractManifest = defineContractRouter({
     adminInstitutionCreateChairContract,
     adminInstitutionUpdateChairContract,
     adminInstitutionDeleteChairContract,
+    adminInstitutionArchiveDepartmentContract,
+    adminInstitutionArchiveChairContract,
   ],
 });

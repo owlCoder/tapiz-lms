@@ -10,7 +10,6 @@ interface Props {
   isText: boolean;
   isReadOnly?: boolean;
   isSelected: boolean;
-  maxPoints: number | null;
   passThreshold: number | null;
   rowId: number;
   colId: number;
@@ -22,11 +21,13 @@ interface Props {
   onNavigate: (rowId: number, colId: number, dir: CellNavDirection) => void;
 }
 
-export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSelected, maxPoints, passThreshold, rowId, colId, isEditing, onSave, onStartEdit, onSelect, onStopEdit, onNavigate }: Props) => {
+export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSelected, passThreshold, rowId, colId, isEditing, onSave, onStartEdit, onSelect, onStopEdit, onNavigate }: Props) => {
   const [draft, setDraft] = useState(value);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const committedRef = useRef(false);
+  /** Set when the cell was opened by typing; what was typed replaces the old value. */
+  const typedRef = useRef(false);
   useEffect(() => { setDraft(value); }, [value]);
 
   const commit = () => {
@@ -62,26 +63,25 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSele
       const len = textareaRef.current.value.length;
       textareaRef.current.setSelectionRange(len, len);
     }
-    inputRef.current?.select();
+    if (typedRef.current) typedRef.current = false;
+    else inputRef.current?.select();
   }, [isEditing]);
 
-  // The bar shows the points against the column's maximum; red only under a threshold the teacher set.
+  // Red only under a threshold the teacher set.
   const parsed = isText ? Number.NaN : numVal(value);
   const points = Number.isFinite(parsed) ? parsed : null;
-  const share = points != null && maxPoints ? Math.min(100, Math.max(0, (points / maxPoints) * 100)) : null;
   const failed = points != null && passThreshold != null && points < passThreshold;
 
   if (isFormula) {
     const n = points;
     return (
       <td
-        className={`sheet-score is-formula px-3 py-2.5 text-center outline-none ${failed ? "is-failed" : ""}`}
+        className={`sheet-score is-formula px-2 py-1 text-right outline-none ${failed ? "is-failed" : ""}`}
         data-selected={isSelected ? "true" : undefined}
         tabIndex={isSelected ? 0 : -1}
         onClick={() => onSelect(rowId, colId)}
       >
-        <span className="font-bold">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "-"}</span>
-        {share != null && <i style={{ width: `${share}%` }} aria-hidden="true" />}
+        <span className="font-semibold">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "-"}</span>
       </td>
     );
   }
@@ -91,7 +91,7 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSele
       className={`${isText ? "" : "sheet-score"} px-0 py-0 outline-none ${failed ? "is-failed" : ""}`}
       data-selected={isSelected ? "true" : undefined}
       tabIndex={isSelected ? 0 : -1}
-      onClick={() => onSelect(rowId, colId)}
+      onClick={(event) => { onSelect(rowId, colId); if (!isEditing) event.currentTarget.focus(); }}
       onDoubleClick={() => {
         onSelect(rowId, colId);
         if (!isReadOnly) onStartEdit(rowId, colId);
@@ -100,6 +100,14 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSele
         if (!isReadOnly && !isEditing && (event.key === "Enter" || event.key === "F2")) {
           event.preventDefault();
           onStartEdit(rowId, colId);
+        } else if (!isReadOnly && !isEditing && !event.ctrlKey && !event.metaKey && !event.altKey && (isText ? event.key.length === 1 : /^[0-9-]$/.test(event.key))) {
+          event.preventDefault();
+          typedRef.current = true;
+          setDraft(event.key);
+          onStartEdit(rowId, colId);
+        } else if (!isReadOnly && !isEditing && (event.key === "Delete" || event.key === "Backspace") && value !== "") {
+          event.preventDefault();
+          onSave(rowId, colId, "");
         }
       }}
     >
@@ -116,7 +124,7 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSele
               if (e.key === "Tab") commitAndNavigate(e, e.shiftKey ? "left" : "right");
               if (e.key === "Escape") cancel();
             }}
-            className="w-full px-3 py-2.5 bg-ink-200 border-2 border-primary-300 rounded-sm outline-none text-txt-1 resize-none overflow-hidden"
+            className="w-full px-2 py-1 bg-ink-200 border-2 border-primary-300 rounded-sm outline-none text-txt-1 resize-none overflow-hidden"
             style={{ minWidth: 80, minHeight: 32 }}
             rows={1}
           />
@@ -132,18 +140,17 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, isSele
               if (e.key === "Tab") commitAndNavigate(e, e.shiftKey ? "left" : "right");
               if (e.key === "Escape") cancel();
             }}
-            className="w-full h-full px-3 py-2.5 bg-ink-200 border-2 border-primary-300 rounded-sm outline-none text-txt-1" style={{ minWidth: 80 }}
+            className="w-full h-full px-2 py-1 bg-ink-200 border-2 border-primary-300 rounded-sm outline-none text-txt-1" style={{ minWidth: 80 }}
           />
         )
       ) : (
         <>
           <div
-            className={`min-h-9 cursor-default px-3 py-2.5 ${isText ? "text-xs" : "text-center font-semibold"} ${!value ? "text-txt-4" : "text-txt-1"}`}
+            className={`min-h-7 cursor-default px-2 py-1 ${isText ? "text-xs" : "text-right"} ${!value ? "text-txt-4" : "text-txt-1"}`}
             style={isText ? { whiteSpace: "pre-wrap", wordBreak: "break-word", minWidth: 80 } : {}}
           >
             {value || "-"}
           </div>
-          {share != null && <i style={{ width: `${share}%` }} aria-hidden="true" />}
         </>
       )}
     </td>

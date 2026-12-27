@@ -3,8 +3,6 @@
     "uptime": "Üzemidő",
     "api": "API",
     "database": "Adatbázis",
-    "infrastructure": "Infrastruktúra",
-    "operational": "Működő",
     "allOk": "Minden rendszer működik",
     "issues": "Problémák észlelve",
     "unavailable": "Szerver nem elérhető"
@@ -26,15 +24,10 @@
   },
   "student": {
     "kpi": {
-      "attendanceRate": "Jelenléti arány",
-      "present": "Jelen",
-      "absent": "Hiányzik",
-      "streak": "Sorozat",
-      "sessions": "alkalom",
-      "consecutive": "egymást követő",
       "requirementMet": "Követelmény teljesítve",
-      "remainingAbsences": "Még {{count}} hiányzás megengedett",
-      "thresholdExceeded": "Küszöb túllépve!"
+      "thresholdExceeded": "Küszöb túllépve!",
+      "remainingAbsences_one": "Még {{count}} hiányzás",
+      "remainingAbsences_other": "Még {{count}} hiányzás"
     },
     "exam": {
       "canMiss": "Még {{count}} hiányzás engedélyezett a vizsgához ({{pct}}%)",
@@ -47,7 +40,7 @@
       "announcements": "Közlemények",
       "materials": "Anyagok",
       "quizzes": "Kvizek",
-      "practical": "Gyak. tev.",
+      "practical": "Gyakorlati munkák",
       "attendanceByType": "Jelenlét",
       "about": "Az alkalmazásról",
       "officeHours": "Fogadóórák",
@@ -59,7 +52,6 @@
     },
     "bento": {
       "recorded": "Jelenlét: {{attended}} / {{total}} alkalom",
-      "status": "Állapot",
       "atRisk": "Jelenlét a követelmény alatt",
       "allGood": "Jelenlét rendben"
     },
@@ -77,16 +69,18 @@
     "attendance": {
       "loadError": "A jelenlét nem tölthető be. Próbálja újra.",
       "retry": "Újra",
-      "attendanceCard": "Jelenlét",
-      "presentAbsent": "Jelen / hiányzik",
       "recordedSessions": "Rögzített alkalmak",
-      "absent0": "0 hiányzás",
-      "threshold": "{{count}} hiányzás (küszöb)",
       "noAttendance": "Nincs rögzített jelenlét ehhez az alkalom típushoz.",
-      "noSessions": "Nincsenek alkalmak ehhez a tárgyhoz."
+      "noSessions": "Nincsenek alkalmak ehhez a tárgyhoz.",
+      "summary": "{{total}} alkalomból {{attended}}",
+      "allowed_one": "{{count}} hiányzás engedélyezett",
+      "allowed_other": "{{count}} hiányzás engedélyezett",
+      "missed_one": "{{count}} hiányzás",
+      "missed_other": "{{count}} hiányzás",
+      "streak": "Egymás után: {{count}}",
+      "session": "{{number}}. alkalom",
+      "noSessionsHint": "Az alkalmak akkor jelennek meg, amikor az oktatók kiírják őket."
     },
-    "heroScanMeta": "Jelenlét rögzítése az órán",
-    "heroMyQrMeta": "Mutassa meg a kódot az oktatónak",
     "greetingFallback": "hallgató"
   },
   "atRiskCard": {
@@ -177,39 +171,27 @@
       "locked": "lezárva",
       "graded": "értékelve",
       "submitted": "beküldve"
-    }
+    },
+    "emptyHint": "A bejegyzések, anyagok és kvízek itt jelennek meg, amint valaki hozzáadja őket."
   },
   "admin": {
-    "label": "Szuperadmin · Tapiz LMS",
-    "description": "Ön kezeli az információs rendszert · Adatjavítás és ellenőrzés",
     "sections": {
-      "system": "Rendszer állapot",
-      "stats": "Rendszer számokban",
-      "modules": "Modulok",
-      "about": "Az alkalmazásról"
+      "system": "Rendszer állapot"
     },
-    "kpi": {
-      "universities": "Egyetemek",
-      "assistants": "Oktatók",
-      "students": "Hallgatók",
-      "managers": "Felelősök",
-      "registered": "regisztrált",
-      "facultyManagers": "kari felelősök",
-      "active": "aktív"
-    },
+    "kpi": {},
     "modules": {
-      "universities": "Egyetemek",
-      "universitiesDesc": "Egyetemek kezelése",
-      "faculties": "Karok",
-      "facultiesDesc": "Karok kezelése",
-      "departments": "Tanszékek",
-      "departmentsDesc": "Tanszékek és intézetek kezelése",
       "assistants": "Oktatók",
-      "assistantsDesc": "Oktatók kezelése",
+      "assistantsDesc": "Fiókok és hozzáférés",
       "students": "Hallgatók",
       "studentsDesc": "Hallgatók kezelése",
       "managers": "Felelősök",
-      "managersDesc": "Karok felelősei"
+      "managersDesc": "Karok felelősei",
+      "institutions": "Intézmények",
+      "institutionsDesc": "Egyetemek, karok és tanszékek"
+    },
+    "overview": {
+      "noInstitutions": "Nincs intézmény",
+      "noInstitutionsHint": "Vegyen fel egyetemet és karokat az Intézmények oldalon."
     }
   },
   "systemStatus": {
@@ -263,26 +245,14 @@
     "nextTitle": "Következő oldal"
   },
   "profileCard": {
-    "account": "Felhasználói fiók",
     "copyEmail": "E-mail cím másolása",
     "copied": "Másolva!",
     "lastLogin": "Utolsó bejelentkezés:",
     "created": "Fiók létrehozva:"
   },
   "aboutSection": {
-    "appDesc": "Digitális jelenléti és pontszám követés oktatási intézmények számára. Gyors, pontos, biztonságos.",
-    "version": "Verzió",
-    "environment": "Környezet",
-    "platform": "Platform",
-    "author": "Szerző",
-    "lastUpdate": "Utolsó frissítés",
-    "resources": "Források és támogatás",
-    "resourcesDesc": "Termékfrissítések és a Tapiz szolgáltatások aktuális állapota.",
-    "legal": "Jogi információk",
-    "legalDesc": "A Tapiz LMS és a fiók használatát szabályozó feltételek.",
     "changelog": "Változásnapló",
     "statusSystem": "Rendszer állapot",
-    "copyright": "© {{year}} Stative Software Solutions · Minden jog fenntartva",
     "terms": "Felhasználási feltételek"
   },
   "twoFactor": {
@@ -291,10 +261,6 @@
     "emailActive": "A kódok a regisztrált e-mail címére lesznek küldve. Kattintson a letiltáshoz vagy a hitelesítő alkalmazás beállításához.",
     "disabled": "Kapcsolja be a 2FA-t a fiók további védelméhez. Elérhető opciók: e-mail vagy hitelesítő alkalmazás.",
     "setupAuthenticator": "Hitelesítő beállítása",
-    "authenticatorActive": "Hitelesítő alkalmazás",
-    "authenticatorActiveDesc": "A hitelesítő alkalmazás időalapú kódjai védik ezt a fiókot.",
-    "emailMethod": "E-mailes ellenőrzés",
-    "authenticatorOptionDesc": "Erősebb védelemhez adjon hozzá hitelesítő alkalmazást az e-mailes kódok helyett.",
     "settings": "Beállítások",
     "retry": "Próbálja újra",
     "errLoad": "A kétlépcsős hitelesítés állapota nem tölthető be.",
@@ -305,48 +271,29 @@
   },
   "signIns": {
     "title": "Legutóbbi bejelentkezések",
-    "loading": "Betöltés...",
     "desc": "Nézze meg, honnan használták a fiókját",
-    "explainer": "A fiókjába történt legutóbbi bejelentkezések listája. Ha olyat lát, amelyet nem ismer fel, változtassa meg a jelszavát, és kapcsolja be a kétlépcsős azonosítást.",
-    "done": "Kész",
     "empty": "Még nincs rögzített bejelentkezés.",
     "unknownDevice": "Ismeretlen eszköz",
     "newBadge": "Új",
-    "recognizedDevice": "Korábban használt eszköz",
     "timeLabel": "Bejelentkezés ideje",
     "networkLabel": "Hálózat",
-    "networkUnavailable": "A hálózat nem érhető el",
     "error": "A bejelentkezési előzmények nem tölthetők be.",
-    "retry": "Újra"
+    "retry": "Újra",
+    "emptyHint": "A fiókjába történő új bejelentkezések itt jelennek meg."
   },
   "fm": {
-    "label": "Kari felelős · Tapiz LMS",
-    "sections": {
-      "facultyOverview": "Kari áttekintés",
-      "modules": "Modulok",
-      "healthScore": "Intézményi egészségi pontszám",
-      "subjectAnalytics": "Tantárgyi analitika",
-      "assistantWorkload": "Asszisztensek terhelése",
-      "departmentComparison": "Tanszékek összehasonlítása",
-      "about": "Az alkalmazásról"
-    },
-    "kpi": {
-      "assistants": "Oktatók",
-      "students": "Hallgatók",
-      "departments": "Tanszékek",
-      "teachingStaff": "oktatók",
-      "enrolledStudents": "beiratkozott hallgatók",
-      "orgUnits": "szervezeti egységek"
-    },
+    "sections": {},
+    "kpi": {},
     "modules": {
       "assistants": "Oktatók",
-      "assistantsDesc": "Kari oktatók",
+      "assistantsDesc": "Fiókok és tárgyak",
       "students": "Hallgatók",
       "studentsDesc": "Karokra beiratkozott hallgatók",
-      "departments": "Tanszékek",
-      "departmentsDesc": "Kari tanszékek és intézetek",
-      "studyPrograms": "Szakirányok",
-      "studyProgramsDesc": "Kari szakirányok kezelése"
+      "departments": "Intézetek",
+      "departmentsDesc": "A kar intézetei és tanszékei"
+    },
+    "overview": {
+      "pending": "Jóváhagyásra vár: {{total}}"
     }
   },
   "customize": {
@@ -368,39 +315,159 @@
     "deviceNote": "A változások csak Önre vonatkoznak, ezen az eszközön."
   },
   "studentHome": {
-    "timeline": "A félév menete",
-    "today": "Ma",
-    "exams": "Vizsgák",
-    "week": "{{current}}. hét a(z) {{total}}-ből",
-    "timelineLabel": "{{name}}: {{current}}. hét a(z) {{total}}-ből",
-    "nextBadge": "Következik",
-    "liveBadge": "A jelenlét rögzítése nyitva",
-    "liveScan": "Jelenlét rögzítése",
-    "liveDone": "Jelenlét rögzítve",
-    "sessionNumber": "{{number}}. alkalom",
-    "nothingTitle": "Nincs ütemezett teendő",
-    "nothingText": "A következő 31 napban nincs határidő vagy időpont.",
-    "scan": "QR beolvasása",
-    "view": "Megnyitás",
-    "myQr": "Saját QR",
-    "deadlines": "Határidők",
+    "allPoints": "Összes pont",
     "allDeadlines": "Összes határidő",
-    "deadlinesEmpty": "A következő 31 napban nincs határidő.",
-    "start": "Indítás",
-    "register": "Jelentkezés",
     "news": "Értesítések",
     "markRead": "Megjelölés olvasottként",
     "newsEmpty": "Nincsenek értesítések.",
-    "subjects": "Tantárgyaim",
-    "allPoints": "Összes pont",
-    "subject": "Tantárgy",
-    "points": "Eddigi pontok",
-    "attendance": "Jelenlét",
-    "open": "Megnyitás",
-    "noPoints": "Még nincsenek pontok",
-    "seePoints": "Lásd a pontoknál",
-    "subjectsEmpty": "Egyetlen tantárgyra sincs felvéve.",
+    "loadError": "A határidők most nem tölthetők be. Töltse újra az oldalt.",
+    "now": {
+      "next": "Következik",
+      "live": "A jelenlét rögzítése nyitva",
+      "recorded": "Jelenlét rögzítve",
+      "record": "Jelenlét rögzítése",
+      "session": "{{type}}, {{number}}. alkalom",
+      "emptyTitle": "Nincs ütemezett teendő",
+      "emptyText": "Jelenleg nincs határidő vagy vizsga.",
+      "scan": "QR beolvasása",
+      "myQr": "Saját QR"
+    },
+    "action": {
+      "start": "Indítás",
+      "handIn": "Beadás",
+      "fillIn": "Kitöltés",
+      "register": "Jelentkezés",
+      "scan": "Rögzítés",
+      "view": "Megnyitás"
+    },
+    "state": {
+      "submitted": "Beadva",
+      "filled": "Kitöltve",
+      "registered": "Jelentkezett",
+      "present": "Jelen volt",
+      "notRecorded": "Nincs rögzítve",
+      "booked": "Lefoglalva",
+      "notYetOpen": "Még nem nyílt meg",
+      "closed": "Lezárva",
+      "full": "Betelt",
+      "registrationClosed": "A jelentkezés lezárult"
+    },
+    "waiting": {
+      "title": "Önre vár",
+      "tasks_one": "beadási határidő",
+      "tasks_other": "beadási határidő",
+      "exams_one": "vizsgajelentkezés",
+      "exams_other": "vizsgajelentkezés",
+      "risk_one": "tantárgy a feltétel alatt",
+      "risk_other": "tantárgy a feltétel alatt"
+    },
+    "subjects": {
+      "title": "Tantárgyaim",
+      "empty": "Egyetlen tantárgyra sincs felvéve.",
+      "enroll": "Felvétel",
+      "open": "{{subject}} megnyitása",
+      "attended": "{{total}} alkalomból {{attended}} látogatott",
+      "points": "Pontok: {{earned}} / {{max}}",
+      "seePoints": "A pontok a tantárgy oldalán vannak",
+      "noPoints": "Még nincsenek pontok",
+      "standing": {
+        "belowExam": "a vizsgához szükséges {{pct}}% alatt",
+        "overLimit": "túl sok hiányzás",
+        "atLimit": "nincs több megengedett hiányzás",
+        "meetsExam": "a vizsgafeltétel teljesül",
+        "fine": "a feltétel teljesül",
+        "noSessions": "Még nincs alkalom"
+      },
+      "emptyHint": "Jelentkezzen az órán kapott kóddal vagy a tárgylistából."
+    },
     "breadcrumb": "Útvonal",
-    "overview": "Áttekintés"
+    "overview": "Áttekintés",
+    "newsEmptyHint": "Ide érkeznek a pontok, határidők és közlemények."
+  },
+  "overview": {
+    "today": "Ma",
+    "notify": "Értesítés",
+    "newPost": "Új bejegyzés",
+    "newMaterial": "Új tananyag",
+    "open": "Megnyitás",
+    "now": {
+      "chip": "Jelenlét",
+      "none": "Még nincs alkalom",
+      "noneHint": "Nyissa meg az első alkalmat, és mutassa meg a hallgatóknak a QR-kódot.",
+      "last": "Utolsó: {{number}}. alkalom, {{date}}",
+      "enrolled_one": "{{count}} felvett hallgató",
+      "enrolled_other": "{{count}} felvett hallgató",
+      "held_one": "{{count}} megtartott alkalom",
+      "held_other": "{{count}} megtartott alkalom",
+      "openQr": "QR-kód megnyitása",
+      "scan": "Beolvasás",
+      "manual": "Kézi bevitel"
+    },
+    "days": {
+      "prev": "Előző hét",
+      "next": "Következő hét",
+      "label": "Naptár napok szerint",
+      "session": "{{number}}. alkalom",
+      "officeHours": "Fogadó.",
+      "exam": "Vizsga",
+      "practical": "Beadás",
+      "quiz": "Kvíz",
+      "holiday": "Szünet",
+      "form": "Űrlap",
+      "registration": "Jelentk."
+    },
+    "agenda": {
+      "title": "Mi következik",
+      "all": "Mind",
+      "teaching": "Oktatás",
+      "deadlines": "Határidők",
+      "empty": "Nincs ütemezett esemény.",
+      "tomorrow": "Holnap",
+      "session": "{{number}}. alkalom",
+      "officeHours": "Fogadóóra",
+      "exam": "Vizsga",
+      "practical": "Beadási határidő",
+      "quiz": "A kvíz lezárul",
+      "holiday": "Szünnapok",
+      "present": "{{count}}/{{total}} volt jelen",
+      "handedIn": "{{count}}/{{total}} adta be",
+      "officeHoursCount_one": "{{count}} jelentkezés",
+      "officeHoursCount_other": "{{count}} jelentkezés",
+      "examCount_one": "{{count}} jelentkező",
+      "examCount_other": "{{count}} jelentkező",
+      "form": "Az űrlap lezárul",
+      "registration": "A vizsgajelentkezés lezárul",
+      "full": "Teljes órarend"
+    },
+    "queue": {
+      "title": "Önre vár",
+      "grading_one": "értékelendő munka",
+      "grading_other": "értékelendő munka",
+      "todos_one": "nyitott feladat",
+      "todos_other": "nyitott feladat",
+      "atRisk_one": "hallgató a feltétel alatt",
+      "atRisk_other": "hallgató a feltétel alatt"
+    },
+    "subjects": {
+      "title": "Jelenlét tárgyanként",
+      "empty": "Még nincs tárgya.",
+      "noSessions": "Még nincs alkalom",
+      "noRisk": "Mindenki teljesíti a feltételt",
+      "open": "{{subject}}: jelenlét megnyitása",
+      "atRisk_one": "{{count}} hallgató a feltétel alatt",
+      "atRisk_other": "{{count}} hallgató a feltétel alatt",
+      "emptyHint": "Ha felvesz egy tárgyat és hallgatókat, itt látja a jelenlétüket.",
+      "emptyAction": "Ugrás a tárgyakhoz"
+    }
+  },
+  "schedule": {
+    "title": "Órarend",
+    "export": ".ics letöltése",
+    "prevMonth": "Előző hónap",
+    "nextMonth": "Következő hónap",
+    "listLabel": "A kiválasztott naptól",
+    "emptyTitle": "Ettől a naptól nincs semmi",
+    "emptyBody": "Itt jelennek meg a tárgyak órái, határidői és szünnapjai.",
+    "loadError": "Az órarend egy része nem töltődött be. Frissítse az oldalt."
   }
 }

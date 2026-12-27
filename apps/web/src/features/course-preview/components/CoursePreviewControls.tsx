@@ -1,7 +1,9 @@
-import { CalendarMonth, GraduationCap, Input, Select, SlidersHorizontal, User, Users } from "@tapizlabs/ui";
-import { useTranslation } from "react-i18next";
+import { GraduationCap, Select, User, Users } from "@tapizlabs/ui";
 import type { CoursePreviewTargetType, CoursePreviewViewerOptions } from "@tapizlabs/sdk/course-preview";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 import { StudentSearchSelect } from "./StudentSearchSelect";
+import { DateTimeField } from "../../../shared/components/ui/date/DateTimeField";
 
 interface CoursePreviewControlsProps {
   viewers: CoursePreviewViewerOptions;
@@ -13,43 +15,43 @@ interface CoursePreviewControlsProps {
   onAsOfChange: (value: string) => void;
 }
 
+/** Whose eyes the subject is seen through, and on which day. */
 export function CoursePreviewControls({ viewers, target, targetValue, asOf, onTargetChange, onTargetValueChange, onAsOfChange }: CoursePreviewControlsProps) {
-  const { t } = useTranslation("coursePreview");
+  const { t } = useNamespace("coursePreview");
   const subjectDirection = viewers.directions[0] ?? null;
-  const targetCards = [
-    { id: "student" as const, icon: User, count: viewers.students.length },
-    { id: "group" as const, icon: Users, count: viewers.groups.length },
-    { id: "direction" as const, icon: GraduationCap, count: viewers.directions.length },
-  ];
 
   return (
-    <section className="tapiz-card relative overflow-visible p-5 sm:p-6">
-      <div aria-hidden className="absolute right-0 top-0 h-32 w-48 rounded-bl-full bg-(--tapiz-selected-soft)" />
-      <div className="relative flex items-start gap-3"><div className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl"><SlidersHorizontal size={19} /></div><div><h2 className="text-sm font-semibold text-txt-1">{t("controls.title")}</h2><p className="mt-1 text-xs text-txt-4">{t("controls.description")}</p></div></div>
-
-      <div className="relative mt-5 grid gap-3 sm:grid-cols-3">
-        {targetCards.map(({ id, icon: Icon, count }) => <button key={id} type="button" onClick={() => onTargetChange(id)} className={`group flex items-center gap-3 rounded-xl border p-3 text-left transition duration-200 ${target === id ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) shadow-sm" : "border-border/60 bg-ink-100/45 hover:-translate-y-0.5 hover:border-border-hi"}`}><span className={`grid size-9 place-items-center rounded-lg ${target === id ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)" : "bg-ink-300 text-txt-3 group-hover:text-txt-1"}`}><Icon size={16} /></span><span className="min-w-0"><span className="block text-xs-plus font-semibold text-txt-1">{t(`target.${id}`)}</span><span className="text-2xs text-txt-4">{t("controls.availableCount", { count })}</span></span></button>)}
+    <section aria-label={t("controls.title")} className="flex flex-wrap items-start gap-4 rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) p-4 shadow-(--tapiz-card-shadow)">
+      <div>
+        <span className="label">{t("controls.title")}</span>
+        <SegmentedTabs
+          activeId={target}
+          onChange={onTargetChange}
+          items={[
+            { id: "student", label: t("target.student"), icon: <User size={14} /> },
+            { id: "group", label: t("target.group"), icon: <Users size={14} /> },
+            { id: "direction", label: t("target.direction"), icon: <GraduationCap size={14} /> },
+          ]}
+        />
       </div>
-
-      <div className="relative mt-5 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(260px,.45fr)]">
-        <label className="space-y-1.5"><span className="text-xs font-semibold text-txt-3">{t(`controls.${target}`)}</span>
-          {target === "student" ? <StudentSearchSelect students={viewers.students} value={targetValue} onChange={onTargetValueChange} placeholder={t("controls.studentSearch")} /> : (
-            <>
-              <Select value={targetValue} onChange={(event) => onTargetValueChange(event.target.value)} className="w-full">
-                {target === "group" && viewers.groups.map((group) => <option key={group} value={group}>{t("target.groupLabel", { group })}</option>)}
-                {target === "direction" && viewers.directions.map((direction) => <option key={direction.value} value={direction.value}>{direction.label}</option>)}
-              </Select>
-              {target === "group" && subjectDirection ? (
-                <span className="mt-2 flex items-center gap-2 rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-3 py-2 text-2xs text-txt-3">
-                  <GraduationCap size={13} className="shrink-0 text-primary-300" />
-                  {t("controls.automaticDirection", { direction: subjectDirection.label })}
-                </span>
-              ) : null}
-            </>
-          )}
-        </label>
-        <label className="space-y-1.5"><span className="flex items-center gap-1.5 text-xs font-semibold text-txt-3"><CalendarMonth size={13} />{t("controls.asOf")}</span><Input type="datetime-local" value={asOf} onChange={(event) => onAsOfChange(event.target.value)} /></label>
-      </div>
+      <label className="block min-w-64 flex-1">
+        <span className="label">{t(`controls.${target}`)}</span>
+        {target === "student" ? (
+          <StudentSearchSelect students={viewers.students} value={targetValue} onChange={onTargetValueChange} />
+        ) : (
+          <Select value={targetValue} onChange={(event) => onTargetValueChange(event.target.value)} className="w-full">
+            {target === "group" && viewers.groups.map((group) => <option key={group} value={group}>{t("target.groupLabel", { group })}</option>)}
+            {target === "direction" && viewers.directions.map((direction) => <option key={direction.value} value={direction.value}>{direction.label}</option>)}
+          </Select>
+        )}
+        {target === "group" && subjectDirection && (
+          <span className="mt-1 block text-xs text-txt-3">{t("controls.automaticDirection", { direction: subjectDirection.label })}</span>
+        )}
+      </label>
+      <label className="block w-full sm:w-64">
+        <span className="label">{t("controls.asOf")}</span>
+        <DateTimeField className="w-full" value={asOf} onChange={onAsOfChange} />
+      </label>
     </section>
   );
 }

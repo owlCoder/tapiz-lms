@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Button, SidePanel } from "@tapizlabs/ui";
-import { Pdf, X, Download } from "@tapizlabs/ui";
+import { BaseModal, Button, Download, FieldLabel, Pdf, Switch, X } from "@tapizlabs/ui";
+import { CheckMark } from "../../../../shared/components/ui/CheckMark";
 import { Column } from "../../../../shared/models/Column";
 
 interface ExportColumnsDialogProps {
@@ -40,90 +40,53 @@ export function ExportColumnsDialog({ isOpen, columns, defaultTitle, loading, on
   const toggleAll = () => setSelected(allChecked ? new Set() : new Set(allIds));
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen={isOpen}
       onClose={onCancel}
       title={t("exportDialog.title")}
-      icon={<Pdf size={18} className="text-txt-3" />}
-      closeLabel={t("common.cancel")}
-      footer={
-        <div className="flex gap-2">
-          <Button
-            variant="primary"
-            fullWidth
-            icon={<Download size={13} />}
-            loading={loading}
-            disabled={selected.size === 0}
-            onClick={() => onConfirm([...selected], title, printFriendly)}
-          >
+      icon={<Pdf size={18} />}
+      footer={(
+        <>
+          <Button variant="secondary" icon={<X size={15} />} onClick={onCancel} disabled={loading}>{t("common.cancel")}</Button>
+          <Button icon={<Download size={15} />} loading={loading} disabled={selected.size === 0} onClick={() => onConfirm([...selected], title, printFriendly)}>
             {t("exportDialog.confirm")}
           </Button>
-          <Button variant="secondary" fullWidth icon={<X size={13} />} onClick={onCancel} disabled={loading}>
-            {t("common.cancel")}
-          </Button>
-        </div>
-      }
+        </>
+      )}
     >
-      <div className="flex flex-col gap-4">
-        <p className="text-xs text-txt-3">{t("exportDialog.description")}</p>
+      <div className="space-y-4 text-left">
+        <p className="text-sm text-txt-3">{t("exportDialog.description")}</p>
 
-        {/* Title input - defaults to sheet name */}
-        <label className="flex flex-col gap-1.5">
-          <span className="text-xs font-semibold text-txt-2">{t("exportDialog.titleLabel")}</span>
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder={t("exportDialog.titlePlaceholder")}
-            maxLength={200}
-            className="px-3 py-1.5 text-xs rounded border border-border bg-ink-100 text-txt-1 focus:outline-none focus:ring-2 focus:ring-primary-300"
-          />
-        </label>
-
-        {/* Print-friendly toggle - plain black-and-white layout with a signature line, for physical archive/signing */}
-        <label className="flex items-center gap-2 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={printFriendly}
-            onChange={(e) => setPrintFriendly(e.target.checked)}
-            className="accent-primary-400"
-          />
-          <span className="text-xs font-semibold text-txt-2">{t("exportDialog.printFriendly")}</span>
-        </label>
-
-        {/* Select all toggle */}
-        <div className="flex items-center justify-between gap-2 pb-1 border-b border-border-hi">
-          <label className="flex items-center gap-2 cursor-pointer select-none">
-            <input type="checkbox" checked={allChecked} onChange={toggleAll} className="accent-primary-400" />
-            <span className="text-xs font-semibold text-txt-2">{t("exportDialog.selectAll")}</span>
-          </label>
-          <span className="text-xs text-txt-3">{selected.size} / {allIds.length}</span>
+        <div>
+          <FieldLabel htmlFor="export-title">{t("exportDialog.titleLabel")}</FieldLabel>
+          <input id="export-title" type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("exportDialog.titlePlaceholder")} maxLength={200} className="input-field w-full" />
         </div>
 
-        {/* Column list */}
-        <div className="flex flex-col gap-1">
-          {visibleCols.map((col) => (
-            <label
-              key={col.id}
-              className={`flex items-center gap-2 cursor-pointer select-none px-2 py-1 rounded ${
-                selected.has(String(col.id)) ? "bg-(--tapiz-selected-soft)" : ""
-              }`}
-            >
-              <input
-                type="checkbox"
-                checked={selected.has(String(col.id))}
-                onChange={() => toggle(String(col.id))}
-                className="accent-primary-400 shrink-0"
-              />
-              <span className="text-xs truncate text-txt-1">{col.name}</span>
-              {col.maxPoints != null && (
-                <span className="ml-auto text-xs shrink-0 text-txt-3">{col.maxPoints} pt</span>
-              )}
-            </label>
-          ))}
+        {/* Plain black-and-white layout with a signature line, for the paper archive. */}
+        <Switch label={t("exportDialog.printFriendly")} checked={printFriendly} onChange={setPrintFriendly} />
+
+        <div className="overflow-hidden rounded-xl border border-border">
+          <button type="button" role="checkbox" aria-checked={allChecked} onClick={toggleAll} className="flex w-full cursor-pointer items-center gap-3 bg-(--tapiz-bg-surface-muted) px-3 py-2.5 text-left">
+            <CheckMark checked={allChecked} />
+            <span className="flex-1 text-sm font-semibold text-txt-1">{t("exportDialog.selectAll")}</span>
+            <span className="font-mono text-xs text-txt-3">{selected.size} / {allIds.length}</span>
+          </button>
+          <ul>
+            {visibleCols.map((col) => {
+              const checked = selected.has(String(col.id));
+              return (
+                <li key={col.id} className="border-t border-border">
+                  <button type="button" role="checkbox" aria-checked={checked} onClick={() => toggle(String(col.id))} className="flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left hover:bg-(--tapiz-bg-soft)">
+                    <CheckMark checked={checked} />
+                    <span className="min-w-0 flex-1 truncate text-sm text-txt-1">{col.name}</span>
+                    {col.maxPoints != null && <span className="shrink-0 font-mono text-xs text-txt-3">/{col.maxPoints}</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }
-

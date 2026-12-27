@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { adminService } from "@tapizlabs/sdk/admin";
-import type { Faculty } from "../components";
+import type { Faculty } from "../components/institutions/facultyTypes";
 
 export function useFacultiesByUniversity(universityId: number | null | undefined) {
   const queryEnabled = universityId != null;

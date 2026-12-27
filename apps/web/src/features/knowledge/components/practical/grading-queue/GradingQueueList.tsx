@@ -1,12 +1,12 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
-import { EmptyState, Surface } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { CheckCircle, EmptyState, StatusBadge } from "@tapizlabs/ui";
+import { ListDetail } from "../../../../../shared/components/ui/ListDetail";
+import { SelectList } from "../../../../../shared/components/ui/SelectList";
 import type { UngradedSubmissionDto } from "../../../models";
-import { GradingQueueRow } from "./GradingQueueRow";
-import { assistantRoutes } from "../../../../../app/routing/routeCatalog";
+import { GradingDetail } from "./GradingDetail";
+import { isOverdue } from "./utils";
 
 /** Sorts by urgency: overdue/soonest deadline first, then by submission date (oldest first) when no deadline. */
 function sortByUrgency(items: UngradedSubmissionDto[]): UngradedSubmissionDto[] {
@@ -25,12 +25,10 @@ interface GradingQueueListProps {
 
 export function GradingQueueList({ items, isLoading }: GradingQueueListProps) {
   const { t } = useTranslation("knowledge");
-  const navigate = useNavigate();
   const sorted = useMemo(() => sortByUrgency(items), [items]);
-
-  const handleOpen = (item: UngradedSubmissionDto) => {
-    navigate(`${assistantRoutes.assessments}?subjectId=${item.subjectId}&activityId=${item.activityId}`);
-  };
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  // On a wide screen the most urgent one is open from the start.
+  const shown = sorted.find((item) => item.submissionId === selectedId) ?? sorted[0] ?? null;
 
   if (isLoading) {
     return (
@@ -38,23 +36,34 @@ export function GradingQueueList({ items, isLoading }: GradingQueueListProps) {
     );
   }
 
-  if (sorted.length === 0) {
+  if (!shown) {
     return (
-      <Surface padding="none" className="overflow-hidden">
-        <EmptyState glyph="grades"
-          icon={<Icon.CheckCircle size={24} />}
-          title={t("gradingQueue.emptyTitle")}
-          description={t("gradingQueue.emptyDescription")}
-        />
-      </Surface>
+      <EmptyState
+        size="large"
+        icon={<CheckCircle />}
+        title={t("gradingQueue.emptyTitle")}
+        description={t("gradingQueue.emptyDescription")}
+      />
     );
   }
 
   return (
-    <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-      {sorted.map((item) => (
-        <GradingQueueRow key={item.submissionId} item={item} onOpen={handleOpen} />
-      ))}
-    </div>
+    <ListDetail
+      chosen={selectedId !== null}
+      list={(
+        <SelectList
+          items={sorted.map((item) => ({
+            id: item.submissionId,
+            title: item.studentName,
+            meta: `${item.activityTitle} · ${item.subjectName}`,
+            badge: isOverdue(item.deadline) ? <StatusBadge variant="danger" label={t("gradingQueue.overdue")} /> : undefined,
+          }))}
+          selectedId={shown.submissionId}
+          onSelect={setSelectedId}
+          search={{ placeholder: t("gradingQueue.search"), noMatches: t("gradingQueue.noMatches") }}
+        />
+      )}
+      detail={<GradingDetail key={shown.submissionId} item={shown} onBack={() => setSelectedId(null)} onGraded={() => setSelectedId(null)} />}
+    />
   );
 }

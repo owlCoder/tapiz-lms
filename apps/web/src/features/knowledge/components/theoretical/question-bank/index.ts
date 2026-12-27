@@ -1,4 +1,4 @@
 ;
 ;
-export { QuestionBankList } from "./QuestionBankList";
+export { QuestionBankWorkspace } from "./QuestionBankWorkspace";
 ;

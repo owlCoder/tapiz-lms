@@ -111,14 +111,6 @@ export function ActionMenu({
           ...menuStyle,
         }}
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full border border-txt-1/8 bg-txt-1/3"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-10 -left-8 h-20 w-20 rounded-full border border-txt-1/6"
-        />
         <div ref={menuRef} className="relative max-h-full overflow-y-auto overflow-x-hidden">
         {items.map((item, index) => (
           <div key={item.key} className="relative">
@@ -185,7 +177,7 @@ export function ActionMenu({
       >
         {buttonIconOnly ? undefined : label}
       </Button>
-      {typeof document !== "undefined" ? createPortal(menuNode, document.body) : null}
+      {typeof document !== "undefined" ? createPortal(menuNode, document.fullscreenElement ?? document.body) : null}
     </div>
   );
 }

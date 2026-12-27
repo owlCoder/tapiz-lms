@@ -7,20 +7,15 @@ import { DetailModal } from "../../features/forms";
 import { ResponsesTable } from "../../features/forms";
 import { ResponsesStats } from "../../features/forms";
 import { PublicFormLoading, PublicFormUnavailable } from "../../features/forms";
-import { Table, BarChart, Surface, EmptyState } from "@tapizlabs/ui";
+import { Table, Surface, EmptyState } from "@tapizlabs/ui";
 import { LmsMark } from "../../shared/components/ui/LmsMark";
 import { PublicPageShell } from "../../shared/components/ui/PublicPageShell";
-import {
-  segmentedTabButtonClass,
-  segmentedTabContainerClass,
-  segmentedTabIconClass,
-} from "../../shared/components/ui/segmentedTabStyles";
+import { InspectorSection } from "../../shared/components/ui/InspectorSection";
 
 export default function PublicFormResultsPage() {
   const { t } = useTranslation("forms");
   const { token } = useParams<{ token: string }>();
   const { stats, data, loading, notFound } = usePublicFormStats(token);
-  const [activeTab, setActiveTab] = useState<"tabela" | "statistika">("tabela");
   const [detailIdx, setDetailIdx] = useState<number | null>(null);
 
   if (loading) return <PublicFormLoading />;
@@ -62,44 +57,20 @@ export default function PublicFormResultsPage() {
           </p>
         </Surface>
 
-        <div className={segmentedTabContainerClass}>
-          {(["tabela", "statistika"] as const).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={segmentedTabButtonClass({ active: activeTab === tab })}
-            >
-              {tab === "tabela" ? (
-                <>
-                  <span className={segmentedTabIconClass(activeTab === tab)}>
-                    <Table size={13} />
-                  </span>
-                  {t("publicResults.tabTable")}
-                </>
-              ) : (
-                <>
-                  <span className={segmentedTabIconClass(activeTab === tab)}>
-                    <BarChart size={13} />
-                  </span>
-                  {t("publicResults.tabStats")}
-                </>
-              )}
-            </button>
-          ))}
-        </div>
-
-        {activeTab === "tabela" && (
-          responses.length > 0
-            ? <>
-                <ResponsesTable responses={responses} questions={questions} onViewDetails={setDetailIdx} />
-                <ResponsesStats responses={responses} questionsCount={questions.length} />
-              </>
-            : <EmptyState glyph="forms" icon={<Table size={22} />} message={t("publicResults.noResponses")} />
+        {responses.length > 0 ? (
+          <>
+            <ResponsesStats responses={responses} questionsCount={questions.length} />
+            <ResponsesTable responses={responses} questions={questions} onViewDetails={setDetailIdx} />
+          </>
+        ) : (
+          <EmptyState size="large" icon={<Table size={22} />} title={t("publicResults.noResponses")} />
         )}
 
-        {activeTab === "statistika" && (
-          <FormResponseStatsView stats={stats} loading={false} />
-        )}
+        <Surface radius="xl" padding="none">
+          <InspectorSection title={t("publicResults.tabStats")} collapsible defaultOpen={responses.length === 0}>
+            <FormResponseStatsView stats={stats} loading={false} />
+          </InspectorSection>
+        </Surface>
 
         <div className="flex items-center justify-center gap-2 py-6">
           <span className="text-xs text-txt-3">{t("publicResults.generatedBy")}</span>

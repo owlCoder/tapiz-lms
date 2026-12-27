@@ -6,14 +6,12 @@ import { useForms } from "../../../features/forms";
 import { qk } from "../../../shared/queryKeys";
 import { useAuth } from "../../../features/auth";
 import { FormBuilder } from "../../../features/forms";
-import { FormResponsesView } from "../../../features/forms";
 import { formService } from "../../../features/forms";
 import { Form } from "../../../features/forms";
 import { useToast } from "../../../shared/hooks/useToast";
-import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { Button, FormIcon, Plus } from "@tapizlabs/ui";
-import { FormList } from "../../../features/forms";
-import { InfoBanner } from "@tapizlabs/ui";
+import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
+import { Button, Plus } from "@tapizlabs/ui";
+import { FormWorkspace } from "../../../features/forms";
 
 export default function FormsPage() {
   const { t } = useTranslation("forms");
@@ -25,9 +23,6 @@ export default function FormsPage() {
   // Builder panel: either editing an existing form (editForm set) or creating new (creating=true).
   const [editForm, setEditForm] = useState<Form | null>(null);
   const [creating, setCreating] = useState(false);
-  // Responses panel.
-  const [responsesForm, setResponsesForm] = useState<Form | null>(null);
-  const [responsesOpen, setResponsesOpen] = useState(false);
 
   const builderOpen = creating || editForm !== null;
 
@@ -36,28 +31,16 @@ export default function FormsPage() {
     setEditForm(null);
   };
 
-  const openResponses = (form: Form) => {
-    setResponsesForm(form);
-    setResponsesOpen(true);
-  };
-  const closeResponses = () => setResponsesOpen(false);
-
   return (
       <>
         <div className="space-y-4">
-          <PageHeader
-            icon={<FormIcon size={19} />}
-            title={t("page.title")}
-            subtitle={t("page.subtitle", { count: forms.length })}
-            action={(
-              <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setEditForm(null); setCreating(true); }}>
-                {t("page.newForm")}
-              </Button>
-            )}
-            aside={<InfoBanner text={t("page.info")} />}
-          />
+          <ScreenTitle title={t("page.title")} subtitle={loading ? undefined : t("page.subtitle", { count: forms.length })}>
+            <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setEditForm(null); setCreating(true); }}>
+              {t("page.newForm")}
+            </Button>
+          </ScreenTitle>
 
-          <FormList
+          <FormWorkspace
             forms={forms}
             loading={loading}
             currentUserId={user?.sub ?? 0}
@@ -67,7 +50,6 @@ export default function FormsPage() {
               setCreating(false);
               setEditForm(res.data);
             }}
-            onViewResponses={openResponses}
             onToggleActive={async (form) => {
               try {
                 await formService.update(form.id, { isActive: !form.isActive });
@@ -90,11 +72,10 @@ export default function FormsPage() {
             }}
           />
 
-          {/* Create / edit form builder - in a SidePanel */}
+          {/* Create / edit form builder */}
           {builderOpen && (
             <FormBuilder
               key={editForm?.id ?? "new"}
-              isOpen={builderOpen}
               initialForm={editForm ?? undefined}
               onSave={async ({ openAt, closeAt, ...data }) => {
                 if (editForm) {
@@ -111,16 +92,6 @@ export default function FormsPage() {
                 }
               }}
               onCancel={closeBuilder}
-            />
-          )}
-
-          {/* Responses - in a SidePanel */}
-          {responsesForm && (
-            <FormResponsesView
-              key={responsesForm.id}
-              isOpen={responsesOpen}
-              form={responsesForm}
-              onBack={closeResponses}
             />
           )}
         </div>

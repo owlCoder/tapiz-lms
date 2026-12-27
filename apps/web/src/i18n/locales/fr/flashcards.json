@@ -1,15 +1,11 @@
 {
   "page": {
-    "title": "Cartes mémoire",
-    "subtitle": "Créez vos propres jeux de cartes pour réviser les matières auxquelles vous êtes inscrit.",
     "create": "Nouveau jeu"
   },
   "list": {
     "cardCount": "{{count}} carte",
     "cardCount_other": "{{count}} cartes",
-    "open": "Ouvrir",
     "delete": "Supprimer le jeu",
-    "empty": "Vous n'avez encore aucun jeu de cartes.",
     "deleteSuccess": "Jeu supprimé.",
     "deleteError": "Échec de la suppression du jeu.",
     "deleteTitle": "Supprimer « {{name}} » ?",
@@ -91,9 +87,7 @@
     "error": "La création du jeu de fiches a échoué."
   },
   "published": {
-    "title": "Fiches publiées",
     "subtitle": "Les jeux que vous avez partagés avec vos étudiants.",
-    "review": "Revoir les fiches",
     "release": "Publier aux étudiants",
     "retract": "Masquer aux étudiants",
     "visibleBadge": "Visible par les étudiants",
@@ -113,15 +107,25 @@
     "emptyTitle": "Aucun jeu publié pour cette matière",
     "emptyDescription": "Ouvrez une banque de questions, choisissez celles qui méritent une révision et publiez-les en jeu de fiches pour vos étudiants.",
     "noCards": "Ce jeu ne contient aucune fiche.",
-    "cardIndex": "Fiche {{index}} sur {{total}}"
+    "cardIndex": "Fiche {{index}} sur {{total}}",
+    "search": "Chercher un jeu…",
+    "noMatches": "Aucun jeu à ce nom."
   },
   "fromTeachers": {
-    "title": "De votre équipe pédagogique",
-    "subtitle": "Les jeux de révision préparés par vos assistants pour vos matières.",
     "subjectLabel": "Matière",
-    "subjectPlaceholder": "Sélectionnez une matière",
-    "pickSubject": "Choisissez une matière pour voir les jeux préparés pour elle.",
-    "empty": "Aucun jeu n’a encore été partagé pour cette matière.",
-    "study": "Réviser"
+    "subjectPlaceholder": "Sélectionnez une matière"
+  },
+  "learning": {
+    "title": "Apprentissage",
+    "search": "Rechercher fiches et recueils",
+    "own": "Mes fiches",
+    "teacher": "Des enseignants",
+    "collection": "Recueil",
+    "items_one": "{{count}} élément",
+    "items_other": "{{count}} éléments",
+    "noMatch": "Aucun résultat",
+    "noMatchBody": "Essayez un autre nom.",
+    "emptyBody": "Créez vos fiches ; celles des enseignants apparaissent aussi ici.",
+    "loadError": "Une partie du contenu n'a pas chargé. Actualisez la page."
   }
 }

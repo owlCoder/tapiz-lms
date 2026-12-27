@@ -1,16 +1,6 @@
 {
   "page": {
-    "title": "Jelenlét",
-    "subtitle": "{{count}} rögzített jelenlét",
-    "info": "Az összes rögzített jelenlét a kiválasztott tárgyhoz. Az alkalmankénti bejegyzések a jelenlegi és az előző tanévre őrződnek meg; a régebbi évek csak tantárgyankénti összesítésként maradnak meg.",
-    "empty": "Nincs rögzített jelenlét.",
-    "selectSubject": "Válasszon tárgyat",
-    "tabPanel": "Foglalkozásonként",
-    "tabTable": "Összes jelenlét",
-    "emptyTitle": "Még nincs rögzített jelenlét",
-    "emptyBody": "A jelenlét itt jelenik meg, amint a hallgatók beolvassák a QR-kódot az órán.",
-    "noFilterResultsTitle": "Nincs a szűrőknek megfelelő jelenlét",
-    "noFilterResultsBody": "Módosítsa a dátumot, az alkalmat vagy a keresést, vagy törölje a szűrőket az összes jelenlét megtekintéséhez."
+    "noFilterResultsTitle": "Nincs a szűrőknek megfelelő jelenlét"
   },
   "toasts": {
     "added": "Jelenlét hozzáadva",
@@ -19,10 +9,6 @@
     "deleted": "Jelenlét törölve",
     "deleteError": "Hiba a jelenlét törlésekor",
     "pdfError": "Hiba a PDF generálásakor"
-  },
-  "confirm": {
-    "deleteTitle": "Jelenlét törlése",
-    "deleteDesc": "{{name}} hallgató jelenléte a #{{number}}. foglalkozáson véglegesen törlődik."
   },
   "exportPdf": "Exportálás",
   "exportDialog": {
@@ -49,25 +35,12 @@
     "absentBadge": "{{count}} hiányzó",
     "allGroups": "Összes csoport",
     "group": "{{number}}. csoport",
-    "searchPlaceholder": "Keresés név, szak, azonosító alapján..."
+    "searchPlaceholder": "Keresés név, szak, azonosító alapján...",
+    "summary": "{{total}} főből {{present}} volt jelen"
   },
   "panel": {
-    "presentHeader": "Jelen ({{count}})",
     "absentHeader": "Hiányzó ({{count}})",
-    "tabPresent": "Jelen ({{count}})",
-    "tabAbsent": "Hiányzó ({{count}})",
-    "bulkAdd": "Beiratkozás ({{count}})",
-    "bulkAddTooltip": "Egyszerre rögzíti a {{count}} hiányzó hallgató jelenlétét",
-    "attendanceBtn": "Jelenlét",
-    "absenceBtn": "Hiányzás",
-    "noPresent": "Nincs jelen lévő hallgató",
     "allPresent": "Minden hallgató jelen van",
-    "panelTitle": "Jelenlét foglalkozásonként",
-    "panelSubtitle": "Jelenlét megtekintése és rögzítése foglalkozásonként",
-    "selectSession": "- Válasszon foglalkozást -",
-    "viewList": "Lista",
-    "viewGrid": "Rács",
-    "retry": "Újra",
     "pendingTitle": "A beolvasás elfogadva, mentésre vár",
     "bufferPending_one": "{{count}} elfogadott beolvasás mentésre vár",
     "bufferPending_other": "{{count}} elfogadott beolvasás mentésre vár",
@@ -79,9 +52,7 @@
     "targetLabel": "Kézi rögzítés ide",
     "emptyTitle": "Még nincs megtartott óra",
     "emptyBody": "Amint elindítja az első órát és a hallgatók beolvassák a QR-kódot, itt óránként látja, ki volt jelen, és kézzel is kiegészítheti a listát.",
-    "emptyAction": "Óra indítása",
-    "pickTitle": "Válasszon órát",
-    "pickBody": "Válassza ki az óra típusát és számát, hogy lássa, ki volt jelen, és kézzel kiegészíthesse a listát."
+    "emptyAction": "QR-kód létrehozása"
   },
   "filters": {
     "allSessions": "Összes foglalkozás",
@@ -134,8 +105,13 @@
     "kpiRegular": "Rendszeres hallgatók",
     "kpiSessions": "Összes foglalkozás",
     "kpiOfEnrolled": "% a beiratkozottakból",
-    "noSessionsTitle": "Még nem volt megtartott alkalom",
-    "noSessionsBody": "A hiányzások a QR-jelenléttel rögzített alkalmakból számolódnak. Az első alkalom után itt látja, ki hiányzott."
+    "noSessionsTitle": "Nincs megtartott alkalom",
+    "noSessionsBody": "A hiányzások a QR-jelenléttel rögzített alkalmakból számolódnak. Az első alkalom után itt látja, ki hiányzott.",
+    "tabAll": "Mind",
+    "noneZeroTitle": "Mindenki járt órára",
+    "noneZeroBody": "Nincs olyan hallgató, akinek egyetlen jelenléte sincs rögzítve.",
+    "noneLowTitle": "Senki sincs 25% alatt",
+    "noneLowBody": "Minden hallgató részt vett az alkalmak legalább negyedén."
   },
   "sessionCard": {
     "active": "Aktív",
@@ -162,33 +138,20 @@
     "revokeBtnShort": "Kód visszavonása",
     "revokeConfirmTitle": "Visszavonja ezt a QR kódot?",
     "revokeConfirmDescription": "A hallgatók többé nem tudnak bejelentkezni ezzel a kóddal. A már rögzített jelenlét megmarad.",
-    "rotateBtnShort": "Kód cseréje"
+    "rotateBtnShort": "Kód frissítése"
   },
   "shared": {
     "present": "Jelen",
     "absent": "Hiányzó",
     "allPresent": "Minden hallgató jelen van.",
-    "allPresentExcl": "Minden hallgató jelen van!",
+    "allPresentExcl": "Mindenki jelen van",
     "noStudents": "Nincs hallgató.",
     "noResults": "Nincs találat a következőre: \"{{search}}\".",
     "noAttendanceForSession": "Nincs rögzített jelenlét ennél a foglalkozásnál."
   },
   "sessions": {
     "page": {
-      "title": "Foglalkozások",
-      "subtitle": "{{filtered}} / {{total}} foglalkozás",
-      "subtitleAll": "{{total}} foglalkozás",
-      "info": "Az összes foglalkozás listája a kiválasztott tárgyhoz, jelenlétnézettel, manuális bevitellel, törléssel és PDF exporttal.",
-      "searchPlaceholder": "Foglalkozások keresése...",
-      "emptySearch": "Nincs foglalkozás erre: \"{{search}}\".",
-      "emptyType": "Nincs foglalkozás \"{{type}}\" típusból.",
-      "empty": "Nincs létrehozott foglalkozás ehhez a tárgyhoz.",
-      "selectSubject": "Válasszon tárgyat",
-      "exportPdf": "Exportálás PDF-be",
-      "refresh": "Lista frissítése",
-      "deleteConfirmLabel": "Törlés",
-      "emptyTitle": "Még nincsenek alkalmak",
-      "emptyBody": "A tárgy előadásai, gyakorlatai és fogadóórái időponttal és jelenléttel itt jelennek meg, amint létrehozza őket."
+      "deleteConfirmLabel": "Törlés"
     },
     "toasts": {
       "deleted": "Foglalkozás sikeresen törölve",
@@ -202,66 +165,30 @@
   },
   "qr": {
     "page": {
-      "title": "QR kód létrehozása",
-      "subtitle": "Hozzon létre biztonságos kódot a jelenlét rögzítéséhez",
-      "info": "Hozzon létre QR-kódot az alkalomhoz. A hallgatók ezt beolvasva rögzítik a jelenlétet, miközben a token biztonsági okból automatikusan változik.",
       "setupTitle": "Új QR-kód",
       "setupDescription": "A kód létrehozása előtt állítsa be a tárgyat és az alkalom részleteit.",
-      "stepsTitle": "Három lépés a jelenléthez",
-      "steps": {
-        "1": "Válasszon tárgyat",
-        "2": "Adja meg az alkalmat",
-        "3": "Mutassa meg a kódot a hallgatóknak"
-      },
-      "subjectLabel": "Tárgy",
       "typeLabel": "Foglalkozás típusa",
       "numberLabel": "Foglalkozás száma",
-      "numberPlaceholder": "pl. 1, 2, 3...",
-      "creating": "Létrehozás...",
       "createBtn": "QR kód létrehozása",
       "errInvalidNumber": "Adjon meg érvényes foglalkozásszámot",
       "errGenerate": "Hiba a QR kód létrehozásakor",
-      "activeQRs": "Aktív QR kódok ({{count}})",
-      "noActiveQRs": "Nincs aktív QR kód",
-      "noActiveQRsHint": "A létrehozott kódok itt jelennek meg, és az aktív alkalom alatt automatikusan frissülnek.",
-      "noActiveQRsAction": "Új kód beállítása",
-      "emptyStepsTitle": "Mi történik ezután",
-      "emptySteps": {
-        "1": "A kód automatikusan frissül",
-        "2": "A hallgatók a saját eszközükkel olvassák be",
-        "3": "A jelenlét azonnal rögzül"
-      },
       "noSubjects": "Nincs aktív tárgya QR-kód létrehozásához.",
-      "errNoSubject": "Válasszon tantárgyat a QR-kód létrehozása előtt."
+      "newQR": "Új QR-kód"
     }
   },
   "scanStudents": {
     "page": {
-      "title": "Jelenlét: hallgatók beolvasása",
-      "subtitle": "Olvassa be a hallgatók személyes QR-kódjait a jelenlét rögzítéséhez",
-      "info": "Válasszon tárgyat és alkalmat, majd olvassa be a hallgató személyes QR-kódját. A jelenlét azonnal rögzül, a duplikációkat pedig jelzi a rendszer.",
+      "title": "Hallgatók beolvasása",
       "sessionLabel": "Alkalom",
-      "startBtn": "Beolvasás indítása",
-      "stopBtn": "Leállítás",
-      "noSessions": "Nincs alkalom a listán. Hozzon létre egyet itt a beolvasáshoz.",
+      "startBtn": "Kamera indítása",
       "cameraIdle": "A kamera nem aktív",
-      "cameraHint": "Válasszon alkalmat, majd indítsa el a kamerát, amikor készen áll.",
+      "cameraHint": "Engedélyezze a kamerát a böngészőben, majd indítsa el.",
       "cameraError": "Nem sikerült hozzáférni a kamerához",
-      "feedTitle": "A hallgató megmutatja a „Saját QR” kódját",
-      "feedEmpty": "Még nincs beolvasás.",
-      "scannedCount": "{{count}} rögzítve",
-      "steps": {
-        "1": "Válasszon tárgyat és alkalmat",
-        "2": "Indítsa el a kamerát",
-        "3": "Olvassa be a hallgató személyes QR-kódját"
-      },
+      "feedEmpty": "Nincs rögzített hallgató",
       "recorded": "Jelenlét rögzítve",
       "notRecorded": "Nincs rögzítve",
       "soundOn": "Hang bekapcsolása",
       "soundOff": "Hang kikapcsolása",
-      "createSession": "Új alkalom",
-      "createAndSelect": "Létrehozás és kiválasztás",
-      "rosterTitle": "Rögzített jelenlétek",
       "rosterError": "A jelenléti lista jelenleg nem érhető el.",
       "rosterLoading": "Jelenlétek betöltése…",
       "alreadyRecorded": "Már rögzítve"
@@ -288,5 +215,54 @@
     "noSession": "Nincs alkalom (üres fejléc)",
     "confirm": "Lap letöltése",
     "cancel": "Mégse"
+  },
+  "checkIn": {
+    "title": "Jelenlétfelvétel",
+    "arrived": "rögzítve",
+    "arrivedHint": "A hallgatók megjelennek, amint beolvassák a kódot, vagy Ön olvassa be az övékét.",
+    "newSession": "Új óra",
+    "scanCards": "Hallgatók beolvasása",
+    "noSessions": "Nincs óra ehhez a tárgyhoz",
+    "noSessionsBody": "Hozzon létre egy órát, és vetítse ki a kódját.",
+    "closed": "Ennek az órának a kódja nem aktív",
+    "closedBody": "A hallgatókat továbbra is beolvashatja; a kód kivetítéséhez hozzon létre új órát.",
+    "cancel": "Mégse",
+    "done": "Kész"
+  },
+  "matrix": {
+    "title": "Jelenléti nyilvántartás",
+    "student": "Hallgató",
+    "total": "Megjelenés",
+    "presentRow": "Jelen",
+    "present": "Jelen",
+    "absent": "Nincs rögzítve",
+    "pending": "Beolvasás mentésre vár",
+    "record": "Jelenlét rögzítése",
+    "remove": "Jelenlét törlése",
+    "recordedAt": "Rögzítve: {{when}}.",
+    "absentHint": "A hallgató nincs rögzítve ezen az órán.",
+    "presentOf": "{{total}} hallgatóból {{present}} jelen",
+    "deleteTerm": "Óra törlése",
+    "recordMany": "Rögzítés ({{count}})",
+    "chooseAll": "Mind kijelölése",
+    "clear": "Kijelölés törlése",
+    "compareWith": "Összehasonlítás órával",
+    "compareNone": "Nincs összehasonlítás",
+    "both": "Mindkettőn",
+    "only": "Csak itt: {{term}}",
+    "neither": "Egyiken sem",
+    "nobody": "Senki",
+    "students_one": "{{count}} hallgató",
+    "students_other": "{{count}} hallgató",
+    "terms_one": "{{count}} óra",
+    "terms_other": "{{count}} óra",
+    "average": "átlag {{percent}}%",
+    "filter": {
+      "all": "Mind",
+      "none": "Sosem volt jelen",
+      "low": "Negyed vagy kevesebb"
+    },
+    "loadError": "A jelenlét nem töltődött be. Frissítse az oldalt.",
+    "printSheet": "Jelenléti ív"
   }
 }

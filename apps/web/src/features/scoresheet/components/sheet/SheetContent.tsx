@@ -6,13 +6,13 @@ import { SheetFull } from "../../../../shared/models/SheetFull";
 import { BarChart, Intersect } from "@tapizlabs/ui";
 import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
-import { SidePanel } from "@tapizlabs/ui";
+import { BaseModal } from "@tapizlabs/ui";
 import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
 import { SheetFilterPanel } from "./SheetFilterPanel";
 import type { SheetSummary } from "../../../../shared/models/SheetSummary";
 import type { CellSaveState } from "../../hooks/useSpreadsheets";
 import { ScoreSheetWorkspace } from "../workspace/ScoreSheetWorkspace";
-import type { SheetWorkspaceActions } from "./SheetActionBar";
+import type { SheetWorkspaceActions } from "./sheetActions.types";
 
 interface SheetLayoutProps {
   hiddenCount: number;
@@ -146,14 +146,13 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
   return (
     <>
       {filterCols.length > 0 && (
-        <SidePanel
+        <BaseModal
           isOpen={isFilterOpen}
           onClose={() => setIsFilterOpen(false)}
           title={t("filter.title")}
           subtitle={t("filter.subtitle")}
-          width="md"
-          icon={<Intersect size={18} className="text-txt-3" />}
-          closeLabel={t("filter.reset")}
+          size="lg"
+          icon={<Intersect size={18} />}
         >
           <SheetFilterPanel
             columns={filterCols}
@@ -166,12 +165,11 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
             onSetActive={filter.onSetActive}
             onReset={filter.onReset}
           />
-        </SidePanel>
+        </BaseModal>
       )}
 
       <ScoreSheetWorkspace
         sheetName={layout.activeSheetSummary?.name ?? sheet.name}
-        academicYear={layout.activeSheetSummary?.academicYear ?? sheet.academicYear}
         sheets={layout.sheets ?? [sheet]}
         activeSheetId={layout.activeSheetId ?? sheet.id}
         saveState={layout.saveState ?? (savingCell ? "saving" : "idle")}
@@ -195,11 +193,8 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
           searchQuery,
           onSearchChange: setSearchQuery,
           hiddenCount: layout.hiddenCount,
-          isLocked,
           isReadOnly,
           hasFilter: filterCols.length > 0,
-          isFilterOpen,
-          isStatsOpen,
           onUnhideAll: columnActions.onUnhideAll,
           onToggleFilter: handleToggleFilter,
           onAddCol: isReadOnly ? noop : columnActions.onAddCol,
@@ -232,15 +227,15 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell = fals
         />
       </ScoreSheetWorkspace>
 
-      <SidePanel
+      <BaseModal
         isOpen={isStatsOpen}
         onClose={() => setIsStatsOpen(false)}
         title={t("statsTab")}
-        width="xl"
-        icon={<BarChart size={18} className="text-txt-3" />}
+        size="2xl"
+        icon={<BarChart size={18} />}
       >
         <StatsPanel sheet={sheet} />
-      </SidePanel>
+      </BaseModal>
     </>
   );
 }

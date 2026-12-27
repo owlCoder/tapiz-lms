@@ -2,7 +2,7 @@
 import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
-import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { EmptyState, Table } from "@tapizlabs/ui";
 import { useStudentScoreSubjects } from "../../../features/scoresheet";
 import { SubjectSection } from "../../../features/grades";
@@ -27,24 +27,16 @@ export default function GradesPage() {
   );
 
   return (
-      <div className="w-full space-y-5 animate-fade-in-up">
-        <PageHeader
-          icon={<Table size={18} />}
+      <div className="w-full space-y-4 animate-fade-in-up">
+        <ScreenTitle
           title={t("grades.page.title")}
-          subtitle={
-            isLoading
-              ? ""
-              : totalSheets > 0
-              ? t("grades.page.subtitle", { count: subjectGroups.length, sheets: totalSheets })
-              : t("grades.page.noSheets")
-          }
+          subtitle={totalSheets > 0 ? `${t("grades.page.subjects", { count: subjectGroups.length })} · ${t("grades.page.sheets", { count: totalSheets })}` : undefined}
         />
 
         {isLoading ? (
           <PageLoadingState />
         ) : subjectGroups.length === 0 ? (
           <EmptyState
-            glyph="grades"
             icon={<Table size={24} />}
             title={t("grades.page.noSheets")}
             description={t("grades.page.empty")}

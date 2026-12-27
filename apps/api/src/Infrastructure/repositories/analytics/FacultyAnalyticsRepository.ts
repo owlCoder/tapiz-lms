@@ -342,8 +342,13 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
           SELECT
             fs.department_id,
             COALESCE(SUM(sess.att_count), 0) AS attended,
-            COALESCE(SUM(sess.session_count), 0) AS possible
+            COALESCE(SUM(enr.enrolled_count * sess.session_count), 0) AS possible
           FROM faculty_subjects fs
+          LEFT JOIN (
+            SELECT subject_id, COUNT(*) AS enrolled_count
+            FROM student_subjects
+            GROUP BY subject_id
+          ) enr ON enr.subject_id = fs.id
           LEFT JOIN (
             SELECT s.subject_id,
                    COUNT(DISTINCT s.id) AS session_count,
@@ -380,7 +385,7 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
           COALESCE(sc.cnt, 0) AS subject_count,
           COALESCE(ac.cnt, 0) AS assistant_count,
           COALESCE(stc.cnt, 0) AS student_count,
-          CASE WHEN COALESCE(att.possible, 0) > 0 THEN att.attended / att.possible * 100 ELSE NULL END AS avg_attendance_rate,
+          CASE WHEN COALESCE(att.possible, 0) > 0 THEN LEAST(att.attended / att.possible * 100, 100) ELSE NULL END AS avg_attendance_rate,
           CASE WHEN COALESCE(gr.graded, 0) > 0 THEN gr.passed / gr.graded * 100 ELSE NULL END AS avg_grade
         FROM buckets b
         LEFT JOIN subject_counts    sc  ON sc.department_id  <=> b.id

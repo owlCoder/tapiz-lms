@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-import { EmptyState } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { Book, EmptyState } from "@tapizlabs/ui";
 import { useSyllabusWeeks } from "../hooks/useSyllabus";
 import { SyllabusWeekList } from "./SyllabusWeekList";
 
@@ -18,7 +17,7 @@ export function StudentSyllabusPanel({ subjectId }: StudentSyllabusPanelProps) {
   }
 
   if (weeks.length === 0) {
-    return <EmptyState glyph="knowledge" icon={<Icon.Book size={22} />} message={t("syllabus.student.empty")} />;
+    return <EmptyState icon={<Book size={22} />} title={t("syllabus.student.empty")} description={t("syllabus.student.emptyHint")} />;
   }
 
   return <SyllabusWeekList subjectId={subjectId} weeks={weeks} />;

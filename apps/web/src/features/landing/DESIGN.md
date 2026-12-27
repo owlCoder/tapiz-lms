@@ -1,7 +1,7 @@
 # Tapiz LMS public pages
 
-Paper, ink and lime from the app's theme (`@tapizlabs/ui`), Geist for all text, and the fifteen
-teaching weeks as the recurring motif. Every button and link that acts carries an icon next to its
+Neutral greys, ink and steel blue from the app's theme (`@tapizlabs/ui`) and Geist for all text. Examples show
+dated days (`ExampleAgenda`), never a numbered week: a semester has no fixed length. Every button and link that acts carries an icon next to its
 text.
 
 - `components/site` is the frame: `SiteLayout` (header, footer, back to top), `PageHero` (the ink

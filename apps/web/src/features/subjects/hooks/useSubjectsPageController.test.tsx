@@ -6,6 +6,7 @@ const setQueryData = vi.fn();
 const invalidateQueries = vi.fn();
 const activateMutate = vi.fn();
 const deactivateMutate = vi.fn();
+const unenrollAsync = vi.fn();
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
@@ -37,8 +38,7 @@ vi.mock("./useSubjectQueries", () => ({
   useInactiveSubjects: () => ({ data: [], isLoading: false }),
   useActivateSubject: () => ({ mutate: activateMutate }),
   useDeactivateSubject: () => ({ mutate: deactivateMutate }),
-  useEnrollStudent: () => ({ mutate: vi.fn() }),
-  useUnenrollStudent: () => ({ mutate: vi.fn() }),
+  useUnenrollStudent: () => ({ mutate: vi.fn(), mutateAsync: unenrollAsync }),
   useSubjectStudents: () => ({ data: [], isLoading: false }),
   useAvailableStudents: () => ({ data: { data: [], total: 0, totalPages: 1 }, isLoading: false }),
 }));
@@ -61,6 +61,25 @@ describe("useSubjectsPageController", () => {
     invalidateQueries.mockReset();
     activateMutate.mockReset();
     deactivateMutate.mockReset();
+    unenrollAsync.mockReset();
+  });
+
+  it("finishes a batch removal and reports the students that failed", async () => {
+    unenrollAsync.mockImplementation(({ studentId }) => (studentId === 2 ? Promise.reject(new Error("boom")) : Promise.resolve()));
+
+    const { result } = renderHook(() => useSubjectsPageController());
+
+    act(() => {
+      result.current.selectSubject({ id: 1, name: "Math" } as never);
+    });
+
+    await act(async () => {
+      await result.current.handleBatchUnenroll([1, 2, 3]);
+    });
+
+    expect(unenrollAsync).toHaveBeenCalledTimes(3);
+    expect(result.current.batchUnenrollLoading).toBe(false);
+    expect(showToast).toHaveBeenCalledWith("toasts.bulkUnenrolledPartial", false);
   });
 
   it("uses the activation error fallback toast instead of the success message", () => {

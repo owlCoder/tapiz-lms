@@ -37,9 +37,12 @@ export interface LandingNavbarShellProps extends BaseProps {
   mobileDialogLabel?: string;
   mobileLanguageSwitcher?: ReactNode;
   mobileNavLabel?: string;
-  onThemeToggle: () => void;
-  theme: string;
-  themeLabels: LandingNavbarThemeLabels;
+  /** Leave out, with `theme` and `themeLabels`, when the theme is chosen somewhere else. */
+  onThemeToggle?: () => void;
+  theme?: string;
+  themeLabels?: LandingNavbarThemeLabels;
+  /** One button that stays in the bar at every width, after the desktop actions. */
+  utility?: ReactNode;
   containerClassName?: string;
 }
 
@@ -59,6 +62,7 @@ export function LandingNavbarShell({
   onThemeToggle,
   theme,
   themeLabels,
+  utility,
 }: LandingNavbarShellProps) {
   const { open, setOpen, renderDrawer, shown } = useDrawerState();
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -69,7 +73,7 @@ export function LandingNavbarShell({
   const drawerLabel = mobileDialogLabel ?? menuLabel;
   const resolvedCloseMenuLabel = closeMenuLabel ?? menuLabel;
   const resolvedMobileNavLabel = mobileNavLabel ?? ariaNavLabel;
-  const themeLabel = theme === "dark" ? themeLabels.light : themeLabels.dark;
+  const themeLabel = theme === "dark" ? themeLabels?.light : themeLabels?.dark;
 
   // The trigger button and its panel are separate DOM elements with a real
   // gap between them; each has its own mouseleave handler. Closing
@@ -165,21 +169,24 @@ export function LandingNavbarShell({
               <div className="tapiz-landing-navbar__language tapiz-landing-navbar__language--desktop">{desktopLanguageSwitcher}</div>
             ) : null}
 
-            <button
-              type="button"
-              className={`tapiz-landing-navbar__theme is-${theme}`}
-              aria-label={themeLabel}
-              onClick={onThemeToggle}
-            >
-              <span className="tapiz-landing-navbar__theme-track" aria-hidden="true">
-                <span className="tapiz-landing-navbar__theme-thumb">
-                  <Sun size={13} className="tapiz-landing-navbar__theme-sun" />
-                  <Moon size={13} className="tapiz-landing-navbar__theme-moon" />
+            {onThemeToggle && (
+              <button
+                type="button"
+                className={`tapiz-landing-navbar__theme is-${theme}`}
+                aria-label={themeLabel}
+                onClick={onThemeToggle}
+              >
+                <span className="tapiz-landing-navbar__theme-track" aria-hidden="true">
+                  <span className="tapiz-landing-navbar__theme-thumb">
+                    <Sun size={13} className="tapiz-landing-navbar__theme-sun" />
+                    <Moon size={13} className="tapiz-landing-navbar__theme-moon" />
+                  </span>
                 </span>
-              </span>
-            </button>
+              </button>
+            )}
 
             {desktopActions ? <div className="tapiz-landing-navbar__desktop-actions">{desktopActions}</div> : null}
+            {utility}
 
             <button
               type="button"

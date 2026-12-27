@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, ConfirmDialog, Input, SidePanel } from "@tapizlabs/ui";
+import { BaseModal, Button, ConfirmDialog, EmptyState, Input } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import type { InlineImageLibraryItemDto } from "@tapizlabs/sdk/contracts";
 
@@ -146,18 +146,18 @@ export function InlineImageLibraryPanel({
 
   return (
     <>
-      <SidePanel
+      <BaseModal
         isOpen={isOpen}
         onClose={onClose}
         title={t("nav.contentLibrary")}
-        icon={<Icon.Image size={18} className="text-txt-3" />}
+        icon={<Icon.Image size={20} />}
         closeLabel={t("common.close")}
-        width="lg"
+        size="xl"
+        xShown
         footer={canEdit ? (
           <Button
             type="button"
             variant="primary"
-            fullWidth
             icon={<Icon.Upload size={14} />}
             loading={uploading}
             disabled={uploading}
@@ -195,10 +195,7 @@ export function InlineImageLibraryPanel({
               </Button>
             </div>
           ) : visibleItems.length === 0 ? (
-            <div className="flex min-h-48 flex-col items-center justify-center gap-2 text-center text-txt-3">
-              <Icon.Image size={30} />
-              <p className="text-sm">{t("common.noData")}</p>
-            </div>
+            <EmptyState size="compact" surface={false} icon={<Icon.Image size={20} />} title={t("common.noData")} />
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {visibleItems.map((item) => {
@@ -246,7 +243,7 @@ export function InlineImageLibraryPanel({
             </div>
           )}
         </div>
-      </SidePanel>
+      </BaseModal>
 
       {deleteTarget ? (
         <ConfirmDialog

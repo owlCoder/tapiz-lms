@@ -25,8 +25,8 @@ export function HomeHero() {
         </h1>
         <p className="home-hero__lead">{t("home.lead")}</p>
         <div className="site-actions">
-          <SiteButton to="/login" variant="lime" icon={<Lock size={17} />}>{t("home.signIn")}</SiteButton>
-          <SiteButton to="/product-tour" icon={<Play size={17} />}>{t("navbar.productTour")}</SiteButton>
+          <SiteButton to="/login" variant="accent" icon={<Lock size={17} />}>{t("home.signIn")}</SiteButton>
+          <SiteButton to="#demo" icon={<Play size={17} />}>{t("navbar.productTour")}</SiteButton>
         </div>
         <ul className="home-hero__facts">
           {FACTS.map(([key, Icon]) => (

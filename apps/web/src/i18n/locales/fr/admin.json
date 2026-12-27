@@ -1,9 +1,11 @@
 {
   "institutions": {
     "title": "Institutions",
-    "subtitle": "Universités, facultés, départements et filières - tout au même endroit.",
-    "info": "Développez une université pour gérer ses facultés, départements et filières.",
-    "section": "Universités"
+    "subtitle": "Universités, facultés, départements et chaires.",
+    "actionsFor": "Actions pour {{name}}",
+    "back": "Facultés",
+    "pickTitle": "Choisissez une faculté",
+    "pickHint": "Ses départements et chaires s’affichent ici."
   },
   "universities": {
     "title": "Universités",
@@ -21,9 +23,11 @@
     "empty": "Aucune université",
     "confirm": {
       "deleteTitle": "Supprimer \"{{name}}\" ?",
-      "deleteDesc": "Cette action est irréversible. Toutes les données associées à cette université seront perdues.",
+      "deleteDesc": "Seule une université sans facultés ni comptes peut être supprimée. Cette action est irréversible.",
       "delete": "Supprimer"
-    }
+    },
+    "emptyHint": "Ajoutez la première université, puis ses facultés.",
+    "editTitle": "Modifier l’université"
   },
   "shared": {
     "status": {
@@ -71,13 +75,16 @@
       "deactivate": "Désactiver",
       "activate": "Activer",
       "create": "Créer",
-      "change": "Modifier"
+      "change": "Modifier",
+      "add": "Ajouter"
     },
     "errors": {
       "createError": "Erreur lors de la création de l'enregistrement.",
       "createErrorCheck": "Erreur lors de la création. Vérifiez les données.",
       "deleteDataLost": "Cette action est irréversible. Toutes les données associées à cet enregistrement seront perdues.",
-      "enrollmentWarn": "Cette action supprime les données d'inscription précédentes de l'étudiant."
+      "enrollmentWarn": "Cette action supprime les données d'inscription précédentes de l'étudiant.",
+      "saveError": "L’enregistrement a échoué. Vérifiez les champs.",
+      "deleteError": "L’opération a échoué. L’élément est sans doute utilisé."
     },
     "forms": {
       "newUniversity": "Nouvelle université",
@@ -86,8 +93,7 @@
     }
   },
   "assistants": {
-    "title": "Assistants",
-    "subtitle": "Lien institutionnel et activation · {{count}} membre(s) du personnel enseignant",
+    "title": "Personnel enseignant",
     "section": "Liste des assistants",
     "columns": {
       "name": "Nom et prénom",
@@ -101,16 +107,18 @@
     "searchPlaceholder": "Rechercher par nom ou e-mail...",
     "confirm": {
       "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
-      "deactivateDesc": "L'assistant ne pourra plus se connecter au système.",
+      "deactivateDesc": "Ce compte ne pourra plus se connecter.",
       "activateTitle": "Activer {{firstName}} {{lastName}} ?",
-      "activateDesc": "L'assistant pourra se connecter à nouveau.",
+      "activateDesc": "Ce compte pourra de nouveau se connecter.",
       "deactivateLabel": "Désactiver",
       "activateLabel": "Activer"
     },
     "toasts": {
-      "toggleError": "Échec de la mise à jour du statut de l'assistant"
+      "toggleError": "Le statut du compte n'a pas été modifié"
     },
-    "emptyDesc": "Ajoutez un assistant pour gérer les matières et les notes."
+    "emptyDesc": "Ajoutez un compte pour la personne qui anime les matières et note.",
+    "subtitle_one": "{{count}} compte enseignant",
+    "subtitle_other": "{{count}} comptes enseignants"
   },
   "faculties": {
     "title": "Facultés",
@@ -130,34 +138,28 @@
     "empty": "Aucune faculté",
     "confirm": {
       "deleteTitle": "Supprimer \"{{name}}\" ?",
-      "deleteDesc": "Cette action est irréversible. Toutes les données associées à cette faculté seront perdues.",
+      "deleteDesc": "Seule une faculté sans comptes, départements ni programmes d'études peut être supprimée. Cette action est irréversible.",
       "deleteLabel": "Supprimer"
     },
     "logo": {
-      "section": "Branding - logo de la faculté",
-      "hint": "Cliquez pour sélectionner un logo PNG ou JPG (max. 2 Mo)",
-      "selectFile": "Sélectionner un fichier",
-      "save": "Enregistrer le logo",
-      "cancel": "Annuler",
+      "hint": "Choisissez un PNG ou JPG, 2 Mo au maximum",
       "remove": "Supprimer",
       "errorUpload": "L'envoi du logo a échoué.",
       "errorDelete": "Erreur lors de la suppression du logo.",
       "errorFormat": "Formats autorisés : PNG et JPG/JPEG.",
       "errorSize": "Taille maximale : 2 Mo.",
-      "toggleClose": "Fermer",
-      "preview": "Aperçu",
-      "previewTitle": "Aperçu du logo",
-      "previewNavbarLabel": "Barre de navigation supérieure",
-      "previewSidebarLabel": "Barre latérale"
-    }
+      "title": "Logo de la faculté"
+    },
+    "emptyHint": "Ajoutez une faculté à cette université.",
+    "editTitle": "Modifier la faculté"
   },
   "departments": {
     "title": "Départements et chaires",
-    "subtitle": "Hiérarchie des unités organisationnelles",
+    "subtitle": "Étudiants, quota, chaires et matières par département",
     "sectionContext": "Sélection du contexte",
     "sectionDepts": "Départements",
     "sectionChairs": "Chaires",
-    "sectionSelectDept": "Sélectionnez un département",
+    "sectionSelectDept": "Choisissez un département",
     "universityLabel": "Université",
     "facultyLabel": "Faculté",
     "newDept": "Nouveau département",
@@ -169,7 +171,6 @@
     "formEditDept": "Modification - {{name}}",
     "formEditChair": "Modification - {{name}}",
     "emptyDepts": "Aucun département",
-    "emptyChairs": "Cliquez sur un département pour voir les chaires",
     "emptyChairsNone": "Aucune chaire",
     "info": "Gestion des départements et des chaires. La suppression n'est pas autorisée - utilisez l'archivage pour préserver la cohérence des données.",
     "nameLabel": "Nom",
@@ -178,12 +179,21 @@
     "saveLabel": "Enregistrer",
     "confirm": {
       "archiveTitle": "Archiver \"{{name}}\" ?",
-      "restoreTitle": "Restaurer \"{{name}}\" ?"
-    }
+      "restoreTitle": "Restaurer \"{{name}}\" ?",
+      "archiveDesc": "L’élément est conservé et peut être restauré.",
+      "restoreDesc": "Il sera de nouveau utilisé."
+    },
+    "emptyDeptsHint": "Ajoutez le premier département de cette faculté.",
+    "emptyChairsHint": "Ce département n’a pas de chaire.",
+    "chairsOf": "Chaires : {{name}}",
+    "editDeptTitle": "Modifier le département",
+    "editChairTitle": "Modifier la chaire",
+    "archive": "Archiver",
+    "restore": "Restaurer",
+    "emptyChairs": "Les chaires s'affichent après le choix d'un département."
   },
   "students": {
     "title": "Étudiants",
-    "subtitle": "Activation et faculté · {{count}} étudiants",
     "section": "Liste des étudiants",
     "columns": {
       "name": "Nom et prénom",
@@ -204,7 +214,9 @@
       "deactivateLabel": "Désactiver",
       "activateLabel": "Activer"
     },
-    "emptyDesc": "Importez votre liste d'étudiants ou attendez l'approbation des comptes."
+    "emptyDesc": "Importez votre liste d'étudiants ou attendez l'approbation des comptes.",
+    "subtitle_one": "Activation et faculté · {{count}} étudiant",
+    "subtitle_other": "Activation et faculté · {{count}} étudiants"
   },
   "facultyManagers": {
     "title": "Référents de faculté",
@@ -242,27 +254,18 @@
     }
   },
   "departmentUsage": {
-    "title": "Utilisation des départements",
-    "subtitle": "Quota de stockage/places alloué et étudiants actifs par département.",
-    "info": "Le nombre d'étudiants actifs est approximé à partir des inscriptions aux matières via les assistants du département - ce n'est pas une liste directe des étudiants du département.",
     "columns": {
-      "name": "Département",
       "activeStudents": "Étudiants actifs",
       "maxStorage": "Quota de stockage"
     },
     "noQuota": "Non défini",
-    "empty": "Aucun département trouvé.",
-    "smer": "Filière",
     "studentCountCaveat": "Le nombre d'étudiants actifs est une approximation basée sur les inscriptions aux matières, pas une liste directe des étudiants du département.",
-    "errors": {
-      "generic": "Échec du chargement de l'utilisation des départements."
-    },
-    "emptyDesc": "Les départements apparaissent ici une fois les quotas attribués."
+    "errors": {}
   },
   "fm": {
     "assistantForm": {
-      "sectionTitle": "Nouvel assistant",
-      "subtitle": "Compte de l'assistant et affectation au département",
+      "sectionTitle": "Nouveau compte enseignant",
+      "subtitle": "Identifiants et département",
       "firstName": "Prénom",
       "lastName": "Nom",
       "email": "E-mail",
@@ -275,7 +278,7 @@
       "create": "Créer"
     },
     "assistants": {
-      "title": "Assistants de la faculté",
+      "title": "Personnel enseignant",
       "section": "Liste des assistants",
       "columns": {
         "name": "Nom et prénom",
@@ -283,27 +286,27 @@
         "status": "Statut",
         "actions": "Actions"
       },
-      "subtitle": "Personnel enseignant · {{count}} assistants",
-      "info": "Vue d'ensemble et gestion des assistants - création de compte, édition et contrôle d'accès.",
-      "toggleOpen": "Nouvel assistant",
+      "info": "Comptes enseignants : création, modification et accès.",
+      "toggleOpen": "Nouveau compte",
       "toggleClose": "Fermer",
       "viewSubjects": "Matières",
-      "noSubjects": "Cet assistant n'est affecté à aucune matière.",
+      "noSubjects": "Ce compte n'est affecté à aucune matière.",
       "confirm": {
         "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
-        "deactivateDesc": "L'assistant ne pourra plus se connecter au système.",
+        "deactivateDesc": "Ce compte ne pourra plus se connecter.",
         "activateTitle": "Activer {{firstName}} {{lastName}} ?",
-        "activateDesc": "L'assistant pourra se connecter à nouveau.",
+        "activateDesc": "Ce compte pourra de nouveau se connecter.",
         "deactivateLabel": "Désactiver",
         "activateLabel": "Activer"
       },
       "toasts": {
-        "toggleError": "Échec de la mise à jour du statut de l'assistant"
-      }
+        "toggleError": "Le statut du compte n'a pas été modifié"
+      },
+      "subtitle_one": "{{count}} compte",
+      "subtitle_other": "{{count}} comptes"
     },
     "students": {
       "title": "Étudiants de la faculté",
-      "subtitle": "Vue d'ensemble et activation · {{count}} étudiants",
       "info": "Vue d'ensemble de tous les étudiants de la faculté avec recherche et changement de statut.",
       "columns": {
         "name": "Nom et prénom",
@@ -396,7 +399,9 @@
         "errors": {
           "generic": "Le fichier n'a pas pu être traité"
         }
-      }
+      },
+      "subtitle_one": "{{count}} étudiant",
+      "subtitle_other": "{{count}} étudiants"
     },
     "departments": {
       "info": "Gérez les départements et les chaires - créez, consultez et supprimez les unités organisationnelles de la faculté.",
@@ -418,13 +423,15 @@
         "deleteLabel": "Supprimer"
       },
       "chairAssistants": {
-        "title": "Assistants de la chaire",
-        "assign": "Assigner un assistant",
+        "title": "Enseignants de la chaire",
+        "assign": "Affecter",
         "unassign": "Retirer",
-        "empty": "Aucun assistant assigné",
-        "noOptions": "Tous les assistants sont déjà assignés",
+        "empty": "Personne n'est affecté",
+        "noOptions": "Tout le monde est déjà affecté",
         "viewAll": "Personnel",
-        "searchPlaceholder": "Rechercher des assistants..."
+        "searchPlaceholder": "Rechercher un enseignant...",
+        "assigned": "Dans cette chaire",
+        "available": "Autres enseignants"
       },
       "quota": {
         "action": "Quota",
@@ -441,12 +448,15 @@
         "action": "Matières",
         "title": "Attribution des matières",
         "subtitle": "{{name}} - attribuer des matières à ce département",
-        "assign": "Attribuer une matière",
+        "assign": "Affecter",
         "unassign": "Retirer",
         "empty": "Aucune matière attribuée",
         "searchPlaceholder": "Rechercher des matières...",
         "toastSaved": "Département de la matière mis à jour",
-        "toastError": "Échec de la mise à jour du département de la matière"
+        "toastError": "Échec de la mise à jour du département de la matière",
+        "assigned": "Dans ce département",
+        "available": "Autres matières",
+        "noOptions": "Aucune autre matière"
       },
       "searchDepts": "Rechercher un département",
       "searchChairs": "Rechercher une chaire",
@@ -462,7 +472,6 @@
       "newSubtitle": "Saisissez les informations de la filière pour l'ajouter à la faculté.",
       "editTitle": "Modifier - {{name}}",
       "editSubtitle": "Mettez à jour les informations du programme",
-      "section": "Filières",
       "empty": "Aucune filière définie",
       "fields": {
         "name": "Nom de la filière",
@@ -477,7 +486,9 @@
         "fullName": "Nom complet",
         "english": "Anglais",
         "status": "Statut",
-        "actions": "Actions"
+        "actions": "Actions",
+        "students": "Étudiants",
+        "code": "Code"
       },
       "confirm": {
         "deactivateTitle": "Désactiver \"{{name}}\" ?",
@@ -492,33 +503,33 @@
     },
     "kpiDashboard": {
       "absencesSuffix": "absences",
-      "activeAssistants": "Assistants actifs",
-      "activeStudents": "Étudiants actifs",
-      "atRiskStudents": "Étudiants à risque",
       "atRiskStudentsTitle": "Étudiants à risque",
-      "colPosts": "Annonces",
-      "colQuizzes": "Quiz",
-      "colSubject": "Matière",
-      "loading": "Chargement des analyses...",
-      "subjectActivityTitle": "Activité par matière (30 derniers jours)",
-      "subjects": "Matières",
-      "workloadTitle": "Charge de travail des assistants (30 derniers jours)",
-      "colAssistant": "Assistant",
-      "colSubjects": "Matières",
-      "colSessions": "Séances",
-      "colStudents": "Étudiants",
-      "departmentComparisonTitle": "Départements (30 derniers jours)",
-      "colDepartment": "Département",
-      "colAssistants": "Assistants",
+      "subjectActivityTitle": "Matières sur 30 jours",
+      "workloadTitle": "Charge sur 30 jours",
+      "departmentComparisonTitle": "Départements sur 30 jours",
       "colAvgAttendance": "Présence moy.",
       "colAvgGrade": "Taux de réussite moy.",
       "unassigned": "Non assigné",
-      "noData": "-",
-      "colBalance": "Charge relative",
       "balanceHigh": "Au-dessus de la normale",
       "balanceLow": "En dessous de la normale",
-      "balanceTypical": "Normale",
-      "balanceCaption": "Par rapport à la médiane de la faculté de {{count}} séances."
+      "balanceCaption": "Par rapport à la médiane de la faculté de {{count}} séances.",
+      "noSubjects": "Aucune matière",
+      "noAtRisk": "Personne n’approche la limite d’absences",
+      "showAll": "Tout afficher ({{count}})",
+      "showFewer": "Afficher moins",
+      "quizCount_one": "{{count}} quiz",
+      "quizCount_other": "{{count}} quiz",
+      "postCount_one": "{{count}} annonce",
+      "postCount_other": "{{count}} annonces",
+      "subjectCount_one": "{{count}} matière",
+      "subjectCount_other": "{{count}} matières",
+      "sessionCount_one": "{{count}} séance",
+      "sessionCount_other": "{{count}} séances",
+      "studentCount_one": "{{count}} étudiant",
+      "studentCount_other": "{{count}} étudiants",
+      "assistantCount_one": "{{count}} enseignant",
+      "assistantCount_other": "{{count}} enseignants",
+      "assistantCount_few": "{{count}} enseignants"
     },
     "healthScore": {
       "activity": "Activité",
@@ -530,56 +541,8 @@
       "bandYellow": "Nécessite attention",
       "grades": "Notes",
       "gradesDetail": "Taux de réussite sur les colonnes de notes évaluées",
-      "loading": "Calcul du score de santé...",
-      "noData": "Pas encore de données",
-      "subtitle": "Une note unique de 0 à 100 qui résume l'état actuel de votre faculté à partir de la présence, des notes et de l'activité.",
       "title": "Score de santé de l'établissement"
     }
-  },
-  "news": {
-    "pageTitle": "Gestion des actualités",
-    "subtitle": "Créez et publiez des actualités pour la page publique /news.",
-    "sectionKicker": "Contrôle de la newsroom publique",
-    "banner": "Vue d'ensemble des publications publiques, maintenances planifiées et annonces de service.",
-    "openComposer": "Nouvelle publication",
-    "closeComposer": "Fermer l'éditeur",
-    "newPost": "Nouvelle publication",
-    "titlePlaceholder": "Titre",
-    "summaryPlaceholder": "Résumé court",
-    "contentPlaceholder": "Contenu Markdown...",
-    "compressing": "Compression...",
-    "addImage": "Ajouter une image",
-    "saving": "Enregistrement...",
-    "saveDraft": "Enregistrer le brouillon",
-    "postsTitle": "Publications",
-    "loading": "Chargement...",
-    "empty": "Aucune publication.",
-    "publish": "Publier",
-    "unpublish": "Retirer des actualités",
-    "delete": "Supprimer",
-    "types": {
-      "maintenance": "Maintenance",
-      "news": "Actualité",
-      "info": "Information"
-    },
-    "editPost": "Modifier la publication",
-    "updatePost": "Mettre à jour la publication",
-    "edit": "Modifier",
-    "cancel": "Annuler",
-    "requiredError": "Le titre, le résumé et le contenu sont obligatoires.",
-    "toastCreated": "Publication enregistrée.",
-    "toastUpdated": "Publication mise à jour.",
-    "toastDeleted": "Publication supprimée.",
-    "toastDeleteError": "Échec de la suppression de la publication.",
-    "toastPublished": "Publication publiée.",
-    "toastUnpublished": "Publication retirée de la page publique.",
-    "toastPublishError": "Échec de la mise à jour du statut de publication.",
-    "toastCreateError": "Échec de l'enregistrement de la publication.",
-    "toastUpdateError": "Échec de la mise à jour de la publication.",
-    "toastLoadError": "Échec du chargement des publications.",
-    "create": "Créer",
-    "searchPlaceholder": "Rechercher des publications...",
-    "noResults": "Aucune publication ne correspond à la recherche."
   },
   "dataQuality": {
     "title": "Centre des exceptions de qualité des données",
@@ -725,7 +688,6 @@
   },
   "apiKeys": {
     "title": "Clés API",
-    "subtitle": "Gérer les clés d'accès machine-à-machine · {{count}} enregistrement(s)",
     "info": "Les clés API permettent aux systèmes externes (par ex. le service des dossiers étudiants d'une université) de lire les données du LMS sans connexion humaine. La clé en clair n'est affichée qu'une seule fois, juste après la création.",
     "createSection": "Nouvelle clé API",
     "createSectionSubtitle": "Nommez la clé et choisissez les portées auxquelles elle peut accéder.",
@@ -772,8 +734,33 @@
       "intro": "Transmettez la clé au développeur du système externe avec l'URL de base ci-dessous. L'authentification se fait en envoyant la clé comme jeton Bearer - sans connexion, session ni cookies.",
       "authHeader": "Chaque requête doit inclure cet en-tête :",
       "endpoints": "Données auxquelles chaque autorisation donne accès :",
-      "note": "Les identifiants de matière et d'étudiant sont internes à Tapiz. Retrouvez-les dans un rapport existant, ou demandez-les à un assistant ou au référent de faculté.",
+      "note": "Les identifiants de matière et d'étudiant sont internes à Tapiz. Trouvez-les dans un rapport existant ou demandez-les aux enseignants ou au responsable de la faculté.",
       "tryIt": "Essayer maintenant :"
-    }
+    },
+    "show": "Afficher",
+    "hide": "Masquer",
+    "subtitle_one": "{{count}} clé pour d'autres systèmes",
+    "subtitle_other": "{{count}} clés pour d'autres systèmes"
+  },
+  "directory": {
+    "name": "Nom et prénom",
+    "status": "Statut",
+    "back": "Retour à la liste",
+    "index": "Numéro d’étudiant",
+    "institution": "Établissement",
+    "department": "Département",
+    "chair": "Chaire",
+    "lastLogin": "Dernière connexion",
+    "never": "Jamais",
+    "created": "Compte créé",
+    "twoFactor": "Connexion en deux étapes",
+    "on": "Activée",
+    "off": "Désactivée",
+    "sessionsHeld": "Séances tenues",
+    "studentsTaught": "Étudiants encadrés",
+    "studyProgram": "Filière",
+    "enrollmentYear": "Année d'inscription",
+    "group": "Groupe",
+    "absences": "Absences proches de la limite"
   }
 }

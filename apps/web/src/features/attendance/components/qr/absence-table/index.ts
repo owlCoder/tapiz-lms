@@ -1,2 +1,0 @@
-export { AbsenceTable } from "./AbsenceTable";
-;

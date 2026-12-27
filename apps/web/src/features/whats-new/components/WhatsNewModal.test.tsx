@@ -4,19 +4,19 @@ import { MemoryRouter } from "react-router-dom";
 import { WhatsNewModal } from "./WhatsNewModal";
 
 const state = vi.hoisted(() => ({ intro: vi.fn(), design: vi.fn(), seen: vi.fn(), show: false }));
-vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: "en" } }) }));
 vi.mock("../../../pages/public/changelog/useChangelogReleases", () => ({ useChangelogReleases: () => ({ loading: false, releases: [{
   version: "test", date: "2026-11-19", tag: "release", changes: [], highlights: [
-    { image: "intro", titleKey: "intro.title", descriptionKey: "intro.description" },
-    { image: "newDesign", titleKey: "design.title", descriptionKey: "design.description" },
+    { image: "openSource", titleKey: "intro.title", descriptionKey: "intro.description" },
+    { image: "dayView", titleKey: "design.title", descriptionKey: "design.description" },
   ],
 }] }) }));
 vi.mock("../storage", () => ({ shouldShowWhatsNew: () => state.show, markWhatsNewSeen: state.seen }));
-vi.mock("./illustrations/IntroIllustration", () => {
-  state.intro(); return { IntroIllustration: () => <svg aria-label="Intro art" /> };
+vi.mock("./illustrations/OpenSourceIllustration", () => {
+  state.intro(); return { OpenSourceIllustration: () => <svg aria-label="Intro art" /> };
 });
-vi.mock("./illustrations/NewDesignIllustration", () => {
-  state.design(); return { NewDesignIllustration: () => <svg aria-label="Design art" /> };
+vi.mock("./illustrations/DayViewIllustration", () => {
+  state.design(); return { DayViewIllustration: () => <svg aria-label="Design art" /> };
 });
 
 describe("on-demand What's New illustrations", () => {

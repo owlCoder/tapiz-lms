@@ -57,27 +57,15 @@ export function BaseModal({
       aria-modal="true"
       aria-labelledby={titleId}
       aria-describedby={subtitle ? subtitleId : undefined}
-      className="tapiz-backdrop fixed inset-0 z-300 flex items-center justify-center p-4"
+      className="tapiz-backdrop fixed inset-0 z-300 flex items-end justify-center sm:items-center sm:p-4"
       onClick={(e) => closeOnBackdrop && e.target === e.currentTarget && onClose()}
     >
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className={`tapiz-dialog relative isolate flex max-h-[min(80vh,48rem)] w-full ${sizeClass[size]} flex-col overflow-hidden outline-none animate-scale-in`}
+        className={`tapiz-dialog relative isolate flex max-h-[92dvh] w-full sm:max-h-[min(80vh,48rem)] ${sizeClass[size]} flex-col overflow-hidden outline-none animate-scale-in max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0 max-sm:max-w-none`}
         onClick={(event) => event.stopPropagation()}
       >
-        {icon ? (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <span className="absolute -right-8 -top-7 h-28 w-28 rotate-12 tapiz-glyph [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{icon}</span>
-            <span className="absolute -bottom-10 -left-8 h-24 w-24 -rotate-12 tapiz-glyph-soft [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{icon}</span>
-          </div>
-        ) : (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <span className="absolute -right-8 -top-8 h-24 w-24 rotate-12 rounded-3xl border-2 border-current tapiz-glyph-soft" />
-            <span className="absolute -bottom-10 -left-8 h-24 w-24 rounded-full border-2 border-current tapiz-glyph-soft" />
-          </div>
-        )}
-
         <div className="tapiz-dialog-head relative z-10 flex min-h-18 shrink-0 items-center justify-between gap-3 px-5 py-4">
           <div className="flex min-w-0 items-center gap-3">
             {icon && (
@@ -106,11 +94,11 @@ export function BaseModal({
             </button>
           )}
         </div>
-        <div className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5">
+        <div className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5 sm:py-5">
           {children}
         </div>
         {footer ? (
-          <div className="tapiz-dialog-foot relative z-10 flex shrink-0 flex-wrap items-center justify-end gap-2 px-5 py-3.5">
+          <div className="tapiz-dialog-foot relative z-10 flex shrink-0 flex-wrap items-center justify-end gap-2 px-4 py-3.5 max-sm:pb-[max(0.875rem,env(safe-area-inset-bottom))] max-sm:[&>button]:flex-1 sm:px-5">
             {footer}
           </div>
         ) : null}

@@ -6,6 +6,7 @@ import { Spinner } from "../feedback/Spinner";
 type Variant =
   | "primary"
   | "secondary"
+  | "inverse"
   | "danger"
   | "ghost"
   | "ghost-danger"
@@ -57,6 +58,8 @@ const TINT_ACCENT = `${TOKEN_BASE} border-primary-300/25 bg-primary-300/8 text-p
 const variantClasses: Record<Variant, string> = {
   primary: "btn-primary gap-2 active:scale-[0.98]",
   secondary: "btn-secondary gap-2",
+  // The one dark button of a page, for the action that is not the accent one.
+  inverse: `${TOKEN_BASE} border-txt-1 bg-txt-1 text-ink-200 hover:opacity-90`,
   danger: "btn-danger gap-2",
 
   ghost: `${TOKEN_BASE} border-transparent bg-transparent text-txt-2 hover:bg-(--tapiz-bg-surface-muted) hover:text-txt-1`,

@@ -15,6 +15,7 @@ export function useAddStudentModalManager({ onSave, t }: UseAddStudentModalManag
   const [showPw, setShowPw] = useState(false);
 
   const setField = (field: keyof AddStudentForm, value: string) => {
+    setError(null);
     setForm((prev) => {
       const next = { ...prev, [field]: value };
       if (!emailManuallyEdited && ["lastName", "smer", "indexNumber", "enrollmentYear"].includes(field)) {
@@ -31,6 +32,7 @@ export function useAddStudentModalManager({ onSave, t }: UseAddStudentModalManag
   };
 
   const setEmailField = (value: string) => {
+    setError(null);
     setEmailManuallyEdited(true);
     setForm((prev) => ({ ...prev, email: value }));
   };
@@ -68,13 +70,6 @@ export function useAddStudentModalManager({ onSave, t }: UseAddStudentModalManag
     onSave(toPayload(form));
   };
 
-  const reset = () => {
-    setForm(createDefaultForm());
-    setEmailManuallyEdited(false);
-    setError(null);
-    setShowPw(false);
-  };
-
   return {
     form,
     error,
@@ -86,6 +81,5 @@ export function useAddStudentModalManager({ onSave, t }: UseAddStudentModalManag
     setEmailField,
     resetEmailToAuto,
     submit,
-    reset,
   };
 }

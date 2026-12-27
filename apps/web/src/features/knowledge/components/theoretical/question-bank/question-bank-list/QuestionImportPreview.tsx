@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Download, Plus } from "@tapizlabs/ui";
+import { Plus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { Pagination } from "../../../../../../shared/components/shared/Pagination";
 import { ImportedQuestionEditor } from "./ImportedQuestionEditor";
@@ -10,9 +10,7 @@ const PAGE_SIZE = 5;
 
 export function QuestionImportPreview({
   questions,
-  isImporting,
   onAddQuestion,
-  onImport,
   onQuestionChange,
   onQuestionDelete,
 }: QuestionImportPreviewProps) {
@@ -34,10 +32,10 @@ export function QuestionImportPreview({
   return (
     <div className="space-y-3 border-t border-border pt-3">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs font-semibold text-txt-3">
+        <p className="text-sm font-semibold text-txt-1">
           {t("banks.previewTitle", { count: questions.length })}
         </p>
-        <Button size="sm" variant="secondary" icon={<Plus size={12} />} onClick={onAddQuestion}>
+        <Button size="sm" variant="secondary" icon={<Plus size={15} />} onClick={onAddQuestion}>
           {t("banks.newQuestion")}
         </Button>
       </div>
@@ -65,11 +63,6 @@ export function QuestionImportPreview({
         onChange={setPage}
       />
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
-        <Button size="sm" icon={<Download size={13} />} loading={isImporting} onClick={onImport} className="w-full sm:w-1/2 lg:w-auto">
-          {t("banks.importCreate")}
-        </Button>
-      </div>
     </div>
   );
 }

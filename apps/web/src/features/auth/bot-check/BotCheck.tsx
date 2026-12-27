@@ -14,7 +14,7 @@ export function BotCheck({ status, onRetry }: { status: BotCheckStatus; onRetry:
       data-status={status}
       className="flex w-full items-center gap-3 rounded-(--tapiz-radius-control) border border-border bg-ink-200 px-3 py-2.5 text-left enabled:cursor-pointer enabled:hover:border-txt-1"
     >
-      <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${status === "done" ? "bg-(--tapiz-lime) text-(--tapiz-ink)" : "bg-ink-300 text-txt-3"}`}>
+      <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${status === "done" ? "bg-(--tapiz-accent) text-(--tapiz-on-accent)" : "bg-ink-300 text-txt-3"}`}>
         {status === "working" && <Spinner />}
         {status === "done" && <Check size={18} />}
         {status === "failed" && <RefreshCw size={16} />}

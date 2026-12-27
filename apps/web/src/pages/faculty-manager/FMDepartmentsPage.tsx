@@ -1,25 +1,24 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { SectionHeader } from "../../features/dashboard";
-import { ListSearchInput } from "../../shared/components/ui/ListSearchInput";
-import { Button } from "@tapizlabs/ui";
-import { SidePanel, useToast } from "@tapizlabs/ui";
-import { Grid, Plus, Check, X, Edit, Book, Users } from "@tapizlabs/ui";
-import { InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
+import { BaseModal, Book, Button, Grid, Input, Layers, Plus, Users, useToast } from "@tapizlabs/ui";
+import { useDepartmentUsage } from "../../features/admin";
+import { useFacultyScope } from "../../shared/faculty-switcher/useFacultyScope";
 import {
-  FMChairAssistantsPanel,
-  FMChairsTable,
-  FMDepartmentsTable,
+  AssignList,
+  DepartmentChairs,
+  DepartmentList,
+  DepartmentSubjects,
+  DepartmentSummary,
   FMDepartmentQuotaPanel,
-  FMSubjectDepartmentPanel,
   facultyManagerService,
   type FMChair,
   type FMDepartment,
   type FMDepartmentAssistantRow,
   type FMDepartmentSubject,
 } from "../../features/facultyManager";
+import { ScreenTitle } from "../../shared/components/ui/ScreenTitle";
+import { FormDialog } from "../../shared/components/ui/FormDialog";
 import {
   FMDepartmentsDeleteDialog,
   EMPTY_NAME_FORM,
@@ -28,19 +27,18 @@ import {
 
 export default function FMDepartmentsPage() {
   const { t } = useTranslation("admin");
-  const { t: tc } = useTranslation("common");
   const queryClient = useQueryClient();
   const { showToast } = useToast();
 
-  const actions = useFMDepartmentsPageActions({ queryClient });
+  const { facultyId } = useFacultyScope();
   const [quotaTarget, setQuotaTarget] = useState<FMDepartment | null>(null);
-  const [deptQuery, setDeptQuery] = useState("");
-  const [chairQuery, setChairQuery] = useState("");
 
   const { data: departments = [], isLoading: loadingDepartments } = useQuery<FMDepartment[]>({
     queryKey: ["fm", "departments"],
     queryFn: () => facultyManagerService.getDepartments().then((response) => response.data),
   });
+  const actions = useFMDepartmentsPageActions({ queryClient, firstDepartmentId: departments[0]?.id ?? null });
+  const usage = useDepartmentUsage(facultyId);
 
   const { data: chairs = [] } = useQuery<FMChair[]>({
     queryKey: ["fm", "chairs", actions.selectedDept],
@@ -60,260 +58,94 @@ export default function FMDepartmentsPage() {
 
   const selectedDeptObj = departments.find((department) => department.id === actions.selectedDept);
   const selectedChairObj = chairs.find((chair) => chair.id === actions.selectedChair);
+  const subjectsDept = actions.subjectsDeptTarget;
+  const usageByDept = new Map((usage.data ?? []).map((row) => [row.departmentId, row]));
+  const studentsByDept = new Map((usage.data ?? []).map((row) => [row.departmentId, row.activeStudentCount]));
+  const staffByChair = new Map<number, number>();
+  for (const person of allAssistants) if (person.chairId != null) staffByChair.set(person.chairId, (staffByChair.get(person.chairId) ?? 0) + 1);
 
-  const matches = (needle: string, ...fields: (string | null | undefined)[]) =>
-    fields.some((field) => field?.toLowerCase().includes(needle));
-
-  const filteredChairs = useMemo(() => {
-    const needle = chairQuery.trim().toLowerCase();
-    if (!needle) return chairs;
-    return chairs.filter((chair) => matches(needle, chair.name, chair.shortName));
-  }, [chairs, chairQuery]);
-
-  const filteredDepartments = useMemo(() => {
-    const needle = deptQuery.trim().toLowerCase();
-    if (!needle) return departments;
-    return departments.filter((dept) => matches(needle, dept.name, dept.shortName));
-  }, [departments, deptQuery]);
+  // One dialog serves all four cases; which one is open decides the words and the request.
+  const nameDialog = actions.showDeptCreate
+    ? { title: t("departments.newDept"), subtitle: t("departments.newDeptSubtitle"), chair: false, mutation: actions.createDeptMutation, close: () => actions.setShowDeptCreate(false) }
+    : actions.editDeptTarget
+      ? { title: t("departments.formEditDept", { name: actions.editDeptTarget.name }), subtitle: t("fm.departments.editDeptSubtitle"), chair: false, mutation: actions.updateDeptMutation, close: () => actions.setEditDeptTarget(null) }
+      : actions.showChairCreate
+        ? { title: t("departments.newChair"), subtitle: t("departments.newChairSubtitle"), chair: true, mutation: actions.createChairMutation, close: () => actions.setShowChairCreate(false) }
+        : actions.editChairTarget
+          ? { title: t("departments.formEditChair", { name: actions.editChairTarget.name }), subtitle: t("fm.departments.editChairSubtitle"), chair: true, mutation: actions.updateChairMutation, close: () => actions.setEditChairTarget(null) }
+          : null;
+  const nameForm = nameDialog?.chair ? actions.chairForm : actions.deptForm;
+  const setNameForm = nameDialog?.chair ? actions.setChairForm : actions.setDeptForm;
 
   return (
-    <>
-      <div className="space-y-5">
-        <PageHeader
-          icon={<Grid size={18} />}
-          title={t("departments.title")}
-          subtitle={t("departments.subtitle")}
-          action={
-            <Button
-              variant="primary"
-              icon={<Plus size={14} />}
-              onClick={() => {
-                actions.setShowDeptCreate(true);
-                actions.setShowChairCreate(false);
-              }}
-            >
-              {t("fm.departments.toggleOpenDept")}
-            </Button>
-          }
-          aside={<InfoBanner text={t("fm.departments.info")} />}
-        />
+    <div className="flex flex-col gap-4">
+      <ScreenTitle title={t("departments.title")} subtitle={t("departments.subtitle")}>
+        <Button
+          variant="primary"
+          icon={<Plus size={14} />}
+          onClick={() => {
+            actions.setDeptForm(EMPTY_NAME_FORM);
+            actions.setShowDeptCreate(true);
+          }}
+        >
+          {t("fm.departments.toggleOpenDept")}
+        </Button>
+      </ScreenTitle>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <section>
-            <SectionHeader title={t("departments.sectionDepts")} />
-            <ListSearchInput
-              value={deptQuery}
-              onChange={setDeptQuery}
-              placeholder={t("fm.departments.searchDepts")}
-              className="mb-3"
-            />
-            <FMDepartmentsTable
-              departments={filteredDepartments}
-              selectedDepartmentId={actions.selectedDept}
-              isLoading={loadingDepartments}
-              emptyLabel={deptQuery.trim() ? t("fm.departments.noMatches") : t("departments.emptyDepts")}
-              nameColumnLabel={t("fm.departments.columns.name")}
-              shortNameColumnLabel={t("fm.departments.columns.short")}
-              actionsColumnLabel={t("fm.departments.columns.actions")}
-              editLabel={t("fm.departments.editLabel")}
-              deleteLabel={t("fm.departments.confirm.deleteLabel")}
-              quotaLabel={t("fm.departments.quota.action")}
-              subjectsLabel={t("fm.departments.subjectAssignment.action")}
-              onSelectDepartment={actions.handleSelectDepartment}
-              onEditDepartment={actions.openEditDept}
-              onDeleteDepartment={(department) => actions.setDeleteTarget({ type: "dept", item: department })}
-              onQuotaDepartment={setQuotaTarget}
-              onSubjectsDepartment={actions.setSubjectsDeptTarget}
-            />
-          </section>
-
-          <section>
-            <div className="mb-2 flex items-center justify-between">
-              <SectionHeader
-                title={
-                  selectedDeptObj
-                    ? `${t("departments.sectionChairs")} · ${selectedDeptObj.shortName ?? selectedDeptObj.name}`
-                    : t("departments.sectionChairs")
-                }
-              />
-              {actions.selectedDept && (
-                <Button
-                  variant="outline-secondary"
-                  size="xs"
-                  icon={<Plus size={12} />}
-                  onClick={() => {
-                    actions.setShowChairCreate(true);
-                    actions.setChairForm(EMPTY_NAME_FORM);
-                  }}
-                >
-                  {t("fm.departments.toggleOpenChair")}
-                </Button>
-              )}
-            </div>
-
-            {actions.selectedDept && (
-              <ListSearchInput
-                value={chairQuery}
-                onChange={setChairQuery}
-                placeholder={t("fm.departments.searchChairs")}
-                className="mb-3"
-              />
-            )}
-            <FMChairsTable
-              chairs={filteredChairs}
-              selectedDepartmentId={actions.selectedDept}
-              selectedChairId={actions.selectedChair}
-              noDepartmentSelectedLabel={t("departments.emptyChairs")}
-              emptyLabel={chairQuery.trim() ? t("fm.departments.noMatches") : t("departments.emptyChairsNone")}
-              nameColumnLabel={t("fm.departments.columns.name")}
-              shortNameColumnLabel={t("fm.departments.columns.short")}
-              actionsColumnLabel={t("fm.departments.columns.actions")}
-              viewLabel={t("fm.departments.chairAssistants.viewAll")}
-              editLabel={t("fm.departments.editLabel")}
-              deleteLabel={t("fm.departments.confirm.deleteLabel")}
-              onSelectChair={actions.handleSelectChair}
-              onEditChair={actions.openEditChair}
-              onDeleteChair={(chair) => actions.setDeleteTarget({ type: "chair", item: chair })}
-            />
-          </section>
+      <div className="grid items-start gap-3 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <div data-help="list" className={`min-w-0 ${actions.pickedDept == null ? "" : "hidden lg:block"}`}>
+          <DepartmentList departments={departments} students={studentsByDept} selectedId={actions.selectedDept} loading={loadingDepartments} onSelect={actions.handleSelectDepartment} />
         </div>
+        {selectedDeptObj ? (
+          <div className={`min-w-0 flex-col gap-3 ${actions.pickedDept == null ? "hidden lg:flex" : "flex"}`}>
+            <DepartmentSummary
+              department={selectedDeptObj}
+              usage={usageByDept.get(selectedDeptObj.id)}
+              onBack={() => actions.setSelectedDept(null)}
+              onEdit={() => actions.openEditDept(selectedDeptObj)}
+              onQuota={() => setQuotaTarget(selectedDeptObj)}
+              onDelete={() => actions.setDeleteTarget({ type: "dept", item: selectedDeptObj })}
+            />
+            <div className="grid items-start gap-3 xl:grid-cols-2">
+              <DepartmentChairs
+                chairs={chairs}
+                staff={staffByChair}
+                onAdd={() => { actions.setChairForm(EMPTY_NAME_FORM); actions.setShowChairCreate(true); }}
+                onStaff={actions.setSelectedChair}
+                onEdit={actions.openEditChair}
+                onDelete={(chair) => actions.setDeleteTarget({ type: "chair", item: chair })}
+              />
+              <DepartmentSubjects
+                subjects={allSubjects.filter((x) => x.departmentId === selectedDeptObj.id).map((x) => ({ id: x.id, title: x.name, meta: x.code }))}
+                onAssign={() => actions.setSubjectsDeptTarget(selectedDeptObj)}
+              />
+            </div>
+          </div>
+        ) : null}
       </div>
 
-      <SidePanel
-        isOpen={actions.showDeptCreate}
-        onClose={() => { actions.setShowDeptCreate(false); actions.setDeptForm(EMPTY_NAME_FORM); }}
-        title={t("departments.newDept")}
-        subtitle={t("departments.newDeptSubtitle")}
-        icon={<Plus size={18} className="text-txt-3" />}
-        closeLabel={t("departments.cancelLabel")}
-        showCloseButton={false}
-        footer={
-          <div className="flex gap-2">
-            <Button
-              variant="primary" fullWidth icon={<Check size={14} />}
-              onClick={() => actions.createDeptMutation.mutate()}
-              loading={actions.createDeptMutation.isPending}
-              disabled={!actions.deptForm.name.trim()}
-            >
-              {t("departments.saveLabel")}
-            </Button>
-            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { actions.setShowDeptCreate(false); actions.setDeptForm(EMPTY_NAME_FORM); }}>
-              {t("departments.cancelLabel")}
-            </Button>
-          </div>
-        }
-      >
-        <div className="grid grid-cols-1 gap-4">
-          <Field label={t("departments.nameLabel")}>
-            <input className={iS} value={actions.deptForm.name} onChange={(e) => actions.setDeptForm({ ...actions.deptForm, name: e.target.value })} placeholder={t("departments.nameLabel")} />
-          </Field>
-          <Field label={t("departments.shortNameLabel")}>
-            <input className={iS} value={actions.deptForm.shortName} onChange={(e) => actions.setDeptForm({ ...actions.deptForm, shortName: e.target.value })} placeholder={t("departments.shortNameLabel")} />
-          </Field>
-        </div>
-      </SidePanel>
-
-      <SidePanel
-        isOpen={actions.editDeptTarget != null}
-        onClose={() => { actions.setEditDeptTarget(null); actions.setDeptForm(EMPTY_NAME_FORM); }}
-        title={t("departments.formEditDept", { name: actions.editDeptTarget?.name ?? "" })}
-        subtitle={t("fm.departments.editDeptSubtitle")}
-        icon={<Edit size={18} className="text-txt-3" />}
-        closeLabel={t("departments.cancelLabel")}
-        showCloseButton={false}
-        footer={
-          <div className="flex gap-2">
-            <Button
-              variant="primary" fullWidth icon={<Check size={14} />}
-              onClick={() => actions.updateDeptMutation.mutate()}
-              loading={actions.updateDeptMutation.isPending}
-              disabled={!actions.deptForm.name.trim()}
-            >
-              {t("departments.saveLabel")}
-            </Button>
-            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { actions.setEditDeptTarget(null); actions.setDeptForm(EMPTY_NAME_FORM); }}>
-              {t("departments.cancelLabel")}
-            </Button>
-          </div>
-        }
-      >
-        <div className="grid grid-cols-1 gap-4">
-          <Field label={t("departments.nameLabel")}>
-            <input className={iS} value={actions.deptForm.name} onChange={(e) => actions.setDeptForm({ ...actions.deptForm, name: e.target.value })} placeholder={t("departments.nameLabel")} />
-          </Field>
-          <Field label={t("departments.shortNameLabel")}>
-            <input className={iS} value={actions.deptForm.shortName} onChange={(e) => actions.setDeptForm({ ...actions.deptForm, shortName: e.target.value })} placeholder={t("departments.shortNameLabel")} />
-          </Field>
-        </div>
-      </SidePanel>
-
-      <SidePanel
-        isOpen={actions.showChairCreate}
-        onClose={() => { actions.setShowChairCreate(false); actions.setChairForm(EMPTY_NAME_FORM); }}
-        title={t("departments.newChair")}
-        subtitle={t("departments.newChairSubtitle")}
-        icon={<Plus size={18} className="text-txt-3" />}
-        closeLabel={t("departments.cancelLabel")}
-        showCloseButton={false}
-        footer={
-          <div className="flex gap-2">
-            <Button
-              variant="primary" fullWidth icon={<Check size={14} />}
-              onClick={() => actions.createChairMutation.mutate()}
-              loading={actions.createChairMutation.isPending}
-              disabled={!actions.chairForm.name.trim()}
-            >
-              {t("departments.saveLabel")}
-            </Button>
-            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { actions.setShowChairCreate(false); actions.setChairForm(EMPTY_NAME_FORM); }}>
-              {t("departments.cancelLabel")}
-            </Button>
-          </div>
-        }
-      >
-        <div className="grid grid-cols-1 gap-4">
-          <Field label={t("departments.nameLabel")}>
-            <input className={iS} value={actions.chairForm.name} onChange={(e) => actions.setChairForm({ ...actions.chairForm, name: e.target.value })} placeholder={t("departments.nameLabel")} />
-          </Field>
-          <Field label={t("departments.shortNameLabel")}>
-            <input className={iS} value={actions.chairForm.shortName} onChange={(e) => actions.setChairForm({ ...actions.chairForm, shortName: e.target.value })} placeholder={t("departments.shortNameLabel")} />
-          </Field>
-        </div>
-      </SidePanel>
-
-      <SidePanel
-        isOpen={actions.editChairTarget != null}
-        onClose={() => { actions.setEditChairTarget(null); actions.setChairForm(EMPTY_NAME_FORM); }}
-        title={t("departments.formEditChair", { name: actions.editChairTarget?.name ?? "" })}
-        subtitle={t("fm.departments.editChairSubtitle")}
-        icon={<Edit size={18} className="text-txt-3" />}
-        closeLabel={t("departments.cancelLabel")}
-        showCloseButton={false}
-        footer={
-          <div className="flex gap-2">
-            <Button
-              variant="primary" fullWidth icon={<Check size={14} />}
-              onClick={() => actions.updateChairMutation.mutate()}
-              loading={actions.updateChairMutation.isPending}
-              disabled={!actions.chairForm.name.trim()}
-            >
-              {t("departments.saveLabel")}
-            </Button>
-            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { actions.setEditChairTarget(null); actions.setChairForm(EMPTY_NAME_FORM); }}>
-              {t("departments.cancelLabel")}
-            </Button>
-          </div>
-        }
-      >
-        <div className="grid grid-cols-1 gap-4">
-          <Field label={t("departments.nameLabel")}>
-            <input className={iS} value={actions.chairForm.name} onChange={(e) => actions.setChairForm({ ...actions.chairForm, name: e.target.value })} placeholder={t("departments.nameLabel")} />
-          </Field>
-          <Field label={t("departments.shortNameLabel")}>
-            <input className={iS} value={actions.chairForm.shortName} onChange={(e) => actions.setChairForm({ ...actions.chairForm, shortName: e.target.value })} placeholder={t("departments.shortNameLabel")} />
-          </Field>
-        </div>
-      </SidePanel>
+      {nameDialog ? (
+        <FormDialog
+          title={nameDialog.title}
+          subtitle={nameDialog.subtitle}
+          icon={nameDialog.chair ? <Layers size={18} /> : <Grid size={18} />}
+          saveLabel={t("departments.saveLabel")}
+          cancelLabel={t("departments.cancelLabel")}
+          saving={nameDialog.mutation.isPending}
+          disabled={!nameForm.name.trim()}
+          onSubmit={() => nameDialog.mutation.mutate()}
+          onClose={() => { nameDialog.close(); setNameForm(EMPTY_NAME_FORM); }}
+        >
+          <label className="block text-xs font-semibold text-txt-2">
+            {t("departments.nameLabel")}
+            <Input className="mt-1.5" value={nameForm.name} onChange={(e) => setNameForm({ ...nameForm, name: e.target.value })} />
+          </label>
+          <label className="block text-xs font-semibold text-txt-2">
+            {t("departments.shortNameLabel")}
+            <Input className="mt-1.5" value={nameForm.shortName} onChange={(e) => setNameForm({ ...nameForm, shortName: e.target.value })} />
+          </label>
+        </FormDialog>
+      ) : null}
 
       <FMDepartmentsDeleteDialog
         deleteTarget={actions.deleteTarget}
@@ -326,90 +158,64 @@ export default function FMDepartmentsPage() {
         departmentId={quotaTarget?.id ?? null}
         departmentName={quotaTarget?.shortName ?? quotaTarget?.name ?? ""}
         onClose={() => setQuotaTarget(null)}
-        onSaved={() => { setQuotaTarget(null); showToast(t("fm.departments.quota.toastSaved"), true); }}
+        onSaved={() => { setQuotaTarget(null); void usage.refetch(); showToast(t("fm.departments.quota.toastSaved"), true); }}
       />
 
-      <SidePanel
-        isOpen={actions.subjectsDeptTarget != null}
-        onClose={() => {
-          actions.setSubjectsDeptTarget(null);
-          actions.setSubjectSearchInput("");
-          actions.setSubjectSearchOpen(false);
-        }}
+      <BaseModal
+        isOpen={subjectsDept != null}
+        onClose={() => actions.setSubjectsDeptTarget(null)}
         title={t("fm.departments.subjectAssignment.title")}
-        subtitle={t("fm.departments.subjectAssignment.subtitle", {
-          name: actions.subjectsDeptTarget?.shortName ?? actions.subjectsDeptTarget?.name ?? "",
-        })}
-        icon={<Book size={18} className="text-txt-3" />}
-        closeLabel={tc("common.close")}
+        subtitle={t("fm.departments.subjectAssignment.subtitle", { name: subjectsDept?.shortName ?? subjectsDept?.name ?? "" })}
+        icon={<Book size={18} />}
+        size="2xl"
+        xShown
+        closeLabel={t("departments.cancelLabel")}
       >
-        {actions.subjectsDeptTarget && (
-          <FMSubjectDepartmentPanel
-            selectedDepartmentId={actions.subjectsDeptTarget.id}
+        {subjectsDept ? (
+          <AssignList
             searchPlaceholder={t("fm.departments.subjectAssignment.searchPlaceholder")}
+            assignedTitle={t("fm.departments.subjectAssignment.assigned")}
+            availableTitle={t("fm.departments.subjectAssignment.available")}
             emptyLabel={t("fm.departments.subjectAssignment.empty")}
-            unassignLabel={t("fm.departments.subjectAssignment.unassign")}
-            subjects={allSubjects}
-            searchInput={actions.subjectSearchInput}
-            searchOpen={actions.subjectSearchOpen}
-            assigning={actions.assignSubjectMutation.isPending}
-            onSearchInputChange={actions.setSubjectSearchInput}
-            onSearchOpenChange={actions.setSubjectSearchOpen}
-            onClearSearch={() => {
-              actions.setSubjectSearchInput("");
-              actions.setSubjectSearchOpen(false);
-            }}
-            onAssignSubject={(subjectId) =>
-              actions.assignSubjectMutation.mutate({ subjectId, departmentId: actions.subjectsDeptTarget!.id })
-            }
-            onUnassignSubject={(subjectId) =>
-              actions.assignSubjectMutation.mutate({ subjectId, departmentId: null })
-            }
+            noOptionsLabel={t("fm.departments.subjectAssignment.noOptions")}
+            addLabel={t("shared.actions.add")}
+            removeLabel={t("fm.departments.subjectAssignment.unassign")}
+            assigned={allSubjects.filter((x) => x.departmentId === subjectsDept.id).map((x) => ({ id: x.id, title: x.name, meta: x.code }))}
+            candidates={allSubjects.filter((x) => x.departmentId !== subjectsDept.id).map((x) => ({ id: x.id, title: x.name, meta: x.code }))}
+            busy={actions.assignSubjectMutation.isPending}
+            onAssign={(subjectId) => actions.assignSubjectMutation.mutate({ subjectId, departmentId: subjectsDept.id })}
+            onRemove={(subjectId) => actions.assignSubjectMutation.mutate({ subjectId, departmentId: null })}
           />
-        )}
-      </SidePanel>
+        ) : null}
+      </BaseModal>
 
-      <SidePanel
+      <BaseModal
         isOpen={actions.selectedChair != null && actions.selectedDept != null}
         onClose={() => actions.setSelectedChair(null)}
         title={t("fm.departments.chairAssistants.title")}
         subtitle={selectedChairObj?.shortName ?? selectedChairObj?.name ?? ""}
-        icon={<Users size={18} className="text-txt-3" />}
-        closeLabel={tc("common.close")}
+        icon={<Users size={18} />}
+        size="2xl"
+        xShown
+        closeLabel={t("departments.cancelLabel")}
       >
-        {actions.selectedChair && actions.selectedDept && (
-          <FMChairAssistantsPanel
-            selectedChairId={actions.selectedChair}
+        {actions.selectedChair && actions.selectedDept ? (
+          <AssignList
             searchPlaceholder={t("fm.departments.chairAssistants.searchPlaceholder")}
+            assignedTitle={t("fm.departments.chairAssistants.assigned")}
+            availableTitle={t("fm.departments.chairAssistants.available")}
             emptyLabel={t("fm.departments.chairAssistants.empty")}
-            unassignLabel={t("fm.departments.chairAssistants.unassign")}
-            assistants={allAssistants}
-            searchInput={actions.searchInput}
-            searchOpen={actions.searchOpen}
-            unassigning={actions.unassignMutation.isPending}
-            onSearchInputChange={actions.setSearchInput}
-            onSearchOpenChange={actions.setSearchOpen}
-            onClearSearch={() => {
-              actions.setSearchInput("");
-              actions.setSearchOpen(false);
-            }}
-            onAssignAssistant={(assistantId) =>
-              actions.assignMutation.mutate({
-                chairId: actions.selectedChair!,
-                assistantId,
-                departmentId: actions.selectedDept!,
-              })
-            }
-            onUnassignAssistant={(assistantId) =>
-              actions.unassignMutation.mutate({
-                chairId: actions.selectedChair!,
-                assistantId,
-              })
-            }
+            noOptionsLabel={t("fm.departments.chairAssistants.noOptions")}
+            addLabel={t("shared.actions.add")}
+            removeLabel={t("fm.departments.chairAssistants.unassign")}
+            assigned={allAssistants.filter((a) => a.chairId === actions.selectedChair).map((a) => ({ id: a.id, title: `${a.firstName} ${a.lastName}`, meta: a.email }))}
+            candidates={allAssistants.filter((a) => a.chairId !== actions.selectedChair).map((a) => ({ id: a.id, title: `${a.firstName} ${a.lastName}`, meta: a.email }))}
+            busy={actions.assignMutation.isPending || actions.unassignMutation.isPending}
+            onAssign={(assistantId) => actions.assignMutation.mutate({ chairId: actions.selectedChair!, assistantId, departmentId: actions.selectedDept! })}
+            onRemove={(assistantId) => actions.unassignMutation.mutate({ chairId: actions.selectedChair!, assistantId })}
           />
-        )}
-      </SidePanel>
-    </>
+        ) : null}
+      </BaseModal>
+    </div>
   );
 }
-

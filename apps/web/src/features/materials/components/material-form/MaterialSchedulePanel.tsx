@@ -1,16 +1,16 @@
-import { useTranslation } from "react-i18next";
+import { Button, Switch, X } from "@tapizlabs/ui";
+import { useNamespace } from "../../../../i18n/useNamespace";
+import { DateTimeField } from "../../../../shared/components/ui/date/DateTimeField";
 
 interface MaterialSchedulePanelProps {
-  publishAt:          string;
-  setPublishAt:       (v: string) => void;
-  expiresAt:          string;
-  setExpiresAt:       (v: string) => void;
-  notifyOnPublish:    boolean;
-  setNotifyOnPublish: (v: boolean) => void;
-  onClear:            () => void;
+  publishAt: string;
+  setPublishAt: (value: string) => void;
+  expiresAt: string;
+  setExpiresAt: (value: string) => void;
+  notifyOnPublish: boolean;
+  setNotifyOnPublish: (value: boolean) => void;
+  onClear: () => void;
 }
-
-const inputCls = "input-field text-xs";
 
 export function MaterialSchedulePanel({
   publishAt,
@@ -21,52 +21,31 @@ export function MaterialSchedulePanel({
   setNotifyOnPublish,
   onClear,
 }: MaterialSchedulePanelProps) {
-  const { t } = useTranslation("subjects");
+  const { t } = useNamespace("subjects");
 
   return (
-    <div className="rounded-lg space-y-3 border border-border-hi bg-ink-200 p-3 text-sm">
-      <div className="space-y-1 border-b border-border pb-3">
-        <div className="text-xs font-semibold text-txt-2">{t("materials.scheduleTitle")}</div>
+    <div role="group" aria-label={t("materials.scheduleTitle")} className="space-y-3 border-t border-(--tapiz-card-border) pt-4">
+      <div>
+        <p className="text-sm font-semibold text-txt-1">{t("materials.scheduleTitle")}</p>
         <p className="text-xs text-txt-4">{t("materials.scheduleHint")}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div>
-          <label className="mb-1 block text-xs text-txt-3">{t("materials.publishAtLabel")}</label>
-          <input
-            type="datetime-local"
-            value={publishAt}
-            onChange={(e) => setPublishAt(e.target.value)}
-            className={inputCls}
-          />
-        </div>
-        <div>
-          <label className="mb-1 block text-xs text-txt-3">{t("materials.expiresAtLabel")}</label>
-          <input
-            type="datetime-local"
-            value={expiresAt}
-            onChange={(e) => setExpiresAt(e.target.value)}
-            className={inputCls}
-          />
-        </div>
+        <label className="block">
+          <span className="label">{t("materials.publishAtLabel")}</span>
+          <DateTimeField value={publishAt} onChange={setPublishAt} />
+        </label>
+        <label className="block">
+          <span className="label">{t("materials.expiresAtLabel")}</span>
+          <DateTimeField value={expiresAt} onChange={setExpiresAt} defaultTime="23:59" />
+        </label>
       </div>
 
-      <label className="flex cursor-pointer items-center gap-2 text-xs text-txt-2">
-        <input
-          type="checkbox"
-          checked={notifyOnPublish}
-          onChange={(e) => setNotifyOnPublish(e.target.checked)}
-        />
-        {t("materials.notifyOnPublish")}
-      </label>
+      <Switch checked={notifyOnPublish} onChange={setNotifyOnPublish} label={t("materials.notifyOnPublish")} />
 
-      <button
-        type="button"
-        onClick={onClear}
-        className="text-xs text-txt-3 underline"
-      >
-        {t("materials.clearSchedule")}
-      </button>
+      {(publishAt || expiresAt || notifyOnPublish) && (
+        <Button variant="ghost" size="sm" icon={<X size={14} />} onClick={onClear}>{t("materials.clearSchedule")}</Button>
+      )}
     </div>
   );
 }

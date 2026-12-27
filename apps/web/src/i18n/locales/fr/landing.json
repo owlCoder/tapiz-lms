@@ -8,9 +8,9 @@
     "login": "Se connecter",
     "dashboard": "Tableau de bord →",
     "closeMenu": "Fermer le menu",
-    "toggleTheme": "Changer de thème",
-    "toggleAccessibility": "Options d'accessibilité",
-    "roles": "Rôles"
+    "roles": "Rôles",
+    "preferences": "Affichage et langue",
+    "accessibility": "Accessibilité"
   },
   "hero": {
     "goToDashboard": "Ouvrir le tableau de bord",
@@ -135,8 +135,7 @@
       }
     ],
     "legalIntro": "Ces documents expliquent comment Tapiz LMS traite les données, comment la plateforme peut être utilisée et quelles obligations s'appliquent aux utilisateurs et aux établissements.",
-    "copyright": "© 2026 Stative Software Solutions | Tous droits réservés.",
-    "tagline": "Présences, points, supports et échéances de tout le semestre, au même endroit.",
+    "tagline": "Logiciel libre pour les présences, les points et les supports de cours.",
     "groups": {
       "product": "Produit",
       "account": "Compte",
@@ -149,30 +148,10 @@
     "sections": "Sections : {{value}}"
   },
   "home": {
-    "seoTitle": "Tapiz LMS: tout le semestre au même endroit",
-    "lead": "Présence, points, supports, quiz, échéances et notifications pour les écoles, facultés et universités. L’étudiant voit ce qui suit, l’enseignant saisit une fois et l’établissement garde un registre vérifiable.",
+    "seoTitle": "Tapiz LMS : présences, points et supports pour les facultés et les écoles",
+    "lead": "L’enseignant relève les présences par code QR, publie les supports et saisit les points, que l’étudiant voit dès leur publication. Le code est ouvert et vous pouvez l’installer sur votre serveur.",
     "signIn": "Se connecter",
     "preview": {
-      "caption": "Exemple de semestre",
-      "week": "semaine 12 sur 15",
-      "label": "Exemple de semestre de 15 semaines",
-      "midterm": "Partiel",
-      "today": "Ce jour",
-      "exam": "Examen",
-      "items": {
-        "quiz": {
-          "title": "Quiz 6 : Transactions",
-          "when": "avant vendredi"
-        },
-        "project": {
-          "title": "Remise du projet, phase 2",
-          "when": "dans 9 jours"
-        },
-        "exam": {
-          "title": "Examen : Bases de données",
-          "when": "22 janvier"
-        }
-      },
       "points": {
         "title": "Points du cours",
         "value": "62 sur 100",
@@ -184,39 +163,8 @@
         "state": "Condition d’examen remplie"
       }
     },
-    "roles": {
-      "title": "Ce que chacun obtient",
-      "students": {
-        "title": "Étudiants",
-        "points": [
-          "Échéances et tâches semaine par semaine",
-          "Points par partie et écart jusqu’à chaque note",
-          "Présence par code QR",
-          "Supports, quiz et remise de travaux"
-        ]
-      },
-      "teachers": {
-        "title": "Enseignants",
-        "points": [
-          "Feuilles de notes avec historique",
-          "Présence par scan, sans appel",
-          "Quiz, travaux pratiques et sessions d’examen",
-          "Export PDF et Excel"
-        ]
-      },
-      "institutions": {
-        "title": "Établissements",
-        "points": [
-          "Facultés, départements et programmes",
-          "Calendrier académique et rôles",
-          "Journal d’activité et qualité des données",
-          "Vue par département et matière"
-        ]
-      },
-      "text": "Chaque rôle voit ce qu’il lui faut, et rien de plus."
-    },
     "features": {
-      "title": "Des outils pour chaque jour de cours",
+      "title": "Ce qu’il contient",
       "attendance": {
         "title": "Présence",
         "text": "L’enseignant ouvre la séance, les étudiants scannent le code. Les conditions d’accès à l’examen sont calculées.",
@@ -258,10 +206,10 @@
         "title": "Analyses",
         "text": "Présence et résultats par matière, avec les étudiants à suivre."
       },
-      "lead": "Tout ce qu’un cours utilise pendant le semestre, lié à la même liste d’étudiants."
+      "lead": "Tous les modules utilisent la même liste d’étudiants du cours."
     },
     "records": {
-      "title": "Un registre fiable",
+      "title": "Les modifications de points sont enregistrées",
       "history": {
         "title": "Historique",
         "text": "Les modifications de points sont enregistrées, avec l’heure et l’auteur."
@@ -278,27 +226,27 @@
         "title": "Export des données",
         "text": "Feuilles et attestations en PDF et Excel."
       },
-      "lead": "Les notes sont un document. Chaque modification est consignée et les résultats saisis ne disparaissent pas.",
+      "lead": "Chaque changement indique qui l’a fait et quand. Un cours est archivé, pas supprimé.",
       "log": {
         "title": "Exemple d’historique",
         "rows": [
           {
-            "when": "Semaine 12, 14:02",
+            "when": "14 décembre, 14:02",
             "who": "Assistant",
             "what": "TP : 8 → 10"
           },
           {
-            "when": "Semaine 12, 09:40",
+            "when": "14 décembre, 09:40",
             "who": "Enseignant",
             "what": "Colonne Partiel publiée"
           },
           {
-            "when": "Semaine 11, 16:15",
+            "when": "8 décembre, 16:15",
             "who": "Assistant",
             "what": "Points du projet saisis"
           },
           {
-            "when": "Semaine 10, 11:05",
+            "when": "1 décembre, 11:05",
             "who": "Enseignant",
             "what": "Seuil de réussite : 51"
           }
@@ -335,13 +283,13 @@
       }
     },
     "start": {
-      "title": "Prêt pour le semestre ?",
-      "text": "Créez un compte ou voyez ce que votre établissement obtient.",
+      "title": "Créez un compte",
+      "text": "Les comptes étudiants sont approuvés par la faculté.",
       "register": "Créer un compte"
     },
     "eyebrow": "Pour les écoles, facultés et universités",
-    "titleStart": "Tout le semestre",
-    "titleAccent": "au même endroit",
+    "titleStart": "Présences, points",
+    "titleAccent": "et supports",
     "facts": {
       "languages": "Cinq langues",
       "android": "Application Android",
@@ -350,8 +298,8 @@
     },
     "steps": {
       "eyebrow": "Déroulé du semestre",
-      "title": "De la première séance à la note",
-      "text": "Un seul déroulé pour tout le cours. Ce qui est saisi à une étape sert à la suivante, sans recopie.",
+      "title": "Ce qui se passe pendant un semestre",
+      "text": "Vous définissez une fois les colonnes de notation et les conditions ; les points et les présences sont ensuite calculés d’après elles.",
       "before": {
         "when": "Avant le début",
         "title": "Préparation du cours",
@@ -389,15 +337,6 @@
         ]
       }
     },
-    "visual": {
-      "next": "Vers la note 8",
-      "missing": "encore 9 points",
-      "student": "Étudiant {{letter}}",
-      "departments": {
-        "a": "Informatique",
-        "b": "Mathématiques",
-        "c": "Électrotechnique"
-      }
-    }
+    "visual": {}
   }
 }

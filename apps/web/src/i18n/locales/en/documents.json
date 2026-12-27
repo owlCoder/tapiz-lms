@@ -1,51 +1,14 @@
 {
   "page": {
-    "title": "Documents",
-    "subtitle": "Create and edit documents tied to your subjects and export them to PDF.",
-    "info": "Documents are organized by subject. On the left you browse subjects, folders, and files, and on the right you edit content or the header and footer sections.",
-    "noSubjects": "You have no active subjects."
+    "title": "Documents"
   },
-  "desktopOnly": {
-    "title": "Available on larger screens",
-    "description": "The Tapiz Docs workspace is currently optimized for desktop and wider screens only. Open this page on a computer or widen your window to continue."
-  },
-  "tree": {
-    "empty": "No documents yet."
-  },
-  "emptySelection": "Write a document worth sharing",
-  "emptySelectionHint": "Open an existing document from your subjects, or start a new one from a blank page.",
-  "emptyState": {
-    "kicker": "Powered by Stative Software Solutions",
-    "templatesIncluded": "Teaching and work templates",
-    "structureIncluded": "Headings, tables and lists",
-    "exportIncluded": "PDF and portable file",
-    "featuredTemplates": "Start with a clear structure",
-    "featuredTemplatesHint": "Choose a starting point, then make the content your own in the editor.",
-    "exploreTemplates": "Explore all templates",
-    "openGallery": "Open gallery"
-  },
+  "desktopOnly": {},
+  "tree": {},
+  "emptyState": {},
   "loading": "Loading...",
   "notFound": "Document not found.",
-  "titlePlaceholder": "Document title",
-  "workspace": {
-    "subjectsLabel": "Subjects and documents",
-    "emptySubject": "There are no documents for this subject yet.",
-    "editorSuite": "Document workspace",
-    "editorTab": "Document",
-    "pdfTab": "PDF settings",
-    "ungroupedYear": "No academic year",
-    "autosave": "AutoSave",
-    "treeLabel": "Documents",
-    "emptyTitle": "Your page is ready"
-  },
+  "workspace": {},
   "ribbon": {
-    "home": "Home",
-    "insert": "Insert",
-    "layout": "Layout",
-    "references": "References",
-    "review": "Review",
-    "help": "About",
-    "comingSoon": "This section is planned for v2 and is currently shown as a placeholder workspace.",
     "fullscreen": "Full screen editing",
     "exitFullscreen": "Exit full screen"
   },
@@ -58,16 +21,12 @@
     "share": "Share",
     "cancel": "Cancel",
     "saveNow": "Save now",
-    "open": "Open document",
     "back": "Back to documents",
-    "exportPdf": "Download as PDF",
-    "exportPdfBusy": "Preparing your PDF",
     "exportArchive": "Export as file",
-    "exportArchiveBusy": "Exporting...",
     "importArchive": "Import from file",
-    "importArchiveBusy": "Importing...",
     "importFailed": "That file could not be imported. Make sure it is a Tapiz file.",
-    "importSucceeded": "Import finished."
+    "importSucceeded": "Import finished.",
+    "close": "Close"
   },
   "dialogs": {
     "createDocumentTitle": "New document",
@@ -98,29 +57,22 @@
     "saving": "Saving...",
     "unsaved": "Unsaved changes",
     "lockedElsewhere": "Document is open on another device",
-    "viewOnly": "You have view-only access.",
     "beingEdited": "The document is currently being edited.",
     "leaseLost": "The edit lock expired or was taken over.",
     "contentChanged": "This document was changed elsewhere. Reload it to continue editing.",
     "leaseError": "Connection error. Please try again.",
-    "subjectReadOnly": "You can view this document because you teach this subject. Ask its owner for edit access.",
-    "subjectReadOnlyBy": "You can view this document because you teach this subject. Ask {{name}} for edit access.",
     "beingEditedBy": "{{name}} is editing this document right now."
   },
   "editor": {
     "heading1": "Heading 1",
     "heading2": "Heading 2",
     "heading3": "Heading 3",
-    "heading4": "Heading 4",
-    "heading5": "Heading 5",
-    "heading6": "Heading 6",
     "bold": "Bold",
     "italic": "Italic",
     "underline": "Underline",
     "bulletList": "Bullet list",
     "orderedList": "Ordered list",
     "blockquote": "Blockquote",
-    "horizontalRule": "Horizontal rule",
     "table": "Table",
     "image": "Image",
     "imageTooLarge": "That image is larger than 5 MB. Try a smaller file.",
@@ -136,7 +88,6 @@
     "copyDone": "Text copied.",
     "cutDone": "Text cut.",
     "pasteDone": "Text pasted.",
-    "clearFormattingDone": "Formatting reset to default.",
     "clipboardError": "Clipboard access failed.",
     "noSelection": "Select text first.",
     "contextMenu": "Document actions",
@@ -155,48 +106,36 @@
     "alignJustify": "Justify",
     "indent": "Increase indent",
     "outdent": "Decrease indent",
-    "case": "Case",
-    "caseTransform": "Change case",
     "case_upper": "Uppercase",
     "case_lower": "lowercase",
     "case_title": "Title Case",
     "case_sentence": "Sentence case",
-    "page": "Page {{n}}",
     "tableSize": "{{rows}} × {{cols}} table",
     "pageOf": "Page {{n}} / {{total}}",
-    "groupText": "Text",
-    "groupClipboard": "Clipboard",
-    "groupFont": "Formatting",
-    "groupParagraph": "Paragraph",
-    "groupInsert": "Insert",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "zoomReset": "Reset zoom",
     "pageOfShort": "{{n}} / {{total}}",
     "placeholder": "Start typing your document…",
-    "groupLinks": "Links"
+    "textStyle": "Paragraph style",
+    "bodyText": "Body text",
+    "defaultColor": "Default colour",
+    "noHighlight": "No highlight",
+    "moreFormatting": "More formatting",
+    "link": "Link",
+    "line": "Line"
   },
   "pdf": {
-    "config": "Settings",
-    "configTitle": "PDF header and footer settings",
     "download": "Download PDF",
     "header": "Header",
-    "headerDescription": "Controls the top section of the page and how it separates from content.",
     "footer": "Footer",
-    "footerDescription": "Controls the bottom section, page numbers, and the final stamp.",
     "university": "University name",
     "faculty": "Faculty name",
     "subject": "Subject name",
     "academicYear": "Academic year",
     "customText": "Footer text",
     "pageNumber": "Show page number",
-    "logoComingSoon": "Header logo is coming soon.",
-    "error": "Failed to generate the PDF.",
-    "stamp": "Generated by Tapiz LMS",
-    "footerText": "Footer text",
     "alignment": "Position",
-    "show": "Display",
-    "footerNote": "The page stamp is shown in the header.",
     "align_left": "Left",
     "align_center": "Center",
     "align_right": "Right",
@@ -207,28 +146,7 @@
     "clearHeader": "Clear header",
     "clearFooter": "Clear footer"
   },
-  "help": {
-    "panelTitle": "About",
-    "panelSubtitle": "Version, capabilities and technical details",
-    "appName": "Tapiz Docs",
-    "description": "Edit teaching materials, reports and formal documents in one calm workspace.",
-    "release": "v{{version}}",
-    "versionLabel": "Docs version",
-    "coreVersionLabel": "Tapiz core",
-    "environmentLabel": "Environment",
-    "environmentValue": "Production",
-    "platformLabel": "Platform",
-    "platformValue": "Web (React + Vite)",
-    "authorLabel": "Author",
-    "updatedLabel": "Last update",
-    "updatedValue": "July 30, 2026",
-    "aboutTitle": "About Tapiz Docs",
-    "aboutBody": "A complete editor inside Tapiz LMS: from the first draft and document structure to sharing and print-ready PDF.",
-    "releaseTitle": "In this version",
-    "releaseBody": "A refined ribbon, clearer Insert, References and Review tools, more reliable autosave and a polished PDF workflow.",
-    "docsBadge": "Docs",
-    "detailsTitle": "Details"
-  },
+  "help": {},
   "share": {
     "title": "Share document",
     "subtitle": "Choose a subject member and access level.",
@@ -242,12 +160,9 @@
     "removeAccess": "Remove access",
     "removeSuccess": "Access removed.",
     "removeError": "Failed to remove access.",
-    "noShares": "No one has access yet.",
-    "newShare": "Add user"
+    "noShares": "No one has access yet."
   },
   "prompts": {
-    "documentName": "Document name:",
-    "folderName": "Folder name:",
     "confirmDeleteDocument": "Delete this document?",
     "confirmDeleteFolder": "Delete folder? Documents will be moved to the subject root."
   },
@@ -273,45 +188,28 @@
     "marginNarrow": "Narrow",
     "marginWide": "Wide",
     "pageBreak": "Page break",
-    "groupPage": "Page",
-    "groupMargins": "Margins",
-    "groupInsert": "Insert"
+    "groupPage": "Page"
   },
   "review": {
     "words": "Words",
     "characters": "Characters",
     "paragraphs": "Paragraphs",
     "title": "Document statistics",
-    "empty": "Start typing to see statistics.",
     "sentences": "Sentences",
-    "readingTitle": "Reading",
     "readingTime": "Reading time",
     "readingMinutes_one": "{{count}} min",
     "readingMinutes_other": "{{count}} min"
   },
   "references": {
     "toc": "Table of contents",
-    "structure": "Document structure",
     "empty": "Add headings to the document to generate a table of contents.",
     "goTo": "Go to heading",
-    "untitled": "Untitled heading",
-    "headingCount_one": "{{count}} heading",
-    "headingCount_other": "{{count}} headings"
+    "untitled": "Untitled heading"
   },
   "access": {
-    "canEdit": "You can edit this document",
-    "readOnly": "You can only read this document",
-    "canEditShort": "Can edit",
     "viewOnlyShort": "View only"
   },
   "finder": {
-    "subjectsTitle": "Subjects",
-    "back": "Back",
-    "itemCount_one": "{{count}} item",
-    "itemCount_other": "{{count}} items",
-    "newHere": "New document here",
-    "newFolderHere": "New folder here",
-    "editedAt": "edited {{when}}",
     "downloadAllHere": "Download all as ZIP"
   },
   "templates": {
@@ -319,8 +217,6 @@
     "subtitle": "Choose a starting point, name it and pick its subject.",
     "defaultTitle": "Untitled document",
     "subjectLabel": "Subject",
-    "galleryLabel": "Choose a starting structure",
-    "galleryCount": "Templates shown: {{count}}",
     "searchPlaceholder": "Search templates…",
     "noResults": "No templates match this search",
     "clearSearch": "Clear search",
@@ -501,8 +397,7 @@
     "add": "Add link",
     "save": "Save",
     "cancel": "Cancel",
-    "remove": "Remove link",
-    "open": "Open link"
+    "remove": "Remove link"
   },
   "find": {
     "title": "Find",
@@ -512,9 +407,41 @@
     "next": "Next match",
     "previous": "Previous match",
     "caseSensitive": "Match case",
-    "replaceTitle": "Replace",
     "replacePlaceholder": "Replace with",
     "replace": "Replace",
     "replaceAll": "Replace all"
+  },
+  "gallery": {
+    "documentCount_one": "{{count}} document",
+    "documentCount_other": "{{count}} documents",
+    "documentActions": "Actions for {{title}}",
+    "folderActions": "Actions for folder {{title}}",
+    "moveTo": "Move to {{name}}",
+    "search": "Search documents",
+    "path": "Folder path",
+    "more": "More actions",
+    "noMatches": "No documents match this search",
+    "emptyTitle": "No documents",
+    "emptyDescription": "Create one from a blank page or a template, or import a file.",
+    "properties": "Page properties"
+  },
+  "word": {
+    "group": {
+      "clipboard": "Clipboard",
+      "paragraph": "Paragraph",
+      "styles": "Styles",
+      "insert": "Insert"
+    },
+    "break": "Break",
+    "pageSetup": "Page setup",
+    "navigation": "Navigation",
+    "pageShort": "Page",
+    "blank": "Blank document",
+    "moreTemplates": "All templates",
+    "columnName": "Name",
+    "columnChanged": "Modified",
+    "columnAccess": "Access",
+    "accessOwner": "Your document",
+    "accessEdit": "Can edit"
   }
 }

@@ -3,6 +3,7 @@ import type { Db } from "../db/index";
 import { getValkeyClient } from "../cache/valkeyClient";
 import { IntegrationHealthService } from "../../Application/services/system/IntegrationHealthService";
 import { HttpIntegrationHealthProbe } from "./HttpIntegrationHealthProbe";
+import { ValkeyHealthHistory } from "./ValkeyHealthHistory";
 import {
   EXCEL_SERVICE_URL,
   INTEGRATION_HEALTH_TIMEOUT_MS,
@@ -28,6 +29,7 @@ export function createIntegrationHealthService(db: Db): IntegrationHealthService
       await getValkeyClient().ping();
       return true;
     },
+    history: new ValkeyHealthHistory(),
     timeoutMs: INTEGRATION_HEALTH_TIMEOUT_MS,
     ttlSeconds: INTEGRATION_HEALTH_TTL_SECONDS,
     staleAfterSeconds: INTEGRATION_HEALTH_TTL_SECONDS * 3,

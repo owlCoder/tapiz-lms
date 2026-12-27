@@ -68,7 +68,7 @@ export function useQuizListManager({ subjectId, duplicatePrefix }: Params) {
   const [form, setForm] = useState<QuizFormState>(createEmptyForm());
   const [loadingEditId, setLoadingEditId] = useState<number | null>(null);
   const [loadingDupId, setLoadingDupId] = useState<number | null>(null);
-  const [viewResultsId, setViewResultsId] = useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<QuizSummaryDto | null>(null);
   const [pageState, setPageState] = useState<{ subjectId: number; page: number }>({ subjectId, page: 1 });
   const page = pageState.subjectId === subjectId ? pageState.page : 1;
@@ -89,6 +89,7 @@ export function useQuizListManager({ subjectId, duplicatePrefix }: Params) {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.quizzes(subjectId) });
       setConfirmDelete(null);
+      setSelectedId(null);
     },
   });
 
@@ -146,11 +147,11 @@ export function useQuizListManager({ subjectId, duplicatePrefix }: Params) {
     form,
     loadingEditId,
     loadingDupId,
-    viewResultsId,
+    selectedId,
     confirmDelete,
     deletePending: deleteMutation.isPending,
     setForm,
-    setViewResultsId,
+    setSelectedId,
     setConfirmDelete,
     openCreate,
     openEdit,

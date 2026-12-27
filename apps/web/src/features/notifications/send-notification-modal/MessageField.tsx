@@ -1,3 +1,4 @@
+import { Textarea } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface MessageFieldProps {
@@ -10,25 +11,19 @@ export function MessageField({ message, onChange }: MessageFieldProps) {
   const isOverLimit = message.length > 500;
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="text-2xs font-semibold text-txt-3">
-        {t("modal.messageLabel")}
-      </p>
-      <textarea
+    <label className="block text-xs font-semibold text-txt-2">
+      {t("modal.messageLabel")}
+      <Textarea
         rows={4}
         value={message}
+        invalid={isOverLimit}
         onChange={(event) => onChange(event.target.value)}
-        className={`w-full resize-none rounded-md border px-3 py-2.5 text-sm text-txt-1 outline-none transition-colors duration-150 ${
-          isOverLimit
-            ? "border-warn bg-ink-300"
-            : "border-border-hi bg-ink-300 focus:border-txt-1"
-        }`}
+        className="mt-1.5 w-full resize-none text-sm font-normal"
         placeholder={t("modal.messagePlaceholder")}
       />
-      <p className={`text-right text-3xs ${isOverLimit ? "text-warn" : "text-txt-4"}`}>
+      <span className={`mt-1 block text-right text-2xs font-normal ${isOverLimit ? "text-warn" : "text-txt-4"}`}>
         {t("modal.charCount", { count: message.length })}
-      </p>
-    </div>
+      </span>
+    </label>
   );
 }
-

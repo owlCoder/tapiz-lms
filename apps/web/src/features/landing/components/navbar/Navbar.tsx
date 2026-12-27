@@ -1,14 +1,12 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Activity, HelpCircle, Layers, LayoutDashboard, Lock, Play, UserPlus, LandingNavbarShell, type LandingNavbarItem } from "@tapizlabs/ui";
+import { HelpCircle, Layers, LayoutDashboard, Lock, Play, UserPlus, LandingNavbarShell, type LandingNavbarItem } from "@tapizlabs/ui";
 import { useAuth } from "../../../auth";
-import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
-import { useTheme } from "../../../../shared/hooks/useTheme";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Brand } from "../primitives/Brand";
 import { SiteButton } from "../site/SiteButton";
 import { useAuthTarget } from "../../hooks/useAuthTarget";
-import { NavAccessibilityToggle } from "./NavAccessibilityToggle";
+import { NavPreferences } from "./NavPreferences";
 
 const SCROLL_THRESHOLD_PX = 8;
 
@@ -16,7 +14,6 @@ export function Navbar() {
   const { t } = useNamespace("landing");
   const { isAuthenticated } = useAuth();
   const authTarget = useAuthTarget();
-  const { theme, setTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const anchorPrefix = location.pathname === "/about" ? "" : "/about";
@@ -33,7 +30,7 @@ export function Navbar() {
 
   const items: LandingNavbarItem[] = [
     { href: `${anchorPrefix}#features`, label: t("navbar.features"), icon: <Layers size={15} /> },
-    { href: "/product-tour", label: t("navbar.productTour"), icon: <Play size={15} /> },
+    { href: `${anchorPrefix}#demo`, label: t("navbar.productTour"), icon: <Play size={15} /> },
     { href: `${anchorPrefix}#faq`, label: t("navbar.faq"), icon: <HelpCircle size={15} /> },
   ];
   const primaryIcon = isAuthenticated ? <LayoutDashboard size={16} /> : <UserPlus size={16} />;
@@ -47,17 +44,9 @@ export function Navbar() {
       closeMenuLabel={t("navbar.closeMenu")}
       items={items}
       menuLabel={t("navbar.menu")}
-      onThemeToggle={() => setTheme(theme === "dark" ? "light" : "dark")}
-      theme={theme}
-      themeLabels={{ dark: t("navbar.toggleTheme"), light: t("navbar.toggleTheme") }}
-      desktopLanguageSwitcher={<LanguageSwitcher variant="full" />}
-      mobileLanguageSwitcher={<LanguageSwitcher variant="full" />}
+      utility={<NavPreferences />}
       desktopActions={(
         <Fragment>
-          <NavAccessibilityToggle label={t("navbar.toggleAccessibility")} />
-          <Link to="/status" className="site-icon-button site-status-link" title={t("navbar.status")} aria-label={t("navbar.status")}>
-            <Activity size={16} aria-hidden="true" />
-          </Link>
           {!isAuthenticated && (
             <Link to="/login" className="site-login-link">
               <Lock size={15} aria-hidden="true" />
@@ -71,11 +60,10 @@ export function Navbar() {
       )}
       mobileActions={(
         <Fragment>
-          <SiteButton to="/status" icon={<Activity size={16} />}>{t("navbar.status")}</SiteButton>
           {!isAuthenticated && (
             <SiteButton to="/login" icon={<Lock size={16} />}>{t("navbar.login")}</SiteButton>
           )}
-          <SiteButton to={authTarget.primaryHref} icon={primaryIcon} variant="lime">{authTarget.primaryLabel}</SiteButton>
+          <SiteButton to={authTarget.primaryHref} icon={primaryIcon} variant="accent">{authTarget.primaryLabel}</SiteButton>
         </Fragment>
       )}
     />

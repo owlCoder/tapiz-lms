@@ -1,7 +1,6 @@
 {
   "page": {
     "title": "Transcript",
-    "subtitle": "Consolidated academic overview",
     "info": "Review attendance and score sheets for every enrolled subject. Export the summary as a PDF at any time.",
     "empty": "No enrolled subjects yet."
   },
@@ -12,14 +11,14 @@
     "overallAttendance": "Overall attendance"
   },
   "subjectCard": {
-    "sheetsLabel": "Score sheets",
-    "attendanceLabel": "Attendance",
     "examStatus": {
-      "registered": "{{count}} registered",
-      "passed": "{{count}} passed",
-      "upcoming": "{{count}} upcoming"
+      "upcoming": "{{count}} upcoming",
+      "past_one": "{{count}} held",
+      "past_other": "{{count}} held"
     },
-    "viewGrades": "View grades"
+    "attendance": "Attendance: {{attended}} of {{total}} ({{pct}}%)",
+    "sheets_one": "{{count}} score sheet",
+    "sheets_other": "{{count}} score sheets"
   },
   "export": {
     "button": "Export PDF",

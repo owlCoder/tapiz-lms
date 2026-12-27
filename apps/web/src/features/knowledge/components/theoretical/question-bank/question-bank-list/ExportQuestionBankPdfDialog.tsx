@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
-import { Pdf, X, Download } from "@tapizlabs/ui";
+import { BaseModal, Button, Download, FieldLabel, Pdf, Switch, X } from "@tapizlabs/ui";
+import { CheckMark } from "../../../../../../shared/components/ui/CheckMark";
 import type { QuestionDetailDto } from "../../../../models/QuestionBank";
 
 interface Props {
@@ -12,6 +11,8 @@ interface Props {
   onConfirm: (selectedIds: number[], title: string, includeAnswers: boolean) => void;
   onCancel: () => void;
 }
+
+const ROW = "flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left hover:bg-(--tapiz-bg-soft)";
 
 export function ExportQuestionBankPdfDialog({ bankName, questions, loading, onConfirm, onCancel }: Props) {
   const { t } = useTranslation("knowledge");
@@ -29,105 +30,57 @@ export function ExportQuestionBankPdfDialog({ bankName, questions, loading, onCo
     });
 
   const allChecked = selected.size === allIds.length;
-  const toggleAll = () => setSelected(allChecked ? new Set() : new Set(allIds));
-
-  const typeLabel: Record<string, string> = {
-    single: t("banks.typeLabels.single"),
-    multiple: t("banks.typeLabels.multiple"),
-    truefalse: t("banks.typeLabels.truefalse"),
-  };
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen
       onClose={onCancel}
+      size="lg"
+      icon={<Pdf size={18} />}
       title={t("banks.pdfExportDialogTitle")}
-      icon={<Pdf size={18} className="text-txt-3" />}
-      closeLabel={t("banks.cancel")}
-      footer={
-        <div className="flex gap-2">
+      footer={(
+        <>
+          <Button variant="secondary" icon={<X size={15} />} onClick={onCancel} disabled={loading}>{t("banks.cancel")}</Button>
           <Button
-            fullWidth
-            icon={<Download size={14} />}
+            icon={<Download size={15} />}
             loading={loading}
             disabled={selected.size === 0 || !title.trim()}
             onClick={() => onConfirm([...selected], title.trim(), includeAnswers)}
           >
             {t("banks.pdfExportConfirm")}
           </Button>
-          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onCancel} disabled={loading}>
-            {t("banks.cancel")}
-          </Button>
-        </div>
-      }
+        </>
+      )}
     >
-      <div className="flex flex-col gap-4">
-        {/* PDF title input */}
+      <div className="space-y-4 text-left">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
-            {t("banks.pdfExportTitleLabel")}
-          </label>
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
-          />
+          <FieldLabel htmlFor="pdf-title">{t("banks.pdfExportTitleLabel")}</FieldLabel>
+          <input id="pdf-title" value={title} onChange={(e) => setTitle(e.target.value)} className="input-field w-full" />
         </div>
 
-        {/* Include answers toggle */}
-        <label className="flex cursor-pointer select-none items-center gap-2">
-          <input
-            type="checkbox"
-            checked={includeAnswers}
-            onChange={(e) => setIncludeAnswers(e.target.checked)}
-            className="accent-primary-400"
-          />
-          <span className="text-xs font-semibold text-txt-2">
-            {t("banks.pdfExportIncludeAnswers")}
-          </span>
-        </label>
+        <Switch checked={includeAnswers} onChange={setIncludeAnswers} label={t("banks.pdfExportIncludeAnswers")} />
 
-        {/* Select all toggle + count */}
-        <label className="flex cursor-pointer select-none items-center justify-between gap-2 border-b border-border-hi pb-1">
-          <span className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={allChecked}
-              onChange={toggleAll}
-              className="accent-primary-400"
-            />
-            <span className="text-xs font-semibold text-txt-2">
-              {t("banks.pdfExportSelectAll")}
-            </span>
-          </span>
-          <span className="text-xs text-txt-3">{selected.size} / {allIds.length}</span>
-        </label>
-
-        {/* Question list */}
-        <div className="flex flex-col gap-1">
+        <ul className="overflow-hidden rounded-xl border border-border">
+          <li className="bg-(--tapiz-bg-surface-muted)">
+            <button type="button" role="checkbox" aria-checked={allChecked} className={ROW} onClick={() => setSelected(allChecked ? new Set() : new Set(allIds))}>
+              <CheckMark checked={allChecked} />
+              <span className="flex-1 text-sm font-semibold text-txt-1">{t("banks.pdfExportSelectAll")}</span>
+              <span className="text-xs tabular-nums text-txt-3">{selected.size} / {allIds.length}</span>
+            </button>
+          </li>
           {questions.map((q) => (
-            <label
-              key={q.id}
-              className={`flex cursor-pointer select-none items-start gap-2 px-2 py-1.5 ${
-                selected.has(q.id) ? "bg-(--tapiz-selected-soft)" : ""
-              }`}
-            >
-              <input
-                type="checkbox"
-                checked={selected.has(q.id)}
-                onChange={() => toggle(q.id)}
-                className="accent-primary-400 shrink-0 mt-0.5"
-              />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-xs text-txt-1">{q.text}</span>
-                <span className="text-xs text-txt-4">
-                  {typeLabel[q.type] ?? q.type} · {q.points} pt
+            <li key={q.id} className="border-t border-border">
+              <button type="button" role="checkbox" aria-checked={selected.has(q.id)} className={ROW} onClick={() => toggle(q.id)}>
+                <CheckMark checked={selected.has(q.id)} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm text-txt-1">{q.text}</span>
+                  <span className="block text-xs text-txt-4">{t(`banks.typeLabels.${q.type}`)} · {q.points} {q.points === 1 ? t("banks.pointSingular") : t("banks.pointPlural")}</span>
                 </span>
-              </span>
-            </label>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }

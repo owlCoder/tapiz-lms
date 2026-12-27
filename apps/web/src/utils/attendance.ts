@@ -2,6 +2,7 @@
 import type { MyAttendance } from "../shared/models/Attendance";
 import { getPrimary, getCssVar } from "./theme";
 import type { Subject } from "../shared/models/Subject";
+import { ALL_SESSION_TYPES, type SessionType } from "../constants/SessionTypes";
 
 export function getPrimaryColor(shade: number): string {
   return getPrimary(shade);
@@ -91,6 +92,29 @@ export function computeStats(
     streak,
     examEligibility,
   };
+}
+
+/** Held terms and the student's stats for every session type the subject has had. */
+export function attendanceByType(
+  attendances: MyAttendance[],
+  sessions: ReadonlyArray<{ sessionType: string; sessionNumber: number }>,
+  subject: Subject | null,
+) {
+  // A term may have several realizations (different assistants/groups/days).
+  // Attending any realization satisfies that term; the others are not absences.
+  const termsByType = new Map<string, Set<number>>();
+  for (const session of sessions) {
+    const terms = termsByType.get(session.sessionType) ?? new Set<number>();
+    terms.add(session.sessionNumber);
+    termsByType.set(session.sessionType, terms);
+  }
+  return ALL_SESSION_TYPES.filter((type): type is SessionType => termsByType.has(type)).map((type) => {
+    const terms = termsByType.get(type)!;
+    const typed = [...new Map(attendances
+      .filter((attendance) => attendance.session.sessionType === type && terms.has(attendance.session.sessionNumber))
+      .map((attendance) => [attendance.session.sessionNumber, attendance])).values()];
+    return { type, attendances: typed, totalSessions: terms.size, ...computeStats(typed, terms.size, subject, type, terms) };
+  });
 }
 
 export interface ExamEligibilityStats {

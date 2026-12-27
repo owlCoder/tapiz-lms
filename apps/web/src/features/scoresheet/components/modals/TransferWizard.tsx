@@ -6,8 +6,7 @@ import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
 import { subjectService } from "../../../../features/subjects";
 import { mapWithConcurrency } from "../../../../utils/concurrency";
 import { ArrowRight, Check, Repeat, X } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
+import { BaseModal, Button } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { TransferStudentsStep } from "./TransferStudentsStep";
 import { TransferSourceStep, type SheetOption } from "./TransferSourceStep";
@@ -151,54 +150,37 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
     } finally { setLoading(false); }
   };
 
-  const footer = result ? null : step === "students" ? (
-    <div className="flex gap-2">
-      <Button
-        variant="primary"
-        fullWidth
-        onClick={handleTransfer}
-        disabled={selectedIds.size === 0}
-        loading={loading}
-        icon={<Repeat size={14} />}
-      >
-        {loading ? t("transfer.btnLoading") : t("transfer.btnLabel")}
-      </Button>
-      <Button
-        variant="secondary"
-        fullWidth
-        onClick={() => setStep("source")}
-        icon={<ArrowRight size={14} className="rotate-180" />}
-      >
+  const footer = result ? (
+    <Button onClick={() => { onDone(); onClose(); }} icon={<Check size={15} />}>{t("transfer.doneBtn")}</Button>
+  ) : step === "students" ? (
+    <>
+      <Button variant="secondary" onClick={() => setStep("source")} icon={<ArrowRight size={15} className="rotate-180" />}>
         {t("transfer.backBtn")}
       </Button>
-    </div>
+      <Button onClick={handleTransfer} disabled={selectedIds.size === 0} loading={loading} icon={<Repeat size={15} />}>
+        {loading ? t("transfer.btnLoading") : t("transfer.btnLabel")}
+      </Button>
+    </>
   ) : (
-    <div className="flex gap-2">
-      <Button
-        variant="primary"
-        fullWidth
-        onClick={() => setStep("students")}
-        disabled={!sourceId || activeMapping.length === 0}
-        icon={<ArrowRight size={14} />}
-      >
+    <>
+      <Button variant="secondary" onClick={onClose} icon={<X size={15} />}>{t("transfer.cancelBtn")}</Button>
+      <Button onClick={() => setStep("students")} disabled={!sourceId || activeMapping.length === 0} icon={<ArrowRight size={15} />}>
         {t("transfer.nextBtn")}
       </Button>
-      <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-        {t("transfer.cancelBtn")}
-      </Button>
-    </div>
+    </>
   );
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen={isOpen}
       onClose={onClose}
+      size="xl"
       title={t("transfer.title")}
       subtitle={t("transfer.subtitle")}
-      icon={<Repeat size={18} className="text-txt-3" />}
-      closeLabel={t("transfer.cancelBtn")}
+      icon={<Repeat size={18} />}
       footer={footer}
     >
+      <div className="text-left">
       {result ? (
         <div className="text-center py-4">
           <div className="w-14 h-14 bg-good/15 rounded-full flex items-center justify-center mx-auto mb-3">
@@ -210,9 +192,6 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
             <span className="font-bold text-good">{result.transferred}</span>
             {t("transfer.transferredCount", { count: "" }).split("</bold>")[1]}
           </p>
-          <Button variant="primary" className="mt-4" onClick={() => { onDone(); onClose(); }} icon={<Check size={14} />}>
-            {t("transfer.doneBtn")}
-          </Button>
         </div>
       ) : step === "students" ? (
         <TransferStudentsStep
@@ -238,6 +217,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
           }
         />
       )}
-    </SidePanel>
+      </div>
+    </BaseModal>
   );
 }

@@ -1,13 +1,9 @@
 {
   "page": {
-    "title": "Kartice za učenje",
-    "subtitle": "Napravite sopstvene setove kartica za ponavljanje gradiva na predmetima na koje ste upisani.",
     "create": "Novi set"
   },
   "list": {
-    "open": "Otvori",
     "delete": "Obriši set",
-    "empty": "Još nemate nijedan set kartica.",
     "deleteSuccess": "Set je obrisan.",
     "deleteError": "Brisanje seta nije uspelo.",
     "cardCount_one": "{{count}} kartica",
@@ -16,7 +12,7 @@
     "deleteTitle": "Obrisati \"{{name}}\"?",
     "deleteDescription": "Sve kartice u ovom setu biće trajno obrisane.",
     "deleteConfirm": "Obriši",
-    "emptyTitle": "Još nemate nijedan set kartica",
+    "emptyTitle": "Nemate nijedan set kartica",
     "emptyDescription": "Napravite set kartica pitanje/odgovor za bilo koji predmet na koji ste upisani i ponavljajte gradivo svojim tempom.",
     "emptyAction": "Napravite prvi set"
   },
@@ -27,18 +23,18 @@
     "namePlaceholder": "npr. Pojmovi iz 3. poglavlja",
     "subjectLabel": "Predmet",
     "subjectPlaceholder": "Izaberite predmet",
-    "cancel": "Otkaži",
+    "cancel": "Odustani",
     "create": "Napravite set",
     "error": "Kreiranje seta nije uspelo."
   },
   "detail": {
     "close": "Zatvori",
     "addCard": "Dodaj karticu",
-    "empty": "Još nema kartica. Dodajte prvu.",
+    "empty": "Nema kartica. Dodajte prvu.",
     "questionLabel": "Pitanje",
     "answerLabel": "Odgovor",
     "save": "Sačuvaj",
-    "cancel": "Otkaži",
+    "cancel": "Odustani",
     "edit": "Izmeni",
     "deleteCard": "Obriši karticu",
     "studyMode": "Učite",
@@ -88,13 +84,11 @@
     "noAnswer": "Odgovor nije postavljen",
     "noQuestions": "Ova banka još nema pitanja.",
     "submit": "Napravi set",
-    "cancel": "Otkaži",
+    "cancel": "Odustani",
     "error": "Kreiranje seta kartica nije uspelo."
   },
   "published": {
-    "title": "Objavljene kartice",
     "subtitle": "Setovi koje ste podelili sa studentima.",
-    "review": "Pregledaj kartice",
     "release": "Objavi studentima",
     "retract": "Sakrij od studenata",
     "visibleBadge": "Vidljivo studentima",
@@ -114,15 +108,26 @@
     "emptyTitle": "Nema objavljenih setova za ovaj predmet",
     "emptyDescription": "Otvorite banku pitanja, izaberite pitanja koja vredi ponavljati i objavite ih kao set kartica za svoje studente.",
     "noCards": "Ovaj set nema kartica.",
-    "cardIndex": "Kartica {{index}} od {{total}}"
+    "cardIndex": "Kartica {{index}} od {{total}}",
+    "search": "Pretraži kartice…",
+    "noMatches": "Nema seta sa tim nazivom."
   },
   "fromTeachers": {
-    "title": "Od vaših asistenata",
-    "subtitle": "Setovi za ponavljanje koje su asistenti pripremili za vaše predmete.",
     "subjectLabel": "Predmet",
-    "subjectPlaceholder": "Izaberite predmet",
-    "pickSubject": "Izaberite predmet da vidite setove pripremljene za njega.",
-    "empty": "Za ovaj predmet još nije podeljen ni jedan set.",
-    "study": "Uči"
+    "subjectPlaceholder": "Izaberite predmet"
+  },
+  "learning": {
+    "title": "Učenje",
+    "search": "Pretražite kartice i zbirke",
+    "own": "Moje kartice",
+    "teacher": "Od nastavnika",
+    "collection": "Zbirka",
+    "items_one": "{{count}} stavka",
+    "items_few": "{{count}} stavke",
+    "items_other": "{{count}} stavki",
+    "noMatch": "Nema rezultata",
+    "noMatchBody": "Probajte drugi naziv.",
+    "emptyBody": "Napravite svoje kartice; ovde stižu i kartice i zbirke nastavnika.",
+    "loadError": "Deo sadržaja nije učitan. Osvežite stranicu."
   }
 }

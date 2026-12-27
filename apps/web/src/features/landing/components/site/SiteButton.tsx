@@ -5,7 +5,7 @@ interface SiteButtonProps {
   to: string;
   icon: ReactNode;
   children: ReactNode;
-  variant?: "default" | "lime" | "ink";
+  variant?: "default" | "accent" | "ink";
   className?: string;
 }
 

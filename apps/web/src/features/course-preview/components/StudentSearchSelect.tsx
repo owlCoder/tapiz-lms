@@ -1,45 +1,64 @@
-import { useMemo, useState } from "react";
-import { Check, Search, User } from "@tapizlabs/ui";
+import { useState } from "react";
+import { Check, Search } from "@tapizlabs/ui";
 import type { CoursePreviewViewer } from "@tapizlabs/sdk/course-preview";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { matchesQuery } from "../../../utils/search";
 
-export function StudentSearchSelect({ students, value, onChange, placeholder }: {
+const SHOWN = 20;
+
+interface StudentSearchSelectProps {
   students: CoursePreviewViewer[];
   value: string;
   onChange: (value: string) => void;
-  placeholder: string;
-}) {
-  const selected = students.find((student) => String(student.id) === value);
+}
+
+/** A student picked by typing a part of the name or index number. */
+export function StudentSearchSelect({ students, value, onChange }: StudentSearchSelectProps) {
+  const { t } = useNamespace("coursePreview");
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase();
-    if (!normalized) return students.slice(0, 12);
-    return students.filter((student) => student.label.toLocaleLowerCase().includes(normalized)).slice(0, 20);
-  }, [query, students]);
+  const selected = students.find((student) => String(student.id) === value);
+  const found = query.trim() ? students.filter((student) => matchesQuery(query.trim(), student.label)) : students;
+  const shown = found.slice(0, SHOWN);
 
   return (
     <div className="relative">
-      <Search size={15} className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-txt-4" />
+      <Search size={15} className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-txt-3" />
       <input
         role="combobox"
         aria-expanded={open}
         aria-autocomplete="list"
+        aria-label={t("controls.student")}
         value={open ? query : (selected?.label ?? "")}
-        placeholder={placeholder}
+        placeholder={t("controls.studentSearch")}
         onFocus={() => { setQuery(""); setOpen(true); }}
         onChange={(event) => { setQuery(event.target.value); setOpen(true); }}
-        onBlur={() => window.setTimeout(() => setOpen(false), 120)}
-        className="h-10 w-full rounded-lg border border-border bg-ink-200 py-2 pl-9 pr-3 text-xs-plus text-txt-1 outline-none transition placeholder:text-txt-4 focus:border-txt-1 focus:ring-2 focus:ring-txt-1/10"
+        onBlur={() => window.setTimeout(() => setOpen(false), 150)}
+        className="input-field w-full pl-9"
       />
-      {open ? (
-        <div role="listbox" className="absolute z-30 mt-2 max-h-72 w-full overflow-auto tapiz-card p-1.5">
-          {filtered.length ? filtered.map((student) => {
+      {open && (
+        <div role="listbox" className="absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-xl border border-border bg-ink-200 p-1 shadow-(--tapiz-overlay-shadow)">
+          {shown.length === 0 && <p className="px-3 py-4 text-center text-sm text-txt-3">{t("controls.noMatch")}</p>}
+          {shown.map((student) => {
             const active = String(student.id) === value;
-            return <button key={student.id} type="button" role="option" aria-selected={active} onMouseDown={(event) => event.preventDefault()} onClick={() => { onChange(String(student.id)); setOpen(false); setQuery(""); }} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition ${active ? "bg-(--tapiz-bg-surface-muted) text-txt-2" : "text-txt-2 hover:bg-ink-300"}`}><span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink-100"><User size={14} /></span><span className="min-w-0 flex-1 truncate text-xs-plus font-medium">{student.label}</span>{active ? <Check size={14} /> : null}</button>;
-          }) : <p className="px-3 py-6 text-center text-xs text-txt-4">{placeholder}</p>}
-          {students.length > filtered.length ? <p className="border-t border-border/50 px-3 py-2 text-center text-2xs text-txt-4">{students.length} · kucajte ime ili broj indeksa</p> : null}
+            return (
+              <button
+                key={student.id}
+                type="button"
+                role="option"
+                aria-selected={active}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => { onChange(String(student.id)); setOpen(false); }}
+                className={`flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm ${active ? "bg-ink-300 font-semibold text-txt-1" : "text-txt-2 hover:bg-ink-300"}`}
+              >
+                <span className="min-w-0 flex-1 truncate">{student.label}</span>
+                {active && <Check size={14} />}
+              </button>
+            );
+          })}
+          {found.length > shown.length && <p className="border-t border-border px-3 py-2 text-center text-xs text-txt-3">{t("controls.more", { value: found.length })}</p>}
         </div>
-      ) : null}
+      )}
     </div>
   );
 }

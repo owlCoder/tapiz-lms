@@ -3,33 +3,25 @@
     "overview": "Aperçu",
     "teaching": "Enseignement",
     "calendar": "Calendrier",
-    "myWeek": "Ma semaine",
     "myPoints": "Mes points",
     "transcript": "Relevé de notes",
-    "flashcards": "Cartes mémoire",
     "attendance": "Présence",
-    "scanQr": "Scanner QR",
-    "myQr": "Mon QR",
-    "scanStudents": "Scanner les étudiants",
     "home": "Accueil",
     "universities": "Universités",
     "institutions": "Institutions",
     "faculties": "Facultés",
     "departments": "Départements",
-    "departmentUsage": "Utilisation des départements",
     "costDashboard": "Tableau de bord des coûts",
     "users": "Utilisateurs",
-    "assistants": "Enseignants",
+    "assistants": "Personnel enseignant",
     "students": "Étudiants",
     "managers": "Référents",
     "status": "Incidents",
-    "news": "Actualités",
     "analytics": "Analytique",
     "courseHealth": "Analyse du cours",
     "forms": "Formulaires",
     "activity": "Activité des étudiants",
     "subjects": "Matières",
-    "sessions": "Séances",
     "scoresheets": "Feuilles de notes",
     "posts": "Publications",
     "materials": "Ressources",
@@ -41,11 +33,7 @@
     "audit": "Journal d'activité",
     "studyPrograms": "Filières",
     "attendances": "Registre",
-    "absences": "Absences",
-    "compare": "Comparer les séances",
     "qrCode": "Code QR",
-    "reports": "Rapports",
-    "comparison": "Comparer les matières",
     "docs": "Documentation",
     "mail": "Messagerie",
     "integrationCatalog": "Catalogue des intégrations",
@@ -62,12 +50,9 @@
     "documents": "Documents",
     "slides": "Présentations",
     "storage": "Stockage",
-    "storageQuotas": "Quotas",
-    "storageFileTypes": "Types de fichiers",
-    "storageStatistics": "Statistiques",
-    "storageAudit": "Historique",
+    "storageQuotas": "Règles",
     "storageProvider": "Utilisation",
-    "exams": "Examens",
+    "exams": "Sessions d’examen",
     "teams": "Équipes",
     "syllabus": "Plan de travail",
     "coursePreview": "Vue étudiant",
@@ -86,8 +71,23 @@
     "content": "Contenu",
     "schedule": "Planning",
     "learning": "Apprentissage",
-    "attendanceCalendar": "Calendrier de présence",
-    "attendanceAnalytics": "Analyse de présence"
+    "attendanceAnalytics": "Analyse de présence",
+    "communication": "Communication",
+    "sectionPeople": "Cours et étudiants",
+    "sectionPlanning": "Planification",
+    "sectionRecording": "Saisie",
+    "sectionRecords": "Historique",
+    "checkIn": "Appel",
+    "sectionGrades": "Notes",
+    "sectionChecks": "Évaluation",
+    "sectionExam": "Examen",
+    "banks": "Banques de questions",
+    "quizzes": "Quiz",
+    "practical": "Travaux pratiques",
+    "flashcardSets": "Cartes mémoire",
+    "examPapers": "Composition d’examen",
+    "examDraw": "Tirage de questions",
+    "staffShort": "Personnel"
   },
   "roles": {
     "student": "Étudiant",
@@ -102,8 +102,6 @@
   "sidebar": {
     "logout": "Déconnexion",
     "settings": "Paramètres",
-    "appearance": "Apparence",
-    "guide": "eGuide",
     "whatsNew": "Nouveautés",
     "more": "Plus",
     "language": "Langue",
@@ -112,14 +110,15 @@
     "search": "Recherche",
     "skipToContent": "Aller au contenu",
     "privacy": "Confidentialité",
-    "terms": "Conditions d’utilisation"
+    "terms": "Conditions d’utilisation",
+    "help": "Aide",
+    "about": "À propos"
   },
   "mobile": {
-    "more": "Plus",
+    "more": "Menu",
     "account": "Compte",
     "settings": "Paramètres",
     "appearance": "Apparence",
-    "guide": "eGuide",
     "logout": "Déconnexion"
   },
   "common": {
@@ -152,7 +151,7 @@
     "new": "Nouveau",
     "beta": "Stable",
     "operational": "Opérationnel",
-    "version": "v{{version}} · A/B",
+    "version": "v{{version}}",
     "build": "© 2026 Stative Software Solutions",
     "copyright": "© {{year}} Stative Software Solutions · tous droits réservés",
     "clearSearch": "Effacer la recherche",
@@ -195,13 +194,11 @@
     "frShort": "FR"
   },
   "commandPalette": {
-    "placeholder": "Rechercher une page, un terme...",
+    "placeholder": "Page, matière, étudiant ou action",
     "noResults": "Aucun résultat",
     "recent": "Récent",
-    "suggested": "Suggéré",
     "navigate": "naviguer",
     "select": "sélectionner",
-    "commandsGroup": "Commandes",
     "commands": {
       "themeDark": "Passer au thème sombre",
       "themeLight": "Passer au thème clair",
@@ -215,7 +212,18 @@
         "hu": "Changer la langue en hongrois"
       }
     },
-    "pages": "Pages"
+    "pages": "Pages",
+    "filters": {
+      "all": "Tout",
+      "page": "Pages",
+      "subject": "Matières",
+      "student": "Étudiants",
+      "action": "Actions"
+    },
+    "typeStudent": "Tapez un nom ou un matricule, au moins deux caractères.",
+    "searching": "Recherche…",
+    "clearRecent": "Effacer les récents",
+    "noResultsHint": "Essayez un autre terme."
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · paramètres",
@@ -486,7 +494,10 @@
     "COURSE_DESIGN_PUBLISH_BLOCKED": "Corrigez les problèmes critiques du plan avant publication.",
     "TWO_FA_DELIVERY_ERROR": "Le code de vérification n'a pas pu être envoyé. Veuillez réessayer.",
     "TWO_FA_INTERNAL_ERROR": "Le code de vérification n'a pas pu être vérifié. Veuillez réessayer.",
-    "BOT_CHECK_FAILED": "La vérification anti-robot a échoué. Patientez un instant et réessayez."
+    "BOT_CHECK_FAILED": "La vérification anti-robot a échoué. Patientez un instant et réessayez.",
+    "TRANSCRIPT_PDF_UNAVAILABLE": "Le PDF de l'attestation n'a pas pu être préparé. Réessayez.",
+    "FACULTY_HAS_DATA": "La faculté ne peut pas être supprimée : elle contient encore des comptes, des départements ou des programmes d'études.",
+    "UNIVERSITY_HAS_DATA": "L'université ne peut pas être supprimée : elle contient encore des facultés ou des comptes."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Inscription réussie.",
@@ -556,7 +567,6 @@
   "academicCalendar": {
     "title": "Calendrier de travail",
     "subtitle": "Le calendrier de travail de la faculté pour les semestres, les cours, les jours non travaillés et les examens.",
-    "scope": "Calendrier pour",
     "faculty": "Faculté",
     "university": "Université",
     "rangeStart": "Du",
@@ -567,25 +577,10 @@
     "addEntry": "Ajouter une date",
     "emptyManager": "Ajoutez les semestres, jours de cours, jours non travaillés, rattrapages, examens et dates importantes.",
     "emptyReadOnly": "Le référent de faculté n'a pas encore ajouté de dates pour cette année.",
-    "readOnly": "Consultez les dates officielles des cours, les jours non ouvrés, les rattrapages et les périodes d’examens, puis téléchargez le calendrier au format PDF.",
-    "viewerDescription": "Consultez le calendrier de travail de votre faculté et toutes les dates importantes de l’année universitaire.",
     "academicYearLabel": "Année académique",
     "academicYearPlaceholder": "2026/2027",
     "overview": "Vue d’ensemble du calendrier",
     "facultyWorkCalendar": "Calendrier de travail de la faculté",
-    "facultyWorkCalendarDescription": "Planifiez les semestres, les jours de cours, les jours non travaillés, les rattrapages et les examens de votre faculté.",
-    "semesters": {
-      "winter": "Semestre d'hiver",
-      "summer": "Semestre d'été"
-    },
-    "tabs": {
-      "semesters": "Semestres",
-      "exams": "Périodes d'examens"
-    },
-    "views": {
-      "overview": "Vue annuelle",
-      "exams": "Périodes d'examens"
-    },
     "defineSemester": "Définir le semestre",
     "weekdays": {
       "monday": "Lundi",
@@ -605,7 +600,6 @@
       "saturday": "Sam",
       "sunday": "Dim"
     },
-    "legend": "Légende",
     "legendManagement": {
       "title": "Gérer la légende",
       "description": "Choisissez les couleurs et les noms utilisés pour les dates du calendrier.",
@@ -688,7 +682,8 @@
       "duplicateRows": "Certaines dates existent déjà et ont été ignorées.",
       "success": "Le calendrier a été importé. {{count}} dates ont été ajoutées.",
       "error": "Le calendrier n’a pas pu être importé.",
-      "importedRows": "Dates importées"
+      "importedRows": "Dates importées",
+      "done": "Calendrier importé."
     },
     "template": {
       "title": "Commencer avec l’année universitaire précédente",
@@ -704,14 +699,6 @@
       "overwriteWarning": "Cette année universitaire contient déjà des dates. Choisissez si vous souhaitez les compléter ou les remplacer.",
       "success": "Le calendrier précédent a été copié.",
       "error": "Le calendrier précédent n’a pas pu être copié."
-    },
-    "summary": {
-      "semesters": "Semestres",
-      "teaching": "Cours",
-      "nonWorking": "Jours non travaillés",
-      "makeUp": "Rattrapages",
-      "exams": "Examens",
-      "important": "Dates importantes"
     },
     "months": {
       "0": "Janvier",
@@ -767,6 +754,24 @@
         "important": "Date importante",
         "custom": "Personnalisé"
       }
+    },
+    "listTitle": "Dates",
+    "yearTitle": "Par mois",
+    "now": "En cours",
+    "inDays_one": "Dans {{count}} jour",
+    "inDays_other": "Dans {{count}} jours",
+    "past": "Dates passées ({{count}})",
+    "noneOnDay": "Rien ce jour-là.",
+    "emptyTitle": "Le calendrier est vide",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "actions": "Actions du calendrier",
+    "dialog": {
+      "editPeriod": "Modifier la période",
+      "editBlackout": "Modifier le jour chômé",
+      "deleteTitle": "Supprimer « {{name}} » ?",
+      "deleteDescription": "L'entrée disparaît du calendrier pour tout le monde. Cette action est irréversible.",
+      "deleted": "Retiré du calendrier."
     }
   },
   "bulkApproval": {
@@ -783,5 +788,52 @@
     "error": "Les comptes n'ont pas été approuvés. Veuillez réessayer.",
     "selectAll": "Tout sélectionner",
     "selectRow": "Sélectionner {{name}}"
+  },
+  "theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "auto": "Auto"
+  },
+  "noSubjects": {
+    "title": "Aucune matière active",
+    "hint": "Cette page fonctionne dans une matière.",
+    "open": "Aller aux matières"
+  },
+  "datePicker": {
+    "placeholderDate": "Choisir une date",
+    "placeholderDateTime": "Choisir date et heure",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "hour": "Heure",
+    "minute": "Minute",
+    "clear": "Effacer",
+    "done": "Terminé"
+  },
+  "accent": {
+    "label": "Couleur",
+    "steel": "Acier",
+    "lime": "Citron vert",
+    "teal": "Turquoise",
+    "forest": "Forêt",
+    "plum": "Prune",
+    "graphite": "Graphite"
+  },
+  "about": {
+    "system": "À propos",
+    "support": "Assistance",
+    "website": "Site web"
+  },
+  "footer": {
+    "rights": "Tous droits réservés. Les noms et marques cités appartiennent à leurs propriétaires respectifs."
+  },
+  "facultySwitcher": {
+    "label": "Faculté",
+    "all": "Toutes les facultés",
+    "allShort": "Toutes",
+    "search": "Rechercher une faculté",
+    "noResults": "Aucune faculté ne correspond.",
+    "emptyTitle": "Aucune faculté",
+    "emptyDescription": "Ajoutez une université et une faculté pour gérer ici ses membres et programmes."
   }
 }

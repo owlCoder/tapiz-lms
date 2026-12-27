@@ -26,25 +26,15 @@ export type ParsedImportPayload = {
   questions: ImportedQuestionDraft[];
 };
 
-export type QuestionBankImportSectionProps = {
+export type ImportBankDialogProps = {
   subjectId: number;
   onImported?: (bankId: number) => void;
-};
-
-export type QuestionBankImportControlsProps = {
-  bankName: string;
-  importedQuestionsCount: number;
-  fileInputRef: React.RefObject<HTMLInputElement | null>;
-  onBankNameChange: (value: string) => void;
-  onClear: () => void;
-  onFileChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onClose: () => void;
 };
 
 export type QuestionImportPreviewProps = {
   questions: ImportedQuestionDraft[];
-  isImporting: boolean;
   onAddQuestion: () => void;
-  onImport: () => void;
   onQuestionChange: (index: number, nextQuestion: ImportedQuestionDraft) => void;
   onQuestionDelete: (index: number) => void;
 };

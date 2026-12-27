@@ -1,36 +1,22 @@
 import { useState } from "react";
-import { env } from "../../../lib/env";
-import { fetchAndDownloadExport } from "../../../lib/exportApi";
-import type { TranscriptSubjectRow } from "../models";
-
-interface TranscriptExportStudent {
-  name: string;
-  indexNumber?: string;
-}
+import { studentService } from "@tapizlabs/sdk/students";
+import { useTranslation } from "react-i18next";
+import { downloadBlob } from "../../../lib/exportApi";
+import { useToast } from "../../../shared/hooks/useToast";
 
 export function useTranscriptPdfExport() {
   const [exporting, setExporting] = useState(false);
+  const { showToast } = useToast();
+  const { t } = useTranslation("transcript");
 
-  const exportTranscript = async (student: TranscriptExportStudent, rows: TranscriptSubjectRow[]) => {
+  // The server fills in the rows: the browser only asks for the document.
+  const exportTranscript = async () => {
     setExporting(true);
     try {
-      await fetchAndDownloadExport(
-        `${env.pdfApiUrl}/api/pdf/transcript`,
-        {
-          student,
-          subjects: rows.map((r) => ({
-            subjectName: r.subjectName,
-            subjectCode: r.subjectCode,
-            sheetCount: r.sheetCount,
-            attendedAllTime: r.attendedAllTime,
-            totalSessionsAllTime: r.totalSessionsAllTime,
-            examsRegistered: r.exams.registered,
-            examsPassed: r.exams.passed,
-            examsUpcoming: r.exams.upcoming,
-          })),
-        },
-        `transcript_${new Date().toISOString().slice(0, 10)}.pdf`,
-      );
+      const { data } = await studentService.getTranscriptPdf();
+      downloadBlob(data, `transcript_${new Date().toISOString().slice(0, 10)}.pdf`);
+    } catch {
+      showToast(t("export.error"), false);
     } finally {
       setExporting(false);
     }

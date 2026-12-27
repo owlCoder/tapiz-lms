@@ -1,11 +1,8 @@
-export { ContentLibrarySurface } from "./components/ContentLibrarySurface";
-export { CollectionSidePanel } from "./components/CollectionSidePanel";
-export { CollectionViewerSidePanel } from "./components/CollectionViewerSidePanel";
-export { ContentLibraryTaxonomySurface } from "./components/ContentLibraryTaxonomySurface";
-;
+export { CollectionDialog } from "./components/CollectionDialog";
+export { CollectionDetail } from "./components/CollectionDetail";
+export { CollectionList } from "./components/CollectionList";
+export { CollectionViewerDialog } from "./components/CollectionViewerDialog";
+export { LibraryFilters, type LibraryFilterValues } from "./components/LibraryFilters";
+export { TaxonomyDialog } from "./components/TaxonomyDialog";
 export { useContentLibrary } from "./hooks/useContentLibrary";
-export type {
-  
-  
-  SaveCollectionDraftInput,
-} from "./hooks/useContentLibrary";
+export type { SaveCollectionDraftInput } from "./hooks/useContentLibrary";

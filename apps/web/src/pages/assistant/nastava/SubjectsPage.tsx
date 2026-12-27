@@ -1,23 +1,16 @@
-import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useQuery } from "@tanstack/react-query";
-import { Book, Info, WarningTriangle, Plus } from "@tapizlabs/ui";
-import { ConfirmDialog } from "@tapizlabs/ui";
-import { InfoBanner } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Button, CheckCircle, ConfirmDialog, Package, Plus } from "@tapizlabs/ui";
 import {
   SubjectDetailPanel,
   SubjectForm,
   SubjectListPanel,
+  useInitialSubject,
   useSubjectsPageController,
 } from "../../../features/subjects";
 import { facultyManagerService, type StudyProgram } from "../../../features/facultyManager";
-import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
-
-function SubjectsPageLoading() {
-  return <PageLoadingState />;
-}
-
+import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { setActiveSubjectId } from "../../../shared/subject-switcher/store";
 
 export default function SubjectsPage() {
   const controller = useSubjectsPageController();
@@ -28,20 +21,135 @@ export default function SubjectsPage() {
     queryFn: () => facultyManagerService.getStudyPrograms().then((r) => r.data),
   });
 
+  const visible = [...controller.subjects, ...controller.inactiveSubjects];
+  // Read the chosen subject from the list, so a removed one never stays open.
+  const selected = visible.find((subject) => subject.id === controller.selectedSubject?.id) ?? null;
+  useInitialSubject({
+    subjects: controller.subjects,
+    visible,
+    selectedId: controller.selectedSubject?.id ?? null,
+    onSelect: controller.selectSubject,
+    onLinked: controller.selectSubject,
+  });
+
+  if (controller.isLoading) return <PageLoadingState />;
+
   return (
-    <>
+    <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <ScreenTitle title={t("page.title")} subtitle={t("page.subtitle", { count: controller.subjects.length })}>
+        <Button variant="primary" icon={<Plus size={16} />} onClick={form.startCreate}>{t("page.newSubject")}</Button>
+      </ScreenTitle>
+
+      {/* Phones show the list or the chosen subject, never both. */}
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[21rem_minmax(0,1fr)]">
+        <div className={selected ? "hidden lg:block" : ""}>
+          <SubjectListPanel
+            subjects={controller.subjects}
+            inactiveSubjects={controller.inactiveSubjects}
+            selectedSubjectId={selected?.id ?? null}
+            onSelect={(subject) => {
+              // Other pages follow the subject chosen here.
+              setActiveSubjectId(subject.id);
+              controller.selectSubject(subject);
+            }}
+            onHover={controller.handleHover}
+            onCreate={form.startCreate}
+            onReorder={controller.handleReorder}
+          />
+        </div>
+        {selected && (
+          <SubjectDetailPanel
+            key={selected.id}
+            subject={selected}
+            onBack={controller.clearSelection}
+            onEdit={() => form.startEdit(selected)}
+            onArchive={() => controller.setConfirmDeactivate(selected)}
+            onActivate={() => controller.setConfirmActivate(selected)}
+            onToggleSelfEnrollment={(enabled) => void controller.handleToggleSelfEnrollment(selected, enabled)}
+            enrolled={{
+              students: controller.enrolledStudents,
+              loading: controller.loadingEnrolled,
+              page: controller.enrolledPage,
+              onPageChange: controller.setEnrolledPage,
+              busyId: controller.enrollLoading,
+              onUnenroll: controller.handleUnenroll,
+              removingAll: controller.batchUnenrollLoading,
+              onBatchUnenroll: controller.handleBatchUnenroll,
+            }}
+            available={{
+              students: controller.availableStudents,
+              total: controller.availableTotalCount,
+              page: controller.availablePage,
+              totalPages: controller.availableTotalPages,
+              loading: controller.loadingAvailable,
+              filters: controller.availableFilters,
+              onFilterChange: controller.handleAvailableFilterChange,
+              onPageChange: controller.setAvailablePage,
+              enrolling: controller.batchEnrollLoading,
+              onEnroll: controller.handleEnrollBulk,
+            }}
+            onShowToast={controller.showToast}
+          />
+        )}
+      </div>
+
+      <SubjectForm
+            isOpen={form.showCreateForm || form.editingSubject !== null}
+            mode={form.editingSubject ? "edit" : "create"}
+            name={form.formName}
+            code={form.formCode}
+            academicYear={form.formAcademicYear}
+            absenceThreshold={form.formThreshold}
+            sessionTypeLimits={form.formSessionTypeLimits}
+            weeklyHours={form.formWeeklyHours}
+            studyProgramId={form.formStudyProgramId}
+            studyPrograms={studyPrograms}
+            minAttendancePct={form.formMinAttendancePct}
+            qrRotateIntervalSec={form.formQrRotateIntervalSec}
+            smer={form.editingSubject ? (form.editingSubject.smer ?? "") : form.formSmer}
+            loading={form.formLoading}
+            onNameChange={form.setFormName}
+            onCodeChange={form.setFormCode}
+            onAcademicYearChange={form.setFormAcademicYear}
+            onThresholdChange={form.setFormThreshold}
+            onLimitsChange={form.setFormSessionTypeLimits}
+            onWeeklyHoursChange={form.setFormWeeklyHours}
+            onStudyProgramIdChange={form.setFormStudyProgramId}
+            onMinAttendancePctChange={form.setFormMinAttendancePct}
+            onQrRotateIntervalSecChange={form.setFormQrRotateIntervalSec}
+            onSmerChange={form.setFormSmer}
+            templateSubjects={controller.subjects}
+            templateSubjectId={form.templateSubjectId}
+            selectedTemplateAssistantIds={form.selectedTemplateAssistantIds}
+            onApplyTemplate={form.applyTemplate}
+            onToggleTemplateAssistant={form.toggleTemplateAssistant}
+            templateCopyOptions={form.templateCopyOptions}
+            templatePreview={form.templatePreview}
+            templatePreviewLoading={form.templatePreviewLoading}
+            templatePreviewError={form.templatePreviewError}
+            onRetryTemplatePreview={form.retryTemplatePreview}
+            onTemplateCopyOptionChange={form.setTemplateCopyOption}
+            onSubmit={form.editingSubject
+              ? () => form.handleUpdate(
+                controller.selectedSubject?.id,
+                controller.handleSubjectUpdated,
+                (message) => controller.showToast(message, false),
+              )
+              : () => form.handleCreate(
+                controller.handleSubjectCreated,
+                (message) => controller.showToast(message, false),
+                (message) => controller.showToast(message, false),
+              )}
+            onCancel={form.cancelForm}
+          />
 
       {controller.confirmDeactivate && (
         <ConfirmDialog
-          icon={<WarningTriangle size={20} />}
+          icon={<Package size={18} />}
+          confirmIcon={<Package size={15} />}
           title={t("confirm.archiveTitle")}
-          danger
-          description={
-            <>
-              {t("confirm.archiveDescBefore")} <strong className="text-primary-300">{controller.confirmDeactivate.name}</strong> {t("confirm.archiveDescAfter")}
-            </>
-          }
-          confirmLabel={t("confirm.archiving")}
+          description={t("confirm.archiveDesc", { name: controller.confirmDeactivate.name })}
+          confirmLabel={t("confirm.archive")}
           loading={controller.deactivateSubject.isPending}
           onConfirm={controller.handleDeactivate}
           onCancel={() => controller.setConfirmDeactivate(null)}
@@ -50,165 +158,16 @@ export default function SubjectsPage() {
 
       {controller.confirmActivate && (
         <ConfirmDialog
-          icon={<Info className="text-txt-3" size={20} />}
+          icon={<CheckCircle size={18} />}
+          confirmIcon={<CheckCircle size={15} />}
           title={t("confirm.activateTitle")}
-          description={
-            <>
-              {t("confirm.activateDescBefore")} <strong className="text-primary-300">{controller.confirmActivate.name}</strong> {t("confirm.activateDescAfter")}
-            </>
-          }
-          confirmLabel={t("confirm.activating")}
+          description={t("confirm.activateDesc", { name: controller.confirmActivate.name })}
+          confirmLabel={t("confirm.activate")}
           loading={controller.activateSubject.isPending}
           onConfirm={controller.handleActivate}
           onCancel={() => controller.setConfirmActivate(null)}
         />
       )}
-
-      <div className="space-y-4 px-2 sm:space-y-5 sm:px-0" style={{ animation: "var(--animate-fade-in-up)" }}>
-        {controller.isLoading ? (
-          <SubjectsPageLoading />
-        ) : (
-          <>
-            <PageHeader
-              title={t("page.title")}
-              subtitle={t("page.subtitle", { count: controller.subjects.length })}
-              icon={<Book size={18} />}
-              action={(
-                <Button variant="primary" icon={<Plus size={14} />} onClick={form.startCreate}>
-                  {controller.t("page.newSubject")}
-                </Button>
-              )}
-              aside={<InfoBanner text={t("page.info")} />}
-            />
-
-            <SubjectForm
-                  isOpen={form.showCreateForm || form.editingSubject !== null}
-                  mode={form.editingSubject ? "edit" : "create"}
-                  name={form.formName}
-                  code={form.formCode}
-                  academicYear={form.formAcademicYear}
-                  absenceThreshold={form.formThreshold}
-                  sessionTypeLimits={form.formSessionTypeLimits}
-                  weeklyHours={form.formWeeklyHours}
-                  studyProgramId={form.formStudyProgramId}
-                  studyPrograms={studyPrograms}
-                  minAttendancePct={form.formMinAttendancePct}
-                  qrRotateIntervalSec={form.formQrRotateIntervalSec}
-                  smer={form.editingSubject ? (form.editingSubject.smer ?? "") : form.formSmer}
-                  loading={form.formLoading}
-                  onNameChange={form.setFormName}
-                  onCodeChange={form.setFormCode}
-                  onAcademicYearChange={form.setFormAcademicYear}
-                  onThresholdChange={form.setFormThreshold}
-                  onLimitsChange={form.setFormSessionTypeLimits}
-                  onWeeklyHoursChange={form.setFormWeeklyHours}
-                  onStudyProgramIdChange={form.setFormStudyProgramId}
-                  onMinAttendancePctChange={form.setFormMinAttendancePct}
-                  onQrRotateIntervalSecChange={form.setFormQrRotateIntervalSec}
-                  onSmerChange={form.setFormSmer}
-                  templateSubjects={controller.subjects}
-                  templateSubjectId={form.templateSubjectId}
-                  selectedTemplateAssistantIds={form.selectedTemplateAssistantIds}
-                  onApplyTemplate={form.applyTemplate}
-                  onToggleTemplateAssistant={form.toggleTemplateAssistant}
-                  templateCopyOptions={form.templateCopyOptions}
-                  templatePreview={form.templatePreview}
-                  templatePreviewLoading={form.templatePreviewLoading}
-                  templatePreviewError={form.templatePreviewError}
-                  onRetryTemplatePreview={form.retryTemplatePreview}
-                  onTemplateCopyOptionChange={form.setTemplateCopyOption}
-                  onSubmit={form.editingSubject
-                    ? () => form.handleUpdate(
-                      controller.selectedSubject?.id,
-                      controller.handleSubjectUpdated,
-                      (message) => controller.showToast(message, false),
-                    )
-                    : () => form.handleCreate(
-                      controller.handleSubjectCreated,
-                      (message) => controller.showToast(message, false),
-                      (message) => controller.showToast(message, false),
-                    )}
-                  onCancel={form.cancelForm}
-                />
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-              <div className="col-span-full flex flex-wrap items-center gap-2">
-                <SegmentedTabs
-                  activeId={controller.subjectTab}
-                  onChange={controller.handleSubjectTabChange}
-                  buttonClassName="min-w-[152px] justify-between capitalize"
-                  items={[
-                    {
-                      id: "aktivni",
-                      label: (
-                        <>
-                          <span className="h-2.5 w-2.5 rounded-xs bg-good" />
-                          {controller.t("tabs.active")}
-                        </>
-                      ),
-                      badge: controller.subjects.length,
-                    },
-                    {
-                      id: "neaktivni",
-                      label: (
-                        <>
-                          <span className="h-2.5 w-2.5 rounded-xs bg-txt-4" />
-                          {controller.t("tabs.inactive")}
-                        </>
-                      ),
-                      badge: controller.inactiveSubjects.length,
-                    },
-                  ]}
-                />
-              </div>
-
-              <div>
-                <SubjectListPanel
-                  subjects={controller.subjects}
-                  inactiveSubjects={controller.inactiveSubjects}
-                  tab={controller.subjectTab}
-                  selectedSubjectId={controller.selectedSubject?.id ?? null}
-                  onSelect={controller.handleSubjectSelect}
-                  onEdit={form.startEdit}
-                  onDeactivate={controller.setConfirmDeactivate}
-                  onActivate={controller.setConfirmActivate}
-                  onToggleSelfEnrollment={controller.handleToggleSelfEnrollment}
-                  onHover={controller.handleHover}
-                  onReorder={controller.handleReorder}
-                />
-              </div>
-
-              <SubjectDetailPanel
-                selectedSubject={controller.selectedSubject}
-                subjectTab={controller.subjectTab}
-                panelTab={controller.panelTab}
-                onPanelTabChange={controller.setPanelTab}
-                availableStudents={controller.availableStudents}
-                availableTotalCount={controller.availableTotalCount}
-                availablePage={controller.availablePage}
-                availableTotalPages={controller.availableTotalPages}
-                loadingAvailable={controller.loadingAvailable}
-                availableFilters={controller.availableFilters}
-                enrolledStudents={controller.enrolledStudents}
-                enrollLoading={controller.enrollLoading}
-                loadingEnrolled={controller.loadingEnrolled}
-                enrolledPage={controller.enrolledPage}
-                batchEnrollLoading={controller.batchEnrollLoading}
-                batchUnenrollLoading={controller.batchUnenrollLoading}
-                onAvailableFilterChange={controller.handleAvailableFilterChange}
-                onAvailablePageChange={controller.setAvailablePage}
-                onEnroll={controller.handleEnroll}
-                onEnrollBulk={controller.handleEnrollBulk}
-                onEnrolledPageChange={controller.setEnrolledPage}
-                onUnenroll={controller.handleUnenroll}
-                onBatchUnenroll={controller.handleBatchUnenroll}
-                onActivate={controller.setConfirmActivate}
-                onShowToast={controller.showToast}
-              />
-            </div>
-          </>
-        )}
-      </div>
-    </>
+    </div>
   );
 }

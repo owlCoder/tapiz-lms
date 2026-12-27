@@ -1,3 +1,4 @@
+import { SegmentedTabs, User, Users } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { RecipientMode } from "./types";
 
@@ -6,36 +7,20 @@ interface RecipientModeSelectorProps {
   onChange: (mode: RecipientMode) => void;
 }
 
-const MODES: RecipientMode[] = ["all", "single"];
-
 export function RecipientModeSelector({ mode, onChange }: RecipientModeSelectorProps) {
   const { t } = useNamespace("notifications");
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="text-2xs font-semibold text-txt-3">
-        {t("modal.recipientLabel")}
-      </p>
-      <div className="flex gap-1.5">
-        {MODES.map((currentMode) => {
-          const isActive = mode === currentMode;
-          return (
-            <button
-              key={currentMode}
-              type="button"
-              onClick={() => onChange(currentMode)}
-              className={`rounded-md border px-3 py-1.5 text-xs transition-colors duration-150 ${
-                isActive
-                  ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
-                  : "border-border-hi bg-ink-300 text-txt-3 hover:border-border"
-              }`}
-            >
-              {currentMode === "all" ? t("modal.allStudents") : t("modal.individual")}
-            </button>
-          );
-        })}
-      </div>
+    <div>
+      <p className="mb-1.5 text-xs font-semibold text-txt-2">{t("modal.recipientLabel")}</p>
+      <SegmentedTabs
+        activeId={mode}
+        onChange={(id) => onChange(id as RecipientMode)}
+        items={[
+          { id: "all", label: t("modal.allStudents"), icon: <Users size={14} /> },
+          { id: "single", label: t("modal.individual"), icon: <User size={14} /> },
+        ]}
+      />
     </div>
   );
 }
-

@@ -1,12 +1,8 @@
 {
   "page": {
     "title": "Formulaires",
-    "subtitle": "{{count}} formulaires · Créez des sondages et collectez des réponses",
-    "subtitle_one": "{{count}} formulaire · Créez des sondages et collectez des réponses",
-    "subtitle_other": "{{count}} formulaires · Créez des sondages et collectez des réponses",
-    "info": "Créez des sondages et questionnaires que les étudiants remplissent via un lien public. Le formulaire doit être actif pour que les étudiants puissent le remplir - les formulaires inactifs n'acceptent pas de nouvelles réponses.",
-    "backToForms": "Retour aux formulaires",
-    "close": "Fermer",
+    "subtitle_one": "{{count}} formulaire",
+    "subtitle_other": "{{count}} formulaires",
     "newForm": "Nouveau formulaire",
     "toastUpdated": "Formulaire mis à jour !",
     "toastCreated": "Formulaire créé !",
@@ -14,17 +10,18 @@
     "toastDeactivated": "Formulaire désactivé",
     "toastToggleError": "Erreur",
     "toastDeleted": "Formulaire supprimé",
-    "toastDeleteError": "Erreur lors de la suppression"
+    "toastDeleteError": "Erreur lors de la suppression",
+    "search": "Chercher un formulaire…",
+    "noMatches": "Aucun formulaire à ce nom.",
+    "back": "Retour à la liste"
   },
   "builder": {
     "newTitle": "Nouveau formulaire",
     "editTitle": "Modifier le formulaire",
-    "subtitle": "Ajoutez des questions et partagez le lien public",
-    "titleLabel": "Titre du formulaire *",
+    "titleLabel": "Titre du formulaire",
     "titlePlaceholder": "ex. Sondage sur la qualité de l'enseignement",
     "descLabel": "Description",
     "descPlaceholder": "Brève explication de l'objectif du formulaire...",
-    "optional": "optionnel",
     "openAtLabel": "Date d'ouverture",
     "openAtHint": "Le formulaire ne sera pas disponible avant ce moment.",
     "closeAtLabel": "Date de fermeture",
@@ -38,10 +35,11 @@
     "errorOptions": "Une question avec options doit avoir au moins une option.",
     "errorToken": "Cet identifiant public est déjà utilisé. Veuillez en choisir un autre.",
     "subjectLabel": "Matière",
-    "subjectNone": "- aucune matière -",
+    "subjectNone": "Sans matière",
     "subjectHint": "Choisissez une matière pour partager le formulaire avec ses assistants.",
     "subjectLockedHint": "La matière ne peut pas être modifiée après la création.",
-    "subjectLabelShort": "Matière"
+    "noQuestionsTitle": "Aucune question",
+    "noQuestionsBody": "Ajoutez la première question avec le bouton ci-dessous."
   },
   "card": {
     "active": "Actif",
@@ -50,16 +48,6 @@
     "responses_other": "{{count}} réponses",
     "from": "du",
     "to": "au",
-    "tooltipLink": "Copier le lien public pour partager le formulaire avec les étudiants",
-    "tooltipResponses": "Voir toutes les réponses soumises pour ce formulaire",
-    "tooltipEdit": "Modifier les questions et les paramètres du formulaire",
-    "tooltipEditDisabled": "Ce formulaire est partagé en lecture seule",
-    "tooltipActivate": "Activer le formulaire - autoriser les soumissions",
-    "tooltipDeactivate": "Désactiver le formulaire - arrêter les nouvelles réponses",
-    "tooltipDeactivateDisabled": "Seul le propriétaire ou un assistant avec droit d’édition peut changer le statut du formulaire",
-    "tooltipDelete": "Supprimer définitivement le formulaire et toutes ses réponses",
-    "btnLink": "Lien",
-    "btnResponses": "Réponses",
     "btnEdit": "Modifier",
     "btnActivate": "Activer",
     "btnDeactivate": "Désactiver",
@@ -78,7 +66,6 @@
     "lastResponse": "Dernière réponse"
   },
   "statsView": {
-    "responses": "réponses",
     "noData": "Aucune réponse",
     "empty": "Aucune donnée statistique pour ce formulaire.",
     "showMore": "Afficher {{count}} de plus",
@@ -105,7 +92,6 @@
     "noAnswer": "Sans réponse"
   },
   "responses": {
-    "subtitle": "Réponses · {{count}} entrées",
     "actions": "Actions",
     "toastUpdated": "Réponse modifiée",
     "toastDeleted": "Réponse supprimée",
@@ -115,7 +101,9 @@
     "toastExcelError": "Erreur lors de l'export Excel",
     "toastPdfOk": "Fichier PDF créé",
     "toastPdfError": "Erreur lors de l'export PDF",
-    "loadError": "Erreur lors du chargement des réponses."
+    "loadError": "Erreur lors du chargement des réponses.",
+    "subtitle_one": "{{count}} réponse",
+    "subtitle_other": "{{count}} réponses"
   },
   "public": {
     "requiredField": "Ce champ est obligatoire",
@@ -168,7 +156,11 @@
     "conditionShowIf": "Afficher si",
     "conditionEquals": "égale",
     "conditionNotEquals": "n'égale pas",
-    "conditionValuePlaceholder": "Réponse attendue"
+    "conditionValuePlaceholder": "Réponse attendue",
+    "textPlaceholder": "Texte de la question",
+    "type": "Type de réponse",
+    "removeOption": "Retirer l’option",
+    "conditionOperator": "Comparaison"
   },
   "publicResults": {
     "title": "Résultats du sondage",
@@ -183,7 +175,6 @@
     "unshareToast": "Le partage des résultats a été révoqué.",
     "toggleError": "Erreur lors du changement de visibilité des résultats.",
     "noResponses": "Aucune réponse pour l'instant.",
-    "tabTable": "Tableau",
     "tabStats": "Statistiques",
     "generatedBy": "Généré par"
   },
@@ -191,7 +182,7 @@
     "title": "Partager le formulaire",
     "subtitle": "Partagez ce formulaire avec les assistants de la matière",
     "member": "Assistant",
-    "choose": "- sélectionner -",
+    "choose": "Choisissez un assistant",
     "permission": "Permission",
     "view": "Lecture",
     "edit": "Édition",
@@ -205,9 +196,9 @@
     "error": "Échec du partage",
     "noSubject": "Ce formulaire n’est pas lié à une matière et ne peut pas être partagé. Attribuez une matière lors de la création.",
     "btn": "Partager",
-    "tooltip": "Partager le formulaire avec les assistants de la matière",
     "badgeView": "Lecture",
-    "badgeEdit": "Édition"
+    "badgeEdit": "Édition",
+    "noSubjectTitle": "Le formulaire n’a pas de matière"
   },
   "student": {
     "title": "Formulaires",
@@ -227,6 +218,7 @@
     "textPlaceholder": "Votre réponse",
     "numberPlaceholder": "Saisir un nombre",
     "selectPlaceholder": "Choisir une option",
-    "submittedThanks": "Merci - votre réponse a été enregistrée."
+    "submittedThanks": "Merci - votre réponse a été enregistrée.",
+    "emptyHint": "Un formulaire apparaît ici dès que l’enseignant l’ouvre."
   }
 }

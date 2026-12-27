@@ -3,11 +3,9 @@ import { useState } from "react";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import { validateFormula } from "../../../../../utils/scoreSheet";
 import { Column } from "../../../../../shared/models/Column";
-import { X, Plus } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { BaseModal, Button, Plus, X } from "@tapizlabs/ui";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector, ColumnType } from "./ColumnTypeSelector";
-import { SidePanel } from "@tapizlabs/ui";
 
 interface AddColumnModalProps {
   isOpen: boolean;
@@ -55,31 +53,19 @@ export function AddColumnModal({ isOpen, sheetColumns, onClose, onAdd }: AddColu
   const isValid = !!name.trim() && (type !== "formula" || (!formulaError && !!formula.trim()));
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen={isOpen}
       onClose={onClose}
       title={t("colModal.addTitle")}
-      subtitle={t("colModal.addSubtitle")}
-      icon={<Plus size={18} className="text-txt-3" />}
-      closeLabel={t("colModal.cancelBtn")}
-      footer={
-        <div className="flex gap-2">
-          <Button
-            variant="primary"
-            fullWidth
-            disabled={!isValid}
-            onClick={handleAdd}
-            icon={<Plus size={14} />}
-          >
-            {t("colModal.addBtn")}
-          </Button>
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            {t("colModal.cancelBtn")}
-          </Button>
-        </div>
-      }
+      icon={<Plus size={18} />}
+      footer={(
+        <>
+          <Button variant="secondary" onClick={onClose} icon={<X size={15} />}>{t("colModal.cancelBtn")}</Button>
+          <Button disabled={!isValid} onClick={handleAdd} icon={<Plus size={15} />}>{t("colModal.addBtn")}</Button>
+        </>
+      )}
     >
-      <div className="space-y-4">
+      <div className="space-y-4 text-left">
         <div>
           <label className="block text-xs font-medium text-txt-2 mb-1">{t("colModal.nameLabel")}</label>
           <input
@@ -135,6 +121,6 @@ export function AddColumnModal({ isOpen, sheetColumns, onClose, onAdd }: AddColu
           />
         )}
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }

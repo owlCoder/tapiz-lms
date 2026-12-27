@@ -9,10 +9,10 @@ export function ImportedQuestionEditor({ question, index, onChange, onDelete }: 
   const { t } = useTranslation("knowledge");
 
   return (
-    <div className="rounded-lg space-y-2 border border-border-hi bg-ink-200 p-3">
+    <div className="space-y-2 rounded-xl border border-border p-3">
       <div className="flex items-center justify-between">
         <p className="text-xs font-semibold text-txt-4">#{index + 1}</p>
-        <Button size="xs" variant="secondary" icon={<Trash size={11} />} onClick={onDelete}>
+        <Button size="sm" variant="ghost" icon={<Trash size={15} />} onClick={onDelete}>
           {t("banks.deleteQuestion")}
         </Button>
       </div>
@@ -25,10 +25,10 @@ export function ImportedQuestionEditor({ question, index, onChange, onDelete }: 
         placeholder={t("banks.questionPlaceholder")}
       />
 
-      <div className="grid gap-2 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
         <Select
           value={question.type}
-          className="text-xs"
+          className="w-full"
           onChange={(event) => {
             const nextType = event.target.value as QuestionType;
             onChange({ ...question, type: nextType, options: ensureValidOptions(nextType, question.options) });
@@ -44,13 +44,13 @@ export function ImportedQuestionEditor({ question, index, onChange, onDelete }: 
           step={0.5}
           value={question.points}
           onChange={(event) => onChange({ ...question, points: Math.max(0.5, Number(event.target.value) || 1) })}
-          className="text-xs"
+          className="w-full"
         />
         <Input
           type="text"
           value={getTagsCsv(question.tags)}
           onChange={(event) => onChange({ ...question, tags: parseTagsCsv(event.target.value) })}
-          className="text-xs"
+          className="w-full"
           placeholder={t("banks.tags.panelTitle")}
         />
       </div>
@@ -67,9 +67,9 @@ export function ImportedQuestionEditor({ question, index, onChange, onDelete }: 
         ))}
         {question.type !== "truefalse" && (
           <Button
-            size="xs"
+            size="sm"
             variant="secondary"
-            icon={<Plus size={11} />}
+            icon={<Plus size={15} />}
             onClick={() => onChange({ ...question, options: [...question.options, { text: "", is_correct: false }] })}
           >
             {t("banks.addOption")}

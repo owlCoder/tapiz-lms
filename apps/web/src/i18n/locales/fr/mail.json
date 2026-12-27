@@ -1,8 +1,6 @@
 {
   "page": {
-    "title": "Messagerie",
-    "subtitle": "Connectez votre compte email et lisez/envoyez des messages directement depuis Tapiz.",
-    "info": "Les nouveaux messages se synchronisent automatiquement tant que la messagerie est ouverte. Utilisez Synchroniser pour vérifier immédiatement le serveur."
+    "title": "Messagerie"
   },
   "empty": {
     "title": "Aucun compte connecté",
@@ -11,16 +9,13 @@
   "accounts": {
     "title": "Comptes",
     "add": "Ajouter un compte",
-    "empty": "Aucun compte connecté.",
-    "remove": "Supprimer",
+    "remove": "Retirer le compte",
     "reauthNeeded": "Ré-authentification requise",
     "deleteTitle": "Supprimer le compte",
-    "deleteDescription": "Êtes-vous sûr de vouloir supprimer ce compte email ? Cette action est irréversible."
+    "deleteDescription": "Le compte {{email}} est retiré de l’application. Les messages sur le serveur sont conservés."
   },
   "folders": {
-    "title": "Dossiers",
-    "empty": "Aucun dossier.",
-    "selectPrompt": "Sélectionnez un dossier pour voir les messages."
+    "label": "Dossiers"
   },
   "messages": {
     "title": "Messages",
@@ -32,7 +27,11 @@
     "bulkDelete": "Supprimer",
     "bulkDeleteForever": "Supprimer définitivement",
     "bulkDeleteForeverTitle": "Supprimer définitivement les messages",
-    "bulkDeleteForeverDescription": "Êtes-vous sûr de vouloir supprimer définitivement {{count}} message(s) ? Cette action est irréversible."
+    "select": "Sélectionner le message : {{subject}}",
+    "unread": "Non lu",
+    "bulkDeleteForeverDescription_one": "{{count}} message sera supprimé définitivement. Il ne pourra pas être récupéré.",
+    "bulkDeleteForeverDescription_other": "{{count}} messages seront supprimés définitivement. Ils ne pourront pas être récupérés.",
+    "selectAll": "Tout"
   },
   "detail": {
     "emptyTitle": "Sélectionnez un message",
@@ -43,7 +42,9 @@
     "deleteForever": "Supprimer définitivement",
     "deleteForeverTitle": "Supprimer définitivement le message",
     "deleteForeverDescription": "Êtes-vous sûr de vouloir supprimer définitivement ce message ? Cette action est irréversible.",
-    "attachments": "Pièces jointes"
+    "attachments": "Pièces jointes",
+    "title": "Message",
+    "back": "Retour"
   },
   "compose": {
     "new": "Nouveau message",
@@ -60,8 +61,6 @@
     "cancel": "Annuler",
     "send": "Envoyer",
     "sending": "Envoi...",
-    "close": "Fermer",
-    "sentTitle": "Message envoyé",
     "sentDescription": "Votre message a été envoyé avec succès.",
     "wrote": "a écrit",
     "errors": {
@@ -74,7 +73,7 @@
   "addAccount": {
     "title": "Ajouter un compte email",
     "subtitle": "Connectez votre compte universitaire, Gmail, Outlook ou IMAP/SMTP personnalisé.",
-    "privacyNotice": "Votre mot de passe est chiffré et stocké en toute sécurité, lié uniquement à votre compte Tapiz LMS. Personne d'autre - ni les autres utilisateurs, ni le personnel de Tapiz - n'a accès à votre mot de passe ni à vos emails.",
+    "privacyNotice": "Le mot de passe est enregistré chiffré et sert uniquement à se connecter à votre compte de messagerie.",
     "presetLabel": "Fournisseur",
     "presetPlaceholder": "Sélectionnez un fournisseur...",
     "emailLabel": "Adresse email",

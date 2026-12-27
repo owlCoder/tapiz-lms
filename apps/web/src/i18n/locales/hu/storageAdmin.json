@@ -3,24 +3,22 @@
     "save": "Mentés",
     "cancel": "Mégse",
     "edit": "Szerkesztés",
-    "remove": "Eltávolítás"
+    "remove": "Eltávolítás",
+    "actionsFor": "Műveletek: {{name}}",
+    "unavailable": "A tárhely nem válaszol",
+    "unavailableHint": "Ellenőrizze a fájltároló szolgáltatást, és töltse újra az oldalt.",
+    "fileCount_one": "{{count}} fájl",
+    "fileCount_other": "{{count}} fájl"
   },
   "quotas": {
-    "title": "Tárhely kvóták",
-    "subtitle": "{{count}} kvóta felülbírálás",
     "info": "Állítson be egy kemény tárhelykorlátot scope-onként (kar, tantárgy vagy felhasználó). Az explicit korlát nélküli scope a szülő kvótáját örökli.",
     "listSection": "Kvóta felülbírálások",
     "scopeFilterPlaceholder": "Szűrés scope előtag szerint…",
-    "empty": "Nincs beállított kvóta felülbírálás.",
+    "empty": "Nincs egyedi kvóta",
     "actions": {
       "add": "Kvóta beállítása"
     },
-    "columns": {
-      "scope": "Scope",
-      "usage": "Kihasználtság",
-      "softThreshold": "Figyelmeztetés",
-      "setBy": "Beállította"
-    },
+    "columns": {},
     "editTitle": "Kvóta beállítása",
     "form": {
       "limitGb": "Korlát (GB)",
@@ -34,23 +32,19 @@
     "toastSaved": "Kvóta mentve.",
     "toastSaveError": "A kvóta mentése sikertelen.",
     "toastRemoved": "Kvóta eltávolítva.",
-    "toastRemoveError": "A kvóta eltávolítása sikertelen."
+    "toastRemoveError": "A kvóta eltávolítása sikertelen.",
+    "emptyHint": "Mindenhol a felettes szint korlátja érvényes.",
+    "rowDetail": "Figyelmeztetés {{pct}}%-nál · beállította: {{name}}"
   },
   "fileTypes": {
-    "title": "Fájltípus szabályzatok",
-    "subtitle": "{{count}} szabályzat",
     "info": "A globális engedélyezési lista mindenhol érvényes, kivéve ha egy scope saját felülbírálást definiál (pl. egy műszaki kar engedélyezi a .zip és .py kiterjesztéseket).",
     "listSection": "Szabályzatok",
     "globalLabel": "Globális alapértelmezett",
-    "empty": "Nincsenek fájltípus szabályzatok.",
+    "empty": "Nincs szabály",
     "actions": {
       "addOverride": "Felülbírálás hozzáadása"
     },
-    "columns": {
-      "scope": "Scope",
-      "extensions": "Engedélyezett kiterjesztések",
-      "setBy": "Beállította"
-    },
+    "columns": {},
     "editGlobalTitle": "Globális szabályzat szerkesztése",
     "editOverrideTitle": "Scope felülbírálás szerkesztése",
     "form": {
@@ -68,13 +62,12 @@
     "toastSaved": "Szabályzat mentve.",
     "toastSaveError": "A szabályzat mentése sikertelen.",
     "toastRemoved": "Felülbírálás eltávolítva.",
-    "toastRemoveError": "A felülbírálás eltávolítása sikertelen."
+    "toastRemoveError": "A felülbírálás eltávolítása sikertelen.",
+    "emptyHint": "Adjon szabályt annak a karnak vagy tárgynak, amelynek más lista kell.",
+    "setBy": "Beállította: {{name}}"
   },
   "statistics": {
-    "title": "Tárhely statisztika",
-    "subtitle": "A storage szolgáltatás kihasználtságának áttekintése",
     "purgeNote": "Minden fájl automatikusan és véglegesen törlődik legkésőbb a feltöltéstől számított 12 hónapon belül.",
-    "overviewSection": "Áttekintés",
     "topScopesSection": "Legnagyobb kihasználtságú scope-ok",
     "trendSection": "Napi trend",
     "empty": "Nincs elérhető adat.",
@@ -86,27 +79,14 @@
       "dedupRatio": "Dedup arány",
       "dedupRatioSub": "Fájl / fizikai objektum"
     },
-    "columns": {
-      "scope": "Scope",
-      "usedBytes": "Felhasznált",
-      "fileCount": "Fájlok",
-      "date": "Dátum",
-      "bytesAdded": "Hozzáadott bájt",
-      "filesAdded": "Hozzáadott fájl"
-    }
+    "columns": {},
+    "busiestDay": "Egy nap legfeljebb: {{size}}"
   },
   "audit": {
     "title": "Tárhely audit napló",
-    "subtitle": "Minden kvóta-, szabályzat- és fájlváltoztatás itt kerül rögzítésre.",
     "retentionNote": "Az audit előzmények 30 napig érhetők el, utána a bejegyzések törlődnek.",
-    "empty": "Nincsenek audit bejegyzések.",
-    "columns": {
-      "time": "Idő",
-      "action": "Művelet",
-      "actor": "Végrehajtó",
-      "scope": "Scope",
-      "fileId": "Fájl"
-    },
+    "empty": "Nincs rögzített változás",
+    "columns": {},
     "filter": {
       "scopePlaceholder": "Scope…",
       "actorPlaceholder": "Végrehajtó…",
@@ -115,11 +95,12 @@
     "pagination": {
       "prev": "Előző",
       "next": "Következő"
-    }
+    },
+    "records": "Változások"
   },
   "provider": {
-    "title": "Szolgáltató kihasználtsága",
-    "subtitle": "Globális fiókkorlátok az aktuális tárhely-szolgáltatóhoz ({{period}})",
+    "title": "Tárhelyhasználat",
+    "subtitle": "Felhasználás: {{period}}",
     "overviewSection": "Áttekintés",
     "breakdownSection": "Kihasználtság karonként",
     "breakdownEmpty": "Még nincs rögzített kihasználtság.",
@@ -133,12 +114,7 @@
       "classAOps": "A osztályú műveletek (írás)",
       "classBOps": "B osztályú műveletek (olvasás)"
     },
-    "columns": {
-      "scope": "Scope",
-      "usedBytes": "Felhasznált",
-      "fileCount": "Fájlok",
-      "pctOfTotal": "% az összesből"
-    },
+    "columns": {},
     "editTitle": "Szolgáltató korlátainak szerkesztése",
     "form": {
       "storageGb": "Tárhelykorlát (GB)",
@@ -152,5 +128,10 @@
     },
     "toastSaved": "Szolgáltató korlátai mentve.",
     "toastSaveError": "A szolgáltató korlátainak mentése sikertelen."
+  },
+  "rules": {
+    "title": "Tárhelyszabályok",
+    "subtitle": "Ki mennyi helyet kap és mely fájlok tölthetők fel",
+    "history": "Változásnapló"
   }
 }

@@ -1,14 +1,10 @@
 {
   "page": {
-    "title": "Tanulókártyák",
-    "subtitle": "Készíts saját kártyakészleteket bármelyik tantárgyhoz, amelyre fel vagy véve.",
     "create": "Új készlet"
   },
   "list": {
     "cardCount": "{{count}} kártya",
-    "open": "Megnyitás",
     "delete": "Készlet törlése",
-    "empty": "Még nincs egyetlen kártyakészleted sem.",
     "deleteSuccess": "A készlet törölve.",
     "deleteError": "A készlet törlése sikertelen.",
     "deleteTitle": "Törli a(z) „{{name}}” készletet?",
@@ -89,9 +85,7 @@
     "error": "A kártyakészlet létrehozása nem sikerült."
   },
   "published": {
-    "title": "Közzétett kártyák",
     "subtitle": "A hallgatókkal megosztott készletei.",
-    "review": "Kártyák áttekintése",
     "release": "Közzététel a hallgatóknak",
     "retract": "Elrejtés a hallgatók elől",
     "visibleBadge": "Látható a hallgatóknak",
@@ -111,15 +105,25 @@
     "emptyTitle": "Nincs közzétett készlet ehhez a tárgyhoz",
     "emptyDescription": "Nyisson meg egy kérdésbankot, válassza ki az átismétlésre érdemes kérdéseket, és tegye közzé kártyakészletként a hallgatóinak.",
     "noCards": "Ez a készlet nem tartalmaz kártyát.",
-    "cardIndex": "{{index}}. kártya, összesen {{total}}"
+    "cardIndex": "{{index}}. kártya, összesen {{total}}",
+    "search": "Kártyacsomag keresése…",
+    "noMatches": "Nincs ilyen nevű csomag."
   },
   "fromTeachers": {
-    "title": "Az oktatóitól",
-    "subtitle": "A gyakorlatvezetők által a tárgyaihoz készített ismétlő készletek.",
     "subjectLabel": "Tárgy",
-    "subjectPlaceholder": "Válasszon tárgyat",
-    "pickSubject": "Válasszon tárgyat a hozzá készített készletek megtekintéséhez.",
-    "empty": "Ehhez a tárgyhoz még nem osztottak meg készletet.",
-    "study": "Tanulás"
+    "subjectPlaceholder": "Válasszon tárgyat"
+  },
+  "learning": {
+    "title": "Tanulás",
+    "search": "Kártyák és gyűjtemények keresése",
+    "own": "Saját kártyák",
+    "teacher": "Oktatóktól",
+    "collection": "Gyűjtemény",
+    "items_one": "{{count}} elem",
+    "items_other": "{{count}} elem",
+    "noMatch": "Nincs találat",
+    "noMatchBody": "Próbáljon másik nevet.",
+    "emptyBody": "Készítsen saját kártyákat; az oktatók kártyái is itt jelennek meg.",
+    "loadError": "A tartalom egy része nem töltődött be. Frissítse az oldalt."
   }
 }

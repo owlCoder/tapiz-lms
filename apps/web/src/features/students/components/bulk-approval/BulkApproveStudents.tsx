@@ -52,6 +52,8 @@ export function BulkApproveStudents({ students, selection }: Props) {
       <BulkApprovalBar
         selectedCount={selection.selectedIds.length}
         loading={approve.isPending}
+        allSelected={selection.allSelected}
+        onSelectAll={selection.toggleAll}
         onClear={selection.clear}
         onApprove={() => { setPendingIds(selection.selectedIds); setConfirming(true); }}
       />

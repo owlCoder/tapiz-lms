@@ -38,6 +38,7 @@ export function StudentFormsView({ subjectId, initialFormId }: StudentFormsViewP
       forms={forms}
       isLoading={isLoading}
       emptyLabel={t("student.empty")}
+      emptyHint={t("student.emptyHint")}
       respondedLabel={t("student.responded")}
       notRespondedLabel={t("student.notResponded")}
       openUntilLabel={t("student.openUntil")}

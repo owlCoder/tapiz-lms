@@ -33,7 +33,7 @@ export function FlashcardCard({ card, index, onUpdate, onDelete, isSaving }: Fla
   }
 
   return (
-    <div className="tapiz-card px-4 py-3">
+    <div className="rounded-xl border border-(--tapiz-card-border) px-4 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <span className="mb-1 inline-block rounded-lg border border-border-hi bg-ink-300 px-1.5 py-0.5 text-2xs text-txt-4">
@@ -43,8 +43,8 @@ export function FlashcardCard({ card, index, onUpdate, onDelete, isSaving }: Fla
           <p className="mt-1 text-sm text-txt-3">{card.answer}</p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
-          <Button size="xs" variant="secondary" icon={<Edit size={12} />} onClick={() => setIsEditing(true)} title={t("detail.edit")} />
-          <Button size="xs" variant="danger" icon={<Trash size={12} />} onClick={() => setConfirmDelete(true)} title={t("detail.deleteCard")} />
+          <Button size="sm" variant="ghost" icon={<Edit size={14} />} onClick={() => setIsEditing(true)} title={t("detail.edit")} aria-label={t("detail.edit")} />
+          <Button size="sm" variant="ghost" icon={<Trash size={14} />} onClick={() => setConfirmDelete(true)} title={t("detail.deleteCard")} aria-label={t("detail.deleteCard")} />
         </div>
       </div>
 

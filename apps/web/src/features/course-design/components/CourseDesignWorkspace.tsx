@@ -1,28 +1,45 @@
 import { useState } from "react";
 import type { CourseDesignNode, CourseDesignPlan } from "@tapizlabs/sdk/course-design";
-import { Activity, CalendarWeek, FormError, Grid, InfoBanner, SegmentedTabs, StatusBadge, Surface } from "@tapizlabs/ui";
-import { useTranslation } from "react-i18next";
+import { Activity, BaseModal, Button, CalendarWeek, Check, ConfirmDialog, FormError, InfoBanner, RotateCcw } from "@tapizlabs/ui";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { StatTiles } from "../../../shared/components/ui/StatTiles";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useToast } from "../../../shared/hooks/useToast";
-import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useCourseDesign } from "../hooks/useCourseDesign";
-import { CourseDesignSummary } from "./CourseDesignSummary";
-import { CourseStructureMap } from "./CourseStructureMap";
+import { CourseDesignNodeDialog } from "./CourseDesignNodeDialog";
 import { CourseDraftChanges } from "./CourseDraftChanges";
+import { CourseStructureMap } from "./CourseStructureMap";
 import { CourseWorkloadPlan } from "./CourseWorkloadPlan";
-import { CourseDesignNodePanel } from "./CourseDesignNodePanel";
 
-export function CourseDesignWorkspace({ subjectId }: { subjectId: number }) {
-  const { t } = useTranslation("courseDesign");
+type Overlay = "changes" | "workload";
+
+/** The plan of one subject: a draft that is checked, then published. */
+export function CourseDesignWorkspace({ subjectId, subjectName }: { subjectId: number; subjectName: string }) {
+  const { t } = useNamespace("courseDesign");
   const { resolveApiError } = useApiError();
   const { showToast } = useToast();
   const { query, saveDraft, discardDraft, publish } = useCourseDesign(subjectId);
-  const [tab, setTab] = useState("map");
+  const [overlay, setOverlay] = useState<Overlay | null>(null);
   const [selectedNode, setSelectedNode] = useState<CourseDesignNode | null>(null);
+  const [confirm, setConfirm] = useState<"publish" | "discard" | null>(null);
   const [error, setError] = useState<string | null>(null);
-  if (query.isLoading) return <PageLoadingState />;
-  if (query.isError || !query.data) return <FormError message={t("errors.load")} />;
   const workspace = query.data;
+
+  if (query.isLoading || !workspace) {
+    return (
+      <>
+        <ScreenTitle title={t("page.title")} subtitle={subjectName} />
+        {query.isError ? <FormError message={t("errors.load")} /> : <PageLoadingState />}
+      </>
+    );
+  }
+
+  const warnings = workspace.diagnostics.filter((item) => item.severity !== "info").length;
+  const critical = workspace.diagnostics.some((item) => item.severity === "critical");
+  const minutes = workspace.nodes.reduce((sum, node) => sum + node.plannedEstimatedMinutes, 0);
+
   const save = (plan: CourseDesignPlan, close = false) => {
     setError(null);
     saveDraft.mutate({ version: workspace.version, plan }, {
@@ -30,27 +47,65 @@ export function CourseDesignWorkspace({ subjectId }: { subjectId: number }) {
       onError: (cause) => setError(resolveApiError(cause, t("errors.save"))),
     });
   };
-  return <div className="space-y-5">
-    <CourseDesignSummary workspace={workspace} />
-    {workspace.hasDraft && <InfoBanner text={t("workspace.draftBanner", { count: workspace.changes.length })} />}
-    <div className="space-y-3">
-      <Surface radius="xl" padding="sm" className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-        <SegmentedTabs className="w-full" buttonClassName="min-w-0 flex-1 justify-center px-2.5 py-2.5 sm:px-4" activeId={tab} onChange={setTab} items={[{ id: "map", label: <ResponsiveLabel compact={t("tabs.mapCompact")} full={t("tabs.map")} />, icon: <Grid size={16} /> }, { id: "changes", label: <ResponsiveLabel compact={t("tabs.changesCompact")} full={t("tabs.changes")} />, icon: <Activity size={16} />, badge: workspace.changes.length || undefined }, { id: "workload", label: <ResponsiveLabel compact={t("tabs.workloadCompact")} full={t("tabs.workload")} />, icon: <CalendarWeek size={16} /> }]} />
-        <div className="flex items-center justify-between gap-3 border-t border-border/60 px-1 pt-2 lg:min-w-40 lg:justify-end lg:border-l lg:border-t-0 lg:px-3 lg:pt-0">
-          <span className="text-xs font-medium text-txt-4">{t("workspace.version", { value: workspace.version })}</span>
-          <StatusBadge variant={workspace.hasDraft ? "pending" : "success"} label={workspace.hasDraft ? t("status.draft") : t("status.published")} />
-        </div>
-      </Surface>
-      <div key={tab} className="animate-fade-in">
-        {tab === "map" && <CourseStructureMap workspace={workspace} saving={saveDraft.isPending} onEdit={setSelectedNode} onSave={(plan) => save(plan)} />}
-        {tab === "changes" && <CourseDraftChanges workspace={workspace} publishing={publish.isPending} discarding={discardDraft.isPending} onEdit={setSelectedNode} onPublish={() => publish.mutate(undefined, { onSuccess: () => showToast(t("messages.published"), true), onError: (cause) => showToast(resolveApiError(cause, t("errors.publish")), false) })} onDiscard={() => discardDraft.mutate(undefined, { onSuccess: () => showToast(t("messages.discarded"), true), onError: (cause) => showToast(resolveApiError(cause, t("errors.discard")), false) })} />}
-        {tab === "workload" && <CourseWorkloadPlan workspace={workspace} onEdit={setSelectedNode} />}
-      </div>
-    </div>
-    <CourseDesignNodePanel node={selectedNode} plan={workspace.plan} saving={saveDraft.isPending} error={error} onClose={() => { setSelectedNode(null); setError(null); }} onSave={(plan) => save(plan, true)} />
-  </div>;
-}
+  const run = (action: "publish" | "discard") => {
+    setConfirm(null);
+    const mutation = action === "publish" ? publish : discardDraft;
+    mutation.mutate(undefined, {
+      onSuccess: () => showToast(t(action === "publish" ? "messages.published" : "messages.discarded"), true),
+      onError: (cause) => showToast(resolveApiError(cause, t(`errors.${action}`)), false),
+    });
+  };
 
-function ResponsiveLabel({ compact, full }: { compact: string; full: string }) {
-  return <><span className="sm:hidden">{compact}</span><span className="hidden sm:inline">{full}</span></>;
+  return (
+    <>
+      <ScreenTitle
+        title={t("page.title")}
+        subtitle={`${subjectName} · ${t("workspace.version", { value: workspace.version })} · ${t(workspace.hasDraft ? "status.draft" : "status.published")}`}
+      >
+        <Button variant="secondary" icon={<CalendarWeek size={16} />} onClick={() => setOverlay("workload")}>{t("tabs.workloadCompact")}</Button>
+        {workspace.changes.length > 0 && (
+          <Button variant="secondary" icon={<Activity size={16} />} onClick={() => setOverlay("changes")}>{`${t("tabs.changesCompact")} (${workspace.changes.length})`}</Button>
+        )}
+        {workspace.hasDraft && (
+          <>
+            <Button variant="ghost" icon={<RotateCcw size={16} />} loading={discardDraft.isPending} onClick={() => setConfirm("discard")}>{t("actions.discard")}</Button>
+            <Button variant="primary" icon={<Check size={16} />} loading={publish.isPending} disabled={critical} onClick={() => setConfirm("publish")}>{t("actions.publish")}</Button>
+          </>
+        )}
+      </ScreenTitle>
+      {workspace.hasDraft && <InfoBanner text={t("workspace.draftBanner", { count: workspace.changes.length })} />}
+      {!selectedNode && <FormError message={error} />}
+      <StatTiles
+        items={[
+          { label: t("summary.content"), value: workspace.nodes.length },
+          { label: t("summary.connections"), value: workspace.edges.filter((edge) => edge.type === "prerequisite").length },
+          { label: t("summary.workload"), value: t("summary.hours", { value: Math.round(minutes / 6) / 10 }) },
+          { label: t("summary.signals"), value: warnings, tone: warnings > 0 ? "warn" : "good" },
+        ]}
+      />
+      <CourseStructureMap workspace={workspace} saving={saveDraft.isPending} onEdit={setSelectedNode} onSave={(plan) => save(plan)} />
+      <BaseModal isOpen={overlay !== null} onClose={() => setOverlay(null)} size="2xl" title={t(overlay === "changes" ? "tabs.changesCompact" : "tabs.workloadCompact")} icon={overlay === "changes" ? <Activity size={20} /> : <CalendarWeek size={20} />}>
+        {overlay === "changes" && <CourseDraftChanges workspace={workspace} onEdit={(node) => { setOverlay(null); setSelectedNode(node); }} />}
+        {overlay === "workload" && <CourseWorkloadPlan workspace={workspace} onEdit={(node) => { setOverlay(null); setSelectedNode(node); }} />}
+      </BaseModal>
+
+      {selectedNode && (
+        <CourseDesignNodeDialog
+          key={selectedNode.key}
+          node={selectedNode}
+          plan={workspace.plan}
+          saving={saveDraft.isPending}
+          error={error}
+          onClose={() => { setSelectedNode(null); setError(null); }}
+          onSave={(plan) => save(plan, true)}
+        />
+      )}
+      {confirm === "publish" && (
+        <ConfirmDialog title={t("confirm.publishTitle")} description={t("confirm.publishDescription", { count: workspace.changes.length })} confirmLabel={t("actions.publish")} cancelLabel={t("actions.cancel")} onConfirm={() => run("publish")} onCancel={() => setConfirm(null)} />
+      )}
+      {confirm === "discard" && (
+        <ConfirmDialog danger title={t("confirm.discardTitle")} description={t("confirm.discardDescription")} confirmLabel={t("actions.discard")} cancelLabel={t("actions.cancel")} onConfirm={() => run("discard")} onCancel={() => setConfirm(null)} />
+      )}
+    </>
+  );
 }

@@ -1,89 +1,50 @@
 import { useTranslation } from "react-i18next";
-import { Checkbox, Switch } from "@tapizlabs/ui";
+import { Button, Switch, X } from "@tapizlabs/ui";
+import { POST_LABEL_CLASSNAME } from "./constants";
+import { DateTimeField } from "../../../../shared/components/ui/date/DateTimeField";
 
 interface PostSchedulePanelProps {
-  enabled:               boolean;
-  onToggleEnabled:       () => void;
-  publishAt:             string;
-  setPublishAt:          (v: string) => void;
-  expiresAt:             string;
-  setExpiresAt:          (v: string) => void;
-  notifyOnPublish:       boolean;
-  setNotifyOnPublish:    (v: boolean) => void;
-  publishToAllGroups:    boolean;
-  setPublishToAllGroups: (v: boolean) => void;
-  onClear:               () => void;
+  enabled: boolean;
+  onToggleEnabled: () => void;
+  publishAt: string;
+  setPublishAt: (value: string) => void;
+  expiresAt: string;
+  setExpiresAt: (value: string) => void;
+  notifyOnPublish: boolean;
+  setNotifyOnPublish: (value: boolean) => void;
+  publishToAllGroups: boolean;
+  setPublishToAllGroups: (value: boolean) => void;
+  onClear: () => void;
 }
 
-const inputCls = "input-field text-xs";
-
 export function PostSchedulePanel({
-  enabled,
-  onToggleEnabled,
-  publishAt,
-  setPublishAt,
-  expiresAt,
-  setExpiresAt,
-  notifyOnPublish,
-  setNotifyOnPublish,
-  publishToAllGroups,
-  setPublishToAllGroups,
-  onClear,
+  enabled, onToggleEnabled, publishAt, setPublishAt, expiresAt, setExpiresAt,
+  notifyOnPublish, setNotifyOnPublish, publishToAllGroups, setPublishToAllGroups, onClear,
 }: PostSchedulePanelProps) {
   const { t } = useTranslation("subjects");
 
   return (
-    <div className="flex flex-col gap-2">
-      <Switch checked={enabled} onChange={onToggleEnabled} label={t("posts.scheduleToggle")} />
+    <div className="flex flex-col gap-3">
+      <Switch checked={enabled} onChange={onToggleEnabled} label={t("posts.scheduleToggle")} description={t("posts.scheduleHint")} />
 
       {enabled && (
-        <div className="rounded-lg space-y-3 border border-border-hi bg-ink-200 p-3 text-sm">
-          <p className="text-xs text-txt-4">{t("posts.scheduleHint")}</p>
-
+        <>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-xs text-txt-3">{t("posts.publishAtLabel")}</label>
-              <input
-                type="datetime-local"
-                value={publishAt}
-                onChange={(e) => setPublishAt(e.target.value)}
-                className={inputCls}
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs text-txt-3">{t("posts.expiresAtLabel")}</label>
-              <input
-                type="datetime-local"
-                value={expiresAt}
-                onChange={(e) => setExpiresAt(e.target.value)}
-                className={inputCls}
-              />
-            </div>
+            <label className="flex flex-col gap-1.5">
+              <span className={POST_LABEL_CLASSNAME}>{t("posts.publishAtLabel")}</span>
+              <DateTimeField value={publishAt} onChange={setPublishAt} />
+            </label>
+            <label className="flex flex-col gap-1.5">
+              <span className={POST_LABEL_CLASSNAME}>{t("posts.expiresAtLabel")}</span>
+              <DateTimeField value={expiresAt} onChange={setExpiresAt} defaultTime="23:59" />
+            </label>
           </div>
-
-          <div className="space-y-2">
-            <Checkbox
-              size="sm"
-              checked={notifyOnPublish}
-              onChange={(e) => setNotifyOnPublish(e.target.checked)}
-              label={t("posts.notifyOnPublish")}
-            />
-            <Checkbox
-              size="sm"
-              checked={publishToAllGroups}
-              onChange={(e) => setPublishToAllGroups(e.target.checked)}
-              label={t("posts.publishToAllGroups")}
-            />
-          </div>
-
-          <button
-            type="button"
-            onClick={onClear}
-            className="text-xs text-txt-3 underline"
-          >
+          <Switch checked={notifyOnPublish} onChange={() => setNotifyOnPublish(!notifyOnPublish)} label={t("posts.notifyOnPublish")} />
+          <Switch checked={publishToAllGroups} onChange={() => setPublishToAllGroups(!publishToAllGroups)} label={t("posts.publishToAllGroups")} />
+          <Button type="button" variant="ghost" size="sm" className="self-start" icon={<X size={14} />} onClick={onClear}>
             {t("posts.clearSchedule")}
-          </button>
-        </div>
+          </Button>
+        </>
       )}
     </div>
   );

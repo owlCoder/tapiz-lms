@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { materialService } from "@tapizlabs/sdk/materials";
+import { BaseModal, Button, ConfirmDialog, Copy, ExternalLink, StatusBadge, Trash } from "@tapizlabs/ui";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useToast } from "../../../shared/hooks/useToast";
-import { ConfirmDialog, SidePanel } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { dateLocale } from "../../../utils/date";
+import { DateTimeField } from "../../../shared/components/ui/date/DateTimeField";
 
 interface Props {
   materialId: number;
-  /** Controls the SidePanel open/close (drives the slide animation). Defaults to true. */
-  isOpen?: boolean;
   onClose: () => void;
 }
 
-export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }: Props) {
-  const { t } = useTranslation("subjects");
+export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
+  const { t } = useNamespace("subjects");
   // Revoking kills the URL for good: regenerating mints a different token, so every link already
   // shared with students stops working. Worth confirming before it happens.
   const [confirmRevoke, setConfirmRevoke] = useState(false);
@@ -30,7 +29,7 @@ export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }:
 
   useEffect(() => {
     materialService.getPublicToken(materialId)
-      .then(r => {
+      .then((r) => {
         if (r.data) {
           setToken(r.data.token);
           setExpiresAt(r.data.expiresAt);
@@ -90,77 +89,54 @@ export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }:
   };
 
   return (
-    <SidePanel
-      isOpen={isOpen}
-      onClose={onClose}
-      title={t("materials.publicLink.title")}
-      icon={<Icon.ExternalLink size={18} className="text-txt-3" />}
-      closeLabel={t("materials.publicLink.close")}
-      footer={
-        loading ? undefined : (
-          <div className="flex gap-2">
-            <Button
-              fullWidth
-              icon={<Icon.ExternalLink size={14} />}
-              loading={saving}
-              onClick={handleGenerate}
-            >
-              {token ? t("materials.publicLink.regenerate") : t("materials.publicLink.generate")}
-            </Button>
+    <>
+      <BaseModal
+        isOpen
+        onClose={onClose}
+        size="md"
+        icon={<ExternalLink size={18} />}
+        title={t("materials.publicLink.title")}
+        xShown
+        footer={loading ? undefined : (
+          <>
             {token && (
-              <Button variant="outline-danger" fullWidth icon={<Icon.Trash size={14} />} onClick={() => setConfirmRevoke(true)} disabled={saving}>
+              <Button variant="outline-danger" icon={<Trash size={15} />} onClick={() => setConfirmRevoke(true)} disabled={saving}>
                 {t("materials.publicLink.revoke")}
               </Button>
             )}
-          </div>
-        )
-      }
-    >
-      {loading ? (
-        <p className="text-sm py-4 text-center text-txt-4">
-          {t("materials.publicLink.loading")}
-        </p>
-      ) : (
-        <div className="space-y-4">
-          {token && (
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <input
-                className="rounded-sm flex-1 min-w-0 px-3 py-2 text-xs outline-none bg-ink-400 border border-border-hi text-txt-2"
-                value={publicUrl ?? ""}
-                readOnly
-                onClick={e => (e.target as HTMLInputElement).select()}
-              />
-              <Button size="sm" variant="secondary" icon={<Icon.Copy size={13} />} onClick={handleCopy} className="w-full sm:w-auto">
-                {t("materials.publicLink.copy")}
-              </Button>
-            </div>
-          )}
-
-          {token && (
-            <p className="text-sm">
-              {isExpired
-                ? <span className="font-semibold text-warn">{t("materials.publicLink.statusExpired")}</span>
-                : expiresAt
-                ? <span className="font-semibold text-good">{t("materials.publicLink.statusActive", { date: new Date(expiresAt).toLocaleDateString() })}</span>
-                : <span className="font-semibold text-good">{t("materials.publicLink.statusUnlimited")}</span>
-              }
-            </p>
-          )}
-
-          <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-txt-3">
-              {t("materials.publicLink.expiryLabel")}
+            <Button variant="primary" icon={<ExternalLink size={15} />} loading={saving} onClick={handleGenerate}>
+              {token ? t("materials.publicLink.regenerate") : t("materials.publicLink.generate")}
+            </Button>
+          </>
+        )}
+      >
+        {loading ? (
+          <PageLoadingState size="compact" />
+        ) : (
+          <div className="space-y-4 text-left">
+            {token && (
+              <div className="space-y-2">
+                <StatusBadge
+                  variant={isExpired ? "warning" : "success"}
+                  label={isExpired
+                    ? t("materials.publicLink.statusExpired")
+                    : expiresAt
+                      ? t("materials.publicLink.statusActive", { date: new Date(expiresAt).toLocaleDateString(dateLocale()) })
+                      : t("materials.publicLink.statusUnlimited")}
+                />
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <input className="input-field min-w-0 flex-1" aria-label={t("materials.publicLink.title")} value={publicUrl ?? ""} readOnly onClick={(e) => e.currentTarget.select()} />
+                  <Button variant="secondary" icon={<Copy size={15} />} onClick={handleCopy}>{t("materials.publicLink.copy")}</Button>
+                </div>
+              </div>
+            )}
+            <label className="block">
+              <span className="label">{t("materials.publicLink.expiryLabel")}</span>
+              <DateTimeField mode="date" value={expiresInput} onChange={setExpiresInput} min={new Date().toISOString().slice(0, 10)} />
             </label>
-            <input
-              type="date"
-              className="rounded-sm px-3 py-2 text-sm outline-none bg-ink-400 border border-border-hi text-txt-1"
-              value={expiresInput}
-              onChange={e => setExpiresInput(e.target.value)}
-              min={new Date().toISOString().slice(0, 10)}
-            />
           </div>
-        </div>
-      )}
+        )}
+      </BaseModal>
 
       {confirmRevoke && (
         <ConfirmDialog
@@ -168,12 +144,11 @@ export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }:
           description={t("materials.publicLink.revokeConfirmDescription")}
           confirmLabel={t("materials.publicLink.revoke")}
           danger
-          icon={<Icon.Trash size={16} />}
+          icon={<Trash size={16} />}
           onConfirm={handleRevoke}
           onCancel={() => setConfirmRevoke(false)}
         />
       )}
-    </SidePanel>
+    </>
   );
 }
-

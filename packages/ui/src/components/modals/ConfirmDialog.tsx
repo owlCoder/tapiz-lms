@@ -21,6 +21,8 @@ export interface ConfirmDialogProps {
   onConfirm: () => void;
   onCancel: () => void;
   icon?: ReactNode;
+  /** Icon of the confirm button; a check, or a bin for destructive actions, when not given. */
+  confirmIcon?: ReactNode;
   danger?: boolean;
   open?: boolean;
 }
@@ -35,6 +37,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
   icon,
+  confirmIcon,
   danger = false,
   open = true,
 }: ConfirmDialogProps) {
@@ -57,58 +60,45 @@ export function ConfirmDialog({
       aria-modal="true"
       aria-labelledby={titleId}
       aria-describedby={resolvedDescription ? descriptionId : undefined}
-      className="tapiz-backdrop fixed inset-0 z-300 flex items-center justify-center p-4"
+      className="tapiz-backdrop fixed inset-0 z-300 flex items-end justify-center sm:items-center sm:p-4"
       onClick={(event) => event.target === event.currentTarget && onCancel()}
     >
       <div
         ref={dialogRef}
         tabIndex={-1}
         aria-busy={loading || undefined}
-        className="tapiz-dialog relative isolate w-full max-w-md overflow-hidden outline-none animate-scale-in motion-reduce:animate-none"
+        className="tapiz-dialog relative isolate w-full overflow-hidden outline-none animate-scale-in motion-reduce:animate-none max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0 sm:max-w-md"
         onClick={(event) => event.stopPropagation()}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-        >
-          <span className="absolute -right-7 -top-8 h-28 w-28 rotate-12 tapiz-glyph [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{resolvedIcon}</span>
-          <span className="absolute -bottom-10 -left-9 h-24 w-24 -rotate-12 tapiz-glyph-soft [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.8]">{resolvedIcon}</span>
-        </div>
-
-        <div className="relative z-10 flex flex-col gap-5 p-5 sm:p-6">
-          <div className="flex items-center gap-3">
-            <div
-              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${danger ? "border-warn/25 bg-warn/10 text-warn" : "tapiz-icon-tile border-transparent"}`}
-            >
-              {resolvedIcon}
-            </div>
-            <h3 id={titleId} className="min-w-0 font-display text-base font-semibold tracking-tight text-txt-1">
+        <div className="relative z-10 flex items-start gap-4 p-5 sm:p-6">
+          <div
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${danger ? "bg-warn/10 text-warn" : "tapiz-icon-tile"}`}
+          >
+            {resolvedIcon}
+          </div>
+          <div className="min-w-0 flex-1">
+            <h3 id={titleId} className="font-display text-base font-semibold tracking-tight text-txt-1">
               {title}
             </h3>
-          </div>
-
-          {resolvedDescription ? (
-            <div className="rounded-xl border border-(--tapiz-card-border) bg-ink-300/40 px-4 py-3.5">
-              <div id={descriptionId} className="text-sm leading-6 text-txt-2">
+            {resolvedDescription ? (
+              <div id={descriptionId} className="mt-1.5 text-sm leading-6 text-txt-2">
                 {resolvedDescription}
               </div>
-            </div>
-          ) : null}
+            ) : null}
+          </div>
         </div>
 
-        <div className="tapiz-dialog-foot relative z-10 flex shrink-0 gap-2 px-4 py-3 sm:px-5">
+        <div className="tapiz-dialog-foot relative z-10 flex shrink-0 flex-wrap justify-end gap-2 px-5 py-3.5 max-sm:pb-[max(0.875rem,env(safe-area-inset-bottom))] max-sm:[&>button]:flex-1">
+          <Button variant="secondary" icon={<X size={15} />} onClick={onCancel} disabled={loading}>
+            {resolvedCancel}
+          </Button>
           <Button
-            variant="primary"
-            size="sm"
-            className="w-1/2"
-            icon={danger ? <Trash size={13} /> : <Check size={13} />}
+            variant={danger ? "danger" : "primary"}
+            icon={confirmIcon ?? (danger ? <Trash size={15} /> : <Check size={15} />)}
             onClick={onConfirm}
             loading={loading}
           >
             {resolvedConfirm}
-          </Button>
-          <Button variant="secondary" size="sm" className="w-1/2" icon={<X size={13} />} onClick={onCancel} disabled={loading}>
-            {resolvedCancel}
           </Button>
         </div>
       </div>

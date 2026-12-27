@@ -25,6 +25,8 @@ import {
   type DocumentContextMenuState,
 } from "./editor/DocumentContextMenu";
 import "./editor/documentSheet.css";
+import { DocumentRuler } from "./word/DocumentRuler";
+import { DocumentStatusBar } from "./word/DocumentStatusBar";
 import type { TiptapDoc } from "../models/DocumentContent";
 import type { HeaderConfig, FooterConfig, PageConfig } from "../models/DocumentConfig";
 import type { Editor } from "@tiptap/react";
@@ -134,12 +136,14 @@ interface Props {
   pageConfig?: PageConfig;
   onChange: (doc: TiptapDoc) => void;
   onReady?: (editor: Editor | null) => void;
+  /** Word count, shown in the status bar. */
+  words?: number;
   resolveImageUrl?: ImageUrlResolver;
   imagesLoading?: boolean;
   onExportHandleChange?: (handle: DocumentExportHandle | null) => void;
 }
 
-export function DocumentEditorTiptap({ content, editable, header, footer, pageConfig = {}, onChange, onReady, resolveImageUrl, imagesLoading = false, onExportHandleChange }: Props) {
+export function DocumentEditorTiptap({ content, editable, header, footer, pageConfig = {}, onChange, onReady, resolveImageUrl, imagesLoading = false, words = 0, onExportHandleChange }: Props) {
   const { t } = useTranslation("documents");
   const [zoom, setZoom] = useState(1);
   const [fitZoom, setFitZoom] = useState(1);
@@ -180,14 +184,14 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
   });
 
   useEffect(() => {
-    if (editor) editor.setEditable(editable);
+    if (editor) editor.setEditable(editable, false);
   }, [editor, editable]);
 
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
     const incoming = JSON.stringify(content);
     const current = JSON.stringify(editor.getJSON());
-    if (incoming !== current) editor.commands.setContent(content as Content);
+    if (incoming !== current) editor.commands.setContent(content as Content, { emitUpdate: false });
   }, [content, editor]);
 
   useEffect(() => {
@@ -224,8 +228,12 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
     setZoom(nextZoom);
   }, [fitZoom]);
 
+  const [pages, setPages] = useState({ current: 1, total: 1 });
+  const onPages = useCallback((current: number, total: number) => setPages({ current, total }), []);
+  const pageVars = resolvePageCssVars(pageConfig) as Record<string, string>;
+
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col bg-ink-300">
+    <div className="relative flex min-h-0 flex-1 flex-col">
       {imagesLoading ? (
         <div
           className="tapiz-doc-image-loading pointer-events-none absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-(--tapiz-selected-border) bg-ink-100/95 px-3 py-1.5 text-xs font-medium text-txt-2 shadow-lg backdrop-blur"
@@ -236,10 +244,10 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
           <span>{t("loading")}</span>
         </div>
       ) : null}
+      <DocumentRuler pageWidthMm={parseFloat(pageVars["--doc-page-w"])} marginMm={parseFloat(pageVars["--doc-margin-x"])} zoom={zoom} />
       <div
         ref={scrollShellRef}
-        className="tapiz-doc-scroll-shell min-h-0 flex-1 overflow-auto px-5 pb-6 pt-3"
-        style={{ background: "radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-primary-300) 5%, transparent), transparent 34%), linear-gradient(180deg, color-mix(in srgb, var(--color-ink-200) 94%, transparent) 0%, color-mix(in srgb, var(--color-ink-100) 98%, transparent) 100%)" }}
+        className="tapiz-doc-scroll-shell min-h-0 flex-1 overflow-auto bg-(--tapiz-bg-surface-muted) px-5 py-5 [scrollbar-gutter:stable_both-edges]"
       >
         <SinglePageSheet
           editor={editor}
@@ -249,6 +257,7 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
           zoom={zoom}
           resolveImageUrl={resolveImageUrl}
           onExportHandleChange={onExportHandleChange}
+          onPages={onPages}
           scrollShellRef={scrollShellRef}
           formatPage={(n, total) => {
             const fmt = footer.pageNumberFormat ?? "withTotal";
@@ -258,51 +267,23 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
           }}
         />
       </div>
-      <ZoomControl zoom={zoom} resetZoom={fitZoom} onZoom={onZoom} />
+      <DocumentStatusBar
+        page={pages.current}
+        pageCount={pages.total}
+        words={words}
+        zoom={zoom}
+        min={ZOOM_MIN}
+        max={ZOOM_MAX}
+        onZoom={onZoom}
+        onResetZoom={() => onZoom(fitZoom)}
+      />
     </div>
   );
 }
 
 const ZOOM_MIN = 0.4;
 const ZOOM_MAX = 2;
-const ZOOM_STEP = 0.1;
-
-function ZoomControl({ zoom, resetZoom, onZoom }: { zoom: number; resetZoom: number; onZoom: (z: number) => void }) {
-  const { t } = useTranslation("documents");
-  const clamp = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
-  return (
-    <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 rounded-xl border border-border/65 bg-ink-300/95 px-1.5 py-1 shadow-lg backdrop-blur-md">
-      <button
-        type="button"
-        title={t("editor.zoomOut")}
-        onClick={() => onZoom(clamp(zoom - ZOOM_STEP))}
-        disabled={zoom <= ZOOM_MIN}
-        className="flex h-7 w-7 items-center justify-center rounded-lg text-base leading-none text-txt-2 transition-colors hover:bg-ink-200 disabled:opacity-40"
-      >
-        −
-      </button>
-      <button
-        type="button"
-        title={t("editor.zoomReset")}
-        onClick={() => onZoom(resetZoom)}
-        className="min-w-11 rounded-lg px-1 py-1 text-center text-xs font-medium tabular-nums text-txt-2 hover:bg-ink-200"
-      >
-        {Math.round(zoom * 100)}%
-      </button>
-      <button
-        type="button"
-        title={t("editor.zoomIn")}
-        onClick={() => onZoom(clamp(zoom + ZOOM_STEP))}
-        disabled={zoom >= ZOOM_MAX}
-        className="flex h-7 w-7 items-center justify-center rounded-lg text-base leading-none text-txt-2 transition-colors hover:bg-ink-200 disabled:opacity-40"
-      >
-        +
-      </button>
-    </div>
-  );
-}
-
-function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImageUrl, formatPage, onExportHandleChange, scrollShellRef }: {
+function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImageUrl, formatPage, onExportHandleChange, onPages, scrollShellRef }: {
   editor: ReturnType<typeof useEditor>;
   header: HeaderConfig;
   footer: FooterConfig;
@@ -311,6 +292,7 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
   resolveImageUrl?: ImageUrlResolver;
   formatPage: (currentPage: number, pageCount: number) => string;
   onExportHandleChange?: (handle: DocumentExportHandle | null) => void;
+  onPages: (current: number, total: number) => void;
   scrollShellRef: React.RefObject<HTMLDivElement | null>;
 }) {
   const { t } = useTranslation("documents");
@@ -328,6 +310,7 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, resolveImag
   const pageHeightPx = physicalPageHeightPx(pageConfig);
   const contentPx = pageContentPx(pageConfig, headerLines.length > 0, hasFooterContent);
   const contentWidthPx = pageContentWidthPx(pageConfig);
+  useEffect(() => { onPages(currentPage, pageCount); }, [currentPage, pageCount, onPages]);
   const zoomRef = useRef(zoom);
   useEffect(() => { zoomRef.current = zoom; }, [zoom]);
 

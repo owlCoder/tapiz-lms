@@ -7,7 +7,9 @@ import "./grade-path.css";
 const format = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(2));
 
 /** Where the total stands on the grade scale, how far it can still go and what a chosen grade needs. */
-export function GradePath({ total }: { total: GradeTotal }) {
+export function GradePath({ total, brief = false }: { total: GradeTotal; brief?: boolean }) {
+  // On a phone a brief path is the number and the bar; the rest waits behind the card's "details".
+  const detail = brief ? "max-sm:hidden" : "";
   const { t } = useTranslation("subjects");
   const earned = Math.max(0, Math.min(total.earned, SCALE_MAX));
   const reached = gradeFor(total.earned);
@@ -31,7 +33,7 @@ export function GradePath({ total }: { total: GradeTotal }) {
             {total.open ? ` · ${t("grades.path.open", { points: format(total.open) })}` : ""}
           </span>
         </p>
-        <fieldset className="grade-path__targets">
+        <fieldset className={`grade-path__targets ${detail}`}>
           <legend>{t("grades.path.target")}</legend>
           <div>
             {GRADE_THRESHOLDS.map(({ grade }) => (
@@ -52,7 +54,7 @@ export function GradePath({ total }: { total: GradeTotal }) {
           <i key={grade} style={{ left: `${points}%` }} />
         ))}
       </div>
-      <div className="grade-path__scale" aria-hidden="true">
+      <div className={`grade-path__scale ${detail}`} aria-hidden="true">
         {GRADE_THRESHOLDS.map(({ grade, points }) => (
           <span key={grade} style={{ left: `${points}%` }}>
             <b>{grade}</b>
@@ -61,8 +63,8 @@ export function GradePath({ total }: { total: GradeTotal }) {
         ))}
       </div>
 
-      <p className="grade-path__advice" role="status">{advice}</p>
-      <p className="m-0 text-xs text-txt-3">{t("grades.path.disclaimer")}</p>
+      <p className={`grade-path__advice ${detail}`} role="status">{advice}</p>
+      <p className={`m-0 text-xs text-txt-3 ${detail}`}>{t("grades.path.disclaimer")}</p>
     </div>
   );
 }

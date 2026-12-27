@@ -5,6 +5,8 @@ export interface NavItem {
   to: string;
   icon: ReactNode;
   external?: boolean;
+  /** The top bar shows only the icon; the label stays as its name and tooltip. */
+  iconOnly?: boolean;
   /**
    * Temporarily unavailable: the entry stays visible so the feature is still
    * discoverable, but it is not navigable: the feature is not ready yet.
@@ -19,6 +21,10 @@ export interface NavItem {
   mobileFeatured?: boolean;
   /** Shorter label for the phone bottom bar, where columns are narrow. */
   mobileLabel?: string;
+  /** Heading of the column this page sits in, inside its group menu. */
+  section?: string;
+  /** Unread or waiting count, shown on the row and on its group tab. */
+  badge?: number;
 }
 
 export interface NavGroup {

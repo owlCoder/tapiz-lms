@@ -1,109 +1,53 @@
-import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
-import { Button, Icons } from "@tapizlabs/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { dateLocale } from "../../../utils/date";
-import { useUpcomingAgenda } from "../../agenda";
+import { AgendaPanel } from "../../../shared/components/ui/days/AgendaPanel";
+import { DayStrip } from "../../../shared/components/ui/days/DayStrip";
+import { useDaySelection } from "../../../shared/components/ui/days/useDaySelection";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useAuth } from "../../auth";
-import { DashboardSections, useDashboardCustomization, type DashboardSectionDef } from "../../personalization";
 import { useStudentMe } from "../../students";
-import { useEnrolledSubjects } from "../../subjects";
-import { useCurrentSemester, useOpenSession } from "../hooks/useStudentHome";
-import { nextDeadline, upcomingDeadlines } from "../models/deadlines";
-import { DeadlinesCard } from "./DeadlinesCard";
-import { NewsCard } from "./NewsCard";
-import { NextCard } from "./NextCard";
-import { SemesterCard } from "./SemesterCard";
-import { SubjectsCard } from "./SubjectsCard";
-import "./student-home.css";
+import { useStudentHome } from "../hooks/useStudentHome";
+import { nextEvent } from "../models/events";
+import { NewsPanel } from "./NewsPanel";
+import { StudentAgendaRow } from "./StudentAgendaRow";
+import { StudentNowPanel } from "./StudentNowPanel";
+import { StudentTitle } from "./StudentTitle";
+import { SubjectsPanel } from "./SubjectsPanel";
+import { WaitingPanel } from "./WaitingPanel";
 
-
+/** The student's first screen: the days, what comes next, what to do now and how each subject stands. */
 export function StudentHome() {
   const { t } = useNamespace("dashboard");
-  const navigate = useNavigate();
   const { user } = useAuth();
-  const now = useMemo(() => new Date(), []);
   const { data: profile } = useStudentMe();
-  const { data: enrolled = [] } = useEnrolledSubjects();
-  const subjects = useMemo(() => {
-    const sorted = [...enrolled].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-    return sorted;
-  }, [enrolled]);
+  const { now, today, selected, offset, select, move } = useDaySelection();
+  const home = useStudentHome(now, offset);
 
-  const semester = useCurrentSemester(now);
-  const open = useOpenSession(subjects);
-  const { data: agenda } = useUpcomingAgenda();
-  const deadlines = useMemo(() => upcomingDeadlines(agenda?.items ?? [], now), [agenda, now]);
-
-  const hour = now.getHours();
-  const greeting = t(hour >= 6 && hour < 12 ? "greetings.morning" : hour < 20 ? "greetings.afternoon" : "greetings.evening");
-  const running = semester && semester.current >= 1 && semester.current <= semester.weeks;
-  const today = now.toLocaleDateString(dateLocale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-
-  const sections: DashboardSectionDef[] = [
-    {
-      id: "timeline",
-      title: t("studentHome.timeline"),
-      render: () => (semester ? <SemesterCard semester={semester} /> : null),
-    },
-    {
-      id: "overview",
-      title: t("studentHome.today"),
-      render: () => (
-        <div className="home-today">
-          <NextCard open={open} next={nextDeadline(deadlines)} />
-          <DeadlinesCard deadlines={deadlines} now={now} />
-          <NewsCard />
-        </div>
-      ),
-    },
-    {
-      id: "subject",
-      title: t("studentHome.subjects"),
-      required: true,
-      render: () => <SubjectsCard subjects={subjects} />,
-    },
-  ];
-
-  const dash = useDashboardCustomization({
-    sections,
-    defaultShortcuts: [
-      { id: "/dashboard/scan", label: t("common:nav.scanQr"), meta: t("student.heroScanMeta"), icon: Icons.scan, to: "/dashboard/scan" },
-      { id: "/dashboard/my-qr", label: t("common:nav.myQr"), meta: t("student.heroMyQrMeta"), icon: Icons.qrCode, to: "/dashboard/my-qr" },
-    ],
-    maxShortcuts: 6,
-    homeRoute: "/dashboard",
-  });
+  if (home.isLoading) return <PageLoadingState />;
 
   return (
-    <div className="pb-4">
-      <DashboardSections
-        customization={dash}
-        header={(customizeButton) => (
-          <header className="flex flex-wrap items-end justify-between gap-3">
-            <div className="min-w-0">
-              <h1 className="text-2xl font-bold tracking-tight text-txt-1">
-                {greeting}, {profile?.firstName || user?.firstName || t("student.greetingFallback")}
-              </h1>
-              <p className="text-sm text-txt-3">
-                <span className="first-letter:uppercase">{today}</span>
-                {running ? ` · ${semester.name}, ${t("studentHome.week", { current: semester.current, total: semester.weeks })}` : ""}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {/* On phones the bottom bar already carries the shortcuts. */}
-              <div className="hidden flex-wrap gap-2 sm:flex">
-                {dash.shortcuts.map((shortcut) => (
-                  <Button key={shortcut.id} variant="secondary" size="sm" icon={shortcut.icon} onClick={() => navigate(shortcut.to!)}>
-                    {shortcut.label}
-                  </Button>
-                ))}
-              </div>
-              {customizeButton}
-            </div>
-          </header>
-        )}
-      />
+    <div className="flex flex-col gap-3.5">
+      <div data-help="title">
+        <StudentTitle now={now} firstName={profile?.firstName || user?.firstName || t("student.greetingFallback")} />
+      </div>
+      {home.failed && <InfoBanner variant="warn" text={t("studentHome.loadError")} />}
+      {/* One column on a phone, in the order a student needs it; the days go across the top once there is room. */}
+      <div className="grid items-start gap-3.5 xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <div data-help="days" className="order-4 min-w-0 xl:order-first xl:col-span-2">
+          <DayStrip today={today} selected={selected} offset={offset} events={home.events} onSelect={select} onMove={move} onToday={() => move(0)} />
+        </div>
+        <div className="contents xl:flex xl:min-w-0 xl:flex-col xl:gap-3.5">
+          <div data-help="agenda" className="order-5 grid min-w-0">
+            <AgendaPanel events={home.events} from={selected} today={today} phoneDays={3} allHref="/dashboard/agenda" renderRow={(event, onToday) => <StudentAgendaRow event={event} today={onToday} />} />
+          </div>
+          <div data-help="news" className="order-6 hidden min-w-0 sm:grid"><NewsPanel /></div>
+        </div>
+        <div className="contents xl:flex xl:min-w-0 xl:flex-col xl:gap-3.5">
+          <div data-help="now" className="order-1 grid min-w-0"><StudentNowPanel open={home.open} next={nextEvent(home.events, now)} /></div>
+          <div data-help="waiting" className="order-2 grid min-w-0"><WaitingPanel events={home.events} now={now} exams={home.examsToRegister} underCondition={home.underCondition} /></div>
+          <div data-help="subjects" className="order-3 grid min-w-0 gap-3.5"><SubjectsPanel rows={home.rows} /></div>
+        </div>
+      </div>
     </div>
   );
 }

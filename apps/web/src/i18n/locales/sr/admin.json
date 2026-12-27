@@ -1,9 +1,11 @@
 {
   "institutions": {
     "title": "Ustanove",
-    "subtitle": "Univerziteti, fakulteti, departmani i katedre - sve na jednom mestu.",
-    "info": "Kompletna organizaciona struktura - od univerziteta, preko fakulteta, do departmana i katedri.",
-    "section": "Univerziteti"
+    "subtitle": "Univerziteti, fakulteti, departmani i katedre.",
+    "actionsFor": "Radnje za {{name}}",
+    "back": "Fakulteti",
+    "pickTitle": "Izaberite fakultet",
+    "pickHint": "Ovde se vide njegovi departmani i katedre."
   },
   "universities": {
     "title": "Univerziteti",
@@ -21,9 +23,11 @@
     "empty": "Nema univerziteta",
     "confirm": {
       "deleteTitle": "Obrisati \"{{name}}\"?",
-      "deleteDesc": "Ova akcija je nepovratna. Svi podaci vezani za ovaj univerzitet biće izgubljeni.",
+      "deleteDesc": "Brisanje je moguće samo ako univerzitet nema fakultete ni naloge. Ne može se poništiti.",
       "delete": "Obriši"
-    }
+    },
+    "emptyHint": "Dodajte prvi univerzitet, pa mu onda dodajte fakultete.",
+    "editTitle": "Izmena univerziteta"
   },
   "shared": {
     "status": {
@@ -71,13 +75,16 @@
       "deactivate": "Deaktiviraj",
       "activate": "Aktiviraj",
       "create": "Kreiraj",
-      "change": "Promeni"
+      "change": "Promeni",
+      "add": "Dodaj"
     },
     "errors": {
       "createError": "Greška pri kreiranju.",
       "createErrorCheck": "Greška pri kreiranju. Proverite podatke.",
       "deleteDataLost": "Ova akcija je nepovratna. Svi podaci vezani za ovaj zapis biće izgubljeni.",
-      "enrollmentWarn": "Ova akcija briše prethodne podatke o upisu studenta."
+      "enrollmentWarn": "Ova akcija briše prethodne podatke o upisu studenta.",
+      "saveError": "Čuvanje nije uspelo. Proverite podatke.",
+      "deleteError": "Radnja nije uspela. Zapis je verovatno u upotrebi."
     },
     "forms": {
       "newUniversity": "Novi univerzitet",
@@ -86,8 +93,7 @@
     }
   },
   "assistants": {
-    "title": "Asistenti",
-    "subtitle": "Institucionalna veza i aktivacija · {{count}} član/ova nastavnog osoblja",
+    "title": "Nastavno osoblje",
     "section": "Lista asistenata",
     "empty": "Nema asistenata",
     "info": "Pregled svih asistenata sa mogućnošću pretrage, izmene institucije i aktivacije naloga.",
@@ -101,16 +107,19 @@
     },
     "confirm": {
       "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
-      "deactivateDesc": "Asistent neće moći da se prijavi na sistem.",
+      "deactivateDesc": "Ovaj nalog više neće moći da se prijavi.",
       "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
-      "activateDesc": "Asistent će ponovo moći da se prijavi na sistem.",
+      "activateDesc": "Ovaj nalog će ponovo moći da se prijavi.",
       "deactivateLabel": "Deaktiviraj",
       "activateLabel": "Aktiviraj"
     },
     "toasts": {
-      "toggleError": "Greška pri promeni statusa asistenta"
+      "toggleError": "Status naloga nije promenjen"
     },
-    "emptyDesc": "Dodajte asistenta koji će voditi predmete i ocenjivanje."
+    "emptyDesc": "Dodaj nalog za osobu koja vodi predmete i ocenjuje.",
+    "subtitle_one": "{{count}} nalog nastavnog osoblja",
+    "subtitle_few": "{{count}} naloga nastavnog osoblja",
+    "subtitle_other": "{{count}} naloga nastavnog osoblja"
   },
   "faculties": {
     "title": "Fakulteti",
@@ -130,34 +139,28 @@
     },
     "confirm": {
       "deleteTitle": "Obrisati \"{{name}}\"?",
-      "deleteDesc": "Ova akcija je nepovratna. Svi podaci vezani za ovaj fakultet biće izgubljeni.",
+      "deleteDesc": "Brisanje je moguće samo ako fakultet nema naloge, departmane ni studijske programe. Ne može se poništiti.",
       "deleteLabel": "Obriši"
     },
     "logo": {
-      "section": "Branding - logo fakulteta",
-      "hint": "Kliknite za odabir PNG ili JPG loga (maks. 2 MB)",
-      "selectFile": "Odaberi fajl",
-      "save": "Sačuvaj logo",
-      "cancel": "Otkaži",
+      "hint": "Izaberite PNG ili JPG, najviše 2 MB",
       "remove": "Ukloni",
       "errorUpload": "Otpremanje logotipa nije uspelo.",
       "errorDelete": "Greška pri brisanju loga.",
       "errorFormat": "Dozvoljeni formati: PNG i JPG/JPEG.",
       "errorSize": "Maksimalna veličina: 2 MB.",
-      "toggleClose": "Zatvori",
-      "preview": "Pregled",
-      "previewTitle": "Pregled loga",
-      "previewNavbarLabel": "Gornja traka",
-      "previewSidebarLabel": "Bočna traka"
-    }
+      "title": "Logo fakulteta"
+    },
+    "emptyHint": "Dodajte fakultet ovom univerzitetu.",
+    "editTitle": "Izmena fakulteta"
   },
   "departments": {
     "title": "Departmani i katedre",
-    "subtitle": "Hijerarhija organizacionih jedinica",
+    "subtitle": "Studenti, kvota, katedre i predmeti po departmanu",
     "sectionContext": "Odabir konteksta",
     "sectionDepts": "Departmani",
     "sectionChairs": "Katedre",
-    "sectionSelectDept": "Odaberite departman",
+    "sectionSelectDept": "Izaberite departman",
     "universityLabel": "Univerzitet",
     "facultyLabel": "Fakultet",
     "newDept": "Novi departman",
@@ -169,7 +172,6 @@
     "formEditDept": "Izmena - {{name}}",
     "formEditChair": "Izmena - {{name}}",
     "emptyDepts": "Nema departmana",
-    "emptyChairs": "Kliknite na departman za prikaz katedri",
     "emptyChairsNone": "Nema katedri",
     "info": "Upravljanje departmanima i katedrama. Brisanje nije moguće - koristite arhiviranje kako bi se sačuvala konzistentnost podataka.",
     "nameLabel": "Naziv",
@@ -178,12 +180,21 @@
     "saveLabel": "Sačuvaj",
     "confirm": {
       "archiveTitle": "Arhivirati \"{{name}}\"?",
-      "restoreTitle": "Obnoviti \"{{name}}\"?"
-    }
+      "restoreTitle": "Obnoviti \"{{name}}\"?",
+      "archiveDesc": "Zapis ostaje sačuvan i može se vratiti iz arhive.",
+      "restoreDesc": "Ponovo će biti u upotrebi."
+    },
+    "emptyDeptsHint": "Dodajte prvi departman ovog fakulteta.",
+    "emptyChairsHint": "Ovaj departman još nema katedru.",
+    "chairsOf": "Katedre: {{name}}",
+    "editDeptTitle": "Izmena departmana",
+    "editChairTitle": "Izmena katedre",
+    "archive": "Arhiviraj",
+    "restore": "Vrati iz arhive",
+    "emptyChairs": "Katedre se vide kada izabereš departman."
   },
   "students": {
     "title": "Studenti",
-    "subtitle": "Aktivacija i fakultet · {{count}} studenata",
     "section": "Lista studenata",
     "empty": "Nema studenata",
     "info": "Pregled svih registrovanih studenata sa mogućnošću pretrage, izmene podataka i promene statusa naloga.",
@@ -204,7 +215,10 @@
       "deactivateLabel": "Deaktiviraj",
       "activateLabel": "Aktiviraj"
     },
-    "emptyDesc": "Uvezite spisak studenata ili sačekajte odobrenje naloga."
+    "emptyDesc": "Uvezite spisak studenata ili sačekajte odobrenje naloga.",
+    "subtitle_one": "Aktivacija i fakultet · {{count}} student",
+    "subtitle_few": "Aktivacija i fakultet · {{count}} studenta",
+    "subtitle_other": "Aktivacija i fakultet · {{count}} studenata"
   },
   "facultyManagers": {
     "title": "Zadužena lica fakulteta",
@@ -242,27 +256,18 @@
     }
   },
   "departmentUsage": {
-    "title": "Potrošnja departmana",
-    "subtitle": "Dodeljena kvota skladišta/mesta i aktivni studenti po departmanu.",
-    "info": "Broj aktivnih studenata je aproksimiran preko upisa na predmete čiji asistenti pripadaju departmanu - nije direktan spisak studenata departmana.",
     "columns": {
-      "name": "Departman",
       "activeStudents": "Aktivni studenti",
       "maxStorage": "Kvota skladišta"
     },
     "noQuota": "Nije podešeno",
-    "empty": "Nema pronađenih departmana.",
-    "smer": "Smer",
     "studentCountCaveat": "Broj aktivnih studenata je aproksimacija na osnovu upisa na predmete, ne direktan spisak studenata departmana.",
-    "errors": {
-      "generic": "Učitavanje potrošnje departmana nije uspelo."
-    },
-    "emptyDesc": "Katedre se pojavljuju ovde kada im se dodele kvote."
+    "errors": {}
   },
   "fm": {
     "assistantForm": {
-      "sectionTitle": "Novi asistent",
-      "subtitle": "Nalog asistenta i raspoređivanje po departmanu",
+      "sectionTitle": "Novi nalog nastavnog osoblja",
+      "subtitle": "Podaci za prijavu i departman",
       "firstName": "Ime",
       "lastName": "Prezime",
       "email": "E-mail",
@@ -275,14 +280,13 @@
       "create": "Kreiraj"
     },
     "assistants": {
-      "title": "Asistenti fakulteta",
-      "subtitle": "Nastavno osoblje · {{count}} asistenata",
+      "title": "Nastavno osoblje",
       "section": "Lista asistenata",
-      "info": "Pregled i upravljanje asistentima - kreiranje naloga, izmena podataka i kontrola pristupa.",
-      "toggleOpen": "Novi asistent",
+      "info": "Nalozi nastavnog osoblja: otvaranje, izmena podataka i pristup.",
+      "toggleOpen": "Novi nalog",
       "toggleClose": "Zatvori",
       "viewSubjects": "Predmeti",
-      "noSubjects": "Ovaj asistent nije dodeljen nijednom predmetu.",
+      "noSubjects": "Nalog nije dodeljen nijednom predmetu.",
       "columns": {
         "name": "Ime i prezime",
         "email": "E-mail",
@@ -291,19 +295,21 @@
       },
       "confirm": {
         "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
-        "deactivateDesc": "Asistent neće moći da se prijavi na sistem.",
+        "deactivateDesc": "Ovaj nalog više neće moći da se prijavi.",
         "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
-        "activateDesc": "Asistent će ponovo moći da se prijavi na sistem.",
+        "activateDesc": "Ovaj nalog će ponovo moći da se prijavi.",
         "deactivateLabel": "Deaktiviraj",
         "activateLabel": "Aktiviraj"
       },
       "toasts": {
-        "toggleError": "Greška pri promeni statusa asistenta"
-      }
+        "toggleError": "Status naloga nije promenjen"
+      },
+      "subtitle_one": "{{count}} nalog",
+      "subtitle_few": "{{count}} naloga",
+      "subtitle_other": "{{count}} naloga"
     },
     "students": {
       "title": "Studenti fakulteta",
-      "subtitle": "Pregled i aktivacija · {{count}} studenata",
       "info": "Pregled svih studenata fakulteta sa mogućnošću pretrage i promene statusa naloga.",
       "columns": {
         "name": "Ime i prezime",
@@ -352,7 +358,7 @@
         "noFile": "Nije izabran fajl",
         "preview": "Proveri fajl",
         "commit": "Kreiraj {{count}} studenata",
-        "cancel": "Otkaži",
+        "cancel": "Odustani",
         "close": "Zatvori",
         "summary": {
           "total": "{{count}} redova",
@@ -396,7 +402,10 @@
         "errors": {
           "generic": "Fajl nije mogao biti obrađen"
         }
-      }
+      },
+      "subtitle_one": "{{count}} student",
+      "subtitle_few": "{{count}} studenta",
+      "subtitle_other": "{{count}} studenata"
     },
     "departments": {
       "info": "Upravljanje departmanima i katedrama - kreiranje, pregled i brisanje organizacionih jedinica fakulteta.",
@@ -418,13 +427,15 @@
         "deleteLabel": "Obriši"
       },
       "chairAssistants": {
-        "title": "Asistenti katedre",
-        "assign": "Dodeli asistenta",
+        "title": "Nastavno osoblje katedre",
+        "assign": "Dodeli",
         "unassign": "Ukloni",
-        "empty": "Nema dodeljenih asistenata",
-        "noOptions": "Svi asistenti su već dodeljeni",
+        "empty": "Niko nije dodeljen",
+        "noOptions": "Svi su već dodeljeni",
         "viewAll": "Osoblje",
-        "searchPlaceholder": "Pretraži asistente..."
+        "searchPlaceholder": "Pretraži nastavno osoblje...",
+        "assigned": "Na katedri",
+        "available": "Ostalo osoblje"
       },
       "quota": {
         "action": "Kvota",
@@ -433,7 +444,7 @@
         "maxStorageGb": "Maks. prostor (GB)",
         "maxStorageGbPlaceholder": "Prazno = nema posebnog limita za departman",
         "save": "Sačuvaj",
-        "cancel": "Otkaži",
+        "cancel": "Odustani",
         "toastSaved": "Kvota departmana sačuvana",
         "toastError": "Čuvanje kvote departmana nije uspelo"
       },
@@ -441,12 +452,15 @@
         "action": "Predmeti",
         "title": "Dodela predmeta",
         "subtitle": "{{name}} - dodelite predmete ovom departmanu",
-        "assign": "Dodeli predmet",
+        "assign": "Dodeli",
         "unassign": "Ukloni",
         "empty": "Nema dodeljenih predmeta",
         "searchPlaceholder": "Pretraži predmete...",
         "toastSaved": "Departman predmeta ažuriran",
-        "toastError": "Ažuriranje departmana predmeta nije uspelo"
+        "toastError": "Ažuriranje departmana predmeta nije uspelo",
+        "assigned": "Na departmanu",
+        "available": "Ostali predmeti",
+        "noOptions": "Nema drugih predmeta"
       },
       "searchDepts": "Pretražite departmane",
       "searchChairs": "Pretražite katedre",
@@ -462,7 +476,6 @@
       "newSubtitle": "Unesite podatke o smeru da biste ga dodali fakultetu.",
       "editTitle": "Izmena - {{name}}",
       "editSubtitle": "Ažurirajte podatke o smeru",
-      "section": "Lista smerova",
       "empty": "Nema definisanih smerova",
       "fields": {
         "name": "Naziv smera",
@@ -477,7 +490,9 @@
         "fullName": "Puni naziv",
         "english": "Engleski",
         "status": "Status",
-        "actions": "Radnje"
+        "actions": "Radnje",
+        "students": "Studenti",
+        "code": "Šifra"
       },
       "confirm": {
         "deactivateTitle": "Deaktivirati \"{{name}}\"?",
@@ -491,39 +506,42 @@
       "noMatchesDesc": "Probajte drugi naziv ili obrišite pretragu."
     },
     "kpiDashboard": {
-      "loading": "Učitavanje analitike...",
-      "activeAssistants": "Aktivnih asistenata",
-      "activeStudents": "Aktivnih studenata",
-      "subjects": "Predmeta",
-      "atRiskStudents": "Rizičnih studenata",
-      "subjectActivityTitle": "Aktivnost po predmetima (poslednjih 30 dana)",
-      "colSubject": "Predmet",
-      "colQuizzes": "Kvizovi",
-      "colPosts": "Objave",
+      "subjectActivityTitle": "Predmeti u poslednjih 30 dana",
       "atRiskStudentsTitle": "Rizični studenti",
       "absencesSuffix": "izostanaka",
-      "workloadTitle": "Opterećenje asistenata (poslednjih 30 dana)",
-      "colAssistant": "Asistent",
-      "colSubjects": "Predmeti",
-      "colSessions": "Termini",
-      "colStudents": "Studenti",
-      "departmentComparisonTitle": "Departmani (poslednjih 30 dana)",
-      "colDepartment": "Departman",
-      "colAssistants": "Asistenti",
+      "workloadTitle": "Opterećenje u poslednjih 30 dana",
+      "departmentComparisonTitle": "Departmani u poslednjih 30 dana",
       "colAvgAttendance": "Prosečno prisustvo",
       "colAvgGrade": "Prosečna prolaznost",
       "unassigned": "Nedodeljeno",
-      "noData": "-",
-      "colBalance": "Relativno opterećenje",
       "balanceHigh": "Iznad proseka",
       "balanceLow": "Ispod proseka",
-      "balanceTypical": "Uobičajeno",
-      "balanceCaption": "U poređenju sa medijanom fakulteta od {{count}} termina."
+      "balanceCaption": "U poređenju sa medijanom fakulteta od {{count}} termina.",
+      "noSubjects": "Nema predmeta",
+      "noAtRisk": "Niko nije blizu granice izostanaka",
+      "showAll": "Prikaži svih {{count}}",
+      "showFewer": "Prikaži manje",
+      "quizCount_one": "{{count}} kviz",
+      "quizCount_few": "{{count}} kviza",
+      "quizCount_other": "{{count}} kvizova",
+      "postCount_one": "{{count}} objava",
+      "postCount_few": "{{count}} objave",
+      "postCount_other": "{{count}} objava",
+      "subjectCount_one": "{{count}} predmet",
+      "subjectCount_few": "{{count}} predmeta",
+      "subjectCount_other": "{{count}} predmeta",
+      "sessionCount_one": "{{count}} termin",
+      "sessionCount_few": "{{count}} termina",
+      "sessionCount_other": "{{count}} termina",
+      "studentCount_one": "{{count}} student",
+      "studentCount_few": "{{count}} studenta",
+      "studentCount_other": "{{count}} studenata",
+      "assistantCount_one": "{{count}} član osoblja",
+      "assistantCount_few": "{{count}} člana osoblja",
+      "assistantCount_other": "{{count}} članova osoblja"
     },
     "healthScore": {
-      "loading": "Izračunavanje ocene stanja...",
       "title": "Ocena stanja fakulteta",
-      "subtitle": "Jedinstvena ocena od 0 do 100 koja sažima trenutno stanje vašeg fakulteta na osnovu prisustva, ocena i aktivnosti.",
       "bandGreen": "Zdravo stanje",
       "bandYellow": "Potrebna pažnja",
       "bandRed": "Rizično stanje",
@@ -532,54 +550,8 @@
       "grades": "Ocene",
       "gradesDetail": "Prolaznost na ocenjenim kolonama tabele",
       "activity": "Aktivnost",
-      "activityDetail": "Učestalost prijava asistenata + korišćenje platforme",
-      "noData": "Još nema podataka"
+      "activityDetail": "Učestalost prijava asistenata + korišćenje platforme"
     }
-  },
-  "news": {
-    "pageTitle": "Upravljanje vestima",
-    "subtitle": "Kreirajte i objavite vesti za javnu /news stranicu.",
-    "sectionKicker": "Kontrola javnog newsroom-a",
-    "banner": "Pregled svih javnih objava, planiranih održavanja i servisnih obaveštenja.",
-    "openComposer": "Nova vest",
-    "closeComposer": "Zatvori editor",
-    "newPost": "Nova objava",
-    "titlePlaceholder": "Naslov",
-    "summaryPlaceholder": "Kratak opis",
-    "contentPlaceholder": "Markdown sadržaj objave...",
-    "compressing": "Kompresujem...",
-    "addImage": "Dodaj sliku",
-    "saving": "Čuvam...",
-    "saveDraft": "Sačuvaj nacrt",
-    "postsTitle": "Objave",
-    "loading": "Učitavanje...",
-    "empty": "Nema objava.",
-    "publish": "Objavi",
-    "unpublish": "Skloni iz vesti",
-    "delete": "Obriši",
-    "types": {
-      "maintenance": "Održavanje",
-      "news": "Vest",
-      "info": "Informacija"
-    },
-    "editPost": "Izmena objave",
-    "updatePost": "Sačuvaj izmene",
-    "edit": "Izmeni",
-    "cancel": "Odustani",
-    "requiredError": "Naslov, kratak opis i sadržaj su obavezni.",
-    "toastCreated": "Vest je sačuvana.",
-    "toastUpdated": "Vest je uspešno izmenjena.",
-    "toastDeleted": "Vest je obrisana.",
-    "toastDeleteError": "Greška pri brisanju vesti.",
-    "toastPublished": "Vest je objavljena.",
-    "toastUnpublished": "Vest je uklonjena sa javne stranice.",
-    "toastPublishError": "Greška pri promeni statusa objave.",
-    "toastCreateError": "Greška pri čuvanju vesti.",
-    "toastUpdateError": "Greška pri izmeni vesti.",
-    "toastLoadError": "Greška pri učitavanju vesti.",
-    "create": "Kreiraj",
-    "searchPlaceholder": "Pretraga vesti...",
-    "noResults": "Nema rezultata za ovu pretragu."
   },
   "dataQuality": {
     "title": "Provera ispravnosti podataka",
@@ -616,7 +588,7 @@
       "acknowledge": "Potvrdi",
       "resolve": "Reši",
       "reopen": "Ponovo otvori",
-      "cancel": "Otkaži",
+      "cancel": "Odustani",
       "confirm": "Potvrdi"
     }
   },
@@ -725,7 +697,6 @@
   },
   "apiKeys": {
     "title": "API ključevi",
-    "subtitle": "Upravljanje pristupnim ključevima za mašina-do-mašina integracije · {{count}} zapis(a)",
     "info": "API ključevi omogućavaju spoljnim sistemima (npr. studentskoj službi univerziteta) da čitaju podatke iz LMS-a bez prijave korisnika. Ključ u čistom tekstu se prikazuje samo jednom, odmah nakon kreiranja.",
     "createSection": "Novi API ključ",
     "createSectionSubtitle": "Imenujte ključ i izaberite kojim opsezima može da pristupi.",
@@ -772,9 +743,14 @@
       "intro": "Prosledite ključ programeru spoljnog sistema zajedno sa base URL-om ispod. Autentifikacija se vrši slanjem ključa kao Bearer token-a - bez prijave, sesije ili kolačića.",
       "authHeader": "Svaki zahtev mora imati ovaj header:",
       "endpoints": "Podaci kojima pristupa svaka dozvola:",
-      "note": "Oznake predmeta i studenta su interne oznake u Tapiz-u. Pronađite ih u postojećem izveštaju ili ih zatražite od asistenta odnosno zaduženog lica fakulteta.",
+      "note": "Oznake predmeta i studenta su interne oznake u Tapiz-u. Pronađite ih u postojećem izveštaju ili ih zatražite od nastavnog osoblja odnosno zaduženog lica fakulteta.",
       "tryIt": "Isprobaj odmah:"
-    }
+    },
+    "show": "Prikaži",
+    "hide": "Sakrij",
+    "subtitle_one": "{{count}} ključ za pristup drugih sistema",
+    "subtitle_few": "{{count}} ključa za pristup drugih sistema",
+    "subtitle_other": "{{count}} ključeva za pristup drugih sistema"
   },
   "centerMetrics": {
     "apiKeys": {
@@ -803,5 +779,26 @@
       "error": "Nije moguće učitati nalaze kvaliteta podataka.",
       "runsError": "Nije moguće učitati istoriju provera."
     }
+  },
+  "directory": {
+    "name": "Ime i prezime",
+    "status": "Status",
+    "back": "Nazad na spisak",
+    "index": "Indeks",
+    "institution": "Ustanova",
+    "department": "Departman",
+    "chair": "Katedra",
+    "lastLogin": "Poslednja prijava",
+    "never": "Nikad",
+    "created": "Nalog otvoren",
+    "twoFactor": "Prijava u dva koraka",
+    "on": "Uključena",
+    "off": "Isključena",
+    "sessionsHeld": "Održani termini",
+    "studentsTaught": "Studenata na predmetima",
+    "studyProgram": "Smer",
+    "enrollmentYear": "Godina upisa",
+    "group": "Grupa",
+    "absences": "Izostanci na granici"
   }
 }

@@ -1,16 +1,11 @@
 {
   "contentLibrary": {
     "title": "Bibliothèque de contenus",
-    "subtitle": "Organisez les contenus pédagogiques dans des collections partagées.",
-    "collection": "Collection",
-    "references": "Références",
-    "empty": "Aucune collection pour le moment.",
-    "emptyDescription": "Créez une collection réunissant documents, présentations, formulaires, ressources, quiz et activités.",
+    "empty": "Aucune collection",
+    "emptyDescription": "Une collection réunit documents, présentations, formulaires, supports, quiz et activités au même endroit.",
     "create": "Nouvelle collection",
     "createTitle": "Créer une collection",
-    "createSubtitle": "Créez une collection structurée de contenus pédagogiques.",
     "editTitle": "Modifier la collection",
-    "editSubtitle": "Modifiez les informations, le contenu et l’ordre tant que la collection est en brouillon.",
     "name": "Nom",
     "description": "Description",
     "created": "Collection créée.",
@@ -22,7 +17,6 @@
     "readOnly": "Les étudiants peuvent accéder uniquement aux collections publiées.",
     "searchPlaceholder": "Rechercher des collections",
     "noSearchResults": "Aucune collection ne correspond aux filtres sélectionnés.",
-    "noSearchResultsDescription": "Modifiez la recherche ou retirez un filtre.",
     "states": {
       "draft": "Brouillon",
       "published": "Publié",
@@ -32,12 +26,7 @@
       "quiz": "Quiz",
       "practicalActivity": "Activité pratique"
     },
-    "stats": {
-      "collections": "Collections",
-      "draft": "Brouillons",
-      "published": "Publiées",
-      "references": "Références"
-    },
+    "stats": {},
     "publishSuccess": "Collection publiée.",
     "publishError": "La collection n’a pas pu être publiée.",
     "archiveConfirm": "Archiver cette collection ? Elle sera retirée de la vue étudiante.",
@@ -45,7 +34,6 @@
     "archiveError": "La collection n’a pas pu être archivée.",
     "archive": "Archiver",
     "publish": "Publier",
-    "view": "Ouvrir",
     "noContent": "Aucun contenu ne correspond aux filtres sélectionnés.",
     "filterState": "Statut",
     "allStates": "Tous les statuts",
@@ -66,25 +54,30 @@
     "moveUp": "Monter",
     "moveDown": "Descendre",
     "savePublish": "Enregistrer et publier",
-    "updatedAt": "Mis à jour",
-    "loading": "Chargement de la bibliothèque...",
     "loadError": "La bibliothèque de contenus n’a pas pu être chargée.",
     "filters": {
-      "clear": "Effacer les filtres"
+      "clear": "Effacer les filtres",
+      "title": "Filtres"
     },
     "taxonomy": {
       "title": "Étiquettes et catégories",
-      "description": "Organisez le contenu avec des étiquettes et des catégories applicables aux références des collections.",
+      "description": "Elles servent à marquer le contenu des collections.",
       "name": "Nom",
-      "kind": "Type",
       "tag": "Étiquette",
       "category": "Catégorie",
       "rename": "Renommer",
       "archiveConfirm": "Archiver cette étiquette ou cette catégorie ?",
-      "empty": "Aucune étiquette ni catégorie pour le moment.",
-      "tagsHeading": "Étiquettes",
-      "categoriesHeading": "Catégories",
-      "saveError": "L’étiquette ou la catégorie n’a pas pu être enregistrée."
-    }
+      "empty": "Aucune étiquette ni catégorie.",
+      "saveError": "L’étiquette ou la catégorie n’a pas pu être enregistrée.",
+      "kind": "Nature"
+    },
+    "chooseSubject": "Choisissez une matière",
+    "addItem": "Ajouter",
+    "removeItem": "Retirer de la collection",
+    "emptyCollection": "La collection est vide.",
+    "itemCount_one": "{{count}} élément",
+    "itemCount_other": "{{count}} éléments",
+    "backToList": "Retour à la liste",
+    "emptyCollectionHint": "Les documents, présentations et formulaires ajoutés apparaîtront ici dans l’ordre de lecture."
   }
 }

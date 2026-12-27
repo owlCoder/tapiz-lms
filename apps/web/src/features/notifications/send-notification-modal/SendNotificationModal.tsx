@@ -1,7 +1,4 @@
-import { Bell, X } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
-import { FormError } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
+import { BaseModal, Bell, Button, FormError, X } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { MessageField } from "./MessageField";
 import { NotificationTargetFields } from "./NotificationTargetFields";
@@ -29,27 +26,28 @@ export function SendNotificationModal({
     : undefined;
 
   return (
-    <SidePanel
+    <BaseModal
+      size="lg"
       isOpen={isOpen}
       onClose={onClose}
       title={t("modal.title")}
       subtitle={subtitle}
-      icon={<Bell size={18} className="text-txt-3" />}
+      icon={<Bell size={18} />}
       closeLabel={t("modal.cancel")}
       footer={
         manager.sent !== null ? (
-          <Button variant="primary" fullWidth icon={<X size={14} />} onClick={onClose}>
+          <Button variant="primary" icon={<X size={14} />} onClick={onClose}>
             {t("modal.close")}
           </Button>
         ) : (
-          <div className="flex gap-2">
-            <Button fullWidth icon={<Bell size={14} />} disabled={!manager.canSend} loading={manager.sendPending} onClick={manager.send}>
-              {t("modal.send")}
-            </Button>
-            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onClose} disabled={manager.sendPending}>
+          <>
+            <Button variant="secondary" icon={<X size={14} />} onClick={onClose} disabled={manager.sendPending}>
               {t("modal.cancel")}
             </Button>
-          </div>
+            <Button icon={<Bell size={14} />} disabled={!manager.canSend} loading={manager.sendPending} onClick={manager.send}>
+              {t("modal.send")}
+            </Button>
+          </>
         )
       }
     >
@@ -100,6 +98,6 @@ export function SendNotificationModal({
           </>
         )}
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }

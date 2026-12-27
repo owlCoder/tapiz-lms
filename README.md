@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-c6ff3d?labelColor=101112"></a>
-  <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-c6ff3d?labelColor=101112">
-  <img alt="React 19" src="https://img.shields.io/badge/React-19-c6ff3d?labelColor=101112">
-  <img alt="MySQL 8.4" src="https://img.shields.io/badge/MySQL-8.4-c6ff3d?labelColor=101112">
+  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-3d5a80?labelColor=101112"></a>
+  <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-3d5a80?labelColor=101112">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-3d5a80?labelColor=101112">
+  <img alt="MySQL 8.4" src="https://img.shields.io/badge/MySQL-8.4-3d5a80?labelColor=101112">
 </p>
 
 <p align="center">

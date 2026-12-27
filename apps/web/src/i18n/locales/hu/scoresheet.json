@@ -1,13 +1,10 @@
 {
   "page": {
     "title": "Pontlapok",
-    "subtitle": "Táblázatos vizuális szerkesztő pontok rögzítéséhez és elemzéséhez",
-    "info": "Táblázatos szerkesztő hallgatói pontok tárgyankénti beviteléhez és nyomon követéséhez. Adjon hozzá oszlopokat, vigyen be cellaértékeket és kövesse a változástörténetet verzió szerint.",
     "empty": "Nincs lap ehhez a tárgyhoz",
     "emptyDesc": "Hozza létre az első pontlapot, hogy elkezdhesse az oszlopok hozzáadását és a hallgatók osztályozását.",
     "createFirst": "Első lap létrehozása",
     "transferDone": "Átvitel kész",
-    "selectSubject": "Válasszon tantárgyat",
     "selectSheet": "Válasszon táblázatot"
   },
   "workspace": {
@@ -30,25 +27,9 @@
       "exitFocus": "Kilépés a fókusz módból"
     },
     "unavailableAction": "{{action}} (jelenleg nem érhető el)",
-    "tabs": {
-      "label": "Pontlap eszközei",
-      "overview": "Áttekintés",
-      "insert": "Beszúrás",
-      "view": "Nézet"
-    },
-    "groups": {
-      "search": "Keresés",
-      "output": "Export",
-      "structure": "Oszlopok",
-      "students": "Hallgatók",
-      "transfer": "Átvitel",
-      "table": "Táblázat",
-      "insights": "Elemzés",
-      "safety": "Védelem"
-    },
     "rename": "Táblázat átnevezése",
     "renameLabel": "Táblázat neve",
-    "renameHint": "Dupla kattintás az átnevezéshez"
+    "sheet": "Táblázat"
   },
   "history": {
     "title": "Változástörténet",
@@ -129,7 +110,9 @@
     "unhideAll": "Összes megjelenítése ({{count}})",
     "importStudents": "Importálás",
     "addCol": "Oszlop",
-    "copyColumns": "Oszlopok másolása"
+    "copyColumns": "Oszlopok másolása",
+    "add": "Hozzáadás",
+    "more": "Táblázat beállításai"
   },
   "colMenu": {
     "rename": "Átnevezés",
@@ -292,7 +275,12 @@
     "studentVisibleHint": "Kapcsolja ki, ha az oszlop jegyeit még magának tartaná, amíg dolgozik rajtuk.",
     "releaseAtLabel": "Közzététel ekkor (opcionális)",
     "releaseAtEmptyHint": "Hagyja üresen, ha az oszlop azonnal látható legyen a hallgatóknak.",
-    "releaseAtSetHint": "A hallgatók a megadott időponttól látják az oszlopot. A megjelenés néhány percet igénybe vehet."
+    "releaseAtSetHint": "A hallgatók a megadott időponttól látják az oszlopot. A megjelenés néhány percet igénybe vehet.",
+    "types": {
+      "number": "Szám",
+      "text": "Szöveg",
+      "formula": "Képlet"
+    }
   },
   "exportDialog": {
     "title": "Exportálás PDF-be",
@@ -413,5 +401,23 @@
     "text": "Szöveg: szabad szöveges bevitel",
     "number": "Szám: pontszám vagy jegy"
   },
-  "columnOptions": "Oszlop beállításai"
+  "columnOptions": "Oszlop beállításai",
+  "excel": {
+    "group": {
+      "edit": "Szerkesztés",
+      "table": "Munkalap",
+      "columns": "Oszlopok és hallgatók",
+      "data": "Adatok",
+      "export": "Exportálás"
+    },
+    "deleteRows": "Sorok törlése",
+    "sheets": "Munkalapok",
+    "cellName": "Cellacím",
+    "cellValue": "Cella tartalma",
+    "ready": "Kész",
+    "average": "Átlag",
+    "count": "Darab",
+    "sum": "Összeg",
+    "importStudents": "Hallgatók importálása"
+  }
 }

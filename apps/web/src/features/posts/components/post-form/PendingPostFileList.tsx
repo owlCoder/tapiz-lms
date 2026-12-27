@@ -1,4 +1,5 @@
-import * as Icon from "@tapizlabs/ui";
+import { useTranslation } from "react-i18next";
+import { Button, FileText, X } from "@tapizlabs/ui";
 import { formatKilobytes } from "./utils";
 
 interface PendingPostFileListProps {
@@ -6,32 +7,21 @@ interface PendingPostFileListProps {
   onRemove: (index: number) => void;
 }
 
+/** Files picked for a new post, uploaded when it is created. */
 export function PendingPostFileList({ files, onRemove }: PendingPostFileListProps) {
+  const { t } = useTranslation("common");
   if (files.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-1">
+    <ul className="overflow-hidden rounded-[10px] border border-border">
       {files.map((file, index) => (
-        <div
-          key={`${file.name}-${index}`}
-          className="rounded-lg flex items-center justify-between border border-border bg-ink-200 px-2.5 py-1.5 text-xs"
-        >
-          <div className="flex min-w-0 items-center gap-2">
-            <Icon.FileText size={12} className="shrink-0 text-primary-300" />
-            <span className="truncate text-txt-2">{file.name}</span>
-            <span className="whitespace-nowrap text-txt-4">{formatKilobytes(file.size)}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => onRemove(index)}
-            className="ml-2 shrink-0 text-txt-4 transition-colors duration-150 hover:text-warn"
-          >
-            <Icon.X size={12} />
-          </button>
-        </div>
+        <li key={`${file.name}-${index}`} className="flex min-h-11 items-center gap-2 border-t border-border py-1 pl-3 pr-1 text-sm first:border-t-0">
+          <FileText size={15} className="shrink-0 text-txt-3" />
+          <span className="min-w-0 flex-1 truncate text-txt-1">{file.name}</span>
+          <span className="shrink-0 font-mono text-xs text-txt-3">{formatKilobytes(file.size)}</span>
+          <Button type="button" variant="ghost" size="sm" icon={<X size={15} />} title={t("common.delete")} aria-label={`${t("common.delete")}: ${file.name}`} onClick={() => onRemove(index)} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
-
-

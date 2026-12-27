@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
-import * as Icon from "@tapizlabs/ui";
 import { materialService } from "@tapizlabs/sdk/materials";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../shared/hooks/useApiError";
@@ -26,34 +25,14 @@ export function MaterialCard({ material }: MaterialCardProps) {
   };
 
   return (
-    <article className="rounded-xl border border-border/50 bg-ink-300/35 shadow-sm [contain-intrinsic-size:auto_140px] [content-visibility:auto]">
-      <div className="flex items-start gap-3 px-4 py-3">
-        <div className="tapiz-icon-tile mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
-          <Icon.Layers size={15} className="" />
-        </div>
-
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <span className="text-sm font-semibold text-txt-1">{material.title}</span>
-
-          {material.description && <p className="text-xs text-txt-3">{material.description}</p>}
-
-          <div className="flex items-center gap-3 text-xs text-txt-4">
-            <span>{timeAgo(material.createdAt)}</span>
-            {material.attachmentCount > 0 && (
-              <span className="flex items-center gap-1">
-                <Icon.FileText size={10} />
-                {material.attachmentCount} {material.attachmentCount === 1 ? "fajl" : "fajlova"}
-              </span>
-            )}
-          </div>
-
-          {material.attachments.length > 0 && (
-            <div className="mt-0.5">
-              <MaterialAttachmentList attachments={material.attachments} onDownload={handleDownload} />
-            </div>
-          )}
-        </div>
-      </div>
-    </article>
+    <li className="flex flex-col gap-1.5 border-t border-(--tapiz-card-border) px-4 py-3 [contain-intrinsic-size:auto_90px] [content-visibility:auto]">
+      <span className="text-sm font-semibold text-txt-1">{material.title}</span>
+      {material.description && <p className="text-sm text-txt-3">{material.description}</p>}
+      <p className="text-xs text-txt-4">
+        {timeAgo(material.createdAt)}
+        {material.attachmentCount > 0 && ` · ${t("materials.fileCount", { count: material.attachmentCount })}`}
+      </p>
+      {material.attachments.length > 0 && <MaterialAttachmentList attachments={material.attachments} onDownload={handleDownload} />}
+    </li>
   );
 }

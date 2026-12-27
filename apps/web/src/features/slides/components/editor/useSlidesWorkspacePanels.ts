@@ -1,5 +1,4 @@
 import { useCallback, useState, type RefObject } from "react";
-import type { FinderLocation } from "../../../../shared/components/browser";
 
 export interface SlideCreateTarget { subjectId: number; folderId: number | null; }
 export interface PendingSlideTemplate { deckId: number; templateId: string; }
@@ -9,11 +8,10 @@ export function useSlidesWorkspacePanels(workspaceRef: RefObject<HTMLElement | n
   const [presenting, setPresenting] = useState(false);
   const [presentationStartIndex, setPresentationStartIndex] = useState(0);
   const [presentationPortalTarget, setPresentationPortalTarget] = useState<HTMLElement | null>(null);
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [galleryMode, setGalleryMode] = useState<"apply" | null>(null);
   const [creating, setCreating] = useState(false);
   const [createTarget, setCreateTarget] = useState<SlideCreateTarget | null>(null);
-  const [browserLocation, setBrowserLocation] = useState<FinderLocation | null>(null);
+  const [browserLocation, setBrowserLocation] = useState<{ subjectId: number; folderId: number | null } | null>(null);
   const [pendingTemplate, setPendingTemplate] = useState<PendingSlideTemplate | null>(null);
 
   const beginPresentation = useCallback((index: number) => {
@@ -30,7 +28,7 @@ export function useSlidesWorkspacePanels(workspaceRef: RefObject<HTMLElement | n
 
   return {
     leavingEditor, setLeavingEditor, presenting, presentationStartIndex, presentationPortalTarget,
-    isAboutOpen, setIsAboutOpen, galleryMode, setGalleryMode, creating, setCreating, createTarget,
+    galleryMode, setGalleryMode, creating, setCreating, createTarget,
     setCreateTarget, browserLocation, setBrowserLocation, pendingTemplate, setPendingTemplate,
     beginPresentation, endPresentation,
   };

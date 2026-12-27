@@ -1,107 +1,59 @@
-import { useState, useRef, useEffect } from "react";
-import { useTranslation } from "react-i18next";
-import { Trash, Edit, Check, X } from "@tapizlabs/ui";
-import { Button, ConfirmDialog } from "@tapizlabs/ui";
+import { useState } from "react";
+import { Button, Check, ConfirmDialog, Edit, Input, Trash, X } from "@tapizlabs/ui";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { CheckMark } from "../../../shared/components/ui/CheckMark";
 import type { TodoSummaryDto } from "../models/TodoDto";
 
-interface Props {
+interface TodoItemProps {
   todo: TodoSummaryDto;
   onToggle: (id: number, isDone: boolean) => void;
   onUpdate: (id: number, content: string) => void;
   onDelete: (id: number) => void;
 }
 
-export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
-  const { t } = useTranslation("misc");
-  const [editing, setEditing]           = useState(false);
-  const [draft, setDraft]               = useState(todo.content);
+export function TodoItem({ todo, onToggle, onUpdate, onDelete }: TodoItemProps) {
+  const { t } = useNamespace("misc");
+  const [draft, setDraft] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const toggleLabel = t(todo.is_done ? "todos.ariaToggleOn" : "todos.ariaToggleOff");
 
-  useEffect(() => {
-    if (editing) {
-      inputRef.current?.focus();
-      inputRef.current?.select();
-    }
-  }, [editing]);
-
-  const commitEdit = () => {
-    const trimmed = draft.trim();
+  const commit = () => {
+    const trimmed = draft?.trim();
     if (trimmed && trimmed !== todo.content) onUpdate(todo.id, trimmed);
-    else setDraft(todo.content);
-    setEditing(false);
-  };
-
-  const cancelEdit = () => {
-    setDraft(todo.content);
-    setEditing(false);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") { e.preventDefault(); commitEdit(); }
-    if (e.key === "Escape") cancelEdit();
+    setDraft(null);
   };
 
   return (
-    <>
-      <div className="tapiz-card tapiz-card-interactive group flex items-center gap-3 px-4 py-3 hover:bg-(--tapiz-selected-soft)">
-        <button
-          onClick={() => onToggle(todo.id, !todo.is_done)}
-          className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition-colors ${
-            todo.is_done
-              ? "border-(--tapiz-selected) bg-(--tapiz-selected)"
-              : "border-border-hi bg-ink-100"
-          }`}
-          aria-label={todo.is_done ? t("todos.ariaToggleOn") : t("todos.ariaToggleOff")}
-        >
-          {todo.is_done && <Check size={11} className="text-black" />}
-        </button>
+    <li className="flex min-h-14 items-center gap-2 border-t border-(--tapiz-card-border) py-1.5 pl-2 pr-2">
+      <button type="button" role="checkbox" aria-checked={todo.is_done} aria-label={`${toggleLabel}: ${todo.content}`} onClick={() => onToggle(todo.id, !todo.is_done)} className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-ink-300">
+        <CheckMark checked={todo.is_done} />
+      </button>
 
-        <div className="min-w-0 flex-1">
-          {editing ? (
-            <div className="flex items-center gap-2">
-              <input
-                ref={inputRef}
-                type="text"
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={handleKeyDown}
-                className="min-w-0 flex-1 rounded-md border border-(--tapiz-selected-border) bg-ink-100 px-2 py-1 text-sm text-txt-1 outline-none"
-              />
-              <Button variant="primary" size="sm" icon={<Check size={10} />} onClick={commitEdit} />
-              <Button variant="ghost" size="sm" icon={<X size={10} />} onClick={cancelEdit} />
-            </div>
-          ) : (
-            <p
-              className={`wrap-break-word text-sm leading-relaxed ${
-                todo.is_done ? "text-txt-4 line-through" : "text-txt-1"
-              }`}
-              onDoubleClick={() => setEditing(true)}
-            >
-              {todo.content}
-            </p>
-          )}
-        </div>
-
-        {!editing && (
-          <div className="flex shrink-0 items-center gap-1">
-            <button
-              onClick={() => setEditing(true)}
-              className="p-1.5 text-txt-4 transition-colors hover:text-txt-1"
-              aria-label={t("todos.ariaEdit")}
-            >
-              <Edit size={13} />
-            </button>
-            <button
-              onClick={() => setConfirmDelete(true)}
-              className="p-1.5 text-txt-4 transition-colors hover:text-warn"
-              aria-label={t("todos.ariaDelete")}
-            >
-              <Trash size={13} />
-            </button>
-          </div>
-        )}
-      </div>
+      {draft === null ? (
+        <>
+          <p className={`min-w-0 flex-1 wrap-break-word text-sm leading-relaxed ${todo.is_done ? "text-txt-3 line-through" : "text-txt-1"}`} onDoubleClick={() => setDraft(todo.content)}>
+            {todo.content}
+          </p>
+          <Button size="sm" variant="ghost" iconOnly icon={<Edit size={15} />} title={t("todos.ariaEdit")} aria-label={`${t("todos.ariaEdit")}: ${todo.content}`} onClick={() => setDraft(todo.content)} />
+          <Button size="sm" variant="ghost" iconOnly icon={<Trash size={15} />} title={t("todos.ariaDelete")} aria-label={`${t("todos.ariaDelete")}: ${todo.content}`} onClick={() => setConfirmDelete(true)} />
+        </>
+      ) : (
+        <>
+          <Input
+            autoFocus
+            value={draft}
+            aria-label={t("todos.ariaEdit")}
+            className="min-w-0 flex-1"
+            onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") commit();
+              if (event.key === "Escape") setDraft(null);
+            }}
+          />
+          <Button size="sm" variant="primary" iconOnly icon={<Check size={15} />} title={t("todos.save")} aria-label={t("todos.save")} onClick={commit} />
+          <Button size="sm" variant="ghost" iconOnly icon={<X size={15} />} title={t("todos.cancel")} aria-label={t("todos.cancel")} onClick={() => setDraft(null)} />
+        </>
+      )}
 
       {confirmDelete && (
         <ConfirmDialog
@@ -114,6 +66,6 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
           onCancel={() => setConfirmDelete(false)}
         />
       )}
-    </>
+    </li>
   );
 }

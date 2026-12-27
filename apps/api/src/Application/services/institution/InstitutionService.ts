@@ -50,6 +50,10 @@ export class InstitutionService implements IInstitutionService {
   }
 
   async deleteUniversity(id: number): Promise<Result<void>> {
+    // Checked here rather than left to the database: not every installation enforces foreign keys.
+    const used = await this.universityRepo.hasDependents(id);
+    if (!used.ok) return used;
+    if (used.value) return ErrCode(MessageCode.UNIVERSITY_HAS_DATA);
     const result = await this.universityRepo.delete(id);
     if (result.ok) {
       await invalidateUniversitiesCache();
@@ -100,6 +104,9 @@ export class InstitutionService implements IInstitutionService {
   }
 
   async deleteFaculty(id: number): Promise<Result<void>> {
+    const used = await this.facultyRepo.hasDependents(id);
+    if (!used.ok) return used;
+    if (used.value) return ErrCode(MessageCode.FACULTY_HAS_DATA);
     const existing = await this.facultyRepo.findById(id);
     const result = await this.facultyRepo.delete(id);
     if (result.ok) await invalidateFacultiesCache(existing.ok ? existing.value?.universityId : undefined);

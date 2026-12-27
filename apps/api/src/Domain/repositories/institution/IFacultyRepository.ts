@@ -7,5 +7,6 @@ export interface IFacultyRepository {
   findByUniversity(universityId: number): Promise<Result<Faculty[]>>;
   create(data: Omit<Faculty, "id" | "createdAt">): Promise<Result<Faculty>>;
   update(id: number, data: Partial<Omit<Faculty, "id" | "createdAt">>): Promise<Result<Faculty>>;
+  hasDependents(id: number): Promise<Result<boolean>>;
   delete(id: number): Promise<Result<void>>;
 }

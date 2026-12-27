@@ -1,9 +1,15 @@
 import type { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Checkbox, Input, Textarea, ToggleGroup } from "@tapizlabs/ui";
-import { X } from "@tapizlabs/ui";
+import { Check, CheckSquare, Circle, Plus, X } from "@tapizlabs/ui";
 import type { QuestionTagDto } from "../../../../models/QuestionBank";
 import type { QuestionFormState, QuestionType } from "./types";
+
+const TYPE_ICONS: Record<QuestionType, React.ReactNode> = {
+  single: <Check size={14} />,
+  multiple: <CheckSquare size={14} />,
+  truefalse: <Circle size={14} />,
+};
 
 interface FormSectionProps {
   form: QuestionFormState;
@@ -20,9 +26,10 @@ export function QuestionTypeSection({ form, setForm }: FormSectionProps) {
       <ToggleGroup
         value={form.type}
         onChange={(value) => setForm((currentForm) => ({ ...currentForm, type: value as QuestionType }))}
+        fullWidth
         options={(["single", "multiple", "truefalse"] as QuestionType[]).map((questionType) => ({
           value: questionType,
-          label: t(`banks.typeLabels.${questionType}`),
+          label: <span className="flex items-center justify-center gap-1.5">{TYPE_ICONS[questionType]}{t(`banks.typeShort.${questionType}`)}</span>,
         }))}
       />
     </div>
@@ -81,8 +88,8 @@ export function TrueFalseAnswerSection({ form, setForm }: FormSectionProps) {
         value={form.trueFalseCorrect}
         onChange={(value) => setForm((currentForm) => ({ ...currentForm, trueFalseCorrect: value as "true" | "false" }))}
         options={[
-          { value: "true", label: t("banks.tfTrue") },
-          { value: "false", label: t("banks.tfFalse") },
+          { value: "true", label: <span className="flex items-center gap-1.5"><Check size={14} />{t("banks.tfTrue")}</span> },
+          { value: "false", label: <span className="flex items-center gap-1.5"><X size={14} />{t("banks.tfFalse")}</span> },
         ]}
       />
     </div>
@@ -102,9 +109,9 @@ export function QuestionOptionsSection({ form, setForm, onSetOption }: QuestionO
           {t("banks.formOpcijeOdgovora")}
         </label>
         <Button
-          size="xs"
-          variant="ghost"
-          icon={<span className="text-base leading-none">+</span>}
+          size="sm"
+          variant="secondary"
+          icon={<Plus size={15} />}
           onClick={() =>
             setForm((currentForm) => ({
               ...currentForm,
@@ -128,18 +135,18 @@ export function QuestionOptionsSection({ form, setForm, onSetOption }: QuestionO
             placeholder={t("banks.optionPlaceholder", { index: index + 1 })}
           />
           {form.options.length > 2 && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              icon={<X size={16} />}
+              aria-label={`${t("banks.removeOption")} ${index + 1}`}
               onClick={() =>
                 setForm((currentForm) => ({
                   ...currentForm,
                   options: currentForm.options.filter((_, optionIndex) => optionIndex !== index),
                 }))
               }
-              className="text-warn"
-            >
-              <X size={13} />
-            </button>
+            />
           )}
         </div>
       ))}
@@ -186,10 +193,11 @@ export function QuestionTagsSection({ bankTags, selectedTagIds, onToggleTag }: Q
               key={tag.id}
               type="button"
               onClick={() => onToggleTag(tag.id)}
-              className={`rounded-lg border px-2 py-1 text-xs transition-colors ${
+              aria-pressed={active}
+              className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 active
-                  ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-txt-1"
-                  : "border-border-hi bg-ink-400 text-txt-3"
+                  ? "border-(--tapiz-selected) bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
+                  : "border-border text-txt-3 hover:border-border-hi"
               }`}
             >
               {tag.name}

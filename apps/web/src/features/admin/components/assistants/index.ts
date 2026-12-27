@@ -1,4 +1,2 @@
-// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export { AssistantSkeletonRows } from "./AssistantSkeletonRows";
-export { AssistantTableRow } from "./AssistantTableRow";
-export type { AssistantRow } from "./AssistantTableRow";
+export { AssistantInstitutionDialog } from "./AssistantInstitutionDialog";
+export type { AssistantRow } from "./assistantTypes";

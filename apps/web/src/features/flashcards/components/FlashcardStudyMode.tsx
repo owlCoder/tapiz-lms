@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Layers, SidePanel } from "@tapizlabs/ui";
+import { BaseModal, Layers } from "@tapizlabs/ui";
 import { useStudySession } from "../hooks/useStudySession";
 import { FlashcardFlipCard } from "./FlashcardFlipCard";
 
@@ -22,16 +22,17 @@ export function FlashcardStudyMode({ cards, title, onClose }: FlashcardStudyMode
   if (cards.length === 0) return null;
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen
+      size="lg"
+      xShown
       onClose={onClose}
       title={title}
       subtitle={t("study.progress", { current: index + 1, total: cards.length })}
-      icon={<Layers size={18} className="text-txt-3" />}
-      width="md"
+      icon={<Layers size={18} />}
       closeLabel={t("detail.close")}
     >
       <FlashcardFlipCard card={card} flipped={flipped} onFlip={flip} onPrevious={goPrevious} onNext={goNext} />
-    </SidePanel>
+    </BaseModal>
   );
 }

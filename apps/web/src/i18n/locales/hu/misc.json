@@ -1,32 +1,23 @@
 {
   "scan": {
     "page": {
-      "title": "QR kód beolvasása",
-      "subtitle": "Irányítsa kameráját az oktató képernyőjén lévő QR kódra",
-      "info": "Olvassa be az oktató képernyőjén lévő QR-kódot, és várja meg a jelenlét visszaigazolását."
+      "title": "QR-kód",
+      "subtitle": "Irányítsa a kamerát a teremben látható kódra",
+      "closeCode": "Bezárás"
     },
     "camera": {
       "inactive": "Kamera nem aktív",
-      "emptyDescription": "Indítsa el a kamerát, amikor készen áll. A beolvasás csak a jóváhagyás után kezdődik.",
       "start": "Kamera indítása",
       "stop": "Kamera leállítása",
       "noAccess": "Nem sikerült hozzáférni a kamerához",
-      "starting": "Kamera indítása",
       "retry": "Újra próbálkozás",
-      "stopping": "Leállítás",
       "scanFailed": "A beolvasás nem sikerült. Kérjük, próbálja újra.",
-      "steps": {
-        "camera": "Engedélyezze a kamera használatát",
-        "point": "Irányítsa az eszközt a QR-kódra",
-        "confirmation": "Várja meg a jelenlét visszaigazolását"
-      }
+      "again": "Beolvasás újra"
     }
   },
   "myQr": {
     "page": {
       "title": "Saját QR-kód",
-      "subtitle": "Mutassa meg ezt a kódot az asszisztensnek a jelenlét rögzítéséhez",
-      "info": "Mutassa meg személyes QR-kódját az asszisztensnek. Automatikusan frissül, és nem használható fel újra.",
       "loadError": "A QR-kód nem tölthető be. Ellenőrizze a kapcsolatot, és próbálja újra.",
       "refreshesIn": "Frissül {{seconds}} mp múlva",
       "refreshing": "Frissítés…",
@@ -34,9 +25,7 @@
     }
   },
   "status": {
-    "label": "// rendszer állapota",
     "kicker": "Tapiz LMS · élő",
-    "navLabel": "Állapot",
     "title": "Egyértelmű állapot, találgatás nélkül.",
     "intro": "Itt ellenőrizzük az LMS legfontosabb összetevőit. Hiba vagy karbantartás esetén jelezzük, mi érintett, és mikor várható újabb tájékoztatás.",
     "loading": "Betöltés…",
@@ -86,7 +75,7 @@
         "impact": "Az oktatási adatok elérhetők; az üzenetküldés késhet."
       },
       "storage": {
-        "name": "Tárhely",
+        "name": "Fájlok",
         "description": "Tananyagok feltöltése, letöltése és mellékletei.",
         "impact": "A szöveges LMS-adatok elérhetők; a fájlműveletek érintettek lehetnek."
       },
@@ -106,24 +95,16 @@
         "impact": "A betöltött események külső naptárkapcsolat nélkül is exportálhatók."
       }
     },
-    "path": "/status",
-    "operational": "Működőképes",
-    "app": "Alkalmazás",
-    "database": "Adatbázis",
-    "fullStatusLink": "Az összes Tapiz szolgáltatás állapota",
     "sections": {
-      "services": "Szolgáltatások",
-      "componentsKicker": "Összetevők",
-      "components": "Amit jelenleg ellenőrzünk",
       "core": "LMS-mag",
       "integrations": "Támogató szolgáltatások"
     },
-    "componentsIntro": "Ez a nézet a Tapiz LMS által jelenleg használt legfontosabb összetevők állapotát mutatja.",
-    "incidentsTitle": "Incidensek és előzmények",
-    "incidentsDescription": "A központi állapotoldalon részletesebben megtekintheti a Tapiz termékeit, a korábbi eseményeket és az értesítéseket.",
     "affected": "Érintett:",
     "autoRefresh": "Percenként automatikusan frissül",
-    "refresh": "Frissítés"
+    "refresh": "Frissítés",
+    "groupCount": "{{total}} elemből {{up}} működik",
+    "uptime": "az ellenőrzések {{percent}}%-a sikeres",
+    "historySummary": "Sikertelen ellenőrzés: {{failed}}, összesen: {{total}}"
   },
   "attendance": {
     "status": {
@@ -135,11 +116,6 @@
   "session": {
     "comparisonPage": {
       "title": "Foglalkozások összehasonlítása",
-      "subtitle": "Hasonlítsa össze a hallgatók jelenlétét két foglalkozás között",
-      "info": "Két kiválasztott alkalom jelenléti metszete: mely hallgatók voltak mindkettőn, csak az egyiken, vagy egyiken sem.",
-      "selectorTitle": "Tárgy és alkalmak kiválasztása",
-      "selectorSubtitle": "A hallgatókat a választott alkalmak jelenléte alapján csoportosítjuk",
-      "subjectLabel": "Tárgy",
       "termA": "A alkalom",
       "termB": "B alkalom",
       "tabBoth": "Mindkét alkalom",
@@ -150,26 +126,22 @@
       "tooltipOnlyA": "Hallgatók, akik A alkalmon jelen voltak, B alkalmon nem",
       "tooltipOnlyB": "Hallgatók, akik B alkalmon jelen voltak, A alkalmon nem",
       "tooltipNeither": "Hallgatók, akik sem A, sem B alkalmon nem voltak jelen",
-      "kpiBoth": "Mindkét alkalom",
-      "kpiOnlyA": "Csak A alkalom",
-      "kpiOnlyB": "Csak B alkalom",
-      "kpiNeither": "Egyik alkalom sem",
       "searchPlaceholder": "Hallgatók keresése...",
       "emptySearch": "Nincs találat a keresési feltételre",
       "emptyGroup": "Nincs hallgató ebben a csoportban",
-      "selectBoth": "Válasszon tárgyat és két alkalmat az összehasonlításhoz",
       "emptyTitle": "Válasszon ki két alkalmat",
-      "emptyBody": "Válassza ki fent az A és a B alkalmat. A hallgatók ezután a két alkalmon mutatott jelenlétük szerint csoportosulnak."
+      "emptyBody": "Válassza ki fent az A és a B alkalmat. A hallgatók ezután a két alkalmon mutatott jelenlétük szerint csoportosulnak.",
+      "total_one": "{{count}} jelenlét",
+      "total_other": "{{count}} jelenlét",
+      "tooFewTitle": "Két alkalom szükséges",
+      "tooFewBody": "Az összehasonlítás legalább két alkalom után lehetséges."
     }
   },
   "todos": {
-    "title": "Teendőim",
-    "subtitle": "Személyes feladatlista",
+    "title": "Teendők",
     "subtitleProgress": "{{done}} / {{total}} kész",
-    "placeholder": "Új feladat... (Enter a hozzáadáshoz)",
+    "placeholder": "Mi a teendő?",
     "add": "Hozzáad",
-    "empty": "Még nincs feladat. Add hozzá az elsőt!",
-    "emptyPending": "Nincs aktív feladat",
     "emptyDone": "Nincs befejezett feladat",
     "pending": "Függőben",
     "done": "Kész",
@@ -177,20 +149,19 @@
     "ariaToggleOff": "Jelöld befejezettként",
     "ariaEdit": "Szerkesztés",
     "ariaDelete": "Törlés",
-    "successCreate": "Feladat hozzáadva.",
-    "successEdit": "Feladat frissítve.",
-    "successDelete": "Feladat törölve.",
     "errorCreate": "Nem sikerült hozzáadni a feladatot.",
     "errorUpdate": "Nem sikerült frissíteni a feladatot.",
     "errorEdit": "Nem sikerült szerkeszteni a feladatot.",
     "errorDelete": "Nem sikerült törölni a feladatot.",
-    "info": "Kövesse nyomon feladatait, jegyzeteit és teendőit egy helyen.",
     "deleteTitle": "Feladat törlése",
     "deleteDesc": "Biztosan törölni szeretné a(z) \"{{content}}\" feladatot?",
     "save": "Mentés",
     "cancel": "Mégse",
     "emptyTitle": "Nincs nyitott teendő",
-    "emptyBody": "Írjon be egy teendőt a fenti mezőbe, és nyomja meg az Entert. Itt marad, amíg késznek nem jelöli."
+    "emptyBody": "Írja be a feladatot fent. Itt marad, amíg késznek nem jelöli.",
+    "emptyDoneHint": "A kipipált feladatok ide kerülnek.",
+    "doneEmptyTitle": "Még semmi sincs kész",
+    "doneEmptyBody": "A kipipált feladat ebbe az oszlopba kerül."
   },
   "shared": {
     "closeTitle": "Bezárás",
@@ -263,7 +234,8 @@
     "dismissButton": "Értem",
     "back": "Vissza",
     "next": "Következő",
-    "headline": "Újdonságok ebben a kiadásban"
+    "progress": "{{current}} / {{total}}",
+    "goTo": "Ugrás a(z) {{number}}. újdonságra"
   },
   "offline": {
     "title": "Nincs kapcsolat",
@@ -274,26 +246,6 @@
       "over": "Pontszám: {{score}}",
       "hint": "Mozogjon és kerülje az üstökösöket - gyűjtsön lila csillagokat +5-ért"
     }
-  },
-  "news": {
-    "metaTitle": "Hírek",
-    "metaDescription": "Tapiz legfrissebb hírei és karbantartási bejelentései.",
-    "label": "Hírek",
-    "title": "Hírek és tájékoztatók",
-    "listIntro": "Rövid hírek áttekintése. Kattintson egy kártyára a teljes bejegyzés megnyitásához.",
-    "detailIntro": "Részletes bejegyzésnézet.",
-    "loading": "Betöltés...",
-    "empty": "Jelenleg nincs közzétett hír.",
-    "readMore": "Hír megnyitása",
-    "notFound": "A hír nem található.",
-    "backToList": "Vissza a listához",
-    "types": {
-      "maintenance": "Karbantartás",
-      "news": "Hírek",
-      "info": "Információk"
-    },
-    "searchPlaceholder": "Bejegyzések keresése...",
-    "noResults": "Nincs a keresésnek megfelelő bejegyzés."
   },
   "serverError": {
     "title": "Új verzió érhető el",
@@ -323,5 +275,35 @@
     "about": "Kezdőlap",
     "privacy": "Adatvédelem",
     "terms": "Felhasználási feltételek"
+  },
+  "exampleDays": {
+    "title": "Mi következik",
+    "badge": "Példa",
+    "days": {
+      "today": "Ma",
+      "tomorrow": "Holnap",
+      "later": "9 nap múlva",
+      "exam": "január 22."
+    },
+    "rows": {
+      "lab": {
+        "title": "Gyakorlat: Adatbázisok",
+        "detail": "3. terem, második emelet",
+        "chip": "QR jelenlét"
+      },
+      "quiz": {
+        "title": "6. kvíz: Tranzakciók",
+        "detail": "Adatbázisok"
+      },
+      "project": {
+        "title": "Projektleadás, 2. fázis",
+        "detail": "Szoftverfejlesztés"
+      },
+      "exam": {
+        "title": "Vizsga: Adatbázisok",
+        "detail": "Nagyelőadó",
+        "chip": "Jelentkezés nyitva"
+      }
+    }
   }
 }

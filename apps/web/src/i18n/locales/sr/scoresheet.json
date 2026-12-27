@@ -1,13 +1,10 @@
 {
   "page": {
     "title": "Tabele poena",
-    "subtitle": "Tabelarni vizuelni editor za evidenciju i analizu poena",
-    "info": "Tabelarni editor za unos i praćenje poena studenata po predmetu. Dodajte kolone, unosite vrednosti u ćelije i pratite istoriju izmena po verzijama.",
     "empty": "Nema tabela za ovaj predmet",
     "emptyDesc": "Kreirajte prvu tabelu poena da biste dodali kolone i ocenjivali studente.",
     "createFirst": "Kreirajte prvu tabelu",
     "transferDone": "Prenos završen",
-    "selectSubject": "Izaberite predmet",
     "selectSheet": "Izaberite tabelu"
   },
   "workspace": {
@@ -30,25 +27,9 @@
       "exitFocus": "Izađi iz režima fokusa"
     },
     "unavailableAction": "{{action}} (trenutno nije dostupno)",
-    "tabs": {
-      "label": "Alati tabele",
-      "overview": "Pregled",
-      "insert": "Umetanje",
-      "view": "Prikaz"
-    },
-    "groups": {
-      "search": "Pretraga",
-      "output": "Izvoz",
-      "structure": "Kolone",
-      "students": "Studenti",
-      "transfer": "Prenos",
-      "table": "Tabela",
-      "insights": "Uvid",
-      "safety": "Zaštita"
-    },
     "rename": "Preimenuj tabelu",
     "renameLabel": "Naziv tabele",
-    "renameHint": "Dvoklik za preimenovanje"
+    "sheet": "Tabela"
   },
   "history": {
     "title": "Istorija izmena",
@@ -60,7 +41,7 @@
     "changes": {
       "loading": "Učitavanje izmena…",
       "loadError": "Izmene nisu mogle da se učitaju.",
-      "empty": "Još nema zabeleženih izmena",
+      "empty": "Nema zabeleženih izmena",
       "emptyHint": "Svaka promena poena od sada se beleži ovde.",
       "search": "Pretraga po studentu ili koloni",
       "noMatch": "Nema izmena za ovu pretragu.",
@@ -129,7 +110,9 @@
     "unhideAll": "Prikaži sve ({{count}})",
     "importStudents": "Uvoz",
     "addCol": "Kolona",
-    "copyColumns": "Kopiraj kolone"
+    "copyColumns": "Kopiraj kolone",
+    "add": "Dodaj",
+    "more": "Opcije tabele"
   },
   "importStudentsPanel": {
     "title": "Uvoz studenata",
@@ -297,13 +280,18 @@
     "passThresholdPlaceholder": "npr. 11",
     "passThresholdHint": "Ako je prazno, koristi se 51% maks. poena ({{value}}).",
     "confirmBtn": "Potvrdi",
-    "cancelBtn": "Otkaži",
+    "cancelBtn": "Odustani",
     "addBtn": "Dodaj",
     "studentVisibleLabel": "Vidljivo studentima",
     "studentVisibleHint": "Isključite da biste ocene iz ove kolone zadržali za sebe dok radite na njima.",
     "releaseAtLabel": "Objavi u (opciono)",
     "releaseAtEmptyHint": "Ostavite prazno da kolona odmah bude vidljiva studentima.",
-    "releaseAtSetHint": "Studenti će videti ovu kolonu od izabranog trenutka. Može proći nekoliko minuta dok se ne pojavi."
+    "releaseAtSetHint": "Studenti će videti ovu kolonu od izabranog trenutka. Može proći nekoliko minuta dok se ne pojavi.",
+    "types": {
+      "number": "Broj",
+      "text": "Tekst",
+      "formula": "Formula"
+    }
   },
   "formula": {
     "label": "Formula",
@@ -402,7 +390,7 @@
     "noSheets": "Ovaj predmet nema drugih tabela.",
     "dedupeHint": "Kolone čiji naziv već postoji u tekućoj tabeli se preskaču, tako da nema duplikata. Poeni se ne kopiraju - samo struktura kolona.",
     "confirm": "Kopiraj",
-    "cancel": "Otkaži"
+    "cancel": "Odustani"
   },
   "colHeader": {
     "notPublished": "Nije vidljivo studentima",
@@ -413,5 +401,23 @@
     "text": "Tekst: slobodan unos teksta",
     "number": "Broj: unos bodova ili ocene"
   },
-  "columnOptions": "Opcije kolone"
+  "columnOptions": "Opcije kolone",
+  "excel": {
+    "group": {
+      "edit": "Uređivanje",
+      "table": "Tabela",
+      "columns": "Kolone i studenti",
+      "data": "Podaci",
+      "export": "Izvoz"
+    },
+    "deleteRows": "Brisanje redova",
+    "sheets": "Listovi",
+    "cellName": "Adresa ćelije",
+    "cellValue": "Sadržaj ćelije",
+    "ready": "Spreman",
+    "average": "Prosek",
+    "count": "Broj",
+    "sum": "Zbir",
+    "importStudents": "Uvezi studente"
+  }
 }

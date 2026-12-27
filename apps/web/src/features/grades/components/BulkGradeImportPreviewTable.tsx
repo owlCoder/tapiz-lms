@@ -1,10 +1,9 @@
 // Presentational preview table for bulk grade import rows (error rows styled distinctly).
 import { useMemo } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { DataTable } from "@tapizlabs/ui";
+import { DataTable, EmptyState, Table } from "@tapizlabs/ui";
 import type { Column } from "@tapizlabs/ui";
 import type { BulkGradeImportPreviewRow } from "../models/bulkGradeImport.types";
-import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface BulkGradeImportPreviewTableProps {
   rows: BulkGradeImportPreviewRow[];
@@ -56,7 +55,7 @@ export function BulkGradeImportPreviewTable({ rows }: BulkGradeImportPreviewTabl
       data={rows}
       columns={columns}
       rowKey={(row) => String(row.rowIndex)}
-      emptyState={<TableEmptyState surface={false} size="compact" glyph="grades" message={t("bulkImport.table.empty")} />}
+      emptyState={<EmptyState size="compact" surface={false} icon={<Table size={20} />} title={t("bulkImport.table.empty")} />}
     />
   );
 }

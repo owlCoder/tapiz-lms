@@ -1,9 +1,6 @@
 {
   "page": {
-    "title": "Prezentációk",
-    "subtitle": "Készítsen prezentációt, és vetítse teljes képernyőn.",
-    "info": "A prezentációk tantárgyanként vannak rendezve. Válasszon prezentációt, majd szerkessze a diát közvetlenül a vásznon.",
-    "noSubjects": "Nincs aktív tantárgya."
+    "title": "Prezentációk"
   },
   "desktopOnly": {
     "title": "Nagyobb képernyőn érhető el",
@@ -14,9 +11,9 @@
     "create": "Új prezentáció",
     "newPlaceholder": "Prezentáció neve",
     "loading": "Betöltés…",
-    "empty": "Még nincs prezentáció.",
-    "emptyTitle": "A vászon készen áll",
-    "emptyDescription": "Készítsen prezentációt, vagy induljon ki egy tervezett témából.",
+    "empty": "Nincs bemutató.",
+    "emptyTitle": "Nincs bemutató",
+    "emptyDescription": "Készítsen bemutatót üres lapból vagy egy témából.",
     "sharedWithMe": "Velem megosztva",
     "slideCount_one": "{{count}} dia",
     "slideCount_other": "{{count}} dia",
@@ -91,17 +88,9 @@
     "exportPdf": "Letöltés PDF-ben",
     "exportPdfBusy": "PDF előkészítése",
     "exportPdfHint": "Oldalanként egy dia, nyomtatásra és megosztásra készen",
-    "about": "Az alkalmazásról",
     "readOnlyGroup": "Megtekintési mód",
     "readOnlyTitle": "Ez a prezentáció csak megtekinthető",
     "readOnlyHint": "A szerkesztés le van tiltva; az áttekintés és a vetítés továbbra is elérhető.",
-    "tabs": {
-      "home": "Szerkesztés",
-      "insert": "Beszúrás",
-      "appearance": "Megjelenés",
-      "format": "Formátum",
-      "review": "Áttekintés"
-    },
     "zoomIn": "Nagyítás",
     "zoomOut": "Kicsinyítés",
     "zoomReset": "Nagyítás alaphelyzetbe",
@@ -133,26 +122,6 @@
     "addTable": "Táblázat",
     "tableGroupHint": "Sorok és oszlopok",
     "tableSize": "{{rows}} x {{cols}} táblázat"
-  },
-  "about": {
-    "panelTitle": "Az alkalmazásról",
-    "panelSubtitle": "Verzió, funkciók és technikai részletek",
-    "appName": "Tapiz Decks",
-    "badge": "Prezentációk",
-    "close": "Bezárás",
-    "release": "v{{version}}",
-    "description": "Tervezzen, finomítson és adjon elő anélkül, hogy elhagyná a Tapiz munkaterületét.",
-    "versionLabel": "Decks verzió",
-    "editorLabel": "Szerkesztő",
-    "editorValue": "Canvas 1920 × 1080",
-    "platformLabel": "Platform",
-    "coreLabel": "Tapiz core",
-    "detailsTitle": "Részletek",
-    "aboutTitle": "A Tapiz Decks névjegye",
-    "aboutBody": "Vizuális szerkesztő előadásokhoz, védésekhez és belső prezentációkhoz, diákkal, témákkal, elemekkel és előadói móddal.",
-    "shortcutsBadge": "Gyorsabb munka",
-    "shortcutsTitle": "Gyorsbillentyűk",
-    "shortcutsBody": "A Ctrl+Z/Y visszavon és ismétel, a Ctrl+D diát duplikál, a Ctrl+C/X/V elemekkel dolgozik, a nyilak pedig vezérlik a bemutatót."
   },
   "inspector": {
     "slideTitle": "Dia",
@@ -302,17 +271,11 @@
     "deckSubject": "Tantárgy"
   },
   "workspace": {
-    "kicker": "Powered by Stative Software Solutions",
-    "startTitle": "Készítsen emlékezetes prezentációt",
-    "noDeckSelected": "Válasszon prezentációt, vagy kezdjen a több mint 60 téma egyikével.",
+    "startTitle": "Nincs megnyitott bemutató",
+    "noDeckSelected": "Válasszon bemutatót a listából, vagy hozzon létre újat.",
     "create": "Új prezentáció",
-    "themesIncluded": "60+ megtervezett téma",
-    "canvasIncluded": "16:9 vászon",
-    "exportIncluded": "PDF és hordozható fájl",
-    "featuredThemes": "Kiemelt témák",
-    "featuredThemesHint": "Tekintse meg a stílust, majd válassza ki a részleteket a galériában.",
-    "exploreThemes": "Összes téma",
-    "previewTheme": "Galéria megnyitása",
+    "featuredThemes": "Témák",
+    "exploreThemes": "Minden téma",
     "replaceConfirm": "Ez az összes diát {{count}} kezdő diára cseréli. Folytatja?",
     "ungroupedYear": "Tanév nélkül"
   },
@@ -330,7 +293,7 @@
     "action": "Megosztás",
     "title": "Bemutató megosztása",
     "sharedWith": "Megosztva a következőkkel",
-    "noShares": "Még senkinek nincs szerkesztési hozzáférése.",
+    "noShares": "Senkinek nincs szerkesztési hozzáférése.",
     "newShare": "Hozzáférés megadása",
     "member": "Tantárgy oktatója",
     "choose": "Válasszon...",
@@ -349,9 +312,7 @@
     "removeError": "A hozzáférés visszavonása nem sikerült.",
     "loadError": "A megosztások nem tölthetők be. Próbálja újra."
   },
-  "tree": {
-    "empty": "Itt még nincs semmi."
-  },
+  "tree": {},
   "errors": {
     "generic": "Valami hiba történt. Kérjük, próbálja újra."
   },
@@ -428,5 +389,43 @@
     "replace": "Csere",
     "replaceAll": "Összes cseréje",
     "close": "Keresés bezárása"
+  },
+  "gallery": {
+    "deckCount_one": "{{count}} prezentáció",
+    "deckCount_other": "{{count}} prezentáció",
+    "search": "Prezentációk keresése...",
+    "path": "Mappa útvonala",
+    "moveTo": "Áthelyezés ide: {{name}}",
+    "noMatches": "Nincs ilyen nevű prezentáció",
+    "deckActions": "Műveletek: {{title}}",
+    "folderActions": "Mappaműveletek: {{title}}",
+    "shapes": "Alakzatok",
+    "properties": "Tulajdonságok",
+    "more": "További műveletek"
+  },
+  "ribbon": {
+    "label": "Parancsok",
+    "clipboard": "Vágólap",
+    "slides": "Diák",
+    "font": "Betűtípus",
+    "insert": "Beszúrás",
+    "design": "Tervezés",
+    "show": "Diavetítés",
+    "view": "Nézet",
+    "allThemes": "Minden téma",
+    "fromStart": "Elejétől",
+    "fromCurrent": "Innentől",
+    "formatPane": "Formázás",
+    "defaultColor": "Alapszín",
+    "slideOf": "{{n}}. dia / {{total}}",
+    "paste": "Beillesztés",
+    "cut": "Kivágás",
+    "copy": "Másolás",
+    "duplicate": "Kettőzés",
+    "delete": "Törlés",
+    "notes": "Jegyzetek"
+  },
+  "start": {
+    "blank": "Üres bemutató"
   }
 }

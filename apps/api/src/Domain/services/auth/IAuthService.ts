@@ -47,10 +47,12 @@ export interface IAuthService {
   updateStudentEmailPreferences(studentId: number, dto: Partial<StudentEmailPreferencesDto>): Promise<Result<void>>;
 
   verifySessionPassword(userId: number, role: UserRole, password: string): Promise<Result<void>>;
-  login(email: string, password: string, clientName?: string | null): Promise<Result<LoginResult>>;
-  verify2FA(email: string, code: string, challengeToken: string, clientName?: string | null): Promise<Result<LoginResult>>;
+  login(email: string, password: string, clientName?: string | null, web?: boolean): Promise<Result<LoginResult>>;
+  verify2FA(email: string, code: string, challengeToken: string, clientName?: string | null, web?: boolean): Promise<Result<LoginResult>>;
+  openWebSession(result: LoginResult, clientName?: string | null): Promise<Result<LoginResult>>;
+  endSession(refreshToken: string): Promise<void>;
   refreshToken(userId: number, role: SessionRefreshRole, sessionFamilyId?: string, clientName?: string | null): Promise<Result<LoginResult>>;
-  refreshSession(refreshToken: string, clientName?: string | null): Promise<Result<LoginResult>>;
+  refreshSession(refreshToken: string, clientName?: string | null, web?: boolean): Promise<Result<LoginResult>>;
   listActiveSessions(userId: number, role: SessionRefreshRole, currentFamilyId?: string): Promise<Result<ActiveSessionDto[]>>;
   revokeSession(userId: number, role: SessionRefreshRole, familyId: string): Promise<Result<void>>;
   revokeOtherSessions(userId: number, role: SessionRefreshRole, currentFamilyId: string): Promise<Result<void>>;

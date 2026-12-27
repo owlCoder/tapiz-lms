@@ -1,5 +1,5 @@
 ;
-export { QuizList } from "./QuizList";
+export { QuizWorkspace } from "./QuizWorkspace";
 ;
 ;
 ;

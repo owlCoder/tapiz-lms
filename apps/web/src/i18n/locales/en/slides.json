@@ -1,9 +1,6 @@
 {
   "page": {
-    "title": "Presentations",
-    "subtitle": "Build a presentation and run it full screen.",
-    "info": "Presentations are organized by subject. Choose a deck, then edit the slide directly on the canvas.",
-    "noSubjects": "You have no active subjects."
+    "title": "Presentations"
   },
   "desktopOnly": {
     "title": "Available on a larger screen",
@@ -14,9 +11,9 @@
     "create": "New presentation",
     "newPlaceholder": "Presentation name",
     "loading": "Loading…",
-    "empty": "No presentations yet.",
-    "emptyTitle": "Your stage is ready",
-    "emptyDescription": "Create a presentation or start from one of the design themes.",
+    "empty": "No presentations.",
+    "emptyTitle": "No presentations",
+    "emptyDescription": "Make a presentation from a blank page or from a theme.",
     "sharedWithMe": "Shared with me",
     "slideCount_one": "{{count}} slide",
     "slideCount_other": "{{count}} slides",
@@ -91,17 +88,9 @@
     "exportPdf": "Download as PDF",
     "exportPdfBusy": "Preparing your PDF",
     "exportPdfHint": "One slide per page, ready to print or share",
-    "about": "About",
     "readOnlyGroup": "View mode",
     "readOnlyTitle": "This presentation is view only",
     "readOnlyHint": "Editing is disabled; review and presenting remain available.",
-    "tabs": {
-      "home": "Edit",
-      "insert": "Insert",
-      "appearance": "Appearance",
-      "format": "Format",
-      "review": "Review"
-    },
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "zoomReset": "Reset zoom to fit",
@@ -133,26 +122,6 @@
     "addTable": "Table",
     "tableGroupHint": "Rows and columns",
     "tableSize": "{{rows}} x {{cols}} table"
-  },
-  "about": {
-    "panelTitle": "About",
-    "panelSubtitle": "Version, capabilities and technical details",
-    "appName": "Tapiz Decks",
-    "badge": "Presentations",
-    "close": "Close",
-    "release": "v{{version}}",
-    "description": "Design, refine and deliver a presentation without leaving your Tapiz workspace.",
-    "versionLabel": "Decks version",
-    "editorLabel": "Editor",
-    "editorValue": "Canvas 1920 × 1080",
-    "platformLabel": "Platform",
-    "coreLabel": "Tapiz core",
-    "detailsTitle": "Details",
-    "aboutTitle": "About Tapiz Decks",
-    "aboutBody": "A visual editor for lectures, defenses and internal presentations, with slides, themes, elements and presenter mode in one place.",
-    "shortcutsBadge": "Work faster",
-    "shortcutsTitle": "Shortcuts",
-    "shortcutsBody": "Ctrl+Z/Y undoes and redoes, Ctrl+D duplicates a slide, Ctrl+C/X/V works with elements, and arrow keys drive the presentation."
   },
   "inspector": {
     "slideTitle": "Slide",
@@ -302,17 +271,11 @@
     "deckSubject": "Subject"
   },
   "workspace": {
-    "kicker": "Powered by Stative Software Solutions",
-    "startTitle": "Create a presentation people remember",
-    "noDeckSelected": "Select an existing presentation or start with one of more than 60 carefully designed themes.",
+    "startTitle": "No presentation is open",
+    "noDeckSelected": "Pick a presentation from the list or make a new one.",
     "create": "New presentation",
-    "themesIncluded": "60+ designed themes",
-    "canvasIncluded": "16:9 canvas",
-    "exportIncluded": "PDF and portable file",
-    "featuredThemes": "Featured themes",
-    "featuredThemesHint": "Preview the style, then choose every detail in the gallery.",
-    "exploreThemes": "Explore all themes",
-    "previewTheme": "Open gallery",
+    "featuredThemes": "Themes",
+    "exploreThemes": "All themes",
     "replaceConfirm": "This will replace all existing slides with {{count}} starter slides. Continue?",
     "ungroupedYear": "No academic year"
   },
@@ -330,7 +293,7 @@
     "action": "Share",
     "title": "Share presentation",
     "sharedWith": "Shared with",
-    "noShares": "No one has edit access yet.",
+    "noShares": "No one has edit access.",
     "newShare": "Give access",
     "member": "Subject member",
     "choose": "Choose...",
@@ -349,9 +312,7 @@
     "removeError": "Could not remove access.",
     "loadError": "Unable to load shares. Try again."
   },
-  "tree": {
-    "empty": "Nothing here yet."
-  },
+  "tree": {},
   "errors": {
     "generic": "Something went wrong. Please try again."
   },
@@ -428,5 +389,43 @@
     "replace": "Replace",
     "replaceAll": "Replace all",
     "close": "Close search"
+  },
+  "gallery": {
+    "deckCount_one": "{{count}} presentation",
+    "deckCount_other": "{{count}} presentations",
+    "search": "Search presentations...",
+    "path": "Folder path",
+    "moveTo": "Move to: {{name}}",
+    "noMatches": "No presentation with that name",
+    "deckActions": "Actions for {{title}}",
+    "folderActions": "Actions for folder {{title}}",
+    "shapes": "Shapes",
+    "properties": "Properties",
+    "more": "More actions"
+  },
+  "ribbon": {
+    "label": "Commands",
+    "clipboard": "Clipboard",
+    "slides": "Slides",
+    "font": "Font",
+    "insert": "Insert",
+    "design": "Design",
+    "show": "Slide show",
+    "view": "View",
+    "allThemes": "All themes",
+    "fromStart": "From start",
+    "fromCurrent": "From current",
+    "formatPane": "Format",
+    "defaultColor": "Default color",
+    "slideOf": "Slide {{n}} of {{total}}",
+    "paste": "Paste",
+    "cut": "Cut",
+    "copy": "Copy",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "notes": "Notes"
+  },
+  "start": {
+    "blank": "Blank presentation"
   }
 }

@@ -1,15 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Select } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
-import { Pdf, X, Download } from "@tapizlabs/ui";
+import { BaseModal, Button, Download, Pdf, Select, X } from "@tapizlabs/ui";
+import { ChoiceRow } from "../../../../shared/components/ui/ChoiceRow";
 import type { Session } from "../../../../shared/models/Session";
 import { sessionOptionDetails } from "../../sessionOptionLabel";
-
-const scopeCardCls = (active: boolean) =>
-  `flex cursor-pointer select-none items-start gap-2.5 border px-3 py-2.5 ${
-    active ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-transparent"
-  }`;
 
 export type AttendanceExportScope = "visible" | "all" | "session";
 
@@ -28,75 +22,50 @@ export function ExportAttendancePdfDialog({ sessions, visibleCount, totalCount, 
   const [sessionId, setSessionId] = useState<number | null>(sessions[0]?.id ?? null);
 
   const canConfirm = scope !== "session" || sessionId !== null;
+  const choices: { id: AttendanceExportScope; label: string; hint: string }[] = [
+    { id: "visible", label: t("exportDialog.scopeVisible"), hint: t("exportDialog.scopeVisibleHint", { count: visibleCount }) },
+    { id: "all", label: t("exportDialog.scopeAll"), hint: t("exportDialog.scopeAllHint", { count: totalCount }) },
+    { id: "session", label: t("exportDialog.scopeSession"), hint: t("exportDialog.scopeSessionHint") },
+  ];
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen
       onClose={onCancel}
+      size="md"
+      icon={<Pdf size={18} />}
       title={t("exportDialog.title")}
-      icon={<Pdf size={18} className="text-txt-3" />}
-      closeLabel={t("exportDialog.cancel")}
-      footer={
-        <div className="flex gap-2">
+      footer={(
+        <>
+          <Button variant="secondary" icon={<X size={15} />} onClick={onCancel} disabled={loading}>{t("exportDialog.cancel")}</Button>
           <Button
-            fullWidth
-            icon={<Download size={14} />}
+            icon={<Download size={15} />}
             loading={loading}
             disabled={!canConfirm}
             onClick={() => onConfirm(scope, scope === "session" ? sessionId : null)}
           >
             {t("exportDialog.confirm")}
           </Button>
-          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onCancel} disabled={loading}>
-            {t("exportDialog.cancel")}
-          </Button>
-        </div>
-      }
+        </>
+      )}
     >
-      <div className="flex flex-col gap-2">
-        <p className="text-xs font-semibold text-txt-3">
-          {t("exportDialog.scopeLabel")}
-        </p>
-
-        <label className={scopeCardCls(scope === "visible")}>
-          <input type="radio" name="scope" value="visible" checked={scope === "visible"} onChange={() => setScope("visible")} className="accent-primary-400 mt-0.5 shrink-0" />
-          <span>
-            <span className="block text-sm font-medium text-txt-1">{t("exportDialog.scopeVisible")}</span>
-            <span className="mt-0.5 block text-xs text-txt-4">{t("exportDialog.scopeVisibleHint", { count: visibleCount })}</span>
-          </span>
-        </label>
-
-        <label className={scopeCardCls(scope === "all")}>
-          <input type="radio" name="scope" value="all" checked={scope === "all"} onChange={() => setScope("all")} className="accent-primary-400 mt-0.5 shrink-0" />
-          <span>
-            <span className="block text-sm font-medium text-txt-1">{t("exportDialog.scopeAll")}</span>
-            <span className="mt-0.5 block text-xs text-txt-4">{t("exportDialog.scopeAllHint", { count: totalCount })}</span>
-          </span>
-        </label>
-
-        <label className={scopeCardCls(scope === "session")}>
-          <input type="radio" name="scope" value="session" checked={scope === "session"} onChange={() => setScope("session")} className="accent-primary-400 mt-0.5 shrink-0" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-medium text-txt-1">{t("exportDialog.scopeSession")}</span>
-            <span className="mt-0.5 block text-xs text-txt-4">{t("exportDialog.scopeSessionHint")}</span>
-          </span>
-        </label>
+      <div className="space-y-3 text-left">
+        <ul role="radiogroup" aria-label={t("exportDialog.scopeLabel")} className="overflow-hidden rounded-xl border border-border">
+          {choices.map((choice) => (
+            <ChoiceRow key={choice.id} label={choice.label} hint={choice.hint} checked={scope === choice.id} onSelect={() => setScope(choice.id)} />
+          ))}
+        </ul>
 
         {scope === "session" && (
-          <Select
-            value={sessionId ?? ""}
-            onChange={(e) => setSessionId(Number(e.target.value))}
-            className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
-          >
+          <Select className="w-full" aria-label={t("exportDialog.scopeSession")} value={sessionId ?? ""} onChange={(e) => setSessionId(Number(e.target.value))}>
             {sessions.map((s) => (
               <option key={s.id} value={s.id}>
-                {t("exportDialog.sessionOption", { number: s.sessionNumber, type: s.sessionType })} · {sessionOptionDetails(s)}
+                {t("exportDialog.sessionOption", { number: s.sessionNumber, type: t(`sessionTypes.${s.sessionType}`, { defaultValue: s.sessionType }) })} · {sessionOptionDetails(s)}
               </option>
             ))}
           </Select>
         )}
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }
-

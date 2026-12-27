@@ -9,5 +9,4 @@ export { FaqSection } from "./home/FaqSection";
 export { FeatureGrid } from "./home/FeatureGrid";
 export { HomeHero } from "./home/HomeHero";
 export { RecordsBand } from "./home/RecordsBand";
-export { RoleCards } from "./home/RoleCards";
 export { SemesterSteps } from "./home/SemesterSteps";

@@ -22,17 +22,12 @@ export * from "./team.schema";
 export * from "./syllabus.schema";
 export * from "./flashcard.schema";
 
-export * from "./license.schema";
-export * from "./planDefinition.schema";
-export * from "./billing.schema";
 export * from "./apiKey.schema";
 export * from "./apiContract.schema";
 export * from "./dataQuality.schema";
 export * from "./dataQualityRemediation.schema";
 export * from "./storageQuotaAlert.schema";
-export * from "./oauth.schema";
 export * from "./departmentQuota.schema";
-export * from "./usageSnapshot.schema";
 export * from "./sisSync.schema";
 export * from "./webhook.schema";
 export * from "./courseDesign.schema";

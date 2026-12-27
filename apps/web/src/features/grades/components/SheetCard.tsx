@@ -1,7 +1,8 @@
 // Card displaying a score sheet name, academic year, and a link to open it.
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useStudentSheetView } from "../../../features/scoresheet";
-import { CheckCircle, Clipboard, WarningTriangle } from "@tapizlabs/ui";
+import { CheckCircle, ChevronDown, StatusBadge, WarningTriangle } from "@tapizlabs/ui";
 import { GradePath } from "./GradePath";
 import { gradeTotal } from "../models/gradePath";
 import "./score-parts.css";
@@ -9,7 +10,6 @@ import { ScoreBar } from "./ScoreBar";
 import { summarizeSheet } from "../models/summarizeSheet";
 import { effectivePassThreshold } from "../../../utils/scoreSheet";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
 
 interface SheetCardProps {
   sheetId: number;
@@ -19,6 +19,9 @@ interface SheetCardProps {
 export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
   const { t } = useTranslation("subjects");
   const { data: sheet, isLoading } = useStudentSheetView(sheetId);
+  // Someone sent here to one table sees all of it.
+  const [open, setOpen] = useState(focused);
+  const detail = open ? "" : "max-sm:hidden";
 
   if (isLoading) {
     return (
@@ -33,34 +36,19 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
   const total = row ? gradeTotal(columns, row.computedCells) : null;
 
   return (
-    <article id={`score-sheet-${sheetId}`} tabIndex={-1} className={`tapiz-card space-y-4 p-4 outline-none animate-fade-in-up sm:p-5 ${focused ? "ring-2 ring-txt-1" : ""}`}>
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
-            <Clipboard size={17} />
-          </span>
-          <div className="min-w-0">
-            <p className="text-base font-semibold text-txt-1">{sheet.sheetName}</p>
-            <p className="mt-0.5 text-xs text-txt-3">{sheet.academicYear}</p>
-          </div>
+    <article id={`score-sheet-${sheetId}`} tabIndex={-1} className={`space-y-4 rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) p-4 shadow-(--tapiz-card-shadow) outline-none animate-fade-in-up sm:p-5 ${focused ? "ring-2 ring-txt-1" : ""}`}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="text-base font-semibold text-txt-1">{sheet.sheetName}</h3>
+          <p className="text-xs text-txt-3">{sheet.academicYear}</p>
         </div>
-        {row ? (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-3 py-1 text-xs font-medium text-txt-1">
-            {t("grades.card.evidented")}
-          </span>
-        ) : (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border/55 bg-ink-100/60 px-3 py-1 text-xs font-medium text-txt-3">
-            {t("grades.card.pending")}
-          </span>
-        )}
+        <span className={`shrink-0 whitespace-nowrap ${row ? "max-sm:hidden" : ""}`}><StatusBadge variant={row ? "success" : "pending"} label={row ? t("grades.card.evidented") : t("grades.card.pending")} /></span>
       </div>
 
-      {!row && (
-        <TableEmptyState size="compact" glyph="grades" message={t("grades.card.notEntered")} />
-      )}
+      {!row && <p className="text-sm text-txt-3">{t("grades.card.notEntered")}</p>}
 
       {total ? (
-        <GradePath total={total} />
+        <GradePath total={total} brief={!open} />
       ) : summary ? (
         <div className="min-w-0">
           <p className="text-xs font-semibold text-txt-3">{t("grades.card.total")}</p>
@@ -81,7 +69,7 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
       )}
 
       {row && columns.length > 0 && (
-        <div className="overflow-x-auto">
+        <div className={`overflow-x-auto ${detail}`}>
           <table className="score-parts">
             <caption className="sr-only">{t("grades.parts.caption", { sheet: sheet.sheetName })}</caption>
             <thead>
@@ -103,14 +91,14 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
                 return (
                   <tr key={col.id}>
                     <th scope="row">{col.name}</th>
-                    <td data-label={t("grades.parts.earned")} className="font-bold">
+                    <td className="font-bold">
                       {isNumeric ? formatPoints(num) : raw || "–"}
                     </td>
-                    <td data-label={t("grades.parts.max")}>{col.maxPoints ?? "–"}</td>
-                    <td data-label={t("grades.parts.requirement")}>
+                    <td>{col.maxPoints ?? "–"}</td>
+                    <td>
                       {threshold != null ? t("grades.card.passReq", { threshold: formatPoints(threshold) }) : "–"}
                     </td>
-                    <td data-label={t("grades.parts.state")}>
+                    <td>
                       {passed === null ? (
                         <span className="score-chip">{raw === "" ? t("grades.card.pending") : t("grades.card.evidented")}</span>
                       ) : (
@@ -129,7 +117,7 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
       )}
 
       {row && columns.some((c) => c.type === "formula") && (
-        <div className="flex flex-wrap gap-3 border-t border-border/45 pt-3">
+        <div className={`flex flex-wrap gap-3 border-t border-border/45 pt-3 ${detail}`}>
           {columns
             .filter((c) => c.type === "formula")
             .map((col) => {
@@ -152,6 +140,13 @@ export function SheetCard({ sheetId, focused = false }: SheetCardProps) {
               );
             })}
         </div>
+      )}
+
+      {row && (
+        <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="flex w-full cursor-pointer items-center justify-center gap-2 border-t border-(--tapiz-card-border) pt-3 text-sm font-semibold text-txt-1 sm:hidden">
+          {t(open ? "grades.card.less" : "grades.card.details")}
+          <ChevronDown size={16} aria-hidden className={open ? "rotate-180" : ""} />
+        </button>
       )}
     </article>
   );

@@ -12,6 +12,8 @@ export const studentService = {
   getAll: (page = 1, limit = 10, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc") =>
     studentsApi.studentList(page, limit, search, smer, enrollmentYear, sortField, sortDir as StudentListSortDirEnum | undefined) as Promise<AxiosResponse<PageResult<Student>>>,
   getFilterOptions: () => studentsApi.studentFilterOptions() as Promise<AxiosResponse<StudentFilterOptions>>,
+  /** The student's certificate, built by the server from stored records. */
+  getTranscriptPdf: () => apiClient.get<Blob>("/students/me/transcript.pdf", { responseType: "blob" }),
   getMe: () => studentsApi.studentMe() as Promise<AxiosResponse<Student>>,
   getPending: () => studentsApi.studentPending() as Promise<AxiosResponse<Student[]>>,
   approve: (id: number) => apiClient.patch(`/auth/approve-student/${id}`),

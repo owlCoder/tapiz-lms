@@ -1,19 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog, SidePanel } from "@tapizlabs/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDecksWorkspaceManager } from "../../hooks";
-import { ArchiveImportSubjectDialog } from "../../../../shared/components/ArchiveImportSubjectDialog";
 import { InlineImageLibraryPanel } from "../../../../shared/components/InlineImageLibraryPanel";
 import type { Subject } from "../../../../shared/models/Subject";
 import { DeckImageProvider } from "../canvas/DeckImageContext";
 import { INLINE_IMAGE_ACCEPT } from "../../../../shared/hooks/useInlineImages";
 import { useToast } from "../../../../shared/hooks/useToast";
-import { DeckSidebar } from "../browser/DeckSidebar";
+import { DeckGallery } from "../gallery/DeckGallery";
+import { Inspector } from "../inspector/Inspector";
 import { DeckShareDialog } from "../dialogs/DeckShareDialog";
 import { DeckFolderNameDialog } from "../dialogs/DeckFolderNameDialog";
 import { SlideSorter } from "../editor/SlideSorter";
-import { SlideToolbar } from "../toolbar/SlideToolbar";
+import { DeckRibbon } from "../powerpoint/DeckRibbon";
+import { DeckStatusBar } from "../powerpoint/DeckStatusBar";
+import { DeckTitleBar } from "../powerpoint/DeckTitleBar";
 import { SlideNotesPane } from "../editor/SlideNotesPane";
 import { DeckFindPanel } from "../editor/DeckFindPanel";
 import type { DeckMatch } from "../editor/deckFind";
@@ -23,9 +25,7 @@ import { DeckPrintLayer } from "../canvas/DeckPrintLayer";
 import { useDeckEditorManager } from "../editor/useDeckEditorManager";
 import { useSlidesWorkspaceShortcuts } from "../editor/useSlidesWorkspaceShortcuts";
 import { TemplateGallery } from "../toolbar/TemplateGallery";
-import { DECK_TEMPLATES, getTemplateSlideCount } from "../../templates/deckTemplates";
-import { DecksHelpPanel } from "../browser/DecksHelpPanel";
-import { DecksEmptyState } from "../browser/DecksEmptyState";
+import { getTemplateSlideCount } from "../../templates/deckTemplates";
 import { useArchiveImport, TAPIZ_DECK_ACCEPT } from "../../../../shared/hooks/useArchiveImport";
 import { deckService } from "@tapizlabs/sdk/decks";
 import type { InlineImageLibraryItemDto } from "@tapizlabs/sdk/contracts";
@@ -33,12 +33,11 @@ import { deckTreeKey } from "../../hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTapizFullscreen } from "../../../../shared/hooks/useTapizFullscreen";
 import { useSlidesWorkspacePanels } from "../editor/useSlidesWorkspacePanels";
+import { useSubjectSwitcher } from "../../../../shared/subject-switcher/useSubjectSwitcher";
 
 interface SlidesWorkspaceProps {
   /** Every active subject the assistant teaches; each gets its own tree section. */
   subjects: Subject[];
-  createOpen: boolean;
-  onCreateOpenChange: (open: boolean) => void;
 }
 
 /** Must match `.slides-editor-pane.is-leaving`'s animation duration. */
@@ -54,12 +53,11 @@ function restoredDeckId(): number | null {
   return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
-export function SlidesWorkspace({
-  subjects,
-  createOpen,
-  onCreateOpenChange,
-}: SlidesWorkspaceProps) {
+export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
   const { t } = useTranslation("slides");
+  const [createOpen, onCreateOpenChange] = useState(false);
+  // The format pane starts open where there is room beside the slide.
+  const [propertiesOpen, setPropertiesOpen] = useState(() => window.matchMedia("(min-width: 1024px)").matches);
   const [deckId, setDeckIdState] = useState<number | null>(restoredDeckId);
   const setDeckId = useCallback((id: number | null) => {
     if (id == null) sessionStorage.removeItem(OPEN_DECK_KEY);
@@ -70,7 +68,7 @@ export function SlidesWorkspace({
   // for the duration instead of the list snapping back instantly.
   const workspaceRef = useRef<HTMLDivElement>(null);
   const { leavingEditor, setLeavingEditor, presenting, presentationStartIndex, presentationPortalTarget,
-    isAboutOpen, setIsAboutOpen, galleryMode, setGalleryMode, creating, setCreating, createTarget,
+    galleryMode, setGalleryMode, creating, setCreating, createTarget,
     setCreateTarget, browserLocation, setBrowserLocation, pendingTemplate, setPendingTemplate,
     beginPresentation, endPresentation } = useSlidesWorkspacePanels(workspaceRef);
   /*
@@ -141,20 +139,21 @@ export function SlidesWorkspace({
    * name a subject and folder, everything else falls back to the first subject's root. Resolved at
    * submit time rather than stored, so `createOpen` toggling from the page needs no effect to sync.
    */
+  const [subjectId, setSubjectId] = useState<number | null>(browserLocation?.subjectId ?? null);
+  const subject = subjects.find((item) => item.id === subjectId) ?? subjects[0] ?? null;
+  // The editor holds one deck of one subject, so the top bar offers a choice only in the gallery.
+  useSubjectSwitcher(deckId == null ? subjects : [], subject?.id ?? null, (next) => {
+    setSubjectId(next);
+    setBrowserLocation(null);
+  });
   const resolvedCreateTarget = createTarget
-    ?? (subjects[0] ? { subjectId: subjects[0].id, folderId: null } : null);
-
-  const startCreate = useCallback(() => {
-    setCreateTarget(null);
-    onCreateOpenChange(true);
-  }, [onCreateOpenChange, setCreateTarget]);
+    ?? (subject ? { subjectId: subject.id, folderId: null } : null);
 
   const editor = useDeckEditorManager(deck ?? null);
 
   const { showToast } = useToast();
   const qcDecks = useQueryClient();
   const importSubjectIdRef = useRef<number | null>(null);
-  const [importSubjectOpen, setImportSubjectOpen] = useState(false);
 
   /*
    * The empty presentation state has no subject context. Ask where the portable file belongs rather
@@ -180,14 +179,11 @@ export function SlidesWorkspace({
     },
   });
 
+  // The gallery shows one subject, so an imported deck goes there.
   const requestImport = () => {
-    const onlySubject = subjects.length === 1 ? subjects[0] : undefined;
-    if (onlySubject) {
-      importSubjectIdRef.current = onlySubject.id;
-      importer.pick();
-      return;
-    }
-    setImportSubjectOpen(true);
+    if (!subject) return;
+    importSubjectIdRef.current = subject.id;
+    importer.pick();
   };
 
   const deckImages = useDeckImages(deckId, deck?.slides);
@@ -370,30 +366,29 @@ export function SlidesWorkspace({
     void editor.flush();
   }, [deck, editor, pendingTemplate, setPendingTemplate]);
 
+  const createDeck = async (title: string, templateId: string | null, subjectId: number, folderId: number | null) => {
+    setCreating(true);
+    try {
+      const created = await wm.createDeck(subjectId, folderId, title);
+      // The theme is applied once the new deck has opened in the editor.
+      if (templateId) setPendingTemplate({ deckId: created.id, templateId });
+      setDeckId(created.id);
+      onCreateOpenChange(false);
+      setCreateTarget(null);
+      setGalleryMode(null);
+    } finally {
+      setCreating(false);
+    }
+  };
+
   return (
     <DeckImageProvider value={resolveDeckImageUrl}>
     <div
       ref={workspaceRef}
-      className={`${fullscreenTransitionClass} slides-workspace relative flex min-h-0 w-full flex-none overflow-hidden tapiz-card rounded-2xl bg-ink-100${
-        editorFullscreen ? " is-fullscreen" : ""
-      }`}
+      className={deck
+        ? `${fullscreenTransitionClass} slides-workspace relative flex min-h-0 w-full flex-none overflow-hidden rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg)${editorFullscreen ? " is-fullscreen" : ""}`
+        : "w-full"}
     >
-      {!deck ? (
-        <DeckSidebar
-          sections={wm.sections}
-          wm={wm}
-          isLoading={wm.isLoading}
-          activeDeckId={deckId}
-          onSelectDeck={setDeckId}
-          onRequestCreate={(nextSubjectId, folderId) => {
-            setCreateTarget({ subjectId: nextSubjectId, folderId });
-            onCreateOpenChange(true);
-          }}
-          location={browserLocation}
-          onNavigate={setBrowserLocation}
-        />
-      ) : null}
-
       {wm.shareTarget ? (
         <DeckShareDialog
           // Remounts per deck, so share state never leaks between decks.
@@ -410,30 +405,47 @@ export function SlidesWorkspace({
       ) : null}
 
       {!deck ? (
-        <div className="slides-empty-pane contents">
-          <DecksEmptyState
-            templates={DECK_TEMPLATES}
-            importing={importer.importing}
-            onCreate={startCreate}
-            onImport={requestImport}
-          />
+        <>
+          {subject && (
+            <DeckGallery
+              subject={subject}
+              wm={wm}
+              folderId={browserLocation?.subjectId === subject.id ? browserLocation.folderId : null}
+              importing={importer.importing}
+              creating={creating}
+              onCreateFromTheme={(title, themeId, folderId) => { void createDeck(title, themeId, subject.id, folderId); }}
+              onFolder={(folderId) => setBrowserLocation({ subjectId: subject.id, folderId })}
+              onOpen={setDeckId}
+              onCreate={(folderId) => {
+                setCreateTarget({ subjectId: subject.id, folderId });
+                onCreateOpenChange(true);
+              }}
+              onImport={requestImport}
+            />
+          )}
           <input {...importer.inputProps} accept={TAPIZ_DECK_ACCEPT} />
-        </div>
+        </>
       ) : (
         <div inert={leavingEditor} className={`slides-editor-pane flex min-w-0 flex-1 flex-col${leavingEditor ? " is-leaving" : ""}`}>
           <DeckPrintLayer slides={slides} />
-          <SlideToolbar
-            deckTitle={deck.title}
-            slide={editor.activeSlide}
+          <DeckTitleBar
+            title={deck.title}
             editable={editor.canEdit}
             viewOnly={deck.permission === "view"}
+            locked={editor.isLocked}
             saveStatus={editor.saveStatus}
-            selected={editor.selectedElement}
-            selectedElements={editor.selectedElements}
+            canUndo={editor.canUndo}
+            canRedo={editor.canRedo}
+            fullscreen={editorFullscreen}
+            exportingPdf={isExportingPdf}
+            exportingArchive={isExportingArchive}
+            lockPending={lockPending}
             onBack={() => {
               if (leavingEditor) return;
               void editor.flush().then((saved) => {
                 if (!saved) { showToast(t("save.conflict"), false); return; }
+                // The gallery reads slide counts and pictures from the tree.
+                void wm.invalidate(deck.subjectId);
                 setLeavingEditor(true);
                 window.setTimeout(() => {
                   setDeckId(null);
@@ -441,33 +453,14 @@ export function SlidesWorkspace({
                 }, EDITOR_EXIT_MS);
               });
             }}
-            onAddText={() => editor.addText()}
-            onAddShape={editor.addShape}
-            onAddLine={editor.addLine}
-            onAddImage={onAddImage}
-            onAddTable={editor.addTable}
-            imageUploading={uploadingImage}
-            onDeleteElement={() => editor.selectedId && editor.deleteElement(editor.selectedId)}
-            onDuplicateElement={() => editor.selectedId && editor.duplicateElement(editor.selectedId)}
-            onReorder={(dir) => editor.selectedId && editor.reorderElement(editor.selectedId, dir)}
-            onAlignElements={editor.alignSelectedElements}
-            onDistributeElements={editor.distributeSelectedElements}
-            onUpdateElement={editor.updateElement}
-            onSlideBackground={editor.setSlideBackground}
-            onAllSlideBackgrounds={editor.setAllSlideBackgrounds}
-            onOpenTemplates={() => setGalleryMode("apply")}
-            activeThemeId={editor.draft.deckConfig.themeId}
-            onApplyTheme={(templateId) => editor.applyTemplate(templateId, false)}
-            onPresentFromBeginning={() => beginPresentation(0)}
-            onPresentFromCurrent={() => beginPresentation(editor.activeIndex)}
+            onUndo={editor.undo}
+            onRedo={editor.redo}
+            onSave={() => { void flush(); }}
+            onFind={() => setFindOpen((open) => !open)}
+            onPresent={() => beginPresentation(editor.activeIndex)}
             onExportPdf={() => { void exportPdf(); }}
-            exportingPdf={isExportingPdf}
             onExportArchive={() => { void exportArchive(); }}
-            exportingArchive={isExportingArchive}
-            editorFullscreen={editorFullscreen}
-            onToggleEditorFullscreen={toggleEditorFullscreen}
-            locked={editor.isLocked}
-            lockPending={lockPending}
+            onToggleFullscreen={toggleEditorFullscreen}
             /* Locking is immediate; unlocking asks first, since it reopens a deck
                the owner deliberately froze. */
             onToggleLock={isOwner
@@ -480,30 +473,22 @@ export function SlidesWorkspace({
                 });
               }
               : undefined}
-            onOpenAbout={() => setIsAboutOpen(true)}
-            canUndo={editor.canUndo}
-            canRedo={editor.canRedo}
-            onUndo={editor.undo}
-            onRedo={editor.redo}
-            onSave={() => { void flush(); }}
+            onShare={isOwner ? () => wm.setShareTarget({ id: deck.id, title: deck.title, subjectId: deck.subjectId, ownerAssistantId: deck.ownerAssistantId }) : undefined}
           />
 
-          {findOpen ? (
-            <DeckFindPanel
-              slides={editor.slides}
-              editable={editor.canEdit}
-              onClose={() => setFindOpen(false)}
-              onGoToMatch={(match: DeckMatch) => {
-                editor.setActiveIndex(match.slideIndex);
-                editor.setSelectedId(match.elementId);
-              }}
-              onReplaceIn={(match, nextText) => {
-                editor.setElementText(match.slideIndex, match.elementId, nextText, match.cellIndex);
-              }}
-            />
-          ) : null}
+          <DeckRibbon
+            editor={editor}
+            deckId={deck.id}
+            imageUploading={uploadingImage}
+            paneOpen={propertiesOpen}
+            onAddImage={onAddImage}
+            onDeleteSlide={deleteSlideAnimated}
+            onOpenThemes={() => setGalleryMode("apply")}
+            onPresent={beginPresentation}
+            onTogglePane={() => setPropertiesOpen((open) => !open)}
+          />
 
-          <div className="slides-editor-body flex min-h-0 flex-1">
+          <div className="slides-editor-body relative flex min-h-0 flex-1">
             <SlideSorter
               slides={editor.slides}
               activeIndex={editor.activeIndex}
@@ -524,7 +509,6 @@ export function SlidesWorkspace({
                 clearSelection();
                 editor.setActiveIndex(index);
               }}
-              onAdd={editor.addSlide}
               onDelete={deleteSlideAnimated}
               onMove={editor.moveSlide}
               onDuplicate={editor.duplicateSlide}
@@ -540,15 +524,24 @@ export function SlidesWorkspace({
               ref={canvasRegionRef}
               onPointerEnter={() => { lastPointerRegionRef.current = "canvas"; }}
               onPointerLeave={() => { lastPointerRegionRef.current = "other"; }}
-              className="slides-canvas-region relative flex min-w-0 flex-1 flex-col bg-ink-400/45"
-              style={{
-                backgroundImage: "radial-gradient(circle, color-mix(in srgb, var(--color-txt-4) 22%, transparent) 1px, transparent 1px)",
-                backgroundSize: "20px 20px",
-              }}
+              className="slides-canvas-region relative flex min-w-0 flex-1 flex-col bg-(--tapiz-bg-surface-muted)"
             >
-              {/* min-h-0 lets this shrink so the zoom bar below is never pushed
-                  off; the old fixed padding clipped the slide's bottom edge. */}
-              <div className="relative min-h-0 flex-1 px-6 pt-6 pb-3">
+              {findOpen ? (
+                <DeckFindPanel
+                  slides={editor.slides}
+                  editable={editor.canEdit}
+                  onClose={() => setFindOpen(false)}
+                  onGoToMatch={(match: DeckMatch) => {
+                    editor.setActiveIndex(match.slideIndex);
+                    editor.setSelectedId(match.elementId);
+                  }}
+                  onReplaceIn={(match, nextText) => {
+                    editor.setElementText(match.slideIndex, match.elementId, nextText, match.cellIndex);
+                  }}
+                />
+              ) : null}
+              {/* min-h-0 lets this shrink so the notes below never push the slide off. */}
+              <div className="slides-canvas-stage relative min-h-0 flex-1 p-6">
                 <SlideCanvas
                   slide={editor.activeSlide}
                   selectedId={editor.selectedId}
@@ -569,61 +562,30 @@ export function SlidesWorkspace({
                 />
               </div>
 
-              <div className="slides-zoom-bar">
-                <button
-                  type="button"
-                  title={t("toolbar.zoomOut")}
-                  aria-label={t("toolbar.zoomOut")}
-                  onClick={() => setZoom((current) => Math.max(0.25, (current ?? 1) / 1.1))}
-                >
-                  <Icon.Minus size={15} />
-                </button>
-                <button
-                  type="button"
-                  className="slides-zoom-value"
-                  title={t("toolbar.zoomReset")}
-                  onClick={() => setZoom(null)}
-                >
-                  {zoom === null ? t("toolbar.zoomFit") : `${Math.round(zoom * 100)}%`}
-                </button>
-                <button
-                  type="button"
-                  title={t("toolbar.zoomIn")}
-                  aria-label={t("toolbar.zoomIn")}
-                  onClick={() => setZoom((current) => Math.min(3, (current ?? 1) * 1.1))}
-                >
-                  <Icon.Plus size={15} />
-                </button>
-              </div>
-
               <SlideNotesPane
                 notes={editor.activeSlide?.notes}
                 slideId={editor.activeSlide?.id ?? null}
                 editable={editor.canEdit}
                 onChange={editor.setSlideNotes}
                 collapsed={notesCollapsed}
-                onToggleCollapsed={() => setNotesCollapsed((value) => !value)}
               />
             </div>
 
+            <aside data-help="properties" className={`${propertiesOpen ? "absolute inset-y-0 right-0 z-20 block shadow-xl lg:static lg:shadow-none" : "hidden"} w-72 shrink-0 overflow-y-auto border-l border-(--tapiz-card-border) bg-(--tapiz-card-bg)`}>
+              <Inspector editor={editor} onOpenThemes={() => setGalleryMode("apply")} />
+            </aside>
           </div>
+
+          <DeckStatusBar
+            slide={editor.activeIndex + 1}
+            slideCount={editor.slides.length}
+            notesOpen={!notesCollapsed}
+            onToggleNotes={() => setNotesCollapsed((value) => !value)}
+            zoom={zoom}
+            onZoom={setZoom}
+          />
         </div>
       )}
-
-      <ArchiveImportSubjectDialog
-        open={importSubjectOpen}
-        subjects={subjects}
-        title={t("actions.importArchive")}
-        subjectLabel={t("gallery.deckSubject")}
-        confirmLabel={t("actions.importArchive")}
-        cancelLabel={t("folders.cancel")}
-        onClose={() => setImportSubjectOpen(false)}
-        onConfirm={(subjectId) => {
-          importSubjectIdRef.current = subjectId;
-          setImportSubjectOpen(false);
-          importer.pick();
-        }}
-      />
 
       {deck ? (
         <InlineImageLibraryPanel
@@ -653,17 +615,6 @@ export function SlidesWorkspace({
         />
       ) : null}
 
-      <SidePanel
-        isOpen={isAboutOpen}
-        onClose={() => setIsAboutOpen(false)}
-        title={t("about.panelTitle")}
-        subtitle={t("about.panelSubtitle")}
-        icon={<Icon.Info size={19} />}
-        closeLabel={t("about.close")}
-      >
-        <DecksHelpPanel />
-      </SidePanel>
-
       <TemplateGallery
         open={createOpen || galleryMode !== null}
         mode={createOpen ? "create" : galleryMode ?? "create"}
@@ -676,22 +627,10 @@ export function SlidesWorkspace({
           }
         }}
         onCreate={async (title, templateId, subjectId) => {
-          setCreating(true);
-          try {
-            /* A folder only exists within its own subject, so picking a different subject in the
-               dialog drops the folder and files the deck at that subject's root. */
-            const folderId = resolvedCreateTarget?.subjectId === subjectId
-              ? resolvedCreateTarget.folderId
-              : null;
-            const created = await wm.createDeck(subjectId, folderId, title);
-            setPendingTemplate({ deckId: created.id, templateId });
-            setDeckId(created.id);
-            onCreateOpenChange(false);
-            setCreateTarget(null);
-            setGalleryMode(null);
-          } finally {
-            setCreating(false);
-          }
+          /* A folder only exists within its own subject, so picking a different subject in the
+             dialog drops the folder and files the deck at that subject's root. */
+          const folderId = resolvedCreateTarget?.subjectId === subjectId ? resolvedCreateTarget.folderId : null;
+          await createDeck(title, templateId, subjectId, folderId);
         }}
         subjects={subjects}
         defaultSubjectId={resolvedCreateTarget?.subjectId ?? null}

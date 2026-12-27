@@ -30,8 +30,8 @@ export function ActiveSessionsSection() {
   if (sessions.length === 0) return <EmptyState glyph="schedule" icon={Icons.calendar} title={t("sessions.emptyTitle")} description={t("sessions.emptyDesc")} size="compact" />;
   return <div className="grid gap-3">
     {hasOtherCurrent ? <div className="flex justify-end"><Button size="sm" variant="primary" icon={<LogOut size={14} />} onClick={() => setTarget("others")}>{t("sessions.signOutOthers")}</Button></div> : null}
-    {sessions.map((session) => <div key={session.id} className="flex items-center gap-3 rounded-xl border border-border-hi bg-ink-000/40 p-4">
-      {session.clientName?.includes("Mobile") || session.clientName?.includes("Android") ? <Smartphone size={17} className="text-txt-3" /> : <Laptop size={17} className="text-txt-3" />}<div className="min-w-0 flex-1"><div className="text-sm font-semibold text-txt-1">{session.clientName ?? t("sessions.unknownClient")}{session.isCurrent ? <span className="ml-2 text-xs text-primary-300">{t("sessions.current")}</span> : null}</div><div className="mt-1 text-xs text-txt-2">{t("sessions.lastActive", { date: format(session.lastSeenAt) })}</div></div>
+    {sessions.map((session) => <div key={session.id} className="flex items-center gap-3 border-t border-(--tapiz-card-border) py-3 first:border-t-0">
+      {session.clientName?.includes("Mobile") || session.clientName?.includes("Android") ? <Smartphone size={17} className="text-txt-3" /> : <Laptop size={17} className="text-txt-3" />}<div className="min-w-0 flex-1"><div className="text-sm font-semibold text-txt-1">{session.clientName ?? t("sessions.unknownClient")}{session.isCurrent ? <span className="ml-2 text-xs text-txt-3">{t("sessions.current")}</span> : null}</div><div className="mt-1 text-xs text-txt-2">{t("sessions.lastActive", { date: format(session.lastSeenAt) })}</div></div>
       <Button size="sm" variant="secondary" icon={<LogOut size={14} />} disabled={revoke.isPending} onClick={() => setTarget(session.id)}>{t("sessions.signOut")}</Button>
     </div>)}
     {actionError ? <FormError message={t("sessions.actionError")} /> : null}

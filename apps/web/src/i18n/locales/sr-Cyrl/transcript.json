@@ -1,9 +1,8 @@
 {
   "page": {
     "title": "Уверење",
-    "subtitle": "Обједињен академски преглед",
     "info": "Прегледајте присуство и табеле поена за све уписане предмете. Извезите PDF у било ком тренутку.",
-    "empty": "Још увек нема уписаних предмета."
+    "empty": "Нема уписаних предмета."
   },
   "summary": {
     "subjectsCount": "Предмети",
@@ -12,14 +11,16 @@
     "overallAttendance": "Укупно присуство"
   },
   "subjectCard": {
-    "sheetsLabel": "Табеле оцена",
-    "attendanceLabel": "Присуство",
     "examStatus": {
-      "registered": "{{count}} пријављено",
-      "passed": "{{count}} положено",
-      "upcoming": "{{count}} предстојеће"
+      "upcoming": "{{count}} предстојеће",
+      "past_one": "{{count}} одржан",
+      "past_few": "{{count}} одржана",
+      "past_other": "{{count}} одржаних"
     },
-    "viewGrades": "Погледај оцене"
+    "attendance": "Присуство: {{attended}} од {{total}} ({{pct}}%)",
+    "sheets_one": "{{count}} табела поена",
+    "sheets_few": "{{count}} табеле поена",
+    "sheets_other": "{{count}} табела поена"
   },
   "export": {
     "button": "Извези PDF",

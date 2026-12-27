@@ -52,10 +52,10 @@ export function Checkbox({
         <span
           className={`
             flex items-center justify-center ${s.box}
-            border transition-all duration-150
+            rounded-[5px] border transition-all duration-150
             ${isChecked
               ? "bg-(--tapiz-selected) border-(--tapiz-selected)"
-              : "bg-ink-400 border-border-hi group-hover:border-txt-2"
+              : "bg-ink-200 border-txt-4 group-hover:border-txt-1"
             }
             ${focused ? "ring-1 ring-primary-300" : ""}
           `}

@@ -8,9 +8,9 @@
     "login": "Prijava",
     "dashboard": "Kontrolna tabla →",
     "closeMenu": "Zatvori meni",
-    "toggleTheme": "Promeni temu",
-    "toggleAccessibility": "Opcije pristupačnosti",
-    "roles": "Uloge"
+    "roles": "Uloge",
+    "preferences": "Prikaz i jezik",
+    "accessibility": "Pristupačnost"
   },
   "hero": {
     "goToDashboard": "Otvorite kontrolnu tablu",
@@ -271,8 +271,7 @@
       }
     ],
     "legalIntro": "Detaljna pravila za Tapiz LMS: obrada i zaštita podataka, akademske evidencije, prava korisnika, bezbednost, sadržaj, dostupnost i odgovornosti institucija.",
-    "copyright": "© 2026 Stative Software Solutions | Sva prava zadržana.",
-    "tagline": "Prisustvo, bodovi, materijali i rokovi za ceo semestar, na jednom mestu.",
+    "tagline": "Softver otvorenog koda za prisustvo, bodove i materijale na predmetu.",
     "groups": {
       "product": "Proizvod",
       "account": "Nalog",
@@ -285,30 +284,10 @@
     "sections": "Broj odeljaka: {{value}}"
   },
   "home": {
-    "seoTitle": "Tapiz LMS: ceo semestar na jednom mestu",
-    "lead": "Prisustvo, bodovi, materijali, kvizovi, rokovi i obaveštenja za škole, fakultete i univerzitete. Student vidi šta sledi, nastavnik upisuje jednom, a ustanova ima proverljivu evidenciju.",
+    "seoTitle": "Tapiz LMS: prisustvo, bodovi i materijali za fakultete i škole",
+    "lead": "Nastavnik vodi prisustvo QR kodom, objavljuje materijale i upisuje bodove, a student ih vidi čim su objavljeni. Kod je otvoren i sistem možete instalirati na svom serveru.",
     "signIn": "Prijava",
     "preview": {
-      "caption": "Primer semestra",
-      "week": "12. nedelja od 15",
-      "label": "Primer semestra od 15 nedelja",
-      "midterm": "Kolokv.",
-      "today": "Danas",
-      "exam": "Ispit",
-      "items": {
-        "quiz": {
-          "title": "Kviz 6: Transakcije",
-          "when": "do petka"
-        },
-        "project": {
-          "title": "Predaja projekta, faza 2",
-          "when": "za 9 dana"
-        },
-        "exam": {
-          "title": "Ispit: Baze podataka",
-          "when": "22. januar"
-        }
-      },
       "points": {
         "title": "Bodovi na predmetu",
         "value": "62 od 100",
@@ -320,39 +299,8 @@
         "state": "Uslov za ispit je ispunjen"
       }
     },
-    "roles": {
-      "title": "Šta ko dobija",
-      "students": {
-        "title": "Studenti",
-        "points": [
-          "Rokove i obaveze po nedeljama",
-          "Bodove po delovima i koliko nedostaje do ocene",
-          "Evidentiranje prisustva QR kodom",
-          "Materijale, kvizove i predaju radova"
-        ]
-      },
-      "teachers": {
-        "title": "Nastavnici i saradnici",
-        "points": [
-          "Tabele bodova sa istorijom izmena",
-          "Prisustvo skeniranjem, bez prozivke",
-          "Kvizove, praktične zadatke i ispitne rokove",
-          "Izvoz u PDF i Excel"
-        ]
-      },
-      "institutions": {
-        "title": "Ustanove",
-        "points": [
-          "Fakultete, katedre i studijske programe",
-          "Akademski kalendar i korisničke uloge",
-          "Dnevnik aktivnosti i kvalitet podataka",
-          "Pregled po katedrama i predmetima"
-        ]
-      },
-      "text": "Svaka uloga vidi ono što joj treba, i ništa preko toga."
-    },
     "features": {
-      "title": "Alati za svaki dan nastave",
+      "title": "Šta sve ima",
       "attendance": {
         "title": "Prisustvo",
         "text": "Nastavnik otvori termin, studenti skeniraju kod. Uslovi za izlazak na ispit računaju se sami.",
@@ -394,10 +342,10 @@
         "title": "Analitika",
         "text": "Prisustvo i uspeh po predmetu, sa studentima kojima treba pažnja."
       },
-      "lead": "Sve što predmet koristi tokom semestra, povezano sa istim spiskom studenata."
+      "lead": "Svi delovi koriste isti spisak studenata na predmetu."
     },
     "records": {
-      "title": "Evidencija kojoj možete verovati",
+      "title": "Izmene bodova se beleže",
       "history": {
         "title": "Istorija izmena",
         "text": "Promene bodova ostaju zabeležene, sa vremenom i autorom."
@@ -414,27 +362,27 @@
         "title": "Izvoz podataka",
         "text": "Tabele i potvrde u PDF i Excel formatu."
       },
-      "lead": "Ocene su dokument. Zato se svaka izmena beleži, a uneti rezultati ne nestaju.",
+      "lead": "Za svaku promenu vidi se ko ju je napravio i kada. Predmet se arhivira, ne briše.",
       "log": {
         "title": "Primer istorije izmena",
         "rows": [
           {
-            "when": "12. nedelja, 14:02",
+            "when": "14. decembar, 14:02",
             "who": "Asistent",
             "what": "Vežbe: 8 → 10"
           },
           {
-            "when": "12. nedelja, 09:40",
+            "when": "14. decembar, 09:40",
             "who": "Nastavnik",
             "what": "Objavljena kolona Kolokvijum"
           },
           {
-            "when": "11. nedelja, 16:15",
+            "when": "8. decembar, 16:15",
             "who": "Asistent",
             "what": "Uneti bodovi za projekat"
           },
           {
-            "when": "10. nedelja, 11:05",
+            "when": "1. decembar, 11:05",
             "who": "Nastavnik",
             "what": "Prag za prolaz: 51"
           }
@@ -471,13 +419,13 @@
       }
     },
     "start": {
-      "title": "Spremni za semestar?",
-      "text": "Napravite nalog ili pogledajte šta dobija Vaša ustanova.",
+      "title": "Otvorite nalog",
+      "text": "Studentske naloge odobrava fakultet.",
       "register": "Napravite nalog"
     },
     "eyebrow": "Za škole, fakultete i univerzitete",
-    "titleStart": "Ceo semestar",
-    "titleAccent": "na jednom mestu",
+    "titleStart": "Prisustvo, bodovi",
+    "titleAccent": "i materijali",
     "facts": {
       "languages": "Pet jezika",
       "android": "Android aplikacija",
@@ -486,8 +434,8 @@
     },
     "steps": {
       "eyebrow": "Tok semestra",
-      "title": "Od prvog termina do ocene",
-      "text": "Jedan tok za ceo predmet. Ono što se upiše u jednom koraku koristi se u sledećem, bez prepisivanja.",
+      "title": "Šta se radi tokom semestra",
+      "text": "Kolone bodovanja i uslove zadajete jednom, a bodovi i prisustvo se posle računaju prema njima.",
       "before": {
         "when": "Pre početka",
         "title": "Priprema predmeta",
@@ -525,15 +473,6 @@
         ]
       }
     },
-    "visual": {
-      "next": "Do ocene 8",
-      "missing": "još 9 bodova",
-      "student": "Student {{letter}}",
-      "departments": {
-        "a": "Informatika",
-        "b": "Matematika",
-        "c": "Elektrotehnika"
-      }
-    }
+    "visual": {}
   }
 }

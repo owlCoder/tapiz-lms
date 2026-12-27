@@ -2,20 +2,22 @@ export type UserRole = "student" | "assistant" | "faculty_manager" | "super_admi
 
 /**
  * Roles that can hold a rotating refresh session. Students and assistants get one on every
- * sign-in; a super admin gets one only from the Android admin app (`x-tapiz-client:
- * android-admin`), so the web keeps its 8-hour staff sessions without silent refresh.
+ * sign-in. Staff get one only where the token is not exposed to scripts (the web app's httpOnly
+ * cookie, for one working day) or from the Android admin app (`x-tapiz-client: android-admin`).
  */
-export type SessionRefreshRole = "student" | "assistant" | "super_admin";
+export type SessionRefreshRole = "student" | "assistant" | "faculty_manager" | "super_admin";
 
 /** `clientName` the auth routes derive from `x-tapiz-client: android-admin`. */
 export const ANDROID_ADMIN_CLIENT = "Android admin app";
 
 export function isSessionRefreshRole(role: string): role is SessionRefreshRole {
-  return role === "student" || role === "assistant" || role === "super_admin";
+  return role === "student" || role === "assistant" || role === "faculty_manager" || role === "super_admin";
 }
 
 
 export interface JwtPayload {
+  /** Set on the web app's access tokens, which may only be renewed through its cookie. */
+  web?: boolean;
   sub: number;
   email: string;
   role: UserRole;

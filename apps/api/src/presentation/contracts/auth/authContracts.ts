@@ -120,7 +120,7 @@ const approveStudentContract = defineContract({
   tags: ["auth"],
   method: "patch",
   path: "/approve-student/:id",
-  security: { type: "bearer", roles: ["assistant", "faculty_manager"] },
+  security: { type: "bearer", roles: ["assistant", "faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: entityIdParamSchema },
   responses: withErrors({
@@ -133,7 +133,7 @@ const approveStudentsContract = defineContract({
   tags: ["auth"],
   method: "post",
   path: "/approve-students",
-  security: { type: "bearer", roles: ["assistant", "faculty_manager"] },
+  security: { type: "bearer", roles: ["assistant", "faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: {
     body: z.object({

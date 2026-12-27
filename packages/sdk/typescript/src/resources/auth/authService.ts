@@ -3,7 +3,7 @@ import { RegisterDto } from "../../models/auth/RegisterDto";
 import apiClient from "../../client/apiClient";
 import { authApi } from "../../client/authApi";
 import { institutionsApi } from "../../client/institutionsApi";
-import { getStoredRefreshToken, storeRefreshToken } from "../../client/tokenRefresh";
+import { refreshSession } from "../../client/tokenRefresh";
 
 export interface TwoFAStatus {
   enabled: boolean;
@@ -164,26 +164,10 @@ export const authService = {
   approveStudent: (id: number) =>
     authApi.authApproveStudent(id),
 
-  /**
-   * Refreshes the session on demand, e.g. after a change that alters the JWT's claims.
-   *
-   * Sends the stored refresh token so this takes the same rotating branch of `/auth/refresh` as
-   * the automatic interceptor refresh, and stores the replacement it returns. Posting an empty
-   * body would fall back to the bearer-only branch: the old refresh token would stay live and
-   * unspent, so this call would quietly weaken the rotation guarantee every other refresh keeps.
-   */
+  /** Renews the session on demand, e.g. after a change that alters the token's claims. */
   refreshToken: async () => {
-    const refreshTokenUsed = getStoredRefreshToken();
-    const response = await (authApi.authRefresh(
-      refreshTokenUsed ? { refreshToken: refreshTokenUsed } : {},
-    ) as unknown as Promise<{
-      data: {
-        token: string; role: string; firstName: string; lastName: string;
-        refreshToken?: string | null;
-      };
-    }>);
-    if (response.data?.refreshToken) storeRefreshToken(response.data.refreshToken);
-    return response;
+    const token = await refreshSession();
+    return { data: token ? { token } : null };
   },
 
   getUniversities: () =>

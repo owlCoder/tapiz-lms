@@ -2,10 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../hooks/useAuth";
-import { Check, Layers, Select } from "@tapizlabs/ui";
-import { FormError } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, FormError, Layers, Select } from "@tapizlabs/ui";
 
 const INSTITUTION_SETUP_KEY = "tapiz_institution_set";
 
@@ -13,15 +10,6 @@ interface Props {
   isAssistant: boolean;
   onDone: () => void;
 }
-
-function SelectWrap({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="relative">{children}</div>
-  );
-}
-
-// Geometry and focus styling come from the DS Select; only the width is set here.
-const sS = "w-full";
 
 export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
   const { t } = useTranslation("common");
@@ -82,65 +70,46 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
   };
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen
       onClose={() => { /* required setup - cannot be dismissed until completed */ }}
       title={t("institutionSetup.title")}
       subtitle={t("institutionSetup.badge")}
-      icon={<Layers size={18} className="text-txt-3" />}
-      closeLabel={t("common.save")}
+      icon={<Layers size={18} />}
       footer={
-        <Button
-          variant="primary"
-          fullWidth
-          icon={<Check size={14} />}
-          onClick={handleSave}
-          loading={saving}
-          disabled={!univId || !facId}
-        >
+        <Button variant="primary" icon={<Check size={14} />} onClick={handleSave} loading={saving} disabled={!univId || !facId}>
           {t("common.save")}
         </Button>
       }
     >
-        <div className="space-y-4">
-          <p className="text-xs text-txt-3 leading-relaxed">
-            {t("institutionSetup.description")}
-          </p>
+      <div className="space-y-4">
+        <p className="text-sm leading-relaxed text-txt-2">{t("institutionSetup.description")}</p>
 
-          <div className="space-y-3">
-            <div>
-              <label className="block text-2xs font-semibold text-txt-3 mb-1.5">{t("institutionSetup.universityLabel")}</label>
-              <SelectWrap>
-                <Select className={sS} value={univId} onChange={(e) => setUnivId(e.target.value)}>
-                  <option value="">{t("institutionSetup.universityPlaceholder")}</option>
-                  {universities.map((u) => (
-                    <option key={u.id} value={u.id}>{u.name} ({u.shortName})</option>
-                  ))}
-                </Select>
-              </SelectWrap>
-            </div>
+        <label className="block text-xs font-semibold text-txt-2">
+          {t("institutionSetup.universityLabel")}
+          <Select className="mt-1.5 w-full" value={univId} onChange={(e) => setUnivId(e.target.value)}>
+            <option value="">{t("institutionSetup.universityPlaceholder")}</option>
+            {universities.map((u) => (
+              <option key={u.id} value={u.id}>{u.name} ({u.shortName})</option>
+            ))}
+          </Select>
+        </label>
 
-            <div>
-              <label className="block text-2xs font-semibold text-txt-3 mb-1.5">{t("institutionSetup.facultyLabel")}</label>
-              <SelectWrap>
-                <Select
-                  className={sS}
-                  value={facId}
-                  onChange={(e) => setFacId(e.target.value)}
-                  disabled={!univId || loadingFac}
-                >
-                  <option value="">{t("institutionSetup.facultyPlaceholder")}</option>
-                  {faculties.map((f) => (
-                    <option key={f.id} value={f.id}>{f.name} ({f.shortName})</option>
-                  ))}
-                </Select>
-              </SelectWrap>
-              {loadingFac && <p className="mt-1 text-2xs text-txt-4">{t("institutionSetup.loadingFaculties")}</p>}
-            </div>
-          </div>
-
-          <FormError message={error} />
+        <div>
+          <label className="block text-xs font-semibold text-txt-2">
+            {t("institutionSetup.facultyLabel")}
+            <Select className="mt-1.5 w-full" value={facId} onChange={(e) => setFacId(e.target.value)} disabled={!univId || loadingFac}>
+              <option value="">{t("institutionSetup.facultyPlaceholder")}</option>
+              {faculties.map((f) => (
+                <option key={f.id} value={f.id}>{f.name} ({f.shortName})</option>
+              ))}
+            </Select>
+          </label>
+          {loadingFac && <p className="mt-1 text-xs text-txt-3">{t("institutionSetup.loadingFaculties")}</p>}
         </div>
-    </SidePanel>
+
+        <FormError message={error} />
+      </div>
+    </BaseModal>
   );
 }

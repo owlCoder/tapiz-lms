@@ -8,7 +8,6 @@ export {
   Navbar,
   PageHero,
   RecordsBand,
-  RoleCards,
   SectionTitle,
   SemesterSteps,
   SiteButton,

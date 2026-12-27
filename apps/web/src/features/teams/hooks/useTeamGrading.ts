@@ -1,6 +1,5 @@
-// Resolves a team's linked scoresheet column to per-member rows and exposes an inline grade
-// setter, so a team's members can be graded directly from the team card without opening the
-// full scoresheet grid.
+// Resolves a team's linked scoresheet column to per-member rows and exposes a grade setter, so
+// members can be graded from the team without opening the full scoresheet grid.
 import { useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
@@ -9,10 +8,11 @@ import { qk } from "../../../shared/queryKeys";
 
 export function useTeamGrading(subjectId: number, scoreColumnId: number | null) {
   const qc = useQueryClient();
-  const { scoreColumns } = useScoreColumnOptions(scoreColumnId ? subjectId : null);
-  const sheetId = scoreColumns.find((c) => c.id === scoreColumnId)?.sheetId ?? null;
+  const { scoreColumns, loading: loadingColumns } = useScoreColumnOptions(subjectId);
+  const column = scoreColumns.find((c) => c.id === scoreColumnId) ?? null;
+  const sheetId = column?.sheetId ?? null;
 
-  const { data: sheet } = useQuery({
+  const { data: sheet, isLoading: loadingSheet } = useQuery({
     queryKey: qk.sheet(sheetId!),
     queryFn: () => scoreSheetService.get(sheetId!).then((r) => r.data),
     enabled: sheetId !== null,
@@ -28,11 +28,13 @@ export function useTeamGrading(subjectId: number, scoreColumnId: number | null) 
     return map;
   }, [sheet, scoreColumnId]);
 
+  const refresh = () => {
+    if (sheetId) void qc.invalidateQueries({ queryKey: qk.sheet(sheetId) });
+  };
+
   const prepareRows = useMutation({
     mutationFn: () => scoreSheetService.importStudents(sheetId!),
-    onSuccess: () => {
-      if (sheetId) qc.invalidateQueries({ queryKey: qk.sheet(sheetId) });
-    },
+    onSuccess: refresh,
   });
 
   const setGrade = useMutation({
@@ -41,13 +43,13 @@ export function useTeamGrading(subjectId: number, scoreColumnId: number | null) 
       if (!row || !scoreColumnId) throw new Error("No score sheet row for this student yet");
       return scoreSheetService.setCell(row.rowId, scoreColumnId, value);
     },
-    onSuccess: () => {
-      if (sheetId) qc.invalidateQueries({ queryKey: qk.sheet(sheetId) });
-    },
+    onSuccess: refresh,
   });
 
   return {
-    sheetName: sheet?.name ?? null,
+    /** The linked column; `null` when there is none or it no longer exists. */
+    column,
+    loading: loadingColumns || loadingSheet,
     rowByStudentId,
     prepareRows,
     setGrade,

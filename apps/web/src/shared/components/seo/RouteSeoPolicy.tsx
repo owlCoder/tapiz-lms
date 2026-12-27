@@ -4,7 +4,6 @@ import { useLocation } from "react-router-dom";
 
 const PUBLIC_PATHS = new Set([
   "/",
-  "/product-tour",
   "/privacy-policy",
   "/terms-of-service",
   "/status",
@@ -14,7 +13,7 @@ const PUBLIC_PATHS = new Set([
 const PAGE_MANAGED_NOINDEX_PATHS = new Set(["/login", "/register"]);
 
 function isPublicPath(pathname: string): boolean {
-  return PUBLIC_PATHS.has(pathname) || pathname === "/news" || pathname.startsWith("/news/");
+  return PUBLIC_PATHS.has(pathname);
 }
 
 export function RouteSeoPolicy() {

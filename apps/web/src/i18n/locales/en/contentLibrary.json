@@ -1,16 +1,11 @@
 {
   "contentLibrary": {
     "title": "Content library",
-    "subtitle": "Organize teaching content into shared collections.",
-    "collection": "Collection",
-    "references": "References",
-    "empty": "No collections yet.",
-    "emptyDescription": "Create a collection that brings documents, presentations, forms, materials, quizzes, and activities together.",
+    "empty": "No collections",
+    "emptyDescription": "A collection gathers documents, presentations, forms, materials, quizzes and activities in one place.",
     "create": "New collection",
     "createTitle": "Create collection",
-    "createSubtitle": "Create a structured collection of teaching content.",
     "editTitle": "Edit collection",
-    "editSubtitle": "Edit details, content, and ordering while the collection is still a draft.",
     "name": "Name",
     "description": "Description",
     "created": "Collection created.",
@@ -22,7 +17,6 @@
     "readOnly": "Students can access published collections only.",
     "searchPlaceholder": "Search collections",
     "noSearchResults": "No collections match the selected filters.",
-    "noSearchResultsDescription": "Change the search term or clear one of the filters.",
     "states": {
       "draft": "Draft",
       "published": "Published",
@@ -32,12 +26,7 @@
       "quiz": "Quiz",
       "practicalActivity": "Practical activity"
     },
-    "stats": {
-      "collections": "Collections",
-      "draft": "Drafts",
-      "published": "Published",
-      "references": "References"
-    },
+    "stats": {},
     "publishSuccess": "Collection published.",
     "publishError": "The collection could not be published.",
     "archiveConfirm": "Archive this collection? It will be removed from the student view.",
@@ -45,7 +34,6 @@
     "archiveError": "The collection could not be archived.",
     "archive": "Archive",
     "publish": "Publish",
-    "view": "Open",
     "noContent": "No content matches the selected filters.",
     "filterState": "Status",
     "allStates": "All statuses",
@@ -66,25 +54,30 @@
     "moveUp": "Move up",
     "moveDown": "Move down",
     "savePublish": "Save and publish",
-    "updatedAt": "Updated",
-    "loading": "Loading content library...",
     "loadError": "The content library could not be loaded.",
     "filters": {
-      "clear": "Clear filters"
+      "clear": "Clear filters",
+      "title": "Filters"
     },
     "taxonomy": {
       "title": "Tags and categories",
-      "description": "Organize content with tags and categories that can be applied to references in collections.",
+      "description": "Use them to mark content in collections.",
       "name": "Name",
-      "kind": "Type",
       "tag": "Tag",
       "category": "Category",
       "rename": "Rename",
       "archiveConfirm": "Archive this tag or category?",
-      "empty": "No tags or categories yet.",
-      "tagsHeading": "Tags",
-      "categoriesHeading": "Categories",
-      "saveError": "The tag or category could not be saved."
-    }
+      "empty": "No tags or categories.",
+      "saveError": "The tag or category could not be saved.",
+      "kind": "Kind"
+    },
+    "chooseSubject": "Choose a subject",
+    "addItem": "Add",
+    "removeItem": "Remove from collection",
+    "emptyCollection": "The collection is empty.",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "backToList": "Back to the list",
+    "emptyCollectionHint": "Documents, presentations and forms you add will appear here in reading order."
   }
 }

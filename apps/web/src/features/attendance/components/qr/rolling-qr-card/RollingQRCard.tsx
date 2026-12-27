@@ -1,7 +1,7 @@
 import { memo, useRef, useEffect, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { sessionService } from "@tapizlabs/sdk/attendance";
-import { Badge, ConfirmDialog, QrCode } from "@tapizlabs/ui";
+import { Badge, ConfirmDialog } from "@tapizlabs/ui";
 import { QRImagePanel } from "./QRImagePanel";
 import { RollingQRActions } from "./RollingQRActions";
 import { RollingQRHeader } from "./RollingQRHeader";
@@ -207,50 +207,37 @@ export const RollingQRCard = memo(function RollingQRCard({
 
   // -----------------------------------------------------------------------------
   return (
-    <article className="group relative isolate overflow-hidden rounded-2xl border border-border/60 bg-ink-200/72 shadow-[0_18px_48px_rgba(0,0,0,0.08)] transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-border-hi">
-      <QrCode aria-hidden="true" className="pointer-events-none absolute -right-8 -top-9 size-36 rotate-12 tapiz-glyph-soft" />
-      <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-10 size-28 -rotate-12 tapiz-glyph-soft" />
+    <article className="flex h-full min-h-0 flex-col overflow-hidden rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) shadow-(--tapiz-card-shadow)">
+      <div className="px-4 py-3">
+        <RollingQRHeader
+          sessionNumberLabel={t("qrCard.sessionNumber", { number: current.sessionNumber })}
+          sessionType={current.sessionType}
+          fallbackLabel={t("qrCard.sessionFallback")}
+          headerTimerRef={headerTimerRef}
+        />
+        {isExpired ? <div className="mt-2"><Badge variant="warning">{t("qrCard.sessionExpired")}</Badge></div> : null}
+      </div>
 
-      <div className="relative grid min-h-96 grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(19rem,0.75fr)]">
-        <QRImagePanel qrDataUrl={current.qrDataUrl} rotating={rotating} wrapperRef={wrapperRef} />
+      <QRImagePanel qrDataUrl={current.qrDataUrl} rotating={rotating} wrapperRef={wrapperRef} />
 
-        <div className="flex min-w-0 flex-col border-t border-border/55 bg-ink-100/28 p-5 md:border-l md:border-t-0">
-          {isExpired ? (
-            <div className="mb-3 flex justify-end"><Badge variant="warning">{t("qrCard.sessionExpired")}</Badge></div>
-          ) : null}
-
-          <RollingQRHeader
-            sessionNumberLabel={t("qrCard.sessionNumber", { number: current.sessionNumber })}
-            sessionType={current.sessionType}
-            fallbackLabel={t("qrCard.sessionFallback")}
-            headerTimerRef={headerTimerRef}
-          />
-
-          <div className="mt-5">
-            <RollingTokenStrip
-              counterRef={rollCounterRef}
-              progressRef={rollProgressRef}
-              label={t("qrCard.refreshesIn")}
-              tagline={t("qrCard.tokenTagline")}
-            />
-          </div>
-
-          <div className="mt-auto pt-5">
-            <RollingQRActions
-              error={error}
-              invalidating={invalidating}
-              isExpired={isExpired}
-              rotating={rotating}
-              revokeLabel={t("qrCard.revokeBtn")}
-              revokeLabelShort={t("qrCard.revokeBtnShort")}
-              rotateLabel={t("qrCard.rotateBtn")}
-              rotateLabelShort={t("qrCard.rotateBtnShort")}
-              rotateTitle={t("qrCard.rotateTitle")}
-              onInvalidate={() => setConfirmInvalidate(true)}
-              onRotate={rotate}
-            />
-          </div>
-        </div>
+      <div className="grid gap-3 border-t border-(--tapiz-card-border) p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+        <RollingTokenStrip
+          counterRef={rollCounterRef}
+          progressRef={rollProgressRef}
+          label={t("qrCard.refreshesIn")}
+          tagline={t("qrCard.tokenTagline")}
+        />
+        <RollingQRActions
+          error={error}
+          invalidating={invalidating}
+          isExpired={isExpired}
+          rotating={rotating}
+          revokeLabel={t("qrCard.revokeBtnShort")}
+          rotateLabel={t("qrCard.rotateBtnShort")}
+          rotateTitle={t("qrCard.rotateTitle")}
+          onInvalidate={() => setConfirmInvalidate(true)}
+          onRotate={rotate}
+        />
       </div>
 
       {confirmInvalidate && (

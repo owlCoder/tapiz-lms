@@ -1,8 +1,7 @@
 import { Checkbox } from "@tapizlabs/ui";
-import { Input, SegmentedTabs, Select, Surface } from "@tapizlabs/ui";
-import { ClipboardCheck, Layers } from "@tapizlabs/ui";
+import { ClipboardCheck, EmptyState, Input, Layers, Select } from "@tapizlabs/ui";
+import { SegmentedTabs } from "../../../../../../shared/components/ui/segmentedTabs";
 import type { QuizQuestionSelectionActions, QuizQuestionSelectionData } from "./types";
-import { TableEmptyState } from "../../../../../../shared/components/shared/TableEmptyState";
 import { QuizFixedPoolPicker } from "./QuizFixedPoolPicker";
 
 interface QuizQuestionSelectionSectionProps {
@@ -44,17 +43,17 @@ export function QuizQuestionSelectionSection({
       </div>
 
       {form.drawMode === "bank" ? (
-        <Surface radius="lg" padding="sm">
-          <label className="mb-2 block text-xs font-semibold text-txt-3">{t("quiz.drawModeBankHint")}</label>
+        <div className="space-y-3 rounded-xl border border-border p-3">
+          <p className="text-xs font-semibold text-txt-3">{t("quiz.drawModeBankHint")}</p>
 
           {banks.length === 0 ? (
-            <TableEmptyState size="compact" glyph="knowledge" message={t("quiz.noBanks")} />
+            <EmptyState size="compact" surface={false} icon={<Layers />} title={t("quiz.noBanks")} />
           ) : (
             // A dropdown, not SegmentedTabs: the number of banks is data, not a fixed set of modes.
             // Segments lay out side by side and wrap once they run out of room, so a subject with
             // ten banks turns this into a multi-row wall of buttons that pushes the rest of the
             // form off screen. A select stays one control at any bank count.
-            <div className="mb-3">
+            <div>
               <Select
                 value={form.drawBankId != null ? String(form.drawBankId) : ""}
                 onChange={(event) => {
@@ -74,7 +73,7 @@ export function QuizQuestionSelectionSection({
           )}
 
           {bankTags.length > 0 && form.drawBankId != null && (
-            <div className="mb-3">
+            <div>
               <p className="mb-1.5 text-2xs font-semibold text-txt-4">{t("quiz.drawModeTagsLabel")}</p>
               <div className="flex flex-wrap gap-2">
                 {bankTags.map((tag) => {
@@ -82,8 +81,8 @@ export function QuizQuestionSelectionSection({
                   return (
                     <label
                       key={tag.id}
-                      className={`flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors ${
-                        checked ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)" : "border-border bg-ink-300"
+                      className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold text-txt-1 transition-colors ${
+                        checked ? "border-(--tapiz-selected) bg-(--tapiz-bg-surface-muted)" : "border-border"
                       }`}
                     >
                       <Checkbox
@@ -97,7 +96,8 @@ export function QuizQuestionSelectionSection({
                           }))
                         }
                       />
-                      <span style={{ color: tag.color }}>{tag.name}</span>
+                      <span aria-hidden="true" className="size-2 rounded-full" style={{ backgroundColor: tag.color }} />
+                      {tag.name}
                     </label>
                   );
                 })}
@@ -116,7 +116,7 @@ export function QuizQuestionSelectionSection({
               className="w-20"
             />
           </div>
-        </Surface>
+        </div>
       ) : (
         <QuizFixedPoolPicker
           t={t}

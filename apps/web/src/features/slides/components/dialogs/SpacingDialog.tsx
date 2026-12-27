@@ -45,6 +45,23 @@ export function SpacingDialog({
       subtitle={t("inspector.spacingDialogSubtitle")}
       icon={<Icon.AlignJustify size={18} />}
       size="md"
+      footer={(
+        <>
+          <Button icon={<Icon.X size={16} />} variant="secondary" onClick={onClose}>
+            {t("inspector.spacingCancel")}
+          </Button>
+          <Button
+            icon={<Icon.Check size={16} />}
+            variant="primary"
+            onClick={() => {
+              onApply({ lineHeight: nextLineHeight, letterSpacing: nextLetterSpacing });
+              onClose();
+            }}
+          >
+            {t("inspector.spacingApply")}
+          </Button>
+        </>
+      )}
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5">
@@ -84,20 +101,6 @@ export function SpacingDialog({
         </label>
       </div>
 
-      <div className="mt-6 flex justify-end gap-2">
-        <Button icon={<Icon.X size={16} />} variant="secondary" onClick={onClose}>
-          {t("inspector.spacingCancel")}
-        </Button>
-        <Button icon={<Icon.Check size={16} />}
-          variant="primary"
-          onClick={() => {
-            onApply({ lineHeight: nextLineHeight, letterSpacing: nextLetterSpacing });
-            onClose();
-          }}
-        >
-          {t("inspector.spacingApply")}
-        </Button>
-      </div>
     </BaseModal>
   );
 }

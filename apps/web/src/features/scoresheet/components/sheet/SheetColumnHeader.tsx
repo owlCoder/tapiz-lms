@@ -69,8 +69,7 @@ export const ColHeader = memo(({
       className={`select-none px-0 py-0 text-left whitespace-nowrap ${dragging ? "opacity-40" : ""}`}
       style={{ minWidth: 120, maxWidth: 200, position: "relative" }}
     >
-      <div className="flex items-center gap-1 px-3 py-2.5">
-        {}
+      <div className="flex items-center gap-1 px-2 py-1.5">
         {isSorted
           ? (sortDir === "asc"
             ? <ChevronUp size={11} className="sheet-head-mark shrink-0" />
@@ -78,14 +77,12 @@ export const ColHeader = memo(({
           : <ChevronUp size={11} className="opacity-30 shrink-0" />
         }
 
-        {}
         <Tooltip text={typeTooltip} position="bottom">
           <span className={`shrink-0 ${typeColor}`}>
             <TypeIcon size={12} />
           </span>
         </Tooltip>
 
-        {}
         {editing ? (
           <input
             autoFocus
@@ -108,12 +105,10 @@ export const ColHeader = memo(({
           </span>
         )}
 
-        {}
         {col.maxPoints != null && (
           <span className="sheet-max shrink-0">/{col.maxPoints}</span>
         )}
 
-        {}
         {withheldReason && (
           <Tooltip text={withheldReason} position="bottom">
             <span className="sheet-head-muted shrink-0">
@@ -122,7 +117,6 @@ export const ColHeader = memo(({
           </Tooltip>
         )}
 
-        {}
         <div className="relative shrink-0" ref={menuRef} onClick={e => e.stopPropagation()}>
           <Tooltip text={t("columnOptions")} position="bottom">
             <button
@@ -130,7 +124,7 @@ export const ColHeader = memo(({
               aria-label={t("columnOptions")}
               className="sheet-head-button flex h-5 w-5 items-center justify-center rounded"
             >
-              <Edit size={12} />
+              <ChevronDown size={13} />
             </button>
           </Tooltip>
 

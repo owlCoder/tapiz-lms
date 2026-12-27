@@ -1,78 +1,34 @@
-import { useTranslation } from "react-i18next";
-import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { InfoBanner } from "@tapizlabs/ui";
-import { CheckSquare } from "@tapizlabs/ui";
-import { useTodos, useTodoMutations, TodoList, TodoAddForm } from "../../features/todos";
+import { TodoList, useTodoMutations, useTodos } from "../../features/todos";
+import { useNamespace } from "../../i18n/useNamespace";
+import { ScreenTitle } from "../../shared/components/ui/ScreenTitle";
 import { useToast } from "../../shared/hooks/useToast";
-import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 
 export default function TodosPage() {
-  const { t } = useTranslation("misc");
+  const { t } = useNamespace("misc");
   const { data: todos = [], isLoading } = useTodos();
   const { create, toggle, updateContent, remove } = useTodoMutations();
   const { showToast } = useToast();
+  const done = todos.filter((todo) => todo.is_done).length;
 
-  const handleCreate = async (content: string) => {
+  const run = async (action: () => Promise<unknown>, errorKey: string) => {
     try {
-      await create(content);
-      showToast(t("todos.successCreate"), true);
+      await action();
     } catch {
-      showToast(t("todos.errorCreate"), false);
+      showToast(t(errorKey), false);
     }
   };
-
-  const handleToggle = async (id: number, isDone: boolean) => {
-    try {
-      await toggle(id, isDone);
-    } catch {
-      showToast(t("todos.errorUpdate"), false);
-    }
-  };
-
-  const handleUpdate = async (id: number, content: string) => {
-    try {
-      await updateContent(id, content);
-      showToast(t("todos.successEdit"), true);
-    } catch {
-      showToast(t("todos.errorEdit"), false);
-    }
-  };
-
-  const handleDelete = async (id: number) => {
-    try {
-      await remove(id);
-      showToast(t("todos.successDelete"), true);
-    } catch {
-      showToast(t("todos.errorDelete"), false);
-    }
-  };
-
-  const doneCount = todos.filter((t) => t.is_done).length;
 
   return (
-      <div className="space-y-5">
-        <PageHeader
-          icon={<CheckSquare size={18} />}
-          title={t("todos.title")}
-          subtitle={
-            todos.length > 0
-              ? t("todos.subtitleProgress", { done: doneCount, total: todos.length })
-              : t("todos.subtitle")
-          }
-          aside={<InfoBanner text={t("todos.info")} />}
-        />
-        <TodoAddForm onCreate={handleCreate} />
-
-        {isLoading ? (
-          <PageLoadingState />
-        ) : (
-          <TodoList
-            todos={todos}
-            onToggle={handleToggle}
-            onUpdate={handleUpdate}
-            onDelete={handleDelete}
-          />
-        )}
-      </div>
+    <div className="space-y-4">
+      <ScreenTitle title={t("todos.title")} subtitle={todos.length > 0 ? t("todos.subtitleProgress", { done, total: todos.length }) : undefined} />
+      <TodoList
+        todos={todos}
+        loading={isLoading}
+        onCreate={(content) => void run(() => create(content), "todos.errorCreate")}
+        onToggle={(id, isDone) => void run(() => toggle(id, isDone), "todos.errorUpdate")}
+        onUpdate={(id, content) => void run(() => updateContent(id, content), "todos.errorEdit")}
+        onDelete={(id) => void run(() => remove(id), "todos.errorDelete")}
+      />
+    </div>
   );
 }

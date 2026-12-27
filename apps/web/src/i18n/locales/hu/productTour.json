@@ -4,26 +4,6 @@
     "description": "Próbálja ki a Tapiz LMS-t hallgatóként, tanársegédként, kari felelősként vagy adminként. Élő demó, fiók nélkül."
   },
   "navLabel": "Termékbemutató",
-  "hero": {
-    "pill": "Termékbemutató",
-    "title": "Próbálja ki élőben a Tapiz LMS-t",
-    "description": "Ez a Tapiz LMS valódi felülete egy mintafélévvel feltöltve. Módosítson egy jegyet, rögzítsen egy órát vagy szűrje a módosítási naplót, és nézze meg, milyen lenne az Ön hete.",
-    "note": "Regisztráció nélkül. Amit itt tesz, azt nem tároljuk és nem küldjük el.",
-    "stats": {
-      "roles": {
-        "value": "4",
-        "label": "Felfedezhető szerepkör"
-      },
-      "screens": {
-        "value": "14",
-        "label": "Élő képernyő"
-      },
-      "setup": {
-        "value": "0",
-        "label": "Perc beállítás"
-      }
-    }
-  },
   "demoLabels": {
     "demoNavAria": "Válasszon képernyőt a felfedezéshez",
     "passThreshold": "Ponthatár: {{points}} pont",
@@ -96,13 +76,13 @@
     "student": {
       "label": "Diák",
       "tabTitle": "Amit egy diák lát",
-      "description": "Áttekinthető kép minden tantárgyról: mi van soron, hogyan osztályozzák, és mi történt a legutóbbi órán.",
+      "description": "Mi következik a tárgyból, hány pontja van és mikor hiányzott.",
       "groups": [
-        "Minden tantárgy, anyag és tanmenet egy helyen",
-        "Jegyek, amik mindig megegyeznek a gyakornokéval",
-        "QR bejelentkezés és teljes jelenléti előzmény",
-        "Kvízek és gyakorlótesztek azonnali eredménnyel",
-        "Konzultációs időpont pár kattintással lefoglalva"
+        "Tárgyak, tananyagok és tematika",
+        "Pontok a jegy minden részéhez, a küszöbbel",
+        "Jelenlét QR-kód beolvasásával",
+        "Kvízek és tanulókártyák",
+        "Jelentkezés fogadóórára"
       ],
       "preview": {
         "title": "Jelenléti előzmény, Webfejlesztés"
@@ -111,35 +91,35 @@
         "grades": {
           "tab": "Jegyek",
           "frameTitle": "Jegyeim",
-          "caption": "Minden pont értékelésenként lebontva, a ponthatárral egyenesen a sávra rajzolva. Nyisson meg egy tantárgyat, és látja, hol tart."
+          "caption": "Pontok tevékenységenként, a sávon a küszöbbel. Nyisson meg egy tárgyat."
         },
         "attendance": {
           "tab": "Jelenlét",
           "frameTitle": "Jelenléti előzmény, Webfejlesztés",
-          "caption": "Teljes kimutatás minden látogatott előadásról és gyakorlatról, az óra oktatójával és a rögzítés időpontjával."
+          "caption": "Minden alkalom, ki tartotta és mikor rögzítették a jelenlétet."
         },
         "officeHours": {
           "tab": "Konzultáció",
           "frameTitle": "Konzultáció foglalása",
-          "caption": "Látja, ki elérhető és hány hely maradt, és egy kattintással foglal. A lemondás ugyanilyen gyors."
+          "caption": "Kinek van időpontja és hány hely maradt. Jelentkezés és lemondás egy kattintás."
         },
         "todos": {
           "tab": "Teendők",
           "frameTitle": "Teendőim",
-          "caption": "Személyes lista a tanulmányai mellett. Vegyen fel egy feladatot, pipálja ki, és tartsa kézben a hetet."
+          "caption": "Saját teendők. Vegyen fel egyet, és pipálja ki, ha kész."
         }
       }
     },
     "assistant": {
       "label": "Gyakornok",
       "tabTitle": "Amit egy gyakornok lát",
-      "description": "A napi oktatási eszköztár: jelenlét rögzítése, gyors értékelés és közlemény közzététele egy helyen.",
+      "description": "Jelenlét, pontok és közlemények az Ön tárgyaihoz.",
       "groups": [
-        "Egy egész óra jelenléte másodpercek alatt rögzítve",
-        "Egy pontszámtábla képletekkel, nem öt táblázat",
-        "Tömeges jegyimport, azonnal látható a csoportnak",
-        "Közlemények, anyagok és kvízek, ütemezve vagy azonnal",
-        "Konzultációs időpontok, amiket a diákok maguk foglalnak"
+        "Jelenlét beolvasással vagy kézzel",
+        "Ponttáblázat képletekkel",
+        "Pontok importálása Excel-fájlból",
+        "Közlemények, tananyagok és kvízek, azonnal vagy időzítve",
+        "Fogadóórák, amelyekre a hallgatók jelentkeznek"
       ],
       "preview": {
         "title": "Pontszámtábla, Webfejlesztés"
@@ -148,34 +128,34 @@
         "scoreSheet": {
           "tab": "Pontszámtábla",
           "frameTitle": "Pontszámtábla, Webfejlesztés",
-          "caption": "Valódi pontszámtábla képletoszlopokkal, szűrőkkel és élő statisztikával. Írjon át egy cellát, és az összegek újraszámolódnak."
+          "caption": "Táblázat képletekkel és szűrőkkel. Módosítson egy cellát, az összeg újraszámolódik."
         },
         "roster": {
           "tab": "Jelenlét",
           "frameTitle": "Jelenlét rögzítése",
-          "caption": "Koppintson egy névre a jelen és hiányzik között váltáshoz, vagy jelölje az egész csoportot egyszerre. A számláló követi."
+          "caption": "Kattintson egy névre a státusz módosításához, vagy jelölje az egész csoportot."
         },
         "officeHours": {
           "tab": "Konzultáció",
           "frameTitle": "Konzultációs időpontjaim",
-          "caption": "Tegye közzé, mikor elérhető, és hagyja, hogy a diákok feltöltsék. A telítettséget egy pillantással látja."
+          "caption": "Tegye közzé az időpontokat, és lássa, hány hallgató jelentkezett."
         }
       }
     },
     "facultyManager": {
       "label": "Kari felelős",
       "tabTitle": "Mit lát a kari felelős",
-      "description": "Kar-szintű áttekintés: ki mit tanít, hogyan oszlik meg a terhelés, és hol van szükség figyelemre.",
+      "description": "Egy kar tanszékei, tárgyai és fiókjai.",
       "groups": [
-        "A teljes kari struktúra egy hierarchiában",
-        "Tanszéki kihasználtsági és költség áttekintések",
-        "Heti és havi jelentések, automatikusan generálva",
-        "Gyakornok- és tanulmányiprogram-kezelés",
-        "Hiányzási jelentések kézi összeállítás nélkül"
+        "Tanszékek a tárgyaikkal és oktatóikkal",
+        "Hallgatói és oktatói fiókok",
+        "Szakok és tanévrend",
+        "Jelenlét tanszékenként",
+        "Tevékenységnapló"
       ],
       "demo": {
         "frameTitle": "Tanszéki áttekintés",
-        "assistants": "Gyakornok",
+        "assistants": "Oktatók",
         "subjects": "Aktív tantárgy",
         "students": "Diák",
         "attendance": "Átlagos jelenlét",
@@ -185,60 +165,53 @@
         "departments": {
           "tab": "Tanszékek",
           "frameTitle": "Tanszéki áttekintés",
-          "caption": "Váltson a tanszékek között, és hasonlítsa össze az oktatókat, tantárgyakat, létszámot és jelenlétet egymás mellett."
+          "caption": "Hasonlítsa össze a tanszékeket oktatók, tárgyak, hallgatók és jelenlét szerint."
         },
         "workload": {
           "tab": "Terhelés",
           "frameTitle": "Oktatói terhelés",
-          "caption": "Egy pillantással látja, kire jut a legnehezebb félév. Rendezze tantárgy, diákszám vagy teljes terhelés szerint, és időben egyensúlyozzon."
+          "caption": "Ki hány tárgyat és hallgatót visz. Rendezzen bármelyik oszlop szerint."
         },
         "trend": {
           "tab": "Trendek",
           "frameTitle": "Jelenléti trendek",
-          "caption": "Kövesse a jelenlétet hétről hétre, és vegye észre a lemaradó tantárgyat jóval a vizsgaidőszak előtt."
+          "caption": "A jelenlét hétről hétre, tárgyanként."
         }
       }
     },
     "admin": {
       "label": "Adminisztrátor",
       "tabTitle": "Amit egy adminisztrátor lát",
-      "description": "Az egész intézmény irányítása: karok, fiókok, tárhely és minden érzékeny művelet naplózva és ellenőrizhetően.",
+      "description": "A teljes telepítés intézményei, fiókjai és tárhelye.",
       "groups": [
-        "Egyetemek, karok és tanszékek egy helyen",
-        "Minden intézmény felépítése és állapota egy pillantásra",
-        "Teljes naplózás minden érzékeny művelethez",
-        "Tárhelykvóták és fájltípus-szabályzatok",
-        "Felelősi és tanársegédi fiókok kezelése"
+        "Egyetemek, karok és tanszékek",
+        "Kari felelősök és oktatók fiókjai",
+        "Minden fontos módosítás naplója",
+        "Tárhelykvóták és engedélyezett fájltípusok",
+        "API-kulcsok más rendszerek összekötéséhez"
       ],
       "demos": {
         "institutions": {
           "tab": "Intézmények",
           "frameTitle": "Karok és egyetemek",
-          "caption": "A platform összes intézménye felépítéssel és állapottal. Kezdjen gépelni, és azonnal megtalálja."
+          "caption": "Minden intézmény a szerkezetével. Keressen név szerint."
         },
         "audit": {
           "tab": "Napló",
           "frameTitle": "Műveleti napló",
-          "caption": "Minden érzékeny művelet, ki végezte és mikor. Szűrjön szerepkörre, és megkapja a lényeges választ."
+          "caption": "Ki mit módosított és mikor. Szűrjön szerepkör szerint."
         },
         "storage": {
           "tab": "Tárhely",
           "frameTitle": "Tárhely és kvóták",
-          "caption": "Kövesse, mire megy el az intézmény kvótája az anyagok, beadandók és dokumentumok között, mielőtt elfogyna."
+          "caption": "Mennyi helyet foglalnak a tananyagok, beadványok és dokumentumok."
         }
       }
     }
   },
-  "cta": {
-    "eyebrow": "Következő lépés",
-    "title": "Most csinálja végig a saját tantárgyával.",
-    "description": "Látta a minta félévet. A következő már az Öné lehet: az Ön diákjai, az Ön értékelési képlete, az Ön első órája még ma rögzítve.",
-    "primary": "Fiók létrehozása",
-    "secondary": "Lépjen kapcsolatba velünk",
-    "points": [
-      "Nyílt forráskód, AGPL-3.0",
-      "Minden funkció elérhető",
-      "Néhány perc alatt kész"
-    ]
+  "section": {
+    "eyebrow": "Demó",
+    "title": "Nézze meg a képernyőket",
+    "text": "A valódi képernyők kitalált adatokkal. Bármit módosíthat, semmi sem mentődik."
   }
 }

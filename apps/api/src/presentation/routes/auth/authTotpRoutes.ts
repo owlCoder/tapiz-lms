@@ -1,4 +1,4 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import type { IAuthService } from "../../../Domain/services/auth/IAuthService";
 import type { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import { authenticate } from "../../middleware/auth";
@@ -17,6 +17,9 @@ import { getReadyValkeyClient } from "../../../Infrastructure/cache/valkeyClient
 import { cacheKey } from "../../../shared/cacheKey";
 import type { AuthPayload } from "../../../Domain/types";
 import { setTokenResponseNoStore } from "./tokenResponseHeaders";
+import { clientName } from "./clientName";
+import { hasTrustedOrigin, moveRefreshTokenToCookie, wantsCookieSession } from "./sessionCookie";
+import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
 
 const QR_TTL = 120;
 const qrKey = (token: string) => cacheKey("qr", token);
@@ -57,6 +60,13 @@ function verifyAuthPayload(token: string): AuthPayload {
 
 export function createAuthTotpRouter(authService: IAuthService, twoFactorService?: ITwoFactorService): Hono {
   const r = new Hono();
+
+  /** The web app gets the same cookie session here as after a password sign-in. */
+  async function signedIn(c: Context, result: LoginResult): Promise<LoginResult> {
+    if (!wantsCookieSession(c) || !hasTrustedOrigin(c)) return result;
+    const opened = await authService.openWebSession(result, clientName(c));
+    return opened.ok ? moveRefreshTokenToCookie(c, opened.value) : result;
+  }
 
   // TOTP setup — step 1
   r.post("/2fa/totp/init", authenticate, async (c) => {
@@ -110,8 +120,9 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
     const result = await authService.confirmAdminTotpSetup(payload.sub, payload.role, totpCode);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const { token, role, firstName, lastName, recoveryCodes } = result.value;
+    const session = await signedIn(c, { token, role, firstName, lastName });
     setTokenResponseNoStore(c);
-    return c.json({ token, role, firstName, lastName, recoveryCodes });
+    return c.json({ ...session, recoveryCodes });
   });
 
   // QR login — generate token (desktop)
@@ -155,8 +166,9 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
     const jwtToken = val.slice("confirmed:".length);
     let payload: AuthPayload;
     try { payload = verifyAuthPayload(jwtToken); } catch { return c.json({ status: "expired" }); }
+    const session = await signedIn(c, { token: jwtToken, role: payload.role, firstName: payload.firstName, lastName: payload.lastName });
     setTokenResponseNoStore(c);
-    return c.json({ status: "confirmed", token: jwtToken, role: payload.role, firstName: payload.firstName, lastName: payload.lastName });
+    return c.json({ status: "confirmed", ...session });
   });
 
   return r;

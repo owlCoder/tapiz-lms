@@ -1,4 +1,4 @@
-import type { SystemHealthComponent, SystemHealthStatusData, SystemStatusComponentKey } from "../models/SystemStatus";
+import type { SystemHealthComponent, SystemHealthStatusData, StatusHistoryPoint, SystemStatusComponentKey } from "../models/SystemStatus";
 import { useSystemSnapshotStale } from "./useSystemSnapshotStale";
 
 export const CORE_COMPONENTS = ["api", "database", "cache"] as const satisfies readonly SystemStatusComponentKey[];
@@ -10,6 +10,8 @@ type StatusOverall = "loading" | "operational" | "degraded" | "outage" | "unknow
 export interface StatusView {
   overall: StatusOverall;
   component: (key: SystemStatusComponentKey) => SystemHealthComponent;
+  /** Past checks of one component, oldest first. */
+  history: (key: SystemStatusComponentKey) => StatusHistoryPoint[];
   /** Components that are degraded or unavailable, in display order. */
   affected: SystemStatusComponentKey[];
   /** Server-side check time; never the browser clock. */
@@ -30,6 +32,16 @@ export function useStatusView(snapshot: SystemHealthStatusData | undefined, isLo
     return snapshot.components[key];
   };
 
+  // Without a stored history (first check, or the cache is down) the current check is all there is.
+  const history = (key: SystemStatusComponentKey): StatusHistoryPoint[] => {
+    if (!snapshot) return [];
+    const past = snapshot.history?.length ? snapshot.history : [{ checkedAt: snapshot.checkedAt, components: snapshot.components }];
+    return past.flatMap((entry) => {
+      const found = entry.components[key];
+      return found ? [{ checkedAt: entry.checkedAt, status: found.status, latencyMs: found.latencyMs }] : [];
+    });
+  };
+
   const overall: StatusOverall = isLoading ? "loading" : isError ? "outage" : stale ? "unknown" : snapshot?.overall ?? "unknown";
   const affected = isLoading || stale
     ? []
@@ -41,6 +53,7 @@ export function useStatusView(snapshot: SystemHealthStatusData | undefined, isLo
   return {
     overall,
     component,
+    history,
     affected,
     checkedAt: snapshot && !isError ? new Date(snapshot.checkedAt) : null,
   };

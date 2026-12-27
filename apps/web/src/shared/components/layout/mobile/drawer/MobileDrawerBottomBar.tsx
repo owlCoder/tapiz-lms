@@ -13,9 +13,8 @@ interface MobileDrawerBottomBarProps {
 const SLOT_CLASS = "flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 transition-colors";
 
 /**
- * Phone bottom navigation. Regular items sit in equal columns; an item flagged `mobileFeatured`
- * (the role's most frequent action, e.g. a student's QR scan) is lifted above the bar as a large
- * accent disc so it stays one thumb-tap away on every screen.
+ * Bottom navigation of phones and tablets, docked to the edge. The open page sits on an accent pill; an item flagged
+ * `mobileFeatured` (the role's most frequent action, e.g. a QR scan) sits on an ink one.
  */
 export function MobileDrawerBottomBar({
   primaryItems,
@@ -25,33 +24,14 @@ export function MobileDrawerBottomBar({
   onMoreOpen,
 }: MobileDrawerBottomBarProps) {
   return (
-    <div className="mobile-nav-bar pointer-events-none fixed bottom-0 left-0 right-0 z-40 px-3 pb-[env(safe-area-inset-bottom)] sm:hidden">
+    <div className="mobile-nav-bar fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-ink-200 pb-[env(safe-area-inset-bottom)] lg:hidden">
       <nav
-        className="tapiz-card pointer-events-auto mb-3 grid items-end px-1.5 py-1 backdrop-blur-lg"
+        className="grid items-end px-1 py-1"
         style={{ gridTemplateColumns: `repeat(${primaryItems.length + 1}, minmax(0, 1fr))` }}
       >
         {primaryItems.map((item) => {
           const disabled = !!item.disabled;
           const active = !disabled && pathname === item.to;
-
-          if (item.mobileFeatured && !disabled) {
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={onClose}
-                aria-current={active ? "page" : undefined}
-                className="flex min-w-0 flex-col items-center gap-1 pb-1"
-              >
-                <span
-                  className="-mt-7 grid size-15 place-items-center rounded-full bg-(--tapiz-icon-tile-bg) text-(--tapiz-icon-tile-fg) shadow-lg ring-4 ring-ink-100 transition-transform duration-200 ease-editorial active:scale-95 [&_svg]:size-6.5"
-                >
-                  {item.icon}
-                </span>
-                <span className="max-w-full truncate text-2xs font-semibold text-txt-1">{item.mobileLabel ?? item.label}</span>
-              </Link>
-            );
-          }
 
           const className = `${SLOT_CLASS} ${
             disabled
@@ -68,6 +48,7 @@ export function MobileDrawerBottomBar({
                 sizeClassName="h-5.5 w-5.5 [&_svg]:h-5.5 [&_svg]:w-5.5"
                 active={active}
                 pill
+                featured={item.mobileFeatured && !disabled}
               />
               <span className={`max-w-full truncate text-2xs ${active ? "font-semibold" : "font-medium"}`}>{item.mobileLabel ?? item.label}</span>
             </>

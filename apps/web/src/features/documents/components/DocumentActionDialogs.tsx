@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, ConfirmDialog, Input } from "@tapizlabs/ui";
+import { BaseModal, Button, ConfirmDialog } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 export interface DocumentNameDialogState {
@@ -82,46 +82,45 @@ export function DocumentNameDialog({ state, busy = false, onCancel, onSubmit }: 
 
   const trimmed = value.trim();
 
+  const submit = () => {
+    if (trimmed) onSubmit(trimmed);
+  };
+
   return (
     <BaseModal
       isOpen
       onClose={onCancel}
+      size="sm"
       title={titleMap[state.mode]}
       subtitle={subtitleMap[state.mode]}
       icon={iconMap[state.mode]}
-    >
-      <form
-        className="flex flex-col gap-4 p-1"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (!trimmed) return;
-          onSubmit(trimmed);
-        }}
-      >
-        <label className="text-xs font-medium text-txt-3">
-          {labelMap[state.mode]}
-        </label>
-        <Input
-          autoFocus
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
-          placeholder={labelMap[state.mode]}
-        />
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="secondary" size="sm" icon={<Icon.X size={14} />} onClick={onCancel}>
-            {t("actions.cancel")}
-          </Button>
+      footer={(
+        <>
+          <Button variant="secondary" icon={<Icon.X size={15} />} onClick={onCancel}>{t("actions.cancel")}</Button>
           <Button
-            type="submit"
             variant="primary"
-            size="sm"
-            icon={state.mode.startsWith("create") ? <Icon.Plus size={14} /> : <Icon.Check size={14} />}
+            icon={state.mode.startsWith("create") ? <Icon.Plus size={15} /> : <Icon.Check size={15} />}
             loading={busy}
             disabled={!trimmed}
+            onClick={submit}
           >
             {submitLabelMap[state.mode]}
           </Button>
-        </div>
+        </>
+      )}
+    >
+      <form
+        className="text-left"
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
+        }}
+      >
+        <label className="block">
+          <span className="label">{labelMap[state.mode]}</span>
+          <input autoFocus className="input-field" value={value} onChange={(event) => setValue(event.target.value)} />
+        </label>
+        <button type="submit" className="hidden" tabIndex={-1} aria-hidden="true" />
       </form>
     </BaseModal>
   );

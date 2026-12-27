@@ -1,25 +1,27 @@
 import { useState } from "react";
-import { AttendanceTable } from "../../../attendance/components/attendance/SessionAttendanceTable";
-import { buildMockAttendances } from "../../models/mockAttendances";
-
-const PAGE_SIZE = 8;
+import { buildMatrix } from "../../../attendance/components/matrix/matrixModel";
+import { MatrixTable } from "../../../attendance/components/matrix/MatrixTable";
+import { buildMockAttendance } from "../../models/mockAttendances";
 
 export function AttendanceDemo() {
-  const [attendances, setAttendances] = useState(buildMockAttendances);
-  const [page, setPage] = useState(1);
-
-  const totalPages = Math.max(1, Math.ceil(attendances.length / PAGE_SIZE));
-  const pageItems = attendances.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const [data, setData] = useState(buildMockAttendance);
+  const { terms, rows } = buildMatrix(data.sessions, data.attendances, data.students);
 
   return (
-    <AttendanceTable
-      attendances={pageItems}
-      onDeleteClick={(att) => setAttendances((prev) => prev.filter((a) => a.id !== att.id))}
-      page={page}
-      totalPages={totalPages}
-      onPageChange={setPage}
-      totalItems={attendances.length}
-      pageSize={PAGE_SIZE}
-    />
+    <div className="max-h-112 overflow-auto rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg)">
+      <MatrixTable
+        terms={terms}
+        rows={rows}
+        onTerm={() => {}}
+        onCell={(row, term) => setData((current) => {
+          const sessionId = term.sessions[0]!.id;
+          const mark = row.marks.get(term.key);
+          const attendances = mark && mark !== "pending"
+            ? current.attendances.filter((entry) => entry.id !== mark.id)
+            : [...current.attendances, { id: row.student.id * 100 + sessionId, recordedAt: term.date, student: { id: row.student.id }, session: { id: sessionId } } as typeof current.attendances[number]];
+          return { ...current, attendances };
+        })}
+      />
+    </div>
   );
 }

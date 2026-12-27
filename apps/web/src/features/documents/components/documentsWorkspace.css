@@ -1,46 +1,18 @@
-/*
- * Workspace shell height, mirroring `.slides-workspace` so Docs and Decks are the same surface.
- *
- * An explicit clamped height (rather than `flex-1`) is what keeps the browser column one fixed size:
- * with flex sizing the shell tracked the right pane's content, so the tree resized whenever a
- * document was opened or closed.
- *
- * Docs runs taller than Decks on purpose: a slide is a 16:9 landscape canvas, while a document page
- * is A4 portrait (297mm ≈ 1123px) plus the header bar, ribbon tabs and ribbon above it. The minimum
- * is what keeps a whole page visible without the sheet scrolling inside its own viewport; short
- * viewports fall back to the page scrolling internally, which now works.
- *
- * The subtrahend is the page chrome this shell sits under, not a guess: `DocumentsPage` wraps it in
- * `py-6` (3rem) + `gap-5` (1.25rem) below a PageHeader (~4.25rem). Reserving less than that pushes
- * the shell past the viewport and hands scrolling back to the outer page, which is exactly what the
- * internal scroll is meant to avoid. Trimmed from 9rem, which over-reserved and left a dead gutter
- * under the sheet; the upper bound is high enough that it never binds on a normal monitor.
- */
-.documents-workspace {
-  height: clamp(44rem, calc(100svh - 8.5rem), 110rem);
+/* An explicit height, so the page stays put while the sheet scrolls inside the editor. */
+.documents-editor {
+  height: clamp(32rem, calc(100svh - 6.75rem), 110rem);
 }
 
+/* Room for the phone's bottom navigation. */
 @media (max-width: 1023px) {
-  .documents-page:has(.documents-editor-pane) > :first-child {
-    display: none;
+  .documents-editor {
+    height: max(28rem, calc(100svh - 12.75rem));
   }
+}
 
-  .documents-page {
-    gap: 0.75rem;
-    padding: 0.75rem 0;
-  }
-
-  .documents-workspace {
-    height: max(44rem, calc(100svh - 1rem));
-    border-radius: 1rem;
-  }
-
-  .documents-browser-pane {
-    width: 100%;
-    border-right: 0;
-  }
-
-  .documents-empty-pane {
-    display: none;
-  }
+.documents-editor.is-fullscreen {
+  height: 100vh;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }

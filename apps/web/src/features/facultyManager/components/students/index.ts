@@ -1,6 +1,4 @@
-// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-;
-export { FMStudentTableRow } from "./FMStudentTableRow";
-export { FMPendingStudentTableRow } from "./FMPendingStudentTableRow";
-export type { FMStudentRow } from "./FMStudentTableRow";
+export { FMStudentAbsences } from "./FMStudentAbsences";
 export { StudentImportDialog } from "./StudentImportDialog";
+export { studentIndexLabel } from "./fmStudentTypes";
+export type { FMStudentRow } from "./fmStudentTypes";

@@ -1,13 +1,9 @@
 {
   "page": {
     "title": "Forme",
-    "subtitle": "{{count}} formi · Kreirajte ankete i prikupljajte odgovore",
-    "subtitle_one": "{{count}} forma · Kreirajte ankete i prikupljajte odgovore",
-    "subtitle_few": "{{count}} forme · Kreirajte ankete i prikupljajte odgovore",
-    "subtitle_other": "{{count}} formi · Kreirajte ankete i prikupljajte odgovore",
-    "info": "Kreirajte ankete i upitnike koje studenti popunjavaju putem javnog linka. Forma mora biti aktivna da bi studenti mogli da je popune - neaktivne forme ne prihvataju nove odgovore.",
-    "backToForms": "Nazad na forme",
-    "close": "Zatvori",
+    "subtitle_one": "{{count}} forma",
+    "subtitle_few": "{{count}} forme",
+    "subtitle_other": "{{count}} formi",
     "newForm": "Nova forma",
     "toastUpdated": "Forma ažurirana!",
     "toastCreated": "Forma kreirana!",
@@ -15,17 +11,18 @@
     "toastDeactivated": "Forma deaktivirana",
     "toastToggleError": "Greška",
     "toastDeleted": "Forma obrisana",
-    "toastDeleteError": "Greška pri brisanju"
+    "toastDeleteError": "Greška pri brisanju",
+    "search": "Pretraži forme…",
+    "noMatches": "Nema forme sa tim nazivom.",
+    "back": "Nazad na listu"
   },
   "builder": {
     "newTitle": "Nova forma",
     "editTitle": "Uređivanje forme",
-    "subtitle": "Dodajte pitanja i podelite javni link",
-    "titleLabel": "Naslov forme *",
+    "titleLabel": "Naslov forme",
     "titlePlaceholder": "npr. Anketa o kvalitetu nastave",
     "descLabel": "Opis",
     "descPlaceholder": "Kratko objašnjenje svrhe forme...",
-    "optional": "opciono",
     "openAtLabel": "Datum otvaranja",
     "openAtHint": "Forma neće biti dostupna pre ovog trenutka.",
     "closeAtLabel": "Datum zatvaranja",
@@ -39,10 +36,11 @@
     "errorOptions": "Pitanje koje koristi opcije mora imati bar jednu opciju.",
     "errorToken": "Ovaj javni identifikator je već zauzet. Izaberite drugi.",
     "subjectLabel": "Predmet",
-    "subjectNone": "- bez predmeta -",
+    "subjectNone": "Bez predmeta",
     "subjectHint": "Izaberite predmet da biste mogli da podelite formu sa njegovim asistentima.",
     "subjectLockedHint": "Predmet se ne može menjati nakon kreiranja.",
-    "subjectLabelShort": "Predmet"
+    "noQuestionsTitle": "Nema pitanja",
+    "noQuestionsBody": "Dodajte prvo pitanje dugmetom ispod."
   },
   "card": {
     "active": "Aktivna",
@@ -52,16 +50,6 @@
     "responses_other": "{{count}} odgovora",
     "from": "od",
     "to": "do",
-    "tooltipLink": "Kopiraj javni link za deljenje forme sa studentima",
-    "tooltipResponses": "Pregledaj sve pristigle odgovore na ovu formu",
-    "tooltipEdit": "Izmeni pitanja i postavke forme",
-    "tooltipEditDisabled": "Ova forma je podeljena samo za pregled",
-    "tooltipActivate": "Aktiviraj formu - dozvoli slanje odgovora",
-    "tooltipDeactivate": "Deaktiviraj formu - zatvori prijem novih odgovora",
-    "tooltipDeactivateDisabled": "Samo vlasnik ili asistent sa dozvolom za izmenu može menjati status forme",
-    "tooltipDelete": "Trajno obriši formu i sve njene odgovore",
-    "btnLink": "Link",
-    "btnResponses": "Odgovori",
     "btnEdit": "Izmeni",
     "btnActivate": "Aktiviraj",
     "btnDeactivate": "Deaktiviraj",
@@ -80,7 +68,6 @@
     "lastResponse": "Poslednji odgovor"
   },
   "statsView": {
-    "responses": "odgovora",
     "noData": "Nema odgovora",
     "empty": "Nema statističkih podataka za ovu formu.",
     "showMore": "Prikaži još {{count}}",
@@ -98,7 +85,7 @@
   "modal": {
     "responseTitle": "Odgovor #{{index}}",
     "edit": "Izmeni",
-    "cancel": "Otkaži",
+    "cancel": "Odustani",
     "save": "Sačuvaj",
     "saving": "Čuvanje...",
     "prev": "Prethodni",
@@ -107,7 +94,6 @@
     "noAnswer": "Bez odgovora"
   },
   "responses": {
-    "subtitle": "Odgovori · {{count}} unosa",
     "actions": "Akcije",
     "toastUpdated": "Odgovor izmenjen",
     "toastDeleted": "Odgovor obrisan",
@@ -117,7 +103,10 @@
     "toastExcelError": "Greška pri izvozu u Excel",
     "toastPdfOk": "PDF sa podacima kreiran",
     "toastPdfError": "Greška pri izvozu u PDF",
-    "loadError": "Greška pri učitavanju odgovora."
+    "loadError": "Greška pri učitavanju odgovora.",
+    "subtitle_one": "{{count}} odgovor",
+    "subtitle_few": "{{count}} odgovora",
+    "subtitle_other": "{{count}} odgovora"
   },
   "public": {
     "requiredField": "Ovo polje je obavezno",
@@ -170,7 +159,11 @@
     "conditionShowIf": "Prikaži ako",
     "conditionEquals": "je jednako",
     "conditionNotEquals": "nije jednako",
-    "conditionValuePlaceholder": "Očekivani odgovor"
+    "conditionValuePlaceholder": "Očekivani odgovor",
+    "textPlaceholder": "Tekst pitanja",
+    "type": "Vrsta odgovora",
+    "removeOption": "Ukloni opciju",
+    "conditionOperator": "Poređenje"
   },
   "publicResults": {
     "title": "Rezultati ankete",
@@ -185,7 +178,6 @@
     "unshareToast": "Deljenje rezultata je povučeno.",
     "toggleError": "Greška pri promeni vidljivosti rezultata.",
     "noResponses": "Nema odgovora.",
-    "tabTable": "Tabela",
     "tabStats": "Statistika",
     "generatedBy": "Kreirano putem"
   },
@@ -193,7 +185,7 @@
     "title": "Deljenje forme",
     "subtitle": "Podelite formu sa asistentima predmeta",
     "member": "Asistent",
-    "choose": "- izaberite -",
+    "choose": "Izaberite asistenta",
     "permission": "Dozvola",
     "view": "Pregled",
     "edit": "Izmena",
@@ -207,9 +199,9 @@
     "error": "Greška pri deljenju",
     "noSubject": "Forma nije vezana za predmet pa se ne može deliti. Dodelite predmet pri kreiranju.",
     "btn": "Podeli",
-    "tooltip": "Podeli formu sa asistentima predmeta",
     "badgeView": "Pregled",
-    "badgeEdit": "Izmena"
+    "badgeEdit": "Izmena",
+    "noSubjectTitle": "Forma nema predmet"
   },
   "student": {
     "title": "Forme",
@@ -229,6 +221,7 @@
     "textPlaceholder": "Vaš odgovor",
     "numberPlaceholder": "Unesite broj",
     "selectPlaceholder": "Izaberite opciju",
-    "submittedThanks": "Hvala, vaš odgovor je sačuvan."
+    "submittedThanks": "Hvala, vaš odgovor je sačuvan.",
+    "emptyHint": "Forma se pojavljuje ovde kada je nastavnik otvori."
   }
 }

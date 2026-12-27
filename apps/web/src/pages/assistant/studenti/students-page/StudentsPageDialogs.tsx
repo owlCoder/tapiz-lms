@@ -1,76 +1,40 @@
-import { useTranslation } from "react-i18next";
-import { EditStudentModal } from "../../../../features/students";
-import { Button } from "@tapizlabs/ui";
-import { BaseModal } from "@tapizlabs/ui";
-import { ConfirmDialog } from "@tapizlabs/ui";
-import { RefreshCw, UserCheck, Trash, Copy, Check } from "@tapizlabs/ui";
-import type { Student } from "../../../../shared/models/Student";
-import type { FMStudentRow } from "../../../../features/facultyManager";
+import { ConfirmDialog, RefreshCw, Trash, UserCheck } from "@tapizlabs/ui";
+import { AddStudentDialog, EditStudentDialog, ResetPasswordDialog } from "../../../../features/students";
+import { useNamespace } from "../../../../i18n/useNamespace";
+import type { useStudentsPageActions } from "./useStudentsPageActions";
 
-type ResetResult = {
-  student: Student;
-  temporaryPassword: string;
-};
-
-interface Props {
-  confirmApprove: FMStudentRow | null;
-  approveLoading: boolean;
-  onApproveConfirm: () => void;
-  onApproveCancel: () => void;
-  confirmDelete: FMStudentRow | null;
-  deleteLoading: boolean;
-  onDeleteConfirm: () => void;
-  onDeleteCancel: () => void;
-  confirmStudent: Student | null;
-  resetLoading: boolean;
-  onResetConfirm: () => void;
-  onResetCancel: () => void;
-  resetResult: ResetResult | null;
-  copied: boolean;
-  onCopyPassword: () => void;
-  onCloseResetResult: () => void;
-  editStudent: Student | null;
-  updateLoading: boolean;
-  onEditSave: (data: Partial<Student>) => void;
-  onEditCancel: () => void;
-}
-
-export function StudentsPageDialogs({
-  confirmApprove,
-  approveLoading,
-  onApproveConfirm,
-  onApproveCancel,
-  confirmDelete,
-  deleteLoading,
-  onDeleteConfirm,
-  onDeleteCancel,
-  confirmStudent,
-  resetLoading,
-  onResetConfirm,
-  onResetCancel,
-  resetResult,
-  copied,
-  onCopyPassword,
-  onCloseResetResult,
-  editStudent,
-  updateLoading,
-  onEditSave,
-  onEditCancel,
-}: Props) {
-  const { t } = useTranslation("subjects");
+/** Every dialog the students page opens. */
+export function StudentsPageDialogs({ actions }: { actions: ReturnType<typeof useStudentsPageActions> }) {
+  const { t } = useNamespace("subjects");
+  const { confirmApprove, confirmDelete, confirmStudent, resetResult, editStudent } = actions;
 
   return (
     <>
+      {actions.addStudentOpen && (
+        <AddStudentDialog saving={actions.createStudent.isPending} onSave={actions.handleAddStudent} onClose={() => actions.setAddStudentOpen(false)} />
+      )}
+
+      {editStudent && (
+        <EditStudentDialog
+          key={editStudent.id}
+          student={editStudent}
+          saving={actions.updateStudent.isPending}
+          onSave={actions.handleEditSave}
+          onResetPassword={() => { actions.setEditStudent(null); actions.setConfirmStudent(editStudent); }}
+          onClose={() => actions.setEditStudent(null)}
+        />
+      )}
+
       {confirmApprove && (
         <ConfirmDialog
           title={t("studentsPage.approveTitle", { firstName: confirmApprove.firstName, lastName: confirmApprove.lastName })}
           description={t("studentsPage.approveDesc")}
           confirmLabel={t("studentsPage.approveLabel")}
-          danger={false}
-          icon={<UserCheck size={16} />}
-          loading={approveLoading}
-          onConfirm={onApproveConfirm}
-          onCancel={onApproveCancel}
+          icon={<UserCheck size={18} />}
+          confirmIcon={<UserCheck size={15} />}
+          loading={actions.approveStudent.isPending}
+          onConfirm={actions.handleApproveConfirm}
+          onCancel={() => actions.setConfirmApprove(null)}
         />
       )}
 
@@ -80,10 +44,11 @@ export function StudentsPageDialogs({
           description={t("studentsPage.deleteDesc")}
           confirmLabel={t("studentsPage.deleteLabel")}
           danger
-          icon={<Trash size={16} />}
-          loading={deleteLoading}
-          onConfirm={onDeleteConfirm}
-          onCancel={onDeleteCancel}
+          icon={<Trash size={18} />}
+          confirmIcon={<Trash size={15} />}
+          loading={actions.deleteStudent.isPending}
+          onConfirm={actions.handleDeleteConfirm}
+          onCancel={() => actions.setConfirmDelete(null)}
         />
       )}
 
@@ -92,46 +57,23 @@ export function StudentsPageDialogs({
           title={t("studentsPage.resetTitle")}
           description={t("studentsPage.resetDesc", { name: `${confirmStudent.firstName} ${confirmStudent.lastName}` })}
           confirmLabel={t("studentsPage.resetConfirm")}
-          loading={resetLoading}
-          onConfirm={onResetConfirm}
-          onCancel={onResetCancel}
-          icon={<RefreshCw size={22} />}
+          icon={<RefreshCw size={18} />}
+          confirmIcon={<RefreshCw size={15} />}
+          loading={actions.resetPassword.isPending}
+          onConfirm={actions.handleResetConfirm}
+          onCancel={() => actions.setConfirmStudent(null)}
         />
       )}
 
       {resetResult && (
-        <BaseModal isOpen onClose={onCloseResetResult} title={t("studentsPage.resetSuccessTitle")} icon={<RefreshCw size={22} />} xShown size="sm">
-          <div className="space-y-4">
-            <p className="text-sm text-ink-500">
-              {t("studentsPage.resetSuccessDesc", {
-                name: `${resetResult.student.firstName} ${resetResult.student.lastName}`,
-              })}
-            </p>
-            <div className="flex items-center gap-2 rounded-md border border-border/60 bg-ink-100 px-3 py-2">
-              <code className="flex-1 select-all break-all text-sm text-primary-400">
-                {resetResult.temporaryPassword}
-              </code>
-              <Button variant="secondary" icon={<Copy size={13} />} onClick={onCopyPassword} className="shrink-0">
-                {copied ? t("studentsPage.resetPasswordCopied") : t("studentsPage.resetPasswordCopy")}
-              </Button>
-            </div>
-            <div className="flex justify-end">
-              <Button variant="primary" icon={<Check size={13} />} onClick={onCloseResetResult}>
-                {t("studentsPage.resetPasswordClose")}
-              </Button>
-            </div>
-          </div>
-        </BaseModal>
+        <ResetPasswordDialog
+          name={`${resetResult.student.firstName} ${resetResult.student.lastName}`}
+          password={resetResult.temporaryPassword}
+          copied={actions.copied}
+          onCopy={actions.handleCopyPassword}
+          onClose={() => actions.setResetResult(null)}
+        />
       )}
-
-      <EditStudentModal
-        student={editStudent}
-        isOpen={editStudent !== null}
-        saving={updateLoading}
-        onSave={onEditSave}
-        onCancel={onEditCancel}
-      />
     </>
   );
 }
-

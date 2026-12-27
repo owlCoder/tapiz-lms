@@ -3,11 +3,10 @@ import { useState } from "react";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import { validateFormula } from "../../../../../utils/scoreSheet";
 import { Column } from "../../../../../shared/models/Column";
-import { Check, X, Edit } from "@tapizlabs/ui";
-import { Button, Switch } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, Edit, Switch, X } from "@tapizlabs/ui";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector, ColumnType } from "./ColumnTypeSelector";
-import { SidePanel } from "@tapizlabs/ui";
+import { DateTimeField } from "../../../../../shared/components/ui/date/DateTimeField";
 
 interface EditColumnModalProps {
   col: Column | null;
@@ -25,7 +24,7 @@ interface EditColumnModalProps {
 }
 
 /**
- * `<input type="datetime-local">` speaks local wall-clock time with no zone, while the API stores
+ * The date field speaks local wall-clock time with no zone, while the API stores
  * an absolute instant. These convert between the two so a release set for "Friday 18:00" means
  * 18:00 where the assistant is, not UTC.
  */
@@ -105,31 +104,20 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
   const isValid = !!name.trim() && (type !== "formula" || (!formulaError && !!formula.trim()));
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen={col !== null}
       onClose={onClose}
       title={t("colModal.editTitle")}
-      subtitle={t("colModal.editSubtitle")}
-      icon={<Edit size={18} className="text-txt-3" />}
-      closeLabel={t("colModal.cancelBtn")}
-      footer={
-        <div className="flex gap-2">
-          <Button
-            variant="primary"
-            fullWidth
-            disabled={!isValid}
-            onClick={handleSave}
-            icon={<Check size={16} />}
-          >
-            {t("colModal.confirmBtn")}
-          </Button>
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            {t("colModal.cancelBtn")}
-          </Button>
-        </div>
-      }
+      subtitle={activeCol?.name}
+      icon={<Edit size={18} />}
+      footer={(
+        <>
+          <Button variant="secondary" onClick={onClose} icon={<X size={15} />}>{t("colModal.cancelBtn")}</Button>
+          <Button disabled={!isValid} onClick={handleSave} icon={<Check size={15} />}>{t("colModal.confirmBtn")}</Button>
+        </>
+      )}
     >
-      <div className="space-y-4">
+      <div className="space-y-4 text-left">
         <div>
           <label className="block text-xs font-medium text-txt-2 mb-1">{t("colModal.nameLabel")}</label>
           <input
@@ -197,12 +185,10 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
               <label className="mb-1 block text-xs font-medium text-txt-2" htmlFor="col-release-at">
                 {t("colModal.releaseAtLabel")}
               </label>
-              <input
+              <DateTimeField
                 id="col-release-at"
-                type="datetime-local"
-                className="input-field"
                 value={releaseAt}
-                onChange={(e) => setReleaseAt(e.target.value)}
+                onChange={setReleaseAt}
               />
               <p className="mt-1 text-2xs text-txt-3">
                 {releaseAt ? t("colModal.releaseAtSetHint") : t("colModal.releaseAtEmptyHint")}
@@ -211,6 +197,6 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
           )}
         </div>
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }

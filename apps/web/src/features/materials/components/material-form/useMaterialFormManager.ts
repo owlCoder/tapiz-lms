@@ -1,10 +1,10 @@
-import { useRef, useState } from "react";
-import type { ChangeEvent } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { materialService } from "@tapizlabs/sdk/materials";
 import { draftService } from "@tapizlabs/sdk/drafts";
 import { startSpan } from "@tapizlabs/telemetry";
+import { useToast } from "../../../../shared/hooks/useToast";
 import { useDraftAutosave } from "../../../drafts/useDraftAutosave";
 import { ALLOWED_MIME_TYPES } from "./constants";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../../utils/date";
@@ -19,6 +19,7 @@ export function useMaterialFormManager({
 }: Pick<MaterialFormProps, "subjectId" | "material" | "onDone" | "invalidateKey">): MaterialFormManager {
   const { t } = useTranslation("subjects");
   const queryClient = useQueryClient();
+  const { showToast } = useToast();
   const isEdit = material != null;
 
   const [title, setTitle] = useState(material?.title ?? "");
@@ -34,7 +35,6 @@ export function useMaterialFormManager({
   const [uploadingFile, setUploadingFile] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useDraftAutosave({
     entityType: "material",
@@ -70,8 +70,13 @@ export function useMaterialFormManager({
 
       const createRes = await materialService.create(subjectId, { title, description, folder, ...scheduleFields });
       const newId = createRes.data.id;
-      for (const file of pendingFiles) {
-        await materialService.uploadAttachment(newId, file);
+      // The material exists from here on: keeping the dialog open would create it again on retry.
+      try {
+        for (const file of pendingFiles) {
+          await materialService.uploadAttachment(newId, file);
+        }
+      } catch {
+        showToast(t("materialsPage.fileNotUploaded"), false);
       }
       draftService.delete("material", null).catch(() => undefined);
     }),
@@ -82,33 +87,28 @@ export function useMaterialFormManager({
     onError: (e: Error) => setError(e.message),
   });
 
-  const handleFileSelect = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (fileInputRef.current) fileInputRef.current.value = "";
+  const addFiles = async (files: File[]) => {
+    const allowed = files.filter((file) => ALLOWED_MIME_TYPES.has(file.type));
+    setError(allowed.length < files.length ? t("materials.allowedFormats") : null);
+    if (!allowed.length) return;
 
-    if (!ALLOWED_MIME_TYPES.has(file.type)) {
-      setError(t("materials.allowedFormats"));
+    if (!isEdit) {
+      setPendingFiles((prev) => [...prev, ...allowed]);
       return;
     }
 
-    if (isEdit) {
-      setUploadingFile(true);
-      setError(null);
-      try {
-        const uploadRes = await materialService.uploadAttachment(material.id, file);
-        setAttachments((prev) => [...prev, uploadRes.data]);
-        queryClient.invalidateQueries({ queryKey: invalidateKey });
-      } catch {
-        setError(t("materials.uploadError"));
-      } finally {
-        setUploadingFile(false);
+    setUploadingFile(true);
+    try {
+      for (const file of allowed) {
+        const uploaded = await materialService.uploadAttachment(material.id, file);
+        setAttachments((prev) => [...prev, uploaded.data]);
       }
-      return;
+    } catch {
+      setError(t("materials.uploadError"));
+    } finally {
+      setUploadingFile(false);
+      queryClient.invalidateQueries({ queryKey: invalidateKey });
     }
-
-    setError(null);
-    setPendingFiles((prev) => [...prev, file]);
   };
 
   const handleDeleteAttachment = async (attachmentId: number) => {
@@ -176,13 +176,11 @@ export function useMaterialFormManager({
     deletingId,
     error,
     setError,
-    fileInputRef,
     savePending: saveMutation.isPending,
-    handleFileSelect,
+    addFiles,
     handleDeleteAttachment,
     handleDownload,
     removePendingFile,
-    openFilePicker: () => fileInputRef.current?.click(),
     clearSchedule,
     handleSave: () => {
       setError(null);

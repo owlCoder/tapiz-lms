@@ -3,8 +3,6 @@
     "uptime": "Vreme rada",
     "api": "API",
     "database": "Baza",
-    "infrastructure": "Infrastruktura",
-    "operational": "Operativno",
     "allOk": "Svi sistemi rade ispravno",
     "issues": "Prisutni problemi",
     "unavailable": "Server nije dostupan"
@@ -26,15 +24,11 @@
   },
   "student": {
     "kpi": {
-      "attendanceRate": "Stopa prisustva",
-      "present": "Prisutan",
-      "absent": "Izostao",
-      "streak": "NIZ",
-      "sessions": "termina",
-      "consecutive": "uzastopnih",
       "requirementMet": "Uslov ispunjen",
-      "remainingAbsences": "Još {{count}} dozvoljenih",
-      "thresholdExceeded": "Prekoračen prag!"
+      "thresholdExceeded": "Prekoračen prag!",
+      "remainingAbsences_one": "Preostao {{count}} izostanak",
+      "remainingAbsences_few": "Preostala {{count}} izostanka",
+      "remainingAbsences_other": "Preostalo {{count}} izostanaka"
     },
     "exam": {
       "canMiss": "Možete izostati još {{count}} puta za ispit ({{pct}}%)",
@@ -47,7 +41,7 @@
       "announcements": "Objave",
       "materials": "Materijali",
       "quizzes": "Kvizovi",
-      "practical": "Prakt. aktiv.",
+      "practical": "Praktične aktivnosti",
       "attendanceByType": "Prisustvo",
       "about": "O aplikaciji",
       "officeHours": "Konsultacije",
@@ -59,7 +53,6 @@
     },
     "bento": {
       "recorded": "Prisustvo na {{attended}} od {{total}} termina",
-      "status": "Status",
       "atRisk": "Prisustvo ispod uslova",
       "allGood": "Prisustvo u redu"
     },
@@ -77,16 +70,20 @@
     "attendance": {
       "loadError": "Prisustvo nije moguće učitati. Pokušajte ponovo.",
       "retry": "Pokušaj ponovo",
-      "attendanceCard": "Prisustvo",
-      "presentAbsent": "Prisutan / izostao",
       "recordedSessions": "Evidentirani termini",
-      "absent0": "0 izost.",
-      "threshold": "{{count}} izost. (prag)",
       "noAttendance": "Nemate evidentiranih prisustva za ovaj tip nastave.",
-      "noSessions": "Nema termina za ovaj predmet."
+      "noSessions": "Nema termina za ovaj predmet.",
+      "summary": "{{attended}} od {{total}} termina",
+      "allowed_one": "Dozvoljen je {{count}} izostanak",
+      "allowed_few": "Dozvoljena su {{count}} izostanka",
+      "allowed_other": "Dozvoljeno je {{count}} izostanaka",
+      "missed_one": "{{count}} izostanak",
+      "missed_few": "{{count}} izostanka",
+      "missed_other": "{{count}} izostanaka",
+      "streak": "Zaredom prisutni: {{count}}",
+      "session": "Termin {{number}}",
+      "noSessionsHint": "Termini se pojavljuju kada ih nastavno osoblje zakaže."
     },
-    "heroScanMeta": "Prijavite prisustvo na času",
-    "heroMyQrMeta": "Pokažite kod asistentu",
     "greetingFallback": "studente"
   },
   "atRiskCard": {
@@ -178,39 +175,27 @@
       "locked": "zaključana",
       "graded": "ocenjena",
       "submitted": "predata"
-    }
+    },
+    "emptyHint": "Ovde se vide objave, materijali i kvizovi čim ih neko doda."
   },
   "admin": {
-    "label": "Super admin · Tapiz LMS",
-    "description": "Upravljate informacionim sistemom · Korekcija i pregled podataka",
     "sections": {
-      "system": "Status sistema",
-      "stats": "Sistem u brojevima",
-      "modules": "Moduli",
-      "about": "O aplikaciji"
+      "system": "Status sistema"
     },
-    "kpi": {
-      "universities": "Univerziteta",
-      "assistants": "Asistenata",
-      "students": "Studenata",
-      "managers": "Zaduženih lica",
-      "registered": "registrovanih",
-      "facultyManagers": "zadužena lica fakulteta",
-      "active": "aktivnih"
-    },
+    "kpi": {},
     "modules": {
-      "universities": "Univerziteti",
-      "universitiesDesc": "Upravljanje univerzitetima",
-      "faculties": "Fakulteti",
-      "facultiesDesc": "Upravljanje fakultetima",
-      "departments": "Departmani",
-      "departmentsDesc": "Upravljanje departmanima i katedrama",
-      "assistants": "Asistenti",
-      "assistantsDesc": "Upravljanje nastavnim osobljem",
+      "assistants": "Nastavno osoblje",
+      "assistantsDesc": "Nalozi i pristup",
       "students": "Studenti",
       "studentsDesc": "Upravljanje studentima",
       "managers": "Zadužena lica",
-      "managersDesc": "Odgovorna lica za fakultet"
+      "managersDesc": "Odgovorna lica za fakultet",
+      "institutions": "Ustanove",
+      "institutionsDesc": "Univerziteti, fakulteti i katedre"
+    },
+    "overview": {
+      "noInstitutions": "Nema ustanova",
+      "noInstitutionsHint": "Dodaj univerzitet i fakultete na strani Ustanove."
     }
   },
   "systemStatus": {
@@ -264,26 +249,14 @@
     "nextTitle": "Sledeća strana"
   },
   "profileCard": {
-    "account": "Korisnički nalog",
     "copyEmail": "Kopiranje e-mail adrese",
     "copied": "Kopirano!",
     "lastLogin": "Poslednji pristup:",
     "created": "Nalog kreiran:"
   },
   "aboutSection": {
-    "appDesc": "Digitalna evidencija prisustva i bodova za obrazovne institucije. Brzo, precizno, bezbedno.",
-    "version": "Verzija",
-    "environment": "Okruženje",
-    "platform": "Platforma",
-    "author": "Autor",
-    "lastUpdate": "Poslednje ažuriranje",
-    "resources": "Resursi i podrška",
-    "resourcesDesc": "Novosti o proizvodu i trenutno stanje Tapiz servisa.",
-    "legal": "Pravne informacije",
-    "legalDesc": "Uslovi koji uređuju korišćenje Tapiz LMS-a i vašeg naloga.",
     "changelog": "Istorija izmena",
     "statusSystem": "Status sistema",
-    "copyright": "© {{year}} Stative Software Solutions · Sva prava zadržana",
     "terms": "Uslovi korišćenja"
   },
   "twoFactor": {
@@ -292,10 +265,6 @@
     "emailActive": "Kodovi se šalju na registrovani e-mail. Kliknite za isključivanje ili podesite autentifikator aplikaciju.",
     "disabled": "Uključite 2FA za dodatnu zaštitu naloga. Dostupne opcije: e-mail ili autentifikator aplikacija.",
     "setupAuthenticator": "Podešavanje autentifikatora",
-    "authenticatorActive": "Autentifikator aplikacija",
-    "authenticatorActiveDesc": "Vremenski kodovi iz autentifikator aplikacije štite ovaj nalog.",
-    "emailMethod": "Potvrda e-poštom",
-    "authenticatorOptionDesc": "Za snažniju zaštitu dodajte autentifikator aplikaciju umesto oslanjanja samo na e-mail kodove.",
     "settings": "Podešavanja",
     "retry": "Pokušaj ponovo",
     "errLoad": "Status dvofaktorske autentifikacije nije moguće učitati.",
@@ -306,48 +275,29 @@
   },
   "signIns": {
     "title": "Nedavne prijave",
-    "loading": "Učitavanje...",
     "desc": "Pogledajte odakle je vaš nalog korišćen",
-    "explainer": "Spisak nedavnih prijava na vaš nalog. Ako primetite prijavu koju ne prepoznajete, promenite lozinku i uključite dvofaktorsku potvrdu.",
-    "done": "Gotovo",
-    "empty": "Još nema zabeleženih prijava.",
+    "empty": "Nema zabeleženih prijava.",
     "unknownDevice": "Nepoznat uređaj",
     "newBadge": "Novo",
-    "recognizedDevice": "Ranije korišćen uređaj",
     "timeLabel": "Vreme prijave",
     "networkLabel": "Mreža",
-    "networkUnavailable": "Mreža nije dostupna",
     "error": "Istoriju prijava nije moguće učitati.",
-    "retry": "Pokušaj ponovo"
+    "retry": "Pokušaj ponovo",
+    "emptyHint": "Nove prijave na nalog pojaviće se ovde."
   },
   "fm": {
-    "label": "Zaduženo lice fakulteta · Tapiz LMS",
-    "sections": {
-      "facultyOverview": "Pregled fakulteta",
-      "modules": "Moduli",
-      "healthScore": "Ocena stanja fakulteta",
-      "subjectAnalytics": "Analitika po predmetima",
-      "assistantWorkload": "Opterećenje asistenata",
-      "departmentComparison": "Poređenje departmana",
-      "about": "O aplikaciji"
-    },
-    "kpi": {
-      "assistants": "Asistenata",
-      "students": "Studenata",
-      "departments": "Departmana",
-      "teachingStaff": "nastavno osoblje",
-      "enrolledStudents": "upisani studenti",
-      "orgUnits": "org. jedinice"
-    },
+    "sections": {},
+    "kpi": {},
     "modules": {
-      "assistants": "Asistenti",
-      "assistantsDesc": "Nastavno osoblje fakulteta",
+      "assistants": "Nastavno osoblje",
+      "assistantsDesc": "Nalozi i predmeti",
       "students": "Studenti",
       "studentsDesc": "Studenti upisani na fakultet",
       "departments": "Departmani",
-      "departmentsDesc": "Departmani i katedre fakulteta",
-      "studyPrograms": "Smerovi",
-      "studyProgramsDesc": "Upravljanje smerovima fakulteta"
+      "departmentsDesc": "Departmani i katedre fakulteta"
+    },
+    "overview": {
+      "pending": "Na čekanju: {{total}}"
     }
   },
   "customize": {
@@ -369,39 +319,170 @@
     "deviceNote": "Promene važe samo za vas, na ovom uređaju."
   },
   "studentHome": {
-    "timeline": "Tok semestra",
-    "today": "Danas",
-    "exams": "Ispiti",
-    "week": "{{current}}. nedelja od {{total}}",
-    "timelineLabel": "{{name}}: {{current}}. nedelja od {{total}}",
-    "nextBadge": "Sledeće",
-    "liveBadge": "Evidencija je otvorena",
-    "liveScan": "Evidentirajte prisustvo",
-    "liveDone": "Prisustvo je evidentirano",
-    "sessionNumber": "Termin broj {{number}}",
-    "nothingTitle": "Nema zakazanih obaveza",
-    "nothingText": "U naredna 31 dana nema rokova ni termina.",
-    "scan": "Skeniraj QR",
-    "view": "Otvorite",
-    "myQr": "Moj QR",
-    "deadlines": "Rokovi",
+    "allPoints": "Svi poeni",
     "allDeadlines": "Svi rokovi",
-    "deadlinesEmpty": "U naredna 31 dana nema rokova.",
-    "start": "Započnite",
-    "register": "Prijavite",
     "news": "Obaveštenja",
     "markRead": "Označite pročitano",
     "newsEmpty": "Nema obaveštenja.",
-    "subjects": "Moji predmeti",
-    "allPoints": "Svi bodovi",
-    "subject": "Predmet",
-    "points": "Bodovi do sada",
-    "attendance": "Prisustvo",
-    "open": "Otvorite",
-    "noPoints": "Još nema bodova",
-    "seePoints": "Pogledajte u bodovima",
-    "subjectsEmpty": "Niste upisani ni na jedan predmet.",
+    "loadError": "Rokove trenutno nije moguće učitati. Osvežite stranicu.",
+    "now": {
+      "next": "Sledeće",
+      "live": "Evidencija je otvorena",
+      "recorded": "Prisustvo je evidentirano",
+      "record": "Evidentirajte prisustvo",
+      "session": "{{type}}, termin {{number}}",
+      "emptyTitle": "Nema zakazanih obaveza",
+      "emptyText": "Trenutno nema rokova ni ispita.",
+      "scan": "Skeniraj QR",
+      "myQr": "Moj QR"
+    },
+    "action": {
+      "start": "Započnite",
+      "handIn": "Predajte",
+      "fillIn": "Popunite",
+      "register": "Prijavite",
+      "scan": "Evidentirajte",
+      "view": "Otvorite"
+    },
+    "state": {
+      "submitted": "Predato",
+      "filled": "Popunjeno",
+      "registered": "Prijavljeni ste",
+      "present": "Bili ste prisutni",
+      "notRecorded": "Niste evidentirani",
+      "booked": "Zakazali ste",
+      "notYetOpen": "Još nije otvoreno",
+      "closed": "Zatvoreno",
+      "full": "Nema mesta",
+      "registrationClosed": "Prijava je zatvorena"
+    },
+    "waiting": {
+      "title": "Čeka na vas",
+      "tasks_one": "rok za predaju",
+      "tasks_few": "roka za predaju",
+      "tasks_other": "rokova za predaju",
+      "exams_one": "ispit za prijavu",
+      "exams_few": "ispita za prijavu",
+      "exams_other": "ispita za prijavu",
+      "risk_one": "predmet ispod uslova",
+      "risk_few": "predmeta ispod uslova",
+      "risk_other": "predmeta ispod uslova"
+    },
+    "subjects": {
+      "title": "Moji predmeti",
+      "empty": "Niste upisani ni na jedan predmet.",
+      "enroll": "Upis",
+      "open": "Otvorite predmet {{subject}}",
+      "attended": "prisustvo na {{attended}} od {{total}} termina",
+      "points": "Poeni: {{earned}} od {{max}}",
+      "seePoints": "Poeni su na stranici predmeta",
+      "noPoints": "Nema poena",
+      "standing": {
+        "belowExam": "ispod {{pct}}% potrebnih za ispit",
+        "overLimit": "previše izostanaka",
+        "atLimit": "nema više dozvoljenih izostanaka",
+        "meetsExam": "uslov za ispit je ispunjen",
+        "fine": "uslov je ispunjen",
+        "noSessions": "Nema termina"
+      },
+      "emptyHint": "Upišite se kodom sa časa ili sa spiska predmeta."
+    },
     "breadcrumb": "Putanja",
-    "overview": "Pregled"
+    "overview": "Pregled",
+    "newsEmptyHint": "Poeni, rokovi i objave stižu ovde."
+  },
+  "overview": {
+    "today": "Danas",
+    "notify": "Obaveštenje",
+    "newPost": "Nova objava",
+    "newMaterial": "Novi materijal",
+    "open": "Otvorite",
+    "now": {
+      "chip": "Prisustvo",
+      "none": "Nema termina",
+      "noneHint": "Otvorite prvi termin i prikažite QR kod studentima.",
+      "last": "Poslednji: termin {{number}}, {{date}}",
+      "enrolled_one": "{{count}} upisan",
+      "enrolled_few": "{{count}} upisana",
+      "enrolled_other": "{{count}} upisanih",
+      "held_one": "{{count}} održan termin",
+      "held_few": "{{count}} održana termina",
+      "held_other": "{{count}} održanih termina",
+      "openQr": "Otvorite QR kod",
+      "scan": "Skeniranje",
+      "manual": "Ručni unos"
+    },
+    "days": {
+      "prev": "Prethodna nedelja",
+      "next": "Sledeća nedelja",
+      "label": "Kalendar po danima",
+      "session": "Termin {{number}}",
+      "officeHours": "Konsult.",
+      "exam": "Ispit",
+      "practical": "Predaja",
+      "quiz": "Kviz",
+      "holiday": "Neradno",
+      "form": "Forma",
+      "registration": "Prijava"
+    },
+    "agenda": {
+      "title": "Šta je sledeće",
+      "all": "Sve",
+      "teaching": "Nastava",
+      "deadlines": "Rokovi",
+      "empty": "Nema ničega zakazanog.",
+      "tomorrow": "Sutra",
+      "session": "Termin {{number}}",
+      "officeHours": "Konsultacije",
+      "exam": "Ispit",
+      "practical": "Predaja rada",
+      "quiz": "Kviz se zatvara",
+      "holiday": "Neradni dani",
+      "present": "{{count}} od {{total}} na času",
+      "handedIn": "predalo {{count}} od {{total}}",
+      "officeHoursCount_one": "{{count}} prijava",
+      "officeHoursCount_few": "{{count}} prijave",
+      "officeHoursCount_other": "{{count}} prijava",
+      "examCount_one": "{{count}} prijavljen",
+      "examCount_few": "{{count}} prijavljena",
+      "examCount_other": "{{count}} prijavljenih",
+      "form": "Forma se zatvara",
+      "registration": "Prijava ispita se zatvara",
+      "full": "Ceo raspored"
+    },
+    "queue": {
+      "title": "Čeka na vas",
+      "grading_one": "rad za ocenu",
+      "grading_few": "rada za ocenu",
+      "grading_other": "radova za ocenu",
+      "todos_one": "otvorena obaveza",
+      "todos_few": "otvorene obaveze",
+      "todos_other": "otvorenih obaveza",
+      "atRisk_one": "student ispod uslova",
+      "atRisk_few": "studenta ispod uslova",
+      "atRisk_other": "studenata ispod uslova"
+    },
+    "subjects": {
+      "title": "Prisustvo po predmetima",
+      "empty": "Nemate predmet.",
+      "noSessions": "Nema termina",
+      "noRisk": "Svi ispunjavaju uslov",
+      "open": "Otvorite evidenciju za {{subject}}",
+      "atRisk_one": "{{count}} student ispod uslova",
+      "atRisk_few": "{{count}} studenta ispod uslova",
+      "atRisk_other": "{{count}} studenata ispod uslova",
+      "emptyHint": "Kada dodate predmet i upišete studente, ovde se vidi njihovo prisustvo.",
+      "emptyAction": "Idi na predmete"
+    }
+  },
+  "schedule": {
+    "title": "Raspored",
+    "export": "Preuzmi .ics",
+    "prevMonth": "Prethodni mesec",
+    "nextMonth": "Naredni mesec",
+    "listLabel": "Obaveze od izabranog dana",
+    "emptyTitle": "Nema ničega od ovog dana",
+    "emptyBody": "Ovde se pojavljuju termini, rokovi i neradni dani vaših predmeta.",
+    "loadError": "Deo rasporeda nije učitan. Osvežite stranicu."
   }
 }

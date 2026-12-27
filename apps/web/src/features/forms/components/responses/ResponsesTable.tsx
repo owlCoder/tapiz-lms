@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
 import { FormResponse } from "../../models/FormResponse";
-import { ConfirmDialog, DataTable } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, DataTable } from "@tapizlabs/ui";
 import type { Column } from "@tapizlabs/ui";
 import { dateLocale } from "../../../../utils/date";
 
@@ -41,12 +41,12 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
   };
 
   const renderAnswerCell = (display: string | null) => {
-    if (!display) return <span style={{ color: "var(--color-txt-4)" }}>-</span>;
+    if (!display) return <span className="text-txt-3">-</span>;
     if (isUrl(display)) {
       return (
         <a
           href={display} target="_blank" rel="noopener noreferrer"
-        className="flex max-w-40 items-center gap-1 truncate text-primary-300 transition-colors hover:underline"
+        className="flex max-w-40 items-center gap-1 truncate text-txt-1 underline"
           title={display} onClick={e => e.stopPropagation()}
         >
           <span className="truncate">{display}</span>
@@ -58,12 +58,12 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
   };
 
   const renderAnswerMobile = (display: string | null) => {
-    if (!display) return <span style={{ color: "var(--color-txt-4)" }}>-</span>;
+    if (!display) return <span className="text-txt-3">-</span>;
     if (isUrl(display)) {
       return (
         <a
           href={display} target="_blank" rel="noopener noreferrer"
-          className="flex items-center gap-1 break-all text-primary-300 transition-colors hover:underline"
+          className="flex items-center gap-1 break-all text-sm text-txt-1 underline"
           onClick={e => e.stopPropagation()}
         >
           <span>{display}</span>
@@ -83,7 +83,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
         id: "rowNum",
         header: "#",
         cell: (r) => (
-          <span className="font-mono text-txt-4">
+          <span className="font-mono text-txt-3">
             {responses.indexOf(r) + 1}
           </span>
         ),
@@ -92,7 +92,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
         id: "date",
         header: t("table.date"),
         cell: (r) => (
-          <span className="whitespace-nowrap text-txt-4">
+          <span className="whitespace-nowrap text-txt-3">
             {formatDate(r.submittedAt)}
           </span>
         ),
@@ -109,13 +109,29 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
       cols.push({
         id: "moreFields",
         header: `+${questions.length - 3} ${t("table.moreFields")}`,
-        cell: () => <span style={{ color: "var(--color-txt-4)" }}>···</span>,
+        cell: () => <span className="text-txt-3">···</span>,
       });
     }
 
     return cols;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questions, t, responses, i18n.language]);
+
+  const rowButtons = (index: number, responseId: number) => (
+    <div className="flex items-center justify-end gap-1">
+      {onViewDetails && (
+        <Button type="button" variant="secondary" size="sm" icon={<Icon.Eye size={14} />} onClick={() => onViewDetails(index)}>
+          {t("table.details")}
+        </Button>
+      )}
+      {onEditResponse && (
+        <Button type="button" variant="ghost" size="sm" icon={<Icon.Edit size={14} />} onClick={() => onEditResponse(index)} title={t("modal.edit")} aria-label={t("modal.edit")} />
+      )}
+      {onDeleteResponse && (
+        <Button type="button" variant="ghost" size="sm" icon={<Icon.Trash size={14} />} onClick={() => setConfirmId(responseId)} title={t("table.deleteConfirmAction")} aria-label={t("table.deleteConfirmAction")} />
+      )}
+    </div>
+  );
 
   return (
     <>
@@ -124,97 +140,24 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
         columns={columns}
         rowKey={(r) => String(r.id)}
         emptyState={
-          <span style={{ color: "var(--color-txt-4)" }}>{t("table.empty")}</span>
+          <span className="text-txt-3">{t("table.empty")}</span>
         }
-        rowActions={(r) => {
-          const i = responses.indexOf(r);
-          return (
-            <div className="flex items-center justify-end gap-1.5">
-              {onViewDetails && (
-                <button
-                  onClick={() => onViewDetails(i)}
-                  className="flex h-8 items-center gap-1.5 rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 text-xs font-semibold text-txt-1 transition-colors hover:bg-(--tapiz-selected-soft)"
-                >
-                  <Icon.Eye size={12} /> {t("table.details")}
-                </button>
-              )}
-              {onEditResponse && (
-                <button
-                  onClick={() => onEditResponse(i)}
-                  className="grid size-8 place-items-center rounded-lg border border-border/70 bg-ink-300/55 text-txt-2 transition-colors hover:border-border-hi hover:text-txt-1"
-                >
-                  <Icon.Edit size={12} />
-                </button>
-              )}
-              {onDeleteResponse && (
-                <button
-                  onClick={() => setConfirmId(r.id)}
-                  className="grid size-8 place-items-center rounded-lg border border-warn/22 bg-warn/6 text-warn transition-colors hover:bg-warn/12"
-                >
-                  <Icon.Trash size={12} />
-                </button>
-              )}
-            </div>
-          );
-        }}
+        rowActions={(r) => rowButtons(responses.indexOf(r), r.id)}
         mobileCard={(r) => {
           const i = responses.indexOf(r);
-          const previewAnswers = questions.slice(0, 2).map(q => ({
-            label: q.label,
-            value: getAnswerDisplay(r.answers[q.id]),
-          }));
-          const remainingCount = questions.length - 2;
           return (
-            <div
-              className="rounded-2xl border border-border/55 bg-ink-100/48 p-4"
-            >
-              <div className="mb-2 flex items-start justify-between">
-                <div>
-                  <span className="text-xs text-txt-4">#{i + 1}</span>
-                  <p className="mt-0.5 text-xs text-txt-4">{formatDate(r.submittedAt)}</p>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  {onViewDetails && (
-                    <button
-                      onClick={() => onViewDetails(i)}
-                      className="flex h-8 items-center gap-1.5 rounded-lg border border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) px-2.5 text-xs font-semibold text-txt-1"
-                    >
-                      <Icon.Eye size={12} /> {t("table.details")}
-                    </button>
-                  )}
-                  {onEditResponse && (
-                    <button
-                      onClick={() => onEditResponse(i)}
-                      className="grid size-8 place-items-center rounded-lg border border-border/70 bg-ink-300/55 text-txt-2"
-                    >
-                      <Icon.Edit size={12} />
-                    </button>
-                  )}
-                  {onDeleteResponse && (
-                    <button
-                      onClick={() => setConfirmId(r.id)}
-                      className="grid size-8 place-items-center rounded-lg border border-warn/22 bg-warn/6 text-warn"
-                    >
-                      <Icon.Trash size={12} />
-                    </button>
-                  )}
-                </div>
-              </div>
-              <div className="mt-2 space-y-2 border-t border-border/55 pt-2">
-                {previewAnswers.map((ans, idx) => (
-                  <div key={idx} className="flex flex-col">
-                    <span className="mb-0.5 text-2xs font-medium text-txt-4">
-                      {ans.label}
-                    </span>
-                    {renderAnswerMobile(ans.value)}
+            <div className="rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) p-3">
+              <p className="font-mono text-xs text-txt-3">#{i + 1} · {formatDate(r.submittedAt)}</p>
+              <dl className="my-2 flex flex-col gap-2">
+                {questions.slice(0, 2).map((question) => (
+                  <div key={question.id} className="min-w-0">
+                    <dt className="text-xs font-semibold text-txt-3">{question.label}</dt>
+                    <dd>{renderAnswerMobile(getAnswerDisplay(r.answers[question.id]))}</dd>
                   </div>
                 ))}
-                {remainingCount > 0 && (
-                  <div className="pt-1 text-xs text-txt-4">
-                    + {remainingCount} {t("table.moreFields")}
-                  </div>
-                )}
-              </div>
+              </dl>
+              {questions.length > 2 && <p className="mb-2 text-xs text-txt-3">+ {questions.length - 2} {t("table.moreFields")}</p>}
+              {rowButtons(i, r.id)}
             </div>
           );
         }}

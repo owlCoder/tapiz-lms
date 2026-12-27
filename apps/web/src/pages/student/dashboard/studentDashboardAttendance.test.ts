@@ -12,13 +12,12 @@ const attended = (id: number, sessionNumber: number, sessionType = lecture): MyA
 });
 const subject = { absenceThreshold: 5, sessionTypeLimits: {}, minAttendancePct: null } as Subject;
 const build = (records: MyAttendance[], sessions: ReturnType<typeof session>[], policy = subject) =>
-  buildStudentAttendanceByType(records, sessions, policy, "#111", key => key);
+  buildStudentAttendanceByType(records, sessions, policy);
 
 describe("student attendance by teaching term", () => {
   it("counts parallel groups and repeat realizations once, including when the student attended both", () => {
     const result = build([attended(1, 1), attended(2, 1)], [session(1, 1), session(2, 1), session(3, 2)]);
     expect(result[0]).toMatchObject({ totalSessions: 2, attended: 1, missing: 1, pct: 50, streak: 0 });
-    expect(result[0].doughnutData.datasets[0].data).toEqual([1, 1]);
     expect(result[0].attendances).toHaveLength(1);
     expect(overallAttendancePercent(result)).toBe(50);
   });

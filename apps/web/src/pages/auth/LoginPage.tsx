@@ -3,7 +3,7 @@ import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { authService, storeRefreshToken } from "@tapizlabs/sdk/auth";
+import { authService, setAccessToken } from "@tapizlabs/sdk/auth";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useAuth } from "../../features/auth";
 import { AuthLayout } from "../../features/auth/components/layout/AuthLayout";
@@ -45,7 +45,7 @@ export default function LoginPage() {
     setTimeout(() => setShake(false), 450);
   };
 
-  const applyLogin = (payload: { token?: string; role?: string; firstName?: string; lastName?: string; facultyLogoUrl?: string | null; refreshToken?: string | null }) => {
+  const applyLogin = (payload: { token?: string; role?: string; firstName?: string; lastName?: string; facultyLogoUrl?: string | null }) => {
     if (!payload.token || !payload.role || !payload.firstName || !payload.lastName) {
       triggerShake(t("login.errors.loginError"));
       return false;
@@ -55,12 +55,6 @@ export default function LoginPage() {
       return false;
     }
     const { token, role, firstName, lastName, facultyLogoUrl } = payload as Required<typeof payload>;
-    // Persist the rotating refresh token before any navigation. Without it the SDK falls back to
-    // the non-rotating bearer refresh, which renews a session but cannot detect a replayed token.
-    storeRefreshToken(payload.refreshToken);
-    // Write token to localStorage before navigate so apiClient interceptor
-    // can read it synchronously when dashboard queries fire on mount.
-    localStorage.setItem("token", token);
     login(token, role as UserRole, firstName, lastName, facultyLogoUrl);
     queryClient.clear();
     navigate(roleHome(role), { replace: true });
@@ -72,10 +66,9 @@ export default function LoginPage() {
     setError("");
     // Drop any stale auth from a previous session before issuing a new token,
     // so an in-flight refresh/401 from the old token can't clobber this login.
-    localStorage.removeItem("token");
+    setAccessToken(null);
     localStorage.removeItem("user");
     localStorage.removeItem("facultyLogoUrl");
-    storeRefreshToken(null);
     try {
       const res = await authService.login(email, password, await botCheck.solution());
 

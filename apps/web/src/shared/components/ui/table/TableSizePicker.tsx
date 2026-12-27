@@ -18,7 +18,7 @@ interface Props {
 /**
  * Word/Docs-style hover grid for choosing table dimensions before insert. Hovering a cell previews
  * the rows × cols selection; clicking confirms. Up to 8×8 from the grid (covers the common cases).
- * Rendered in a portal so a ribbon's horizontal scroll container cannot clip it.
+ * Rendered in a portal so a scrolling container cannot clip it.
  */
 export function TableSizePicker({ anchor, onPick, onClose, formatSize }: Props) {
   const [hover, setHover] = useState<{ r: number; c: number }>({ r: 1, c: 1 });
@@ -47,6 +47,7 @@ export function TableSizePicker({ anchor, onPick, onClose, formatSize }: Props) 
       </div>
       <p className="mt-1.5 text-center text-xs text-txt-3">{formatSize(hover.r, hover.c)}</p>
     </div>,
-    document.body,
+    // Full screen shows only its own element, so a picker on the body would be invisible there.
+    document.fullscreenElement ?? document.body,
   );
 }

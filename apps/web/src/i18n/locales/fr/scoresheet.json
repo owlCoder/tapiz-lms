@@ -1,13 +1,10 @@
 {
   "page": {
     "title": "Feuilles de notes",
-    "subtitle": "Éditeur visuel tabulaire pour enregistrer et analyser les notes",
-    "info": "Éditeur tabulaire pour saisir et suivre les notes des étudiants par matière. Ajoutez des colonnes, saisissez les valeurs et suivez l'historique des modifications par version.",
     "empty": "Aucune feuille pour cette matière",
     "emptyDesc": "Créez votre première feuille de notes pour commencer à ajouter des colonnes et noter les étudiants.",
     "createFirst": "Créer la première feuille",
     "transferDone": "Transfert terminé",
-    "selectSubject": "Sélectionnez une matière",
     "selectSheet": "Sélectionnez une feuille"
   },
   "workspace": {
@@ -30,25 +27,9 @@
       "exitFocus": "Quitter le mode concentration"
     },
     "unavailableAction": "{{action}} (actuellement indisponible)",
-    "tabs": {
-      "label": "Outils de feuille",
-      "overview": "Révision",
-      "insert": "Insertion",
-      "view": "Affichage"
-    },
-    "groups": {
-      "search": "Recherche",
-      "output": "Export",
-      "structure": "Colonnes",
-      "students": "Étudiants",
-      "transfer": "Transfert",
-      "table": "Tableau",
-      "insights": "Analyse",
-      "safety": "Protection"
-    },
     "rename": "Renommer la feuille",
     "renameLabel": "Nom de la feuille",
-    "renameHint": "Double-cliquez pour renommer"
+    "sheet": "Feuille"
   },
   "history": {
     "title": "Historique des modifications",
@@ -129,7 +110,9 @@
     "unhideAll": "Tout afficher ({{count}})",
     "importStudents": "Importer",
     "addCol": "Colonne",
-    "copyColumns": "Copier les colonnes"
+    "copyColumns": "Copier les colonnes",
+    "add": "Ajouter",
+    "more": "Options du tableau"
   },
   "colMenu": {
     "rename": "Renommer",
@@ -292,7 +275,12 @@
     "studentVisibleHint": "Désactivez pour garder les notes de cette colonne pour vous pendant que vous y travaillez.",
     "releaseAtLabel": "Publier le (optionnel)",
     "releaseAtEmptyHint": "Laissez vide pour afficher cette colonne aux étudiants immédiatement.",
-    "releaseAtSetHint": "Les étudiants verront cette colonne à partir du moment choisi. L'affichage peut prendre quelques minutes."
+    "releaseAtSetHint": "Les étudiants verront cette colonne à partir du moment choisi. L'affichage peut prendre quelques minutes.",
+    "types": {
+      "number": "Nombre",
+      "text": "Texte",
+      "formula": "Formule"
+    }
   },
   "exportDialog": {
     "title": "Exporter en PDF",
@@ -413,5 +401,23 @@
     "text": "Texte : saisie libre",
     "number": "Nombre : points ou note"
   },
-  "columnOptions": "Options de la colonne"
+  "columnOptions": "Options de la colonne",
+  "excel": {
+    "group": {
+      "edit": "Édition",
+      "table": "Feuille",
+      "columns": "Colonnes et étudiants",
+      "data": "Données",
+      "export": "Exportation"
+    },
+    "deleteRows": "Suppression de lignes",
+    "sheets": "Feuilles",
+    "cellName": "Adresse de la cellule",
+    "cellValue": "Contenu de la cellule",
+    "ready": "Prêt",
+    "average": "Moyenne",
+    "count": "Nombre",
+    "sum": "Somme",
+    "importStudents": "Importer des étudiants"
+  }
 }

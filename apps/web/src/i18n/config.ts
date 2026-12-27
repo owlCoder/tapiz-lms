@@ -15,8 +15,8 @@ export type Namespace =
   | 'forms'
   | 'admin'
   | 'settings'
-  | 'onboarding'
   | 'notifications'
+  | 'help'
   | 'calendar'
   | 'misc'
   | 'changelog'
@@ -49,8 +49,8 @@ const loaders: Record<Lang, NsLoaders> = {
     forms:         () => import('./locales/sr/forms.json'),
     admin:         () => import('./locales/sr/admin.json'),
     settings:      () => import('./locales/sr/settings.json'),
-    onboarding:    () => import('./locales/sr/onboarding.json'),
     notifications: () => import('./locales/sr/notifications.json'),
+    help:          () => import('./locales/sr/help.json'),
     calendar:      () => import('./locales/sr/calendar.json'),
     misc:          () => import('./locales/sr/misc.json'),
     changelog:     () => import('./locales/sr/changelog.json'),
@@ -80,8 +80,8 @@ const loaders: Record<Lang, NsLoaders> = {
     forms:         () => import('./locales/sr-Cyrl/forms.json'),
     admin:         () => import('./locales/sr-Cyrl/admin.json'),
     settings:      () => import('./locales/sr-Cyrl/settings.json'),
-    onboarding:    () => import('./locales/sr-Cyrl/onboarding.json'),
     notifications: () => import('./locales/sr-Cyrl/notifications.json'),
+    help:          () => import('./locales/sr-Cyrl/help.json'),
     calendar:      () => import('./locales/sr-Cyrl/calendar.json'),
     misc:          () => import('./locales/sr-Cyrl/misc.json'),
     changelog:     () => import('./locales/sr-Cyrl/changelog.json'),
@@ -111,8 +111,8 @@ const loaders: Record<Lang, NsLoaders> = {
     forms:         () => import('./locales/en/forms.json'),
     admin:         () => import('./locales/en/admin.json'),
     settings:      () => import('./locales/en/settings.json'),
-    onboarding:    () => import('./locales/en/onboarding.json'),
     notifications: () => import('./locales/en/notifications.json'),
+    help:          () => import('./locales/en/help.json'),
     calendar:      () => import('./locales/en/calendar.json'),
     misc:          () => import('./locales/en/misc.json'),
     changelog:     () => import('./locales/en/changelog.json'),
@@ -142,8 +142,8 @@ const loaders: Record<Lang, NsLoaders> = {
     forms:         () => import('./locales/hu/forms.json'),
     admin:         () => import('./locales/hu/admin.json'),
     settings:      () => import('./locales/hu/settings.json'),
-    onboarding:    () => import('./locales/hu/onboarding.json'),
     notifications: () => import('./locales/hu/notifications.json'),
+    help:          () => import('./locales/hu/help.json'),
     calendar:      () => import('./locales/hu/calendar.json'),
     misc:          () => import('./locales/hu/misc.json'),
     changelog:     () => import('./locales/hu/changelog.json'),
@@ -173,8 +173,8 @@ const loaders: Record<Lang, NsLoaders> = {
     forms:         () => import('./locales/fr/forms.json'),
     admin:         () => import('./locales/fr/admin.json'),
     settings:      () => import('./locales/fr/settings.json'),
-    onboarding:    () => import('./locales/fr/onboarding.json'),
     notifications: () => import('./locales/fr/notifications.json'),
+    help:          () => import('./locales/fr/help.json'),
     calendar:      () => import('./locales/fr/calendar.json'),
     misc:          () => import('./locales/fr/misc.json'),
     changelog:     () => import('./locales/fr/changelog.json'),

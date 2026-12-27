@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapizlabs/ui";
 
 interface SlideNotesPaneProps {
   /** Notes of the active slide; `undefined` for a slide that never had any. */
@@ -10,7 +9,6 @@ interface SlideNotesPaneProps {
   editable: boolean;
   onChange: (notes: string) => void;
   collapsed: boolean;
-  onToggleCollapsed: () => void;
 }
 
 /**
@@ -23,7 +21,7 @@ interface SlideNotesPaneProps {
  * slide being left, not the one being opened.
  */
 export function SlideNotesPane({
-  notes, slideId, editable, onChange, collapsed, onToggleCollapsed,
+  notes, slideId, editable, onChange, collapsed,
 }: SlideNotesPaneProps) {
   const { t } = useTranslation("slides");
   const [draft, setDraft] = useState(notes ?? "");
@@ -64,39 +62,21 @@ export function SlideNotesPane({
     idleTimerRef.current = window.setTimeout(() => commit(value), 600);
   };
 
+  // Stays mounted while hidden, so an unsaved draft is kept.
+  if (collapsed) return null;
+
   return (
     <div className="slides-notes-pane">
-      <button
-        type="button"
-        className="slides-notes-header"
-        onClick={onToggleCollapsed}
-        aria-expanded={!collapsed}
-        title={collapsed ? t("notes.expand") : t("notes.collapse")}
-      >
-        <Icon.ChevronDown
-          size={14}
-          className={`transition-transform ${collapsed ? "-rotate-90" : ""}`}
-        />
-        <span>{t("notes.title")}</span>
-        {collapsed && draft.trim() ? (
-          <span className="slides-notes-preview">{draft.trim()}</span>
-        ) : null}
-        {!collapsed ? (
-          <span className="slides-notes-hint">{t("notes.hint")}</span>
-        ) : null}
-      </button>
-
-      {!collapsed ? (
-        <textarea
-          value={draft}
-          onChange={(event) => onInput(event.target.value)}
-          onBlur={() => commit(draft)}
-          disabled={!editable || slideId === null}
-          placeholder={t("notes.placeholder")}
-          spellCheck
-          className="slides-notes-textarea"
-        />
-      ) : null}
+      <textarea
+        aria-label={t("notes.title")}
+        value={draft}
+        onChange={(event) => onInput(event.target.value)}
+        onBlur={() => commit(draft)}
+        disabled={!editable || slideId === null}
+        placeholder={t("notes.placeholder")}
+        spellCheck
+        className="slides-notes-textarea"
+      />
     </div>
   );
 }

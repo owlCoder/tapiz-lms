@@ -1,65 +1,31 @@
-import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { Button, EmptyState, InfoBanner, Surface } from "@tapizlabs/ui";
-import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-import * as Icon from "@tapizlabs/ui";
-import { useMySubjects } from "../../../features/subjects";
+import { useMemo } from "react";
 import { SlidesWorkspace } from "../../../features/slides";
+import { NoSubjectsState, useMySubjects } from "../../../features/subjects";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import "../../../features/slides/styles/slides.css";
 
 export default function SlidesPage() {
-  const { t } = useTranslation("slides");
+  const { t } = useNamespace("slides");
   const { data: rawSubjects = [], isLoading } = useMySubjects();
-  const [createOpen, setCreateOpen] = useState(false);
   const subjects = useMemo(
-    () => rawSubjects
-      .filter((s) => s.isActive !== false)
-      .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
+    () => rawSubjects.filter((s) => s.isActive !== false).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
     [rawSubjects],
   );
 
-  const hasSubjects = subjects.length > 0;
+  if (isLoading) return <PageLoadingState />;
 
   return (
-    <>
-      <div className="slides-page flex h-full min-h-0 w-full flex-col gap-5">
-        {isLoading ? (
-          <PageLoadingState />
-        ) : (
-          <PageHeader
-            icon={<Icon.Presentation size={19} />}
-            title={t("page.title")}
-            subtitle={t("page.subtitle")}
-            action={hasSubjects ? (
-              <Button
-                variant="primary"
-                icon={<Icon.Plus size={14} />}
-                onClick={() => setCreateOpen(true)}
-              >
-                {t("list.create")}
-              </Button>
-            ) : null}
-            aside={<InfoBanner text={t("page.info")} />}
-          />
-        )}
-
-        {!isLoading && !hasSubjects ? (
-          <Surface padding="none" className="overflow-hidden">
-            <EmptyState glyph="media" icon={<Icon.Presentation size={24} />} message={t("page.noSubjects")} />
-          </Surface>
-        ) : null}
-
-        {!isLoading && hasSubjects && (
-          <div className="flex min-h-0 flex-1">
-            <SlidesWorkspace
-              subjects={subjects}
-              createOpen={createOpen}
-              onCreateOpenChange={setCreateOpen}
-            />
-          </div>
-        )}
-      </div>
-    </>
+    <div className="slides-page w-full">
+      {subjects.length > 0 ? (
+        <SlidesWorkspace subjects={subjects} />
+      ) : (
+        <div className="space-y-4">
+          <ScreenTitle title={t("page.title")} />
+          <NoSubjectsState />
+        </div>
+      )}
+    </div>
   );
 }

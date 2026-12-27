@@ -1,13 +1,10 @@
 {
   "page": {
     "title": "Score sheets",
-    "subtitle": "Tabular visual editor for recording and analyzing scores",
-    "info": "Tabular editor for entering and tracking student scores by subject. Add columns, enter cell values and track change history by version.",
     "empty": "No sheets for this subject",
     "emptyDesc": "Create your first score sheet to start entering columns and grading students.",
     "createFirst": "Create first sheet",
     "transferDone": "Transfer complete",
-    "selectSubject": "Select a subject",
     "selectSheet": "Select a sheet"
   },
   "workspace": {
@@ -30,25 +27,9 @@
       "exitFocus": "Exit focus mode"
     },
     "unavailableAction": "{{action}} (currently unavailable)",
-    "tabs": {
-      "label": "Score sheet tools",
-      "overview": "Review",
-      "insert": "Insert",
-      "view": "View"
-    },
-    "groups": {
-      "search": "Find",
-      "output": "Export",
-      "structure": "Columns",
-      "students": "Students",
-      "transfer": "Transfer",
-      "table": "Table",
-      "insights": "Insights",
-      "safety": "Safety"
-    },
     "rename": "Rename sheet",
     "renameLabel": "Sheet name",
-    "renameHint": "Double-click to rename"
+    "sheet": "Sheet"
   },
   "history": {
     "title": "Change history",
@@ -129,7 +110,9 @@
     "unhideAll": "Show all ({{count}})",
     "importStudents": "Import",
     "addCol": "Column",
-    "copyColumns": "Copy columns"
+    "copyColumns": "Copy columns",
+    "add": "Add",
+    "more": "Sheet options"
   },
   "importStudentsPanel": {
     "title": "Import students",
@@ -303,7 +286,12 @@
     "studentVisibleHint": "Turn off to keep grades in this column to yourself while you work on them.",
     "releaseAtLabel": "Publish at (optional)",
     "releaseAtEmptyHint": "Leave empty to show this column to students right away.",
-    "releaseAtSetHint": "Students will see this column from the chosen moment. It may take a few minutes to appear."
+    "releaseAtSetHint": "Students will see this column from the chosen moment. It may take a few minutes to appear.",
+    "types": {
+      "number": "Number",
+      "text": "Text",
+      "formula": "Formula"
+    }
   },
   "formula": {
     "label": "Formula",
@@ -413,5 +401,23 @@
     "text": "Text: free text entry",
     "number": "Number: points or a grade"
   },
-  "columnOptions": "Column options"
+  "columnOptions": "Column options",
+  "excel": {
+    "group": {
+      "edit": "Editing",
+      "table": "Sheet",
+      "columns": "Columns and students",
+      "data": "Data",
+      "export": "Export"
+    },
+    "deleteRows": "Row deletion",
+    "sheets": "Sheets",
+    "cellName": "Cell address",
+    "cellValue": "Cell contents",
+    "ready": "Ready",
+    "average": "Average",
+    "count": "Count",
+    "sum": "Sum",
+    "importStudents": "Import students"
+  }
 }

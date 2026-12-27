@@ -64,7 +64,7 @@ export function createFmStudentRouter(fmService: IFacultyManagerService, auditSe
       if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
       if (!studentApprovalService) return sendError(c, structuredError(MessageCode.INTERNAL_ERROR), 500);
       // Idempotent: approving an already approved student succeeds. The service writes the audit entry.
-      const result = await studentApprovalService.approve({ id: c.get("user").sub, role: "faculty_manager", facultyId }, [params.id]);
+      const result = await studentApprovalService.approve({ id: c.get("user").sub, role: c.get("user").role as "faculty_manager" | "super_admin", facultyId }, [params.id]);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, fmApproveStudentContract, 200, { message: "Nalog studenta je odobren" });
     },

@@ -1,7 +1,7 @@
 [
     {
-        "version": "2.261226-w",
-        "date": "2026-12-26",
+        "version": "2.271226-w",
+        "date": "2026-12-27",
         "tag": "release",
         "changes": [
             {
@@ -23,6 +23,57 @@
             {
                 "type": "improved",
                 "key": "v2_261226_table"
+            },
+            {
+                "type": "improved",
+                "key": "v2_261226_menu"
+            },
+            {
+                "type": "improved",
+                "key": "v2_261226_search"
+            },
+            {
+                "type": "new",
+                "key": "v2_261226_help"
+            },
+            {
+                "type": "new",
+                "key": "v2_271226_facultypick"
+            },
+            {
+                "type": "improved",
+                "key": "v2_271226_signin"
+            },
+            {
+                "type": "fix",
+                "key": "v2_271226_fixes"
+            }
+        ],
+        "highlights": [
+            {
+                "image": "openSource",
+                "titleKey": "slide_open_title",
+                "descriptionKey": "slide_open_body"
+            },
+            {
+                "image": "dayView",
+                "titleKey": "slide_day_title",
+                "descriptionKey": "slide_day_body"
+            },
+            {
+                "image": "topMenu",
+                "titleKey": "slide_menu_title",
+                "descriptionKey": "slide_menu_body"
+            },
+            {
+                "image": "search",
+                "titleKey": "slide_search_title",
+                "descriptionKey": "slide_search_body"
+            },
+            {
+                "image": "help",
+                "titleKey": "slide_help_title",
+                "descriptionKey": "slide_help_body"
             }
         ]
     },

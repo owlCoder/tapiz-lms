@@ -10,6 +10,8 @@ export interface TapizSdkConfig {
     excelApi: string;
     pdfApi: string;
     storageApi?: string;
+    /** Base of the cookie session endpoints when they are served from the web app's own origin. */
+    authApi?: string;
     prodUrl?: string;
   };
   runtime?: {
@@ -18,10 +20,8 @@ export interface TapizSdkConfig {
   };
   auth?: {
     refreshThresholdSeconds?: number;
-    refreshableRoles?: readonly string[];
     authEndpoints?: readonly string[];
     safe401Endpoints?: readonly string[];
-    tokenStorageKey?: string;
     userStorageKey?: string;
     facultyLogoUrlStorageKey?: string;
     authUpdatedEventName?: string;
@@ -55,6 +55,7 @@ export type ResolvedTapizSdkConfig = {
     excelApi: string;
     pdfApi: string;
     storageApi?: string;
+    authApi?: string;
     prodUrl?: string;
   };
   runtime: {
@@ -63,11 +64,8 @@ export type ResolvedTapizSdkConfig = {
   };
   auth: {
     refreshThresholdSeconds: number;
-    refreshableRoles: readonly string[];
     authEndpoints: readonly string[];
     safe401Endpoints: readonly string[];
-    tokenStorageKey: string;
-    refreshTokenStorageKey: string;
     userStorageKey: string;
     facultyLogoUrlStorageKey: string;
     authUpdatedEventName: string;
@@ -87,8 +85,7 @@ export type ResolvedTapizSdkConfig = {
 const defaultSdkConfig = {
   runtime: {},
   auth: {
-    refreshThresholdSeconds: 30 * 60,
-    refreshableRoles: ["assistant", "student"],
+    refreshThresholdSeconds: 5 * 60,
     authEndpoints: [
       "/auth/login",
       "/auth/refresh",
@@ -98,8 +95,6 @@ const defaultSdkConfig = {
       "/auth/admin/totp/confirm",
     ],
     safe401Endpoints: ["/auth/2fa/totp/confirm"],
-    tokenStorageKey: "token",
-    refreshTokenStorageKey: "refreshToken",
     userStorageKey: "user",
     facultyLogoUrlStorageKey: "facultyLogoUrl",
     authUpdatedEventName: "auth-updated",
@@ -159,6 +154,7 @@ export function getTapizSdkConfig(): ResolvedTapizSdkConfig {
       excelApi: assertBaseUrl("excelApi", baseUrls?.excelApi),
       pdfApi: assertBaseUrl("pdfApi", baseUrls?.pdfApi),
       storageApi: baseUrls?.storageApi,
+      authApi: baseUrls?.authApi,
       prodUrl: baseUrls?.prodUrl,
     },
     runtime: {

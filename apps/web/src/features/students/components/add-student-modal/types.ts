@@ -19,10 +19,3 @@ export interface AddStudentPayload {
   password: string;
   grupa?: number | null;
 }
-
-export interface AddStudentModalProps {
-  isOpen: boolean;
-  saving: boolean;
-  onSave: (data: AddStudentPayload) => void;
-  onCancel: () => void;
-}

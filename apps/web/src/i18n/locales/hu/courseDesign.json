@@ -1,17 +1,119 @@
 {
-  "page": { "title": "Tantárgyi terv", "subtitle": "Alakítsa ki a tanulási útvonalat, ellenőrizze a módosításokat közzététel előtt, és egyensúlyozza ki a hallgatói terhelést.", "emptyTitle": "Válasszon tantárgyat", "emptyDescription": "Válasszon tantárgyat a szerkezet, a piszkozat és a heti terhelés áttekintéséhez." },
-  "tabs": { "map": "Tantárgyi térkép", "mapCompact": "Térkép", "changes": "Módosítások előnézete", "changesCompact": "Módosítások", "workload": "Terhelési terv", "workloadCompact": "Terhelés" },
-  "status": { "draft": "Piszkozat", "published": "Közzétéve", "changed": "Módosítva" },
-  "kinds": { "syllabus": "Tantárgyi hét", "material": "Tananyag", "quiz": "Kvíz", "activity": "Feladat" },
-  "summary": { "content": "Tartalmi egységek", "contentDescription": "Hetek, tananyagok és számonkérések", "connections": "Előfeltételek", "connectionsDescription": "Tervezett tanulási függőségek", "workload": "Teljes terhelés", "workloadDescription": "Becsült hallgatói munka", "signals": "Ellenőrzendő jelzések", "signalsDescription": "Szerkezeti és időzítési ellenőrzések", "hours": "{{value}} ó" },
-  "workspace": { "draftBanner": "Aktív egy {{count}} tartalmi módosítást tartalmazó piszkozat. A közzétett tartalom a publikálásig változatlan marad.", "version": "{{value}}. verzió" },
-  "map": { "addTitle": "Előfeltétel hozzáadása", "addDescription": "Kapcsolja össze a tartalmakat, ha az egyiket a másik előtt kell teljesíteni.", "from": "Szükséges tartalom", "to": "Feloldott tartalom", "chooseContent": "Tartalom kiválasztása", "add": "Kapcsolat hozzáadása", "title": "Tanulási útvonal", "description": "A hetek a tematika sorrendjét követik. A héthez nem rendelt számonkérések külön sávban jelennek meg.", "week": "{{value}}. hét", "emptyWeek": "Ehhez a héthez nincs tananyag kapcsolva.", "independent": "Önálló tevékenységek", "assessments": "Számonkérések és feladatok", "noIndependent": "Nincsenek önálló számonkérések vagy feladatok.", "connectionsTitle": "Előfeltételi szabályok", "connectionsDescription": "Ezek a kapcsolatok a tervezett útvonal részei, és közzététel előtt ciklusellenőrzésen mennek át.", "noConnections": "Még nincs meghatározott előfeltétel.", "unlocks": "Feloldja: {{target}}", "remove": "Eltávolítás", "minutes": "{{value}} perc", "emptyTitle": "Nincs feltérképezett tartalom", "emptyDescription": "Adjon hozzá heteket, tananyagokat, kvízeket vagy feladatokat; ezek automatikusan megjelennek itt." },
-  "changes": { "draftInfo": "Ez a nézet az aktív tantárgyat hasonlítja össze a piszkozattal. A hallgatók továbbra is a közzétett verziót látják.", "publishedInfo": "Nincs aktív piszkozat. Egy tartalmi kártya módosításával hozhat létre újat.", "title": "Előtte és utána", "description": "Közzététel előtt ellenőrizze az összes tervezett dátumot és becslést.", "emptyTitle": "Nincs függőben lévő módosítás", "emptyDescription": "A közzétett tantárgy és az aktuális terv megegyezik.", "availableFrom": "Elérhető ettől", "availableUntil": "Elérhető eddig", "estimatedMinutes": "Becsült munka", "readinessTitle": "Közzétételi állapot", "readinessDescription": "A kritikus szerkezeti hibákat közzététel előtt meg kell oldani.", "ready": "A piszkozat közzétételre kész." },
-  "workload": { "info": "Figyelmeztetés jelenik meg, ha egy tantárgyi hét becsült terhelése meghaladja a {{hours}} órát. A becslés tervezési segítség, nem korlátozás.", "title": "Heti terhelés", "description": "Hasonlítsa össze a közzétett beosztást a piszkozattal, és nyisson meg egy elemet a becslés pontosításához.", "planned": "Tervezett", "current": "Közzétett", "items": "{{count}} elem", "hours": "{{value}} ó", "minutes": "{{value}} perc", "total": "Becsült munka", "limit": "Ellenőrzési küszöb: {{value}} ó", "distribution": "Munkamegoszlás", "overloaded": "Ez a hét meghaladja az ellenőrzési küszöböt. Fontolja meg egy határidő áthelyezését vagy a várt munka csökkentését.", "unscheduledTitle": "Dátum nélküli tartalom", "unscheduledDescription": "Ezek az elemek beleszámítanak a teljes terhelésbe, de még nem rendelhetők naptári héthez.", "emptyTitle": "Még nincs dátumozott terhelés", "emptyDescription": "Állítson be elérhetőségi időt vagy határidőt a munka hetek közötti elosztásához." },
-  "editor": { "info": "A mentés létrehozza vagy frissíti a piszkozatot. Az aktív dátumok csak közzétételkor változnak.", "availableFrom": "Elérhető ettől", "availableUntil": "Elérhető eddig", "manualEstimate": "Kézi munkabecslés", "manualEstimateDescription": "Kapcsolja be, ha az alapérték vagy a kvíz időtartama nem tükrözi a valós hallgatói munkát.", "minutes": "Becsült perc", "invalidWindow": "A befejezésnek a kezdés után kell lennie." },
-  "diagnostics": { "cycle": "Az előfeltételek kört alkotnak.", "orphan_material": "Egy tananyag nincs tantárgyi héthez kapcsolva.", "empty_week": "A(z) {{value}}. héthez nincs tananyag kapcsolva.", "missing_node": "Egy előfeltétel már nem létező tartalomra mutat.", "invalid_window": "Egy elérhetőségi időszak a kezdete előtt ér véget.", "deadline_cluster": "{{value}} határidő 48 órán belülre csoportosul.", "weekly_overload": "A heti terhelés eléri a {{value}} percet." },
-  "actions": { "edit": "Szerkesztés", "publish": "Piszkozat közzététele", "discard": "Piszkozat elvetése", "cancel": "Mégse", "close": "Bezárás", "saveDraft": "Piszkozat mentése" },
-  "confirm": { "publishTitle": "Közzéteszi a módosításokat?", "publishDescription": "Ez {{count}} tervezett módosítást alkalmaz az aktív tantárgyra.", "discardTitle": "Elveti ezt a piszkozatot?", "discardDescription": "Minden közzé nem tett dátum, becslés és előfeltétel törlődik." },
-  "messages": { "saved": "A piszkozat mentve.", "published": "A tantárgyi módosítások közzétéve.", "discarded": "A piszkozat elvetve." },
-  "errors": { "load": "A tantárgyi terv nem tölthető be.", "save": "A piszkozat nem menthető.", "publish": "A piszkozat nem tehető közzé.", "discard": "A piszkozat nem vethető el." }
+  "page": {
+    "title": "Tantárgyi terv"
+  },
+  "tabs": {
+    "mapCompact": "Térkép",
+    "changesCompact": "Módosítások",
+    "workloadCompact": "Terhelés"
+  },
+  "status": {
+    "draft": "Piszkozat",
+    "published": "Közzétéve",
+    "changed": "Módosítva"
+  },
+  "kinds": {
+    "syllabus": "Tantárgyi hét",
+    "material": "Tananyag",
+    "quiz": "Kvíz",
+    "activity": "Feladat"
+  },
+  "summary": {
+    "content": "Tartalmi egységek",
+    "connections": "Előfeltételek",
+    "workload": "Teljes terhelés",
+    "signals": "Ellenőrzendő jelzések",
+    "hours": "{{value}} ó"
+  },
+  "workspace": {
+    "draftBanner": "Aktív egy {{count}} tartalmi módosítást tartalmazó piszkozat. A közzétett tartalom a publikálásig változatlan marad.",
+    "version": "{{value}}. verzió"
+  },
+  "map": {
+    "addTitle": "Előfeltétel hozzáadása",
+    "addDescription": "Kapcsolja össze a tartalmakat, ha az egyiket a másik előtt kell teljesíteni.",
+    "from": "Szükséges tartalom",
+    "to": "Feloldott tartalom",
+    "chooseContent": "Tartalom kiválasztása",
+    "add": "Kapcsolat hozzáadása",
+    "title": "Tanulási útvonal",
+    "week": "{{value}}. hét",
+    "emptyWeek": "Ehhez a héthez nincs tananyag kapcsolva.",
+    "independent": "Önálló tevékenységek",
+    "noIndependent": "Nincsenek önálló számonkérések vagy feladatok.",
+    "connectionsTitle": "Előfeltételi szabályok",
+    "noConnections": "Még nincs meghatározott előfeltétel.",
+    "unlocks": "Feloldja: {{target}}",
+    "remove": "Eltávolítás",
+    "minutes": "{{value}} perc",
+    "emptyTitle": "Nincs feltérképezett tartalom",
+    "emptyDescription": "Adjon hozzá heteket, tananyagokat, kvízeket vagy feladatokat; ezek automatikusan megjelennek itt.",
+    "noWeeks": "Nincs hét",
+    "noWeeksHint": "Adja hozzá őket a Munkaterv oldalon."
+  },
+  "changes": {
+    "title": "Előtte és utána",
+    "emptyTitle": "Nincs függőben lévő módosítás",
+    "emptyDescription": "A közzétett tantárgy és az aktuális terv megegyezik.",
+    "availableFrom": "Elérhető ettől",
+    "availableUntil": "Elérhető eddig",
+    "estimatedMinutes": "Becsült munka",
+    "readinessTitle": "Közzétételi állapot",
+    "ready": "A piszkozat közzétételre kész."
+  },
+  "workload": {
+    "info": "Figyelmeztetés jelenik meg, ha egy tantárgyi hét becsült terhelése meghaladja a {{hours}} órát. A becslés tervezési segítség, nem korlátozás.",
+    "title": "Heti terhelés",
+    "planned": "Tervezett",
+    "current": "Közzétett",
+    "hours": "{{value}} ó",
+    "minutes": "{{value}} perc",
+    "overloaded": "Ez a hét meghaladja az ellenőrzési küszöböt. Fontolja meg egy határidő áthelyezését vagy a várt munka csökkentését.",
+    "unscheduledTitle": "Dátum nélküli tartalom",
+    "unscheduledDescription": "Ezek az elemek beleszámítanak a teljes terhelésbe, de még nem rendelhetők naptári héthez.",
+    "emptyTitle": "Még nincs dátumozott terhelés",
+    "emptyDescription": "Állítson be elérhetőségi időt vagy határidőt a munka hetek közötti elosztásához."
+  },
+  "editor": {
+    "info": "A mentés létrehozza vagy frissíti a piszkozatot. Az aktív dátumok csak közzétételkor változnak.",
+    "availableFrom": "Elérhető ettől",
+    "availableUntil": "Elérhető eddig",
+    "manualEstimate": "Kézi munkabecslés",
+    "manualEstimateDescription": "Kapcsolja be, ha az alapérték vagy a kvíz időtartama nem tükrözi a valós hallgatói munkát.",
+    "minutes": "Becsült perc",
+    "invalidWindow": "A befejezésnek a kezdés után kell lennie."
+  },
+  "diagnostics": {
+    "cycle": "Az előfeltételek kört alkotnak.",
+    "orphan_material": "Egy tananyag nincs tantárgyi héthez kapcsolva.",
+    "empty_week": "A(z) {{value}}. héthez nincs tananyag kapcsolva.",
+    "missing_node": "Egy előfeltétel már nem létező tartalomra mutat.",
+    "invalid_window": "Egy elérhetőségi időszak a kezdete előtt ér véget.",
+    "deadline_cluster": "{{value}} határidő 48 órán belülre csoportosul.",
+    "weekly_overload": "A heti terhelés eléri a {{value}} percet."
+  },
+  "actions": {
+    "edit": "Szerkesztés",
+    "publish": "Piszkozat közzététele",
+    "discard": "Piszkozat elvetése",
+    "cancel": "Mégse",
+    "saveDraft": "Piszkozat mentése"
+  },
+  "confirm": {
+    "publishTitle": "Közzéteszi a módosításokat?",
+    "publishDescription": "Ez {{count}} tervezett módosítást alkalmaz az aktív tantárgyra.",
+    "discardTitle": "Elveti ezt a piszkozatot?",
+    "discardDescription": "Minden közzé nem tett dátum, becslés és előfeltétel törlődik."
+  },
+  "messages": {
+    "saved": "A piszkozat mentve.",
+    "published": "A tantárgyi módosítások közzétéve.",
+    "discarded": "A piszkozat elvetve."
+  },
+  "errors": {
+    "load": "A tantárgyi terv nem tölthető be.",
+    "save": "A piszkozat nem menthető.",
+    "publish": "A piszkozat nem tehető közzé.",
+    "discard": "A piszkozat nem vethető el."
+  }
 }

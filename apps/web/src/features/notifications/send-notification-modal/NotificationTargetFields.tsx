@@ -55,14 +55,14 @@ export function NotificationTargetFields({ subjectId, category, targetId, onCate
 
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <label className="block text-2xs font-semibold text-txt-3">
+      <label className="block text-xs font-semibold text-txt-2">
         {t("notifications.categories.title")}
         <Select value={category} className="mt-1.5 w-full" onChange={(event) => onCategoryChange(event.target.value as NotificationCategory)}>
           {categories.map((value) => <option key={value} value={value}>{t(`notifications.categories.items.${value}.label`)}</option>)}
         </Select>
       </label>
       {needsTarget ? (
-        <label className="block text-2xs font-semibold text-txt-3">
+        <label className="block text-xs font-semibold text-txt-2">
           {t("notifications.categories.target.label")}
           <Select
             value={targetId}

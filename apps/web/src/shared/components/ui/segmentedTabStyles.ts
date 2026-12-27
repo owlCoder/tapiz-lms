@@ -9,11 +9,11 @@ interface SegmentedTabButtonOptions {
 
 const SIZE_CLASSES: Record<SegmentedTabSize, string> = {
   sm: "rounded-lg px-3 py-1 text-xs",
-  md: "rounded-lg px-4 py-1 text-sm",
+  md: "rounded-lg px-2 py-1 text-sm sm:px-4",
 };
 
 export const segmentedTabContainerClass =
-  "inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-xl border border-(--tapiz-card-border) bg-(--tapiz-bg-surface-muted) p-1";
+  "inline-flex w-fit max-w-full flex-wrap items-center gap-0.5 rounded-xl bg-(--tapiz-bg-surface-muted) p-0.75 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:[scrollbar-width:none]";
 
 export function segmentedTabButtonClass({
   active,
@@ -21,11 +21,11 @@ export function segmentedTabButtonClass({
   withIndicator = false,
 }: SegmentedTabButtonOptions) {
   return [
-    "group inline-flex items-center gap-2 border font-medium transition-[color,border-color,background-color,box-shadow,transform] duration-300 ease-editorial",
+    "group inline-flex shrink-0 items-center gap-2 whitespace-nowrap border font-semibold transition-[color,border-color,background-color,box-shadow,transform] duration-300 ease-editorial",
     SIZE_CLASSES[size],
     active
-      ? `border-transparent text-(--tapiz-icon-tile-fg) ${withIndicator ? "bg-transparent" : "bg-(--tapiz-icon-tile-bg) shadow-(--tapiz-card-shadow)"}`
-      : "border-transparent text-txt-3 hover:bg-(--tapiz-bg-surface) hover:text-txt-1",
+      ? `border-transparent text-txt-1 ${withIndicator ? "bg-transparent" : "bg-(--tapiz-bg-surface) shadow-xs dark:bg-ink-100 dark:shadow-none"}`
+      : "border-transparent text-txt-3 hover:text-txt-1",
   ].join(" ");
 }
 
@@ -33,11 +33,11 @@ export function segmentedTabIconClass(
   active: boolean,
   inactiveClassName = "text-txt-4 transition-colors duration-200 group-hover:text-txt-2",
 ) {
-  return active ? "text-(--tapiz-icon-tile-fg)" : inactiveClassName;
+  return active ? "text-txt-1" : inactiveClassName;
 }
 
 export function segmentedTabBadgeClass(active: boolean) {
   return active
-    ? "border-transparent bg-(--tapiz-icon-tile-fg)/15 text-(--tapiz-icon-tile-fg)"
+    ? "border-transparent bg-(--tapiz-accent) text-(--tapiz-on-accent)"
     : "border-(--tapiz-card-border) bg-(--tapiz-bg-surface) text-txt-3";
 }

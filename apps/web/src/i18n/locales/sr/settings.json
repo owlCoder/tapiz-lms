@@ -1,76 +1,28 @@
 {
   "close": "Zatvori",
-  "backToSettings": "Nazad na podešavanja",
   "sidebar": {
     "settings": "Podešavanja"
   },
   "page": {
-    "intro": "Upravljajte nalogom, bezbednošću i načinom na koji Tapiz radi za vas.",
-    "chooseSection": "Izaberite kategoriju podešavanja",
     "security": "Bezbednost",
-    "descriptions": {
-      "account": "Lični podaci, status naloga i skladište koje je dostupno vašoj ulozi.",
-      "security": "Zaštitite pristup lozinkom, verifikacijom u dva koraka, passkey ključevima i pregledom prijava.",
-      "appearance": "Prilagodite temu i gustinu prikaza bez uticaja na sadržaj.",
-      "notifications": "Odaberite korisne email izveštaje i smanjite nepotrebne poruke.",
-      "accessibility": "Podesite čitljivost, veličinu teksta i količinu pokreta u interfejsu.",
-      "language": "Izaberite jezik na kome se prikazuju navigacija, poruke i kontrole.",
-      "guide": "Ponovo prođite kroz najvažnije mogućnosti koje su dostupne vašoj ulozi.",
-      "about": "Verzija aplikacije, stanje sistema i važni pravni linkovi."
-    },
-    "groups": {
-      "account": "Nalog",
-      "preferences": "Prilagođavanje",
-      "help": "Pomoć i informacije"
-    },
+    "descriptions": {},
+    "groups": {},
     "back": "Sva podešavanja",
-    "search": "Pretražite podešavanja",
-    "searchEmpty": "Nijedno podešavanje ne odgovara pretrazi."
+    "search": "Pretražite podešavanja"
   },
   "nav": {
-    "account": "Nalog",
-    "appearance": "Izgled",
     "notifications": "Obaveštenja",
-    "language": "Jezik",
-    "guide": "Vodič",
-    "about": "Info",
-    "accessibility": "Pristupačnost"
+    "about": "Info"
   },
-  "sections": {
-    "account": "Nalog",
-    "appearance": "Izgled",
-    "notifications": "Obaveštenja",
-    "language": "Jezik",
-    "guide": "Vodič",
-    "appInfo": "Informacije o aplikaciji",
-    "accessibility": "Pristupačnost"
-  },
+  "sections": {},
   "appearance": {
-    "title": "Izgled",
-    "subtitle": "Tema i gustina prikaza",
-    "preferencesTitle": "Tema i prikaz",
-    "themeTitle": "Tema",
-    "themeDesc": "Izaberite svetli ili tamni režim.",
-    "light": "Svetla",
-    "dark": "Tamna",
-    "auto": "Automatski",
-    "densityTitle": "Gustina prikaza",
     "densityDesc": "Kompaktan prikaz smanjuje razmake u tabelama, meniju i na stranicama, pa na ekran stane više redova.",
-    "density": {
-      "comfortable": "Udobno",
-      "compact": "Kompaktno"
-    },
-    "homeTitle": "Početna strana",
-    "homeDesc": "Kartice i prečice birate na samoj početnoj strani, dugmetom Prilagodi.",
-    "homeReset": "Vrati podrazumevano",
+    "density": {},
     "pinsTitle": "Zakačene stranice",
-    "pinsDesc": "Zakačite stranicu iz menija ikonicom čiode. Zakačene stranice stoje na vrhu menija.",
     "pinsCount": "Zakačeno: {{count}}",
     "pinsClear": "Otkači sve"
   },
   "notifications": {
-    "title": "Obaveštenja e-poštom",
-    "description": "Izaberite koje automatske poruke želite da primate.",
     "loadError": "Podešavanja obaveštenja nije moguće učitati.",
     "retry": "Pokušaj ponovo",
     "sessionSummary": {
@@ -93,7 +45,6 @@
     },
     "categories": {
       "title": "Šta želite da primate",
-      "description": "Izaberite kategorije i način dostave. Obaveštenja u aplikaciji prikazuju se na zvoncu. E-pošta se koristi kada je dostupna.",
       "loadError": "Kategorije obaveštenja nisu mogle da se učitaju.",
       "updateError": "Podešavanje obaveštenja nije sačuvano. Vraćena je prethodna vrednost.",
       "channels": {
@@ -130,25 +81,17 @@
       },
       "target": {
         "label": "Povezani sadržaj",
-        "placeholder": "Izaberite sadržaj",
-        "focused": "Prikazano: {{item}}"
+        "placeholder": "Izaberite sadržaj"
       }
     }
   },
   "roles": {
     "superAdmin": "Super Admin",
     "facultyManager": "Zaduženo lice fakulteta",
-    "assistant": "Nastavno Osoblje",
+    "assistant": "Nastavno osoblje",
     "student": "Student"
   },
-  "security": {
-    "signInTitle": "Načini prijave",
-    "signInDesc": "Upravljajte lozinkom, verifikacijom u dva koraka i passkey ključevima.",
-    "activityTitle": "Sesije i aktivnost",
-    "activityDesc": "Proverite uređaje i mesta sa kojih je vaš nalog korišćen.",
-    "connectionsTitle": "Prijava i povezivanja",
-    "connectionsDesc": "Prijavite drugi uređaj QR kodom i kontrolišite pristup povezanih aplikacija."
-  },
+  "security": {},
   "sessions": {
     "current": "Ovaj uređaj",
     "unknownClient": "Nepoznat uređaj",
@@ -168,19 +111,13 @@
     "selectLabel": "Izabrani jezik",
     "current": "Trenutno je izabran jezik: {{language}}."
   },
-  "guide": {
-    "overviewTitle": "Brzi pregled"
-  },
   "account": {
     "institutionTitle": "Institucija",
-    "institutionDesc": "Fakultet i univerzitet kojima pripada vaš nalog.",
     "security": "Bezbednost",
     "changePassword": "Promena lozinke",
-    "changePasswordDesc": "Ažurirajte lozinku za prijavu. Preporučuje se jaka lozinka.",
     "activeSession": "Aktivna sesija",
     "activeSessionDesc": "Pregled podataka o trenutnoj prijavi.",
     "qrLogin": "QR prijava na drugom uređaju",
-    "qrLoginDesc": "Skenirajte QR kod na ekranu drugog uređaja da biste se prijavili bez lozinke.",
     "qrScanning": "Skenirajte QR kod",
     "qrScanInstruction": "Usmerite kameru prema QR kodu koji se prikazuje na ekranu.",
     "qrScanError": "Pristup kameri odbijen. Dozvolite pristup u podešavanjima pregledača.",
@@ -189,19 +126,14 @@
     "qrScanExpired": "QR kod je istekao. Osvežite stranicu na drugom uređaju.",
     "qrScanFail": "Greška pri potvrdi. Pokušajte ponovo.",
     "qrScanClose": "Zatvori skener",
-    "personalData": "Lični podaci",
     "editData": "Izmena podataka",
-    "editDataDescAssistant": "Promenite ime, prezime ili email adresu.",
-    "editDataDescStudent": "Promenite ime, prezime ili broj grupe.",
-    "deactivate": "Deaktiviranje naloga",
-    "deactivateDesc": "Trajno onemogućava pristup. Podaci ostaju sačuvani."
+    "deactivate": "Deaktiviranje naloga"
   },
   "storage": {
     "title": "Skladište",
     "byosLabel": "Sopstveno skladište fajlova",
     "byosDescEnabled": "Fajlovi se čuvaju na vašem sopstvenom bucket-u.",
     "byosDescDisabled": "Fajlovi se čuvaju na deljenom Tapiz skladištu.",
-    "enableCta": "Poveži sopstveni bucket",
     "disableCta": "Prekini vezu",
     "formTitle": "Povežite sopstveno S3-kompatibilno skladište",
     "formDesc": "Unesite podatke za povezivanje sa vašim bucket-om. Kredencijali se enkriptuju i nikada se ponovo ne prikazuju.",
@@ -213,28 +145,18 @@
     "migrateExisting": "Premesti postojeće fajlove na ovaj bucket",
     "migrateExistingDesc": "Postojeći fajlovi ostaju dostupni u oba slučaja - ovo ih kopira na novi bucket u pozadini.",
     "connect": "Poveži",
-    "cancel": "Otkaži",
+    "cancel": "Odustani",
     "disableConfirm": "Novi upload-i će ponovo ići na deljeno Tapiz skladište. Postojeći fajlovi koji su već na vašem bucket-u ostaju tamo. Nastaviti?",
     "errGeneric": "Nešto nije u redu. Pokušajte ponovo.",
     "successEnabled": "Vaše skladište je povezano.",
     "successDisabled": "Vraćeno na deljeno Tapiz skladište."
   },
   "profile": {
-    "title": "Izmena podataka naloga",
     "descAssistant": "Ažurirajte ime, prezime ili email adresu Vašeg naloga.",
     "descStudent": "Ažurirajte ime, prezime ili broj grupe Vašeg studentskog naloga.",
-    "identityTitle": "Osnovni podaci",
-    "identityDescription": "Ime i prezime se prikazuju nastavnicima, studentima i u evidencijama.",
-    "contactTitle": "Kontakt podaci",
-    "contactDescription": "Ova email adresa se koristi za prijavu i važna obaveštenja o nalogu.",
-    "studyTitle": "Podaci o studijama",
-    "studyDescription": "Broj grupe pomaže pri organizaciji nastave i može ostati prazan.",
     "firstName": "Ime",
-    "firstNamePlaceholder": "Unesite ime",
     "lastName": "Prezime",
-    "lastNamePlaceholder": "Unesite prezime",
     "email": "Email",
-    "emailPlaceholder": "Unesite email",
     "group": "Grupa (opciono)",
     "groupPlaceholder": "npr. 1",
     "save": "Sačuvaj izmene",
@@ -248,9 +170,7 @@
     "loadError": "Podaci naloga trenutno nisu dostupni. Pokušajte ponovo."
   },
   "deactivation": {
-    "title": "Deaktivacija naloga",
     "description": "Ova akcija je trajna i ne može se poništiti. Unesite trenutnu lozinku da potvrdite deaktivaciju.",
-    "confirmationTitle": "Potvrda identiteta",
     "confirmationDescription": "Unesite trenutnu lozinku dva puta kako biste sprečili slučajnu deaktivaciju naloga.",
     "currentPassword": "Trenutna lozinka",
     "confirmPassword": "Ponovite trenutnu lozinku",
@@ -265,8 +185,6 @@
   "password": {
     "title": "Promena lozinke",
     "description": "Unesite trenutnu lozinku i izaberite novu.",
-    "identityDescription": "Potvrdite da ste vlasnik naloga unosom lozinke koju trenutno koristite.",
-    "newDescription": "Koristite najmanje 8 karaktera i izbegavajte lozinke koje koristite na drugim servisima.",
     "currentPassword": "Trenutna lozinka",
     "newPassword": "Nova lozinka",
     "minChars": "Minimum 8 karaktera",
@@ -295,5 +213,14 @@
     "underlineLinksDesc": "Linkovi su uvek podvučeni, pa se razlikuju i bez boje.",
     "highContrast": "Visok kontrast",
     "highContrastDesc": "Jači tekst i ivice, pune površine i izražen fokus. Dekorativne grafike se sakrivaju."
+  },
+  "overview": {
+    "change": "Promeni",
+    "show": "Prikaži",
+    "scan": "Skeniraj",
+    "qrHint": "Skenirajte kod na računaru da se prijavite.",
+    "display": "Izgled i čitanje",
+    "compact": "Zbijen prikaz",
+    "group": "Grupa"
   }
 }

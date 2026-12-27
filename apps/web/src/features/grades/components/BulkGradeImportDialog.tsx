@@ -4,9 +4,7 @@
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Column } from "../../../shared/models/Column";
-import { Check, Eye, FileUpload, Info, Lock, Select, X, FormError } from "@tapizlabs/ui";
-import { Button, InfoBanner } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, Eye, FileUpload, FormError, InfoBanner, Info, Select, X } from "@tapizlabs/ui";
 import { useBulkGradeImport } from "../hooks/useBulkGradeImport";
 import { BulkGradeImportPreviewTable } from "./BulkGradeImportPreviewTable";
 
@@ -53,36 +51,29 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
   const canCommit = !!previewResult && previewResult.okCount > 0 && !isCommitting && !commitResult;
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen={isOpen}
       onClose={onClose}
-      icon={<FileUpload size={18} className="text-txt-3" />}
+      size="xl"
+      icon={<FileUpload size={18} />}
       title={t("bulkImport.title")}
       subtitle={t("bulkImport.subtitle")}
-      closeLabel={t("bulkImport.cancel")}
-      footer={
-        <div className="flex gap-2">
+      footer={(
+        <>
+          <Button variant="secondary" icon={<X size={15} />} onClick={onClose}>
+            {commitResult ? t("bulkImport.close") : t("bulkImport.cancel")}
+          </Button>
           {!commitResult && (
-            <Button
-              variant="primary"
-              fullWidth
-              icon={<Lock size={13} />}
-              onClick={handleCommit}
-              disabled={!canCommit}
-              loading={isCommitting}
-            >
+            <Button icon={<Check size={15} />} onClick={handleCommit} disabled={!canCommit} loading={isCommitting}>
               {t("bulkImport.commit", { count: previewResult?.okCount ?? 0 })}
             </Button>
           )}
-          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onClose}>
-            {commitResult ? t("bulkImport.close") : t("bulkImport.cancel")}
-          </Button>
-        </div>
-      }
+        </>
+      )}
     >
-      <div className="space-y-4">
+      <div className="space-y-4 text-left">
         <InfoBanner text={t("bulkImport.formatHint")} />
-        <pre className="rounded border border-border bg-ink-300 px-3 py-2 text-xs text-txt-2 leading-5 select-all overflow-x-auto">
+        <pre className="overflow-x-auto rounded-xl bg-(--tapiz-bg-surface-muted) px-3 py-2 text-xs leading-5 text-txt-2 select-all">
 {`indexNumber,value\nPR 1/2024,18\nPR 2/2024,12`}
         </pre>
 
@@ -95,7 +86,6 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
             <Select
               value={columnId ?? ""}
               onChange={(e) => setColumnId(Number(e.target.value))}
-              className="rounded-sm h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1 outline-none"
             >
               {columns.map((col) => (
                 <option key={col.id} value={col.id}>
@@ -172,7 +162,7 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
 
         {/* Commit result. */}
         {commitResult && (
-          <div className="rounded-lg space-y-2 border border-border-hi bg-ink-300 p-3 text-xs">
+          <div className="space-y-2 rounded-xl border border-border p-3 text-xs">
             <p className="inline-flex items-center gap-1 font-semibold text-good">
               <Check size={13} />
               {t("bulkImport.result.applied", { count: commitResult.applied })}
@@ -193,7 +183,7 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
           </div>
         )}
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }
 

@@ -20,13 +20,13 @@
 }
 
 .slides-workspace {
-  height: clamp(32rem, calc(100svh - 14rem), 62rem);
+  height: clamp(32rem, calc(100svh - 6.75rem), 110rem);
 }
 
 .slides-filmstrip {
-  width: 220px;
-  min-width: 220px;
-  max-width: 220px;
+  width: 204px;
+  min-width: 204px;
+  max-width: 204px;
 }
 
 /* Editor entry/exit, so returning to the deck list eases out instead of cutting. */
@@ -58,38 +58,6 @@
   .slides-editor-pane.is-leaving {
     animation: none;
   }
-}
-
-.slides-deck-theme-icon {
-  display: grid;
-  width: 28px;
-  height: 22px;
-  flex: 0 0 auto;
-  grid-template-columns: 1fr 0.72fr;
-  grid-template-rows: 0.45fr 1fr;
-  gap: 2px;
-  overflow: hidden;
-  padding: 3px;
-  border: 1px solid;
-  border-radius: 7px;
-  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
-}
-
-.slides-deck-theme-icon i {
-  display: block;
-  border-radius: 2px;
-}
-
-.slides-deck-theme-icon i:first-child {
-  grid-column: 1 / -1;
-}
-
-.slides-deck-theme-icon i:nth-child(2) {
-  opacity: 0.9;
-}
-
-.slides-deck-theme-icon i:nth-child(3) {
-  border-radius: 999px;
 }
 
 .slides-text-content :where(p, h1, h2, h3, ul, ol, blockquote) {
@@ -173,142 +141,10 @@
   caret-color: var(--color-primary-300);
 }
 
-.slides-ribbon-tabs {
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
-}
-
-.slides-ribbon-tabs > button {
-  min-width: 0;
-  padding: 7px 13px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  color: var(--color-txt-3);
-  font-size: 0.75rem;
-  font-weight: 600;
-  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
-}
-
-.slides-ribbon-tabs > button:hover {
-  background: var(--color-ink-300);
-  color: var(--color-txt-1);
-}
-
-.slides-ribbon-tabs > button.is-active {
-  border-color: var(--tapiz-selected-border);
-  background: var(--tapiz-selected-soft);
-  color: var(--color-txt-1);
-}
-
-/*
- * Fixed height, not min-height: the ribbon's contents change with the selection
- * (selecting text swaps a one-line hint for two rows of controls), and a
- * content-driven height made the whole editor jump every time you clicked into
- * or out of a text box.
- *
- * `overflow: visible` is load-bearing: colour pickers and spacing menus are
- * in-flow popovers, so any clipping on this element cut them off at the ribbon's
- * edge and made the palette unreachable. Nothing may reintroduce an `overflow`
- * here — a tab that outgrows the width gets split into its own tab instead of
- * being made scrollable, so every control stays visible without scrolling.
- */
-.slides-ribbon {
-  display: flex;
-  height: 82px;
-  align-items: stretch;
-  flex-wrap: nowrap;
-  gap: 0;
-  overflow: visible;
-  padding: 4px 8px;
-}
-
 @media (max-width: 1023px) {
-  .slides-page:has(.slides-editor-pane) > :first-child {
-    display: none;
-  }
-
-  .slides-page {
-    gap: 0.75rem;
-    padding: 0.75rem 0;
-  }
-
   .slides-workspace {
-    height: max(44rem, calc(100svh - 1rem));
+    height: max(28rem, calc(100svh - 12.75rem));
     border-radius: 1rem;
-  }
-
-  .slides-browser-pane {
-    width: 100%;
-    border-right: 0;
-  }
-
-  .slides-empty-pane {
-    display: none;
-  }
-
-  .slides-editor-topbar {
-    display: grid;
-    height: auto;
-    min-height: 3.5rem;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 0.375rem;
-    padding: 0.5rem;
-  }
-
-  .slides-editor-brand,
-  .slides-editor-presence {
-    display: none;
-  }
-
-  .slides-editor-title {
-    min-width: 0;
-  }
-
-  .slides-editor-history {
-    gap: 0;
-    padding-left: 0.25rem;
-  }
-
-  .slides-editor-actions {
-    grid-column: 1 / -1;
-    width: 100%;
-    margin-left: 0;
-    padding-top: 0.375rem;
-    border-top: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
-    overflow-x: auto;
-    justify-content: flex-end;
-    gap: 0.25rem;
-  }
-
-  .slides-ribbon-tabs {
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-  }
-
-  .slides-ribbon-tabs > button {
-    flex: 0 0 auto;
-  }
-
-  .slides-ribbon {
-    height: auto;
-    min-height: 5.125rem;
-    flex-wrap: wrap;
-    overflow: visible;
-    padding-inline: 0.375rem;
-  }
-
-  .slides-ribbon-group {
-    flex: 1 1 9rem;
-    padding-inline: 0.375rem;
-  }
-
-  .slides-ribbon-style-group,
-  .slides-ribbon-themes-group,
-  .slides-review-command-group {
-    flex-basis: 100%;
   }
 
   .slides-editor-body {
@@ -325,14 +161,10 @@
     border-right: 0;
   }
 
-  .slides-filmstrip-header {
-    padding: 0.375rem 0.625rem;
-  }
-
   .slides-filmstrip-scroll {
     display: flex;
     gap: 0.75rem;
-    padding: 0 0.625rem 0.5rem;
+    padding: 0.5rem 0.625rem;
     overflow-x: auto;
     overflow-y: hidden;
   }
@@ -347,12 +179,8 @@
     min-height: 15rem;
   }
 
-  .slides-canvas-region > div:first-child {
+  .slides-canvas-region > .slides-canvas-stage {
     padding: 0.625rem 0.625rem 0.375rem;
-  }
-
-  .slides-zoom-bar {
-    padding: 0 0.5rem 0.375rem;
   }
 }
 
@@ -362,135 +190,6 @@
  * horizontal travel (which would fight the ribbon's own horizontal scrolling). The ribbon's fixed
  * height means the canvas below never moves while it plays.
  */
-@keyframes slides-ribbon-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(-7px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Duration/travel kept identical to Docs, so switching tabs feels the same in both editors. */
-.slides-ribbon-panel {
-  animation: slides-ribbon-panel-in 340ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
-}
-
-.slides-ribbon-edit-controls {
-  display: contents;
-}
-
-.slides-ribbon-edit-controls.is-disabled > .slides-ribbon-group {
-  opacity: 0.46;
-  filter: saturate(0.35);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slides-ribbon-panel {
-    animation: none;
-  }
-}
-
-.slides-ribbon-group {
-  display: grid;
-  min-width: 0;
-  /* Shrinkable, never growable: on a narrow viewport groups tighten up to stay
-     on one row rather than pushing the last ones out of sight. */
-  flex: 0 1 auto;
-  grid-template-rows: minmax(0, 1fr) 14px;
-  padding: 0 10px;
-  border-right: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
-}
-
-.slides-review-command {
-  display: grid;
-  min-width: 0;
-  width: 100%;
-  grid-template-columns: 38px minmax(0, 1fr);
-  align-items: center;
-  gap: 9px;
-  padding: 7px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: 11px;
-  background: color-mix(in srgb, var(--color-ink-300) 76%, transparent);
-  color: var(--color-txt-2);
-  text-align: left;
-  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
-}
-
-/* Review has two paired actions. Keeping each pair in an explicit row prevents
-   the second export card from being stacked beneath the first and spilling over
-   the fixed-height ribbon. */
-.slides-review-command-group {
-  flex-basis: 430px;
-}
-
-.slides-review-command-row {
-  display: grid;
-  min-width: 0;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.slides-review-command:hover {
-  border-color: var(--color-border-hi);
-  background: var(--color-ink-300);
-  color: var(--color-txt-1);
-}
-
-.slides-review-command-icon {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border-radius: 10px;
-  background: var(--tapiz-tile-bg);
-  color: var(--tapiz-tile-fg);
-}
-
-.slides-review-command strong,
-.slides-review-command small {
-  display: block;
-}
-
-.slides-review-command strong {
-  font-size: 0.75rem;
-  font-weight: 650;
-}
-
-.slides-review-command small {
-  margin-top: 2px;
-  overflow: hidden;
-  color: var(--color-txt-4);
-  font-size: 0.625rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.slides-ribbon-group:first-child {
-  padding-left: 4px;
-}
-
-.slides-ribbon-group:last-child {
-  border-right: 0;
-}
-
-.slides-ribbon-group-content {
-  display: flex;
-  min-height: 58px;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3px;
-}
-
-/* Preferred width rather than a hard floor, so the group can compress on a
-   narrow viewport instead of forcing the ribbon to overflow. */
-.slides-ribbon-style-group {
-  flex-basis: 470px;
-}
-
 .slides-color-picker > div:last-child {
   z-index: 80;
   border-color: color-mix(in srgb, var(--color-border-hi) 72%, transparent);
@@ -660,15 +359,10 @@
   background: color-mix(in srgb, var(--color-primary-300) 14%, var(--color-ink-400));
 }
 
-.slides-ribbon-themes-group {
-  flex-basis: 390px;
-}
-
 .slides-theme-chip {
   display: grid;
-  width: 64px;
+  width: 100%;
   height: 48px;
-  flex: 0 1 64px;
   grid-template-rows: 19px minmax(0, 1fr);
   gap: 3px;
   padding: 5px;
@@ -711,78 +405,6 @@
   white-space: nowrap;
 }
 
-.slides-theme-expand {
-  display: flex;
-  width: 30px;
-  height: 48px;
-  flex: 0 0 30px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--color-txt-2);
-  transition: background 140ms ease, border-color 140ms ease;
-}
-
-.slides-theme-expand:hover {
-  border-color: var(--color-border-hi);
-  background: var(--color-ink-300);
-}
-
-.slides-ribbon-group-label {
-  align-self: end;
-  overflow: hidden;
-  color: var(--color-txt-4);
-  font-size: 0.625rem;
-  font-weight: 600;
-  line-height: 14px;
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.slides-ribbon-slider {
-  width: 100%;
-  height: 16px;
-  margin: 0;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.slides-ribbon-slider::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-primary-300) 26%, var(--color-ink-400));
-}
-
-.slides-ribbon-slider::-webkit-slider-thumb {
-  width: 12px;
-  height: 12px;
-  margin-top: -4px;
-  appearance: none;
-  border: 2px solid var(--color-ink-100);
-  border-radius: 999px;
-  background: var(--color-primary-300);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-primary-300) 35%, transparent);
-}
-
-.slides-ribbon-slider::-moz-range-track {
-  height: 4px;
-  border: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-primary-300) 26%, var(--color-ink-400));
-}
-
-.slides-ribbon-slider::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--color-ink-100);
-  border-radius: 999px;
-  background: var(--color-primary-300);
-}
-
 .slides-player::before {
   content: none;
 }
@@ -810,42 +432,6 @@
   border-radius: 0;
   border: none;
   box-shadow: none;
-}
-
-/* Compact zoom dock above the notes, aligned with the lower-right canvas edge. */
-.slides-zoom-bar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.25rem;
-  padding: 0 0.75rem 0.5rem;
-  flex: 0 0 auto;
-}
-
-.slides-zoom-bar button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 26px;
-  min-width: 26px;
-  padding: 0 0.4rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-ink-100);
-  color: var(--color-txt-3);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.slides-zoom-bar button:hover {
-  border-color: var(--color-border-hi);
-  color: var(--color-txt-1);
-}
-
-.slides-zoom-bar .slides-zoom-value {
-  min-width: 56px;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Panning surface when zoomed past fit; the scrollbar itself stays hidden so
@@ -1123,7 +709,7 @@ html.dark .slides-player {
   padding: 40px;
   background: color-mix(in srgb, var(--slides-player-bg) 82%, transparent);
   backdrop-filter: blur(22px);
-  animation: deck-template-overlay-in 180ms ease-out both;
+  animation: slides-overview-in 180ms ease-out both;
 }
 
 .slides-player-overview-grid {
@@ -1344,58 +930,12 @@ html.dark .slides-player {
   }
 }
 
-.deck-template-overlay[data-state="open"] {
-  animation: deck-template-overlay-in 180ms ease-out both;
-}
-
-.deck-template-overlay[data-state="closed"] {
-  pointer-events: none;
-  animation: deck-template-overlay-out 220ms ease-in both;
-}
-
-.deck-template-dialog[data-state="open"] {
-  animation: deck-template-dialog-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.deck-template-dialog[data-state="closed"] {
-  animation: deck-template-dialog-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
-}
-
-@keyframes deck-template-overlay-in {
+@keyframes slides-overview-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes deck-template-overlay-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
-@keyframes deck-template-dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes deck-template-dialog-out {
-  from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(10px) scale(0.985);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .deck-template-overlay,
-  .deck-template-dialog,
   .slides-context-menu {
     animation-duration: 1ms !important;
   }
@@ -1412,8 +952,6 @@ html.a11y-reduce-motion .slides-editor-canvas {
   transition: none;
 }
 
-html.a11y-reduce-motion .deck-template-overlay,
-html.a11y-reduce-motion .deck-template-dialog,
 html.a11y-reduce-motion .slides-context-menu {
   animation-duration: 1ms !important;
 }
@@ -1433,46 +971,14 @@ html.a11y-reduce-motion .slides-player-overview {
   display: flex;
   flex: 0 0 auto;
   flex-direction: column;
-  border-top: 1px solid var(--color-border);
-  background: var(--color-ink-200);
-}
-
-.slides-notes-header {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.75rem;
-  color: var(--color-txt-3);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  text-align: left;
-  transition: color 0.15s ease;
-}
-
-.slides-notes-header:hover {
-  color: var(--color-txt-1);
-}
-
-/* Collapsed peek at the first line, so a slide with notes is recognisable
-   without expanding the pane. */
-.slides-notes-preview {
-  overflow: hidden;
-  color: var(--color-txt-4);
-  font-weight: 400;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.slides-notes-hint {
-  margin-left: auto;
-  color: var(--color-txt-4);
-  font-weight: 400;
+  border-top: 1px solid var(--tapiz-card-border);
+  background: var(--tapiz-card-bg);
 }
 
 .slides-notes-textarea {
   min-height: 4.5rem;
   max-height: 11rem;
-  padding: 0 0.75rem 0.6rem;
+  padding: 0.6rem 0.75rem;
   border: 0;
   background: transparent;
   color: var(--color-txt-1);
@@ -1493,49 +999,4 @@ html.a11y-reduce-motion .slides-player-overview {
 .slides-notes-textarea:disabled {
   cursor: not-allowed;
   opacity: 0.55;
-}
-
-/* --- Deck-wide find & replace (Ctrl+F) ----------------------------------- */
-.slides-find-panel {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  flex: 0 0 auto;
-  padding: 0.4rem 0.75rem;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-ink-200);
-}
-
-.slides-find-panel > button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  min-width: 28px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: var(--color-txt-2);
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.slides-find-panel > button:hover:not(:disabled) {
-  background: var(--color-ink-300);
-  color: var(--color-txt-1);
-}
-
-.slides-find-panel > button:disabled {
-  pointer-events: none;
-  opacity: 0.35;
-}
-
-.slides-find-panel > button.is-active {
-  border-color: var(--tapiz-selected-border);
-  background: var(--tapiz-selected-soft);
-  color: var(--color-txt-1);
-}
-
-.slides-find-divider {
-  width: 1px;
-  height: 20px;
-  background: var(--color-border);
 }

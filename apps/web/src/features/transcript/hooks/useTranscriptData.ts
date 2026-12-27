@@ -29,8 +29,7 @@ export function useTranscriptData() {
         attendedAllTime: attendance?.attendedAllTime ?? 0,
         totalSessionsAllTime: attendance?.totalSessionsAllTime ?? 0,
         exams: {
-          registered: subjectExams.filter((t) => t.isRegistered).length,
-          passed: subjectExams.filter((t) => t.isRegistered && new Date(t.examAt).getTime() < now).length,
+          past: subjectExams.filter((t) => t.isRegistered && new Date(t.examAt).getTime() < now).length,
           upcoming: subjectExams.filter((t) => t.isRegistered && new Date(t.examAt).getTime() >= now).length,
         },
       };

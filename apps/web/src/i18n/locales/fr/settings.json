@@ -1,76 +1,28 @@
 {
   "close": "Fermer",
-  "backToSettings": "Retour aux paramètres",
   "sidebar": {
     "settings": "Paramètres"
   },
   "page": {
-    "intro": "Gérez votre compte, votre sécurité et le fonctionnement de Tapiz.",
-    "chooseSection": "Choisir une catégorie de paramètres",
     "security": "Sécurité",
-    "descriptions": {
-      "account": "Informations personnelles, état du compte et stockage disponible pour votre rôle.",
-      "security": "Protégez l’accès avec un mot de passe, la vérification en deux étapes, des passkeys et l’historique des connexions.",
-      "appearance": "Ajustez le thème et la densité d'affichage sans toucher à votre contenu.",
-      "notifications": "Choisissez les rapports utiles par e-mail.",
-      "accessibility": "Réglez la lisibilité, la taille du texte et les animations.",
-      "language": "Choisissez la langue de la navigation, des messages et des contrôles.",
-      "guide": "Revoyez les fonctions les plus importantes disponibles pour votre rôle.",
-      "about": "Version de l’application, état du système et liens juridiques importants."
-    },
-    "groups": {
-      "account": "Compte",
-      "preferences": "Personnalisation",
-      "help": "Aide et informations"
-    },
+    "descriptions": {},
+    "groups": {},
     "back": "Tous les paramètres",
-    "search": "Rechercher un paramètre",
-    "searchEmpty": "Aucun paramètre ne correspond à la recherche."
+    "search": "Rechercher un paramètre"
   },
   "nav": {
-    "account": "Compte",
-    "appearance": "Apparence",
     "notifications": "Notifications",
-    "language": "Langue",
-    "guide": "Guide",
-    "about": "À propos",
-    "accessibility": "Accessibilité"
+    "about": "À propos"
   },
-  "sections": {
-    "account": "Compte",
-    "appearance": "Apparence",
-    "notifications": "Notifications",
-    "language": "Langue",
-    "guide": "Guide",
-    "appInfo": "Informations sur l'application",
-    "accessibility": "Accessibilité"
-  },
+  "sections": {},
   "appearance": {
-    "title": "Apparence",
-    "subtitle": "Thème et densité d'affichage",
-    "preferencesTitle": "Thème et affichage",
-    "themeTitle": "Thème",
-    "themeDesc": "Choisissez le mode clair ou sombre.",
-    "light": "Clair",
-    "dark": "Sombre",
-    "auto": "Automatique",
-    "densityTitle": "Densité d'affichage",
     "densityDesc": "Le mode compact resserre les tableaux, le menu et les espacements pour afficher plus de lignes.",
-    "density": {
-      "comfortable": "Confortable",
-      "compact": "Compact"
-    },
-    "homeTitle": "Page d'accueil",
-    "homeDesc": "Choisissez les cartes et raccourcis directement sur la page d'accueil, avec le bouton Personnaliser.",
-    "homeReset": "Rétablir par défaut",
+    "density": {},
     "pinsTitle": "Pages épinglées",
-    "pinsDesc": "Épinglez une page depuis le menu avec l'icône d'épingle. Elles apparaissent en haut du menu.",
     "pinsCount": "Épinglées : {{count}}",
     "pinsClear": "Tout désépingler"
   },
   "notifications": {
-    "title": "Notifications par e-mail",
-    "description": "Choisissez les messages automatiques que vous souhaitez recevoir.",
     "loadError": "Impossible de charger les préférences de notification.",
     "retry": "Réessayer",
     "sessionSummary": {
@@ -93,7 +45,6 @@
     },
     "categories": {
       "title": "Ce que vous recevez",
-      "description": "Choisissez les catégories et les canaux. Les alertes dans l’application apparaissent dans la cloche. L’e-mail est utilisé lorsqu’il est disponible.",
       "loadError": "Les catégories de notifications n’ont pas pu être chargées.",
       "updateError": "Cette préférence de notification n’a pas été enregistrée. La valeur précédente a été rétablie.",
       "channels": {
@@ -130,8 +81,7 @@
       },
       "target": {
         "label": "Élément lié",
-        "placeholder": "Choisissez un élément",
-        "focused": "Affichage : {{item}}"
+        "placeholder": "Choisissez un élément"
       }
     }
   },
@@ -141,14 +91,7 @@
     "assistant": "Personnel enseignant",
     "student": "Étudiant"
   },
-  "security": {
-    "signInTitle": "Méthodes de connexion",
-    "signInDesc": "Gérez votre mot de passe, la vérification en deux étapes et les clés d’accès.",
-    "activityTitle": "Sessions et activité",
-    "activityDesc": "Consultez les appareils et les lieux où votre compte a été utilisé.",
-    "connectionsTitle": "Connexion et applications",
-    "connectionsDesc": "Connectez un autre appareil par QR code et contrôlez les applications associées."
-  },
+  "security": {},
   "sessions": {
     "current": "Cet appareil",
     "unknownClient": "Appareil inconnu",
@@ -168,19 +111,13 @@
     "selectLabel": "Langue sélectionnée",
     "current": "Langue actuellement sélectionnée : {{language}}."
   },
-  "guide": {
-    "overviewTitle": "Aperçu rapide"
-  },
   "account": {
     "institutionTitle": "Établissement",
-    "institutionDesc": "La faculté et l’université associées à votre compte.",
     "security": "Sécurité",
     "changePassword": "Changer le mot de passe",
-    "changePasswordDesc": "Mettez à jour votre mot de passe de connexion. Un mot de passe robuste est recommandé.",
     "activeSession": "Session active",
     "activeSessionDesc": "Voir les détails de connexion actuels.",
     "qrLogin": "Connexion QR sur un autre appareil",
-    "qrLoginDesc": "Scannez le code QR affiché sur l'écran d'un autre appareil pour vous connecter sans mot de passe.",
     "qrScanning": "Scanner le code QR",
     "qrScanInstruction": "Pointez votre caméra vers le code QR affiché à l'écran.",
     "qrScanError": "Accès à la caméra refusé. Autorisez l'accès dans les paramètres de votre navigateur.",
@@ -189,19 +126,14 @@
     "qrScanExpired": "Le code QR a expiré. Actualisez la page sur l'autre appareil.",
     "qrScanFail": "Erreur de confirmation. Veuillez réessayer.",
     "qrScanClose": "Fermer le scanner",
-    "personalData": "Données personnelles",
     "editData": "Modifier les données",
-    "editDataDescAssistant": "Modifiez votre prénom, nom ou adresse e-mail.",
-    "editDataDescStudent": "Modifiez votre prénom, nom ou numéro de groupe.",
-    "deactivate": "Désactiver le compte",
-    "deactivateDesc": "Désactive définitivement l'accès. Les données restent enregistrées."
+    "deactivate": "Désactiver le compte"
   },
   "storage": {
     "title": "Stockage",
     "byosLabel": "Utilisez votre propre stockage",
     "byosDescEnabled": "Les fichiers sont stockés dans votre propre bucket.",
     "byosDescDisabled": "Les fichiers sont stockés sur le stockage partagé de Tapiz.",
-    "enableCta": "Connecter votre propre bucket",
     "disableCta": "Déconnecter",
     "formTitle": "Connectez votre propre stockage compatible S3",
     "formDesc": "Renseignez les informations de connexion de votre bucket. Les identifiants sont chiffrés et ne seront plus jamais affichés.",
@@ -220,21 +152,11 @@
     "successDisabled": "Retour au stockage partagé de Tapiz."
   },
   "profile": {
-    "title": "Modifier les données du compte",
     "descAssistant": "Mettez à jour votre prénom, nom ou adresse e-mail.",
     "descStudent": "Mettez à jour votre prénom, nom ou numéro de groupe.",
-    "identityTitle": "Informations principales",
-    "identityDescription": "Votre nom est visible par les enseignants, les étudiants et dans les registres.",
-    "contactTitle": "Coordonnées",
-    "contactDescription": "Cette adresse e-mail est utilisée pour la connexion et les notifications importantes.",
-    "studyTitle": "Informations d’études",
-    "studyDescription": "Le numéro de groupe aide à organiser les cours et peut rester vide.",
     "firstName": "Prénom",
-    "firstNamePlaceholder": "Saisissez le prénom",
     "lastName": "Nom de famille",
-    "lastNamePlaceholder": "Saisissez le nom",
     "email": "E-mail",
-    "emailPlaceholder": "Saisissez l'e-mail",
     "group": "Groupe (optionnel)",
     "groupPlaceholder": "ex. 1",
     "save": "Enregistrer les modifications",
@@ -248,9 +170,7 @@
     "loadError": "Les données du compte sont indisponibles pour le moment. Réessayez."
   },
   "deactivation": {
-    "title": "Désactiver le compte",
     "description": "Cette action est permanente et irréversible. Saisissez votre mot de passe actuel pour confirmer la désactivation.",
-    "confirmationTitle": "Confirmation d’identité",
     "confirmationDescription": "Saisissez deux fois votre mot de passe actuel pour éviter une désactivation accidentelle.",
     "currentPassword": "Mot de passe actuel",
     "confirmPassword": "Répéter le mot de passe actuel",
@@ -265,8 +185,6 @@
   "password": {
     "title": "Changer le mot de passe",
     "description": "Saisissez votre mot de passe actuel et choisissez-en un nouveau.",
-    "identityDescription": "Confirmez que vous êtes propriétaire du compte avec votre mot de passe actuel.",
-    "newDescription": "Utilisez au moins 8 caractères et évitez les mots de passe utilisés sur d’autres services.",
     "currentPassword": "Mot de passe actuel",
     "newPassword": "Nouveau mot de passe",
     "minChars": "Minimum 8 caractères",
@@ -295,5 +213,14 @@
     "underlineLinksDesc": "Les liens sont toujours soulignés pour rester visibles sans couleur.",
     "highContrast": "Contraste élevé",
     "highContrastDesc": "Texte et bordures renforcés, surfaces pleines et contour de focus marqué. Les décorations sont masquées."
+  },
+  "overview": {
+    "change": "Modifier",
+    "show": "Afficher",
+    "scan": "Scanner",
+    "qrHint": "Scannez le code sur un ordinateur pour vous connecter.",
+    "display": "Affichage et lecture",
+    "compact": "Affichage compact",
+    "group": "Groupe"
   }
 }

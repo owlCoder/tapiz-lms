@@ -1,12 +1,7 @@
 export * from "./hooks/useFlashcards";
 export * from "./hooks/usePublishedFlashcards";
-export { FlashcardSetCard } from "./components/FlashcardSetCard";
-export { FlashcardSetEmptyState } from "./components/FlashcardSetEmptyState";
 export { FlashcardSetForm } from "./components/FlashcardSetForm";
 export { FlashcardSetDetail } from "./components/FlashcardSetDetail";
-;
 export { PublishFlashcardsPanel } from "./components/PublishFlashcardsPanel";
-;
-;
-export { PublishedFlashcardSetList } from "./components/PublishedFlashcardSetList";
-export { PublishedSetsForStudent } from "./components/PublishedSetsForStudent";
+export { FlashcardSetWorkspace } from "./components/FlashcardSetWorkspace";
+export { FlashcardStudyMode } from "./components/FlashcardStudyMode";

@@ -2,6 +2,10 @@ import "./scrollGutter";
 export * from "./components/icons/index";
 export { DonutMetric } from "./components/data-display/DonutMetric";
 export type { DonutMetricProps } from "./components/data-display/DonutMetric";
+export { ListRow } from "./components/shared/ListRow";
+export type { ListRowProps } from "./components/shared/ListRow";
+export { Panel } from "./components/shared/Panel";
+export type { PanelProps } from "./components/shared/Panel";
 export { Sparkline } from "./components/data-display/Sparkline";
 export type { SparklineProps } from "./components/data-display/Sparkline";
 export { Accordion } from "./components/disclosure/Accordion";
@@ -61,6 +65,7 @@ export type {
 } from "./components/marketing/LandingNavbarShell";
 export { BaseModal } from "./components/modals/BaseModal";
 export type { BaseModalProps } from "./components/modals/BaseModal";
+export { useModalLifecycle } from "./components/modals/useModalLifecycle";
 export { ConfirmDialog, setConfirmDialogDefaults } from "./components/modals/ConfirmDialog";
 export type { ConfirmDialogProps } from "./components/modals/ConfirmDialog";
 export { Popover } from "./components/overlays/Popover";

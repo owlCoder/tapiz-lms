@@ -1,95 +1,57 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { useAuth } from "../../features/auth";
-import { DashboardHero } from "../../features/dashboard";
-import { adminService, useUniversities } from "../../features/admin";
-import { University as UniversityIcon, Faculty, Layers, Grid, Users, UserCheck, CheckSquare } from "@tapizlabs/ui";
-import { DashboardSections, ShortcutCards, useDashboardCustomization, type DashboardSectionDef, type DashboardShortcut } from "../../features/personalization";
-import { AppInfoCard } from "../../features/dashboard";
-import { StatusBar } from "../../features/dashboard";
+import { Briefcase, University as UniversityIcon, UserCheck, Users } from "@tapizlabs/ui";
 import { adminRoutes } from "../../app/routing/routeCatalog";
+import { adminService, InstitutionSummaryPanel, useUniversities } from "../../features/admin";
+import { AuditLogList, auditService, type AuditPageResult } from "../../features/audit";
+import { useAuth } from "../../features/auth";
+import { StatusPanel } from "../../features/dashboard";
+import { useNamespace } from "../../i18n/useNamespace";
+import { DayTitle } from "../../shared/components/ui/days/DayTitle";
+import { FigureLink } from "../../shared/components/ui/FigureLink";
 
 interface PageResult { total: number; }
 
 export default function AdminDashboardPage() {
   const { t } = useTranslation("dashboard");
+  useNamespace("audit");
   const { user } = useAuth();
-  const [now, setNow] = useState(new Date());
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  const { data: universities = [], isLoading: loadingUnivs } = useUniversities();
-
-  const { data: assistantsPage, isLoading: loadingAssistants } = useQuery<PageResult>({
+  const [now] = useState(() => new Date());
+  const { data: universities } = useUniversities();
+  const { data: assistants } = useQuery<PageResult>({
     queryKey: ["admin", "assistants", 1, ""],
     queryFn: () => adminService.getAssistants(1, 1, "").then((r) => r.data),
   });
-
-  const { data: studentsPage, isLoading: loadingStudents } = useQuery<PageResult>({
+  const { data: students } = useQuery<PageResult>({
     queryKey: ["admin", "students", 1, ""],
     queryFn: () => adminService.getStudents(1, 1, "").then((r) => r.data),
   });
-
-  const { data: managers = [], isLoading: loadingManagers } = useQuery<unknown[]>({
+  const { data: managers } = useQuery<unknown[]>({
     queryKey: ["admin", "faculty-managers"],
     queryFn: () => adminService.getFacultyManagers().then((r) => r.data),
   });
-
-
-  const defaultShortcuts: DashboardShortcut[] = [
-    { id: "universities", label: t("admin.modules.universities"), to: adminRoutes.institutions, meta: t("admin.modules.universitiesDesc"), icon: <UniversityIcon size={18} /> },
-    { id: "faculties",    label: t("admin.modules.faculties"),    to: adminRoutes.institutions, meta: t("admin.modules.facultiesDesc"),    icon: <Faculty size={18} /> },
-    { id: "departments",  label: t("admin.modules.departments"),  to: adminRoutes.institutions, meta: t("admin.modules.departmentsDesc"),  icon: <Grid size={18} /> },
-    { id: adminRoutes.assistants, label: t("admin.modules.assistants"), to: adminRoutes.assistants, meta: t("admin.modules.assistantsDesc"), icon: <Users size={18} /> },
-    { id: adminRoutes.students,   label: t("admin.modules.students"),   to: adminRoutes.students,   meta: t("admin.modules.studentsDesc"),   icon: <UserCheck size={18} /> },
-    { id: adminRoutes.managers,   label: t("admin.modules.managers"),   to: adminRoutes.managers,   meta: t("admin.modules.managersDesc"),   icon: <CheckSquare size={18} /> },
-  ];
-
-  const sections: DashboardSectionDef[] = [
-    {
-      id: "system",
-      title: t("admin.sections.system"),
-      render: () => (
-        <div className="flex flex-col gap-3">
-          <StatusBar />
-        </div>
-      ),
-    },
-    {
-      id: "modules",
-      title: t("admin.sections.modules"),
-      render: () => (dash.shortcuts.length > 0 ? <ShortcutCards shortcuts={dash.shortcuts} /> : null),
-    },
-    { id: "about", title: t("admin.sections.about"), render: () => <AppInfoCard live /> },
-  ];
-  const dash = useDashboardCustomization({
-    sections,
-    defaultShortcuts,
-    maxShortcuts: 9,
-    homeRoute: adminRoutes.home,
+  const { data: audit, isLoading: auditLoading } = useQuery<AuditPageResult>({
+    queryKey: ["audit", "recent"],
+    queryFn: () => auditService.getAll(1, 8).then((r) => r.data),
   });
 
   return (
-      <div className="flex flex-col gap-8 pb-4">
-        <DashboardHero
-          now={now}
-          firstName={user?.firstName ?? "Admin"}
-          roleLabel={t("admin.label")}
-          description={t("admin.description")}
-          metrics={[
-            { label: t("admin.kpi.universities"), value: loadingUnivs ? "-" : universities.length, icon: <Layers size={15} /> },
-            { label: t("admin.kpi.assistants"), value: loadingAssistants ? "-" : assistantsPage?.total ?? "-", icon: <Users size={15} /> },
-            { label: t("admin.kpi.students"), value: loadingStudents ? "-" : studentsPage?.total ?? "-", icon: <UserCheck size={15} /> },
-            { label: t("admin.kpi.managers"), value: loadingManagers ? "-" : managers.length, icon: <CheckSquare size={15} /> },
-          ]}
-        />
-
-        <DashboardSections customization={dash} />
+    <div className="flex flex-col gap-3 pb-6">
+      <DayTitle now={now} firstName={user?.firstName ?? "Admin"}>{null}</DayTitle>
+      <div data-help="numbers" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <FigureLink to={adminRoutes.institutions} label={t("admin.modules.institutions")} value={universities?.length ?? "-"} icon={<UniversityIcon size={16} />} hint={t("admin.modules.institutionsDesc")} />
+        <FigureLink to={adminRoutes.managers} label={t("admin.modules.managers")} value={managers?.length ?? "-"} icon={<Briefcase size={16} />} hint={t("admin.modules.managersDesc")} />
+        <FigureLink to={adminRoutes.assistants} label={t("admin.modules.assistants")} value={assistants?.total ?? "-"} icon={<Users size={16} />} hint={t("admin.modules.assistantsDesc")} />
+        <FigureLink to={adminRoutes.students} label={t("admin.modules.students")} value={students?.total ?? "-"} icon={<UserCheck size={16} />} hint={t("admin.modules.studentsDesc")} />
       </div>
+      <div className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <div className="flex min-w-0 flex-col gap-3">
+          <div data-help="system" className="grid min-w-0"><StatusPanel /></div>
+          <InstitutionSummaryPanel />
+        </div>
+        <AuditLogList entries={audit?.data ?? []} total={audit?.total} isLoading={auditLoading} />
+      </div>
+    </div>
   );
 }
-

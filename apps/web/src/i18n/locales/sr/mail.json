@@ -1,8 +1,6 @@
 {
   "page": {
-    "title": "Pošta",
-    "subtitle": "Povežite svoj imejl nalog i čitajte/šaljite poruke direktno iz Tapiz-a.",
-    "info": "Nove poruke se automatski sinhronizuju dok je pošta otvorena. Dugme Osveži odmah proverava server."
+    "title": "Pošta"
   },
   "empty": {
     "title": "Nemate povezan nalog",
@@ -11,16 +9,13 @@
   "accounts": {
     "title": "Nalozi",
     "add": "Dodaj nalog",
-    "empty": "Nema povezanih naloga.",
-    "remove": "Ukloni",
+    "remove": "Ukloni nalog",
     "reauthNeeded": "Potrebna ponovna prijava",
     "deleteTitle": "Ukloni nalog",
-    "deleteDescription": "Da li ste sigurni da želite da uklonite ovaj imejl nalog? Ova radnja se ne može poništiti."
+    "deleteDescription": "Nalog {{email}} se uklanja iz aplikacije. Poruke na serveru pošte ostaju."
   },
   "folders": {
-    "title": "Folderi",
-    "empty": "Nema foldera.",
-    "selectPrompt": "Izaberite folder da biste videli poruke."
+    "label": "Folderi"
   },
   "messages": {
     "title": "Poruke",
@@ -32,7 +27,12 @@
     "bulkDelete": "Obriši",
     "bulkDeleteForever": "Obriši trajno",
     "bulkDeleteForeverTitle": "Trajno obriši poruke",
-    "bulkDeleteForeverDescription": "Da li ste sigurni da želite trajno da obrišete {{count}} poruka(e)? Ova radnja se ne može poništiti."
+    "select": "Izaberi poruku: {{subject}}",
+    "unread": "Nepročitano",
+    "bulkDeleteForeverDescription_one": "{{count}} poruka će biti trajno obrisana. Ne može se vratiti.",
+    "bulkDeleteForeverDescription_few": "{{count}} poruke će biti trajno obrisane. Ne mogu se vratiti.",
+    "bulkDeleteForeverDescription_other": "{{count}} poruka će biti trajno obrisano. Ne mogu se vratiti.",
+    "selectAll": "Sve"
   },
   "detail": {
     "emptyTitle": "Izaberite poruku",
@@ -43,7 +43,9 @@
     "deleteForever": "Obriši trajno",
     "deleteForeverTitle": "Trajno obriši poruku",
     "deleteForeverDescription": "Da li ste sigurni da želite trajno da obrišete ovu poruku? Ova radnja se ne može poništiti.",
-    "attachments": "Prilozi"
+    "attachments": "Prilozi",
+    "title": "Poruka",
+    "back": "Nazad"
   },
   "compose": {
     "new": "Nova poruka",
@@ -57,11 +59,9 @@
     "attachmentsLabel": "Prilozi",
     "attachFile": "Dodaj prilog",
     "removeAttachment": "Ukloni prilog",
-    "cancel": "Otkaži",
+    "cancel": "Odustani",
     "send": "Pošalji",
     "sending": "Slanje...",
-    "close": "Zatvori",
-    "sentTitle": "Poruka poslata",
     "sentDescription": "Vaša poruka je uspešno poslata.",
     "wrote": "je napisao/la",
     "errors": {
@@ -74,7 +74,7 @@
   "addAccount": {
     "title": "Dodaj imejl nalog",
     "subtitle": "Povežite univerzitetski, Gmail, Outlook ili proizvoljni IMAP/SMTP nalog.",
-    "privacyNotice": "Vaša lozinka je šifrovana i bezbedno čuvana, vezana isključivo za vaš Tapiz LMS nalog. Niko drugi - ni drugi korisnici, ni Tapiz osoblje - nema pristup vašoj lozinci ni vašoj pošti.",
+    "privacyNotice": "Lozinka se čuva šifrovana i služi samo za povezivanje sa vašim nalogom pošte.",
     "presetLabel": "Provajder",
     "presetPlaceholder": "Izaberite provajdera...",
     "emailLabel": "Imejl adresa",
@@ -89,13 +89,13 @@
     "smtpPasswordPlaceholder": "Ostavite prazno da koristite istu lozinku",
     "testConnection": "Testiraj konekciju",
     "testing": "Testiranje...",
-    "imapStatus": "Imap: {{status}}",
-    "smtpStatus": "Smtp: {{status}}",
+    "imapStatus": "IMAP: {{status}}",
+    "smtpStatus": "SMTP: {{status}}",
     "ok": "uspešno",
     "failed": "neuspešno",
     "save": "Sačuvaj",
     "saving": "Čuvanje...",
-    "cancel": "Otkaži",
+    "cancel": "Odustani",
     "errors": {
       "emailRequired": "Imejl adresa je obavezna.",
       "hostRequired": "IMAP i SMTP server su obavezni.",

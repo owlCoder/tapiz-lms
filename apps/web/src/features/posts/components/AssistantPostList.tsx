@@ -1,81 +1,86 @@
+import { Button, ConfirmDialog, EmptyState, Megaphone, Pin, Plus, StatusBadge, Trash } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
-import { PostForm } from "./post-form";
-import { ConfirmDialog } from "@tapizlabs/ui";
-import { DeferredPanel } from "../../../shared/components/overlays/DeferredPanel";
 import { Pagination } from "../../../shared/components/shared/Pagination";
-import { SkeletonPostList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import * as Icon from "@tapizlabs/ui";
+import { ListDetail } from "../../../shared/components/ui/ListDetail";
+import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
+import { SelectList } from "../../../shared/components/ui/SelectList";
+import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
+import { timeAgo } from "../../../utils/date";
 import { SubjectStorageUsageBar } from "../../subjects";
-import {
-  AssistantPostRow,
-  PAGE_SIZE,
-  PostsHeader,
-  type AssistantPostListProps,
-  useAssistantPostListManager,
-} from "./assistant-post-list";
-import { PostsEmptyState } from "./post-list/PostsEmptyState";
+import { AssistantPostDetail, PAGE_SIZE, useAssistantPostListManager } from "./assistant-post-list";
+import { PostForm } from "./post-form";
 
-export function AssistantPostList({ subjectId, createOpen, onCreateOpenChange }: AssistantPostListProps) {
+interface AssistantPostListProps {
+  subjectId: number;
+  subjectName: string;
+}
+
+/** The posts of one subject, newest first with pinned ones on top. */
+export function AssistantPostList({ subjectId, subjectName }: AssistantPostListProps) {
   const { t } = useTranslation("subjects");
-  const manager = useAssistantPostListManager({ subjectId, createOpen, onCreateOpenChange });
+  const manager = useAssistantPostListManager(subjectId);
+  // On a wide screen the first post is open from the start.
+  const shown = manager.posts.find((post) => post.id === manager.selectedId) ?? manager.posts[0] ?? null;
+  const add = <Button variant="primary" icon={<Plus size={16} />} onClick={manager.openNew}>{t("posts.new")}</Button>;
 
   return (
-    <div className="tapiz-stagger flex flex-col gap-4">
-      <PostsHeader
-        total={manager.total}
-      />
+    <>
+      <ScreenTitle
+        title={t("postsPage.title")}
+        subtitle={manager.listPending ? subjectName : `${subjectName} · ${t("posts.count", { count: manager.total })}`}
+      >
+        {add}
+      </ScreenTitle>
+
+      {manager.listPending ? (
+        <PageLoadingState />
+      ) : manager.total === 0 || !shown ? (
+        <EmptyState size="large" icon={<Megaphone />} title={t("posts.emptyAssistantTitle")} description={t("posts.emptyAssistantBody")} action={add} />
+      ) : (
+        <ListDetail
+          chosen={manager.selectedId !== null}
+          list={(
+            <SelectList
+              items={manager.posts.map((post) => ({
+                id: post.id,
+                title: post.title,
+                meta: [timeAgo(post.createdAt), post.attachmentCount > 0 ? t("posts.files", { count: post.attachmentCount }) : null].filter(Boolean).join(" · "),
+                badge: !post.isPublished
+                  ? <StatusBadge variant="default" label={t("posts.draft")} />
+                  : post.pinnedAt ? <Pin size={14} aria-label={t("posts.pinned")} /> : undefined,
+              }))}
+              selectedId={shown.id}
+              onSelect={manager.setSelectedId}
+              footer={manager.totalPages > 1
+                ? <Pagination page={manager.page} totalPages={manager.totalPages} totalItems={manager.total} pageSize={PAGE_SIZE} onChange={manager.onPageChange} />
+                : undefined}
+            />
+          )}
+          detail={(
+            <AssistantPostDetail
+              key={shown.id}
+              post={shown}
+              opening={manager.openingId === shown.id}
+              onBack={() => manager.setSelectedId(null)}
+              onEdit={() => void manager.openEditor(shown.id)}
+              onDelete={() => manager.setDeleteId(shown.id)}
+              onTogglePublish={() => manager.onTogglePublish(shown.id, !shown.isPublished)}
+              onTogglePin={() => manager.onTogglePin(shown.id, !shown.pinnedAt)}
+            />
+          )}
+        />
+      )}
 
       <SubjectStorageUsageBar subjectId={subjectId} />
 
-      <DeferredPanel value={manager.showNew || null}>
-        {(_value, open) => (
-          <PostForm
-            subjectId={subjectId}
-            post={null}
-            isOpen={open}
-            onDone={manager.onCreateDone}
-            onCancel={() => manager.setShowNew(false)}
-            invalidateKey={manager.invalidateKey}
-          />
-        )}
-      </DeferredPanel>
-
-      {manager.listPending && <SkeletonPostList />}
-      {!manager.isLoading && manager.posts.length === 0 && <PostsEmptyState isAssistant />}
-
-      {manager.posts.length > 0 && (
-        <div
-          className={`grid grid-cols-1 gap-3 transition-opacity duration-150 lg:grid-cols-2 ${
-            manager.isLoading ? "opacity-60" : "opacity-100"
-          }`}
-        >
-          {manager.posts.map((post) => (
-            <AssistantPostRow
-              key={post.id}
-              post={post}
-              subjectId={subjectId}
-              invalidateKey={manager.invalidateKey}
-              isEditing={manager.editingId === post.id}
-              onStartEdit={() => {
-                manager.setEditingId(post.id);
-                manager.setShowNew(false);
-              }}
-              onCancelEdit={() => manager.setEditingId(null)}
-              onDelete={() => manager.setDeleteId(post.id)}
-              onTogglePublish={() => manager.onTogglePublish(post.id, !post.isPublished)}
-              onTogglePin={() => manager.onTogglePin(post.id, !post.pinnedAt)}
-            />
-          ))}
-        </div>
-      )}
-
-      {manager.totalPages > 1 && (
-        <Pagination
-          page={manager.page}
-          totalPages={manager.totalPages}
-          totalItems={manager.total}
-          pageSize={PAGE_SIZE}
-          onChange={manager.onPageChange}
+      {manager.editing !== null && (
+        <PostForm
+          subjectId={subjectId}
+          subjectName={subjectName}
+          post={manager.editing === "new" ? null : manager.editing}
+          onDone={manager.saved}
+          onCancel={manager.closeEditor}
+          invalidateKey={manager.invalidateKey}
         />
       )}
 
@@ -87,10 +92,10 @@ export function AssistantPostList({ subjectId, createOpen, onCreateOpenChange }:
           loading={manager.deletePending}
           onConfirm={manager.onDeleteConfirm}
           onCancel={() => manager.setDeleteId(null)}
-          icon={<Icon.Trash size={16} />}
+          icon={<Trash size={16} />}
           danger
         />
       )}
-    </div>
+    </>
   );
 }

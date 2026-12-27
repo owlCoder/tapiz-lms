@@ -17,6 +17,8 @@ import { createReportRouter } from "../../presentation/routes/report/reportRoute
 import { createScoreSheetRouter } from "../../presentation/routes/scoresheet/scoreSheetRoutes";
 import { createSessionRouter } from "../../presentation/routes/session/sessionRoutes";
 import { createStudentRouter } from "../../presentation/routes/student/studentRoutes";
+import { TranscriptService } from "../../Application/services/student/TranscriptService";
+import { TranscriptPdfClient } from "../../Application/services/student/TranscriptPdfClient";
 import { createSubjectRouter } from "../../presentation/routes/subject/subjectRoutes";
 import { createSheetVersionRouter } from "../../presentation/routes/scoresheet/scoresheetVersionRoutes";
 import { createHealthRouter } from "../../presentation/routes/system/healthRoutes";
@@ -29,6 +31,7 @@ import { createInstitutionRouter } from "../../presentation/routes/institution/i
 import { createAdminRouter } from "../../presentation/routes/admin/adminRoutes";
 import { createDepartmentQuotaRouter } from "../../presentation/routes/admin/departmentQuotaRoutes";
 import { createStudentImportRouter } from "../../presentation/routes/admin/studentImportRoutes";
+import { setActingFacultyLookup } from "../../presentation/middleware/auth";
 import { createFacultyManagerRouter } from "../../presentation/routes/faculty-manager/facultyManagerRoutes";
 import { createTodoRouter } from "../../presentation/routes/todo/todoRoutes";
 import { createNewsRouter } from "../../presentation/routes/news/newsRoutes";
@@ -72,6 +75,12 @@ export function buildAppRouters(
   repos: AppRepositories,
   quizSubmitFlush: QuizSubmitFlushService,
 ): AppRouters {
+  // A super admin names the faculty per request; this is how the middleware checks it exists.
+  setActingFacultyLookup(async (id) => {
+    const found = await repos.facultyRepo.findById(id);
+    return found.ok ? found.value : null;
+  });
+
   return {
     auth: createAuthRouter(
       services.authService,
@@ -103,7 +112,14 @@ export function buildAppRouters(
       services.bulkGradeImportService,
     ),
     session: createSessionRouter(services.sessionService),
-    student: createStudentRouter(services.studentService),
+    student: createStudentRouter(services.studentService, new TranscriptService({
+      students: services.studentService,
+      subjects: services.subjectService,
+      sheets: services.scoreSheetService,
+      attendance: services.attendanceService,
+      exams: services.examService,
+      pdf: new TranscriptPdfClient({ baseUrl: process.env.PDF_SERVICE_URL ?? "", secret: process.env.PDF_SERVICE_SECRET ?? "" }),
+    })),
     subject: createSubjectRouter(
       services.subjectService,
       services.subjectTemplateService,

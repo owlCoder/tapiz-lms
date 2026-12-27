@@ -22,8 +22,8 @@ async function prepare(page: Page, attendanceError = false, showWhatsNew = false
   await page.addInitScript(({ version, showWhatsNew }) => {
     const claims = { sub: 1, role: "student", firstName: "Ana", lastName: "Student", plan: "pro", facultyId: 1, universityId: 1, exp: Math.floor(Date.now() / 1000) + 3600 };
     const token = `${btoa('{"alg":"HS256"}')}.${btoa(JSON.stringify(claims))}.synthetic`;
-    localStorage.setItem("token", token);
-    localStorage.setItem("user", JSON.stringify({ ...claims, token }));
+    sessionStorage.setItem("synthetic-token", token);
+    localStorage.setItem("user", JSON.stringify(claims));
     localStorage.setItem("ev-lang", "sr");
     localStorage.setItem("ev-theme", "dark");
     if (showWhatsNew) localStorage.removeItem("tapiz_whats_new_seen_version");
@@ -37,6 +37,11 @@ async function prepare(page: Page, attendanceError = false, showWhatsNew = false
       return route.abort();
     }
     const path = url.pathname.slice(4);
+    // The access token is not stored, so a page load trades the session cookie for one.
+    if (path === "/auth/refresh") {
+      const token = await page.evaluate(() => sessionStorage.getItem("synthetic-token"));
+      return route.fulfill({ json: { token, role: "student", firstName: "Ana", lastName: "Student" } });
+    }
     if (path === "/attendance/my" && attendanceError) return route.fulfill({ status: 503, json: { code: "INTERNAL_ERROR" } });
     const responses: Record<string, unknown> = {
       "/subjects/enrolled": [subject, { ...subject, id: 2, name: "Matematika", code: "MAT", sessionTypeLimits: { Predavanja: 0 } }],
@@ -72,7 +77,7 @@ test("What's New downloads only displayed illustrations and preserves slide navi
   }] }));
   await page.goto("/dashboard?subjectId=1");
   const dialog = page.getByRole("dialog");
-  const art = dialog.locator('svg[viewBox="0 0 640 360"]:not([aria-hidden])');
+  const art = dialog.locator("svg.whatsnew-art");
   await expect(art).toBeVisible();
   expect(illustrations.size).toBe(1);
   await dialog.getByRole("button", { name: misc.whatsNew.next, exact: true }).click();
@@ -136,37 +141,37 @@ for (const width of [320, 390, 768, 1280]) {
     const pageErrors: string[] = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto("/dashboard?subjectId=1");
-    const nav = page.getByRole("tablist", { name: "Aktivnosti predmeta" });
-    await expect(nav.getByRole("tab")).toHaveCount(10, { timeout: 20_000 });
-    await expect(nav.getByRole("tab").first()).toHaveAccessibleName("Prisustvo");
-    await expect(nav.getByRole("tab", { name: "Prisustvo" })).toHaveAttribute("aria-selected", "true");
+    const nav = page.getByRole("navigation", { name: "Aktivnosti predmeta" });
+    await expect(nav.getByRole("link")).toHaveCount(10, { timeout: 20_000 });
+    await expect(nav.getByRole("link").first()).toHaveAccessibleName("Prisustvo");
     await expect(page.getByRole("main").getByText("Prisustvo na 1 od 2 termina")).toBeVisible();
     expect(await nav.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    for (const tab of await nav.getByRole("tab").all()) {
-      const box = await tab.boundingBox();
+    for (const link of await nav.getByRole("link").all()) {
+      const box = await link.boundingBox();
       expect(box).not.toBeNull();
       expect(box!.x).toBeGreaterThanOrEqual(0);
       expect(box!.x + box!.width).toBeLessThanOrEqual(width);
       expect(box!.height).toBeGreaterThanOrEqual(44);
     }
     if (width === 390) await page.getByRole("region", { name: "Aktivnosti predmeta", exact: true }).screenshot({ path: testInfo.outputPath("attendance-mobile.png") });
-    await nav.getByRole("tab", { name: "Objave" }).click();
-    await expect(page.getByRole("tabpanel")).toContainText("Nema objava za ovaj predmet.");
-    await nav.getByRole("tab", { name: "Prisustvo" }).click();
-    await expect(page.getByRole("tabpanel")).toContainText("Evidentirani termini");
+    await nav.getByRole("link", { name: "Objave" }).click();
+    await expect(page.getByRole("region", { name: "Objave", exact: true })).toContainText("Ovde se pojavljuju obaveštenja sa ovog predmeta.");
+    await page.getByRole("main").getByRole("link", { name: subject.name }).click();
+    await nav.getByRole("link", { name: "Prisustvo" }).click();
+    await expect(page.getByRole("region", { name: "Prisustvo", exact: true })).toContainText("Evidentirani termini");
     expect(pageErrors).toEqual([]);
   });
 }
 
-test("attendance deep links allow switching tabs and subject rules follow the selection", async ({ page }) => {
+test("attendance deep links open their page and subject rules follow the selection", async ({ page }) => {
   await prepare(page);
   await page.goto("/dashboard?subjectId=1&tab=attendance");
-  await expect(page.getByRole("main").getByText("Prisustvo u redu")).toBeVisible({ timeout: 20_000 });
-  await page.getByRole("tab", { name: "Objave" }).click();
-  await expect(page).toHaveURL(/tab=announcements/);
-  await page.getByRole("button", { name: "Promeni", exact: true }).click();
-  await page.getByRole("dialog").getByRole("button", { name: /Matematika/ }).click();
+  await expect(page.getByRole("heading", { name: "Prisustvo", level: 1 })).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("main").getByRole("link", { name: subject.name }).click();
+  await expect(page.getByRole("main").getByText("Prisustvo u redu")).toBeVisible();
+  await page.getByRole("button", { name: /Aktivni predmet/ }).click();
+  await page.getByRole("list", { name: "Odabir predmeta" }).getByRole("button", { name: /Matematika/ }).click();
   await expect(page).toHaveURL(/subjectId=2/);
   await expect(page.getByRole("main").getByText("Prisustvo ispod uslova")).toBeVisible();
 });

@@ -1,15 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Clock, Select, UserCheck } from "@tapizlabs/ui";
+import { Clock, UserCheck } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES } from "../../../../constants/SessionTypes";
-import { SegmentedTabs } from "../../../../shared/components/ui/segmentedTabs";
-
-const TYPE_ICON_CLS: Record<SessionType, string> = {
-  "Predavanja":           "text-txt-3",
-  "Računarske vežbe":     "text-primary-300",
-  "Auditorne vežbe":      "text-signal-400",
-  "Laboratorijske vežbe": "text-cat-violet",
-  "Konsultacije":         "text-txt-1",
-};
+import { FilterChip } from "../../../../shared/components/ui/FilterChip";
 
 interface TypeFilterProps {
   active: SessionType | null;
@@ -17,49 +9,17 @@ interface TypeFilterProps {
   onChange: (t: SessionType | null) => void;
 }
 
+/** Narrows what is shown to one kind of session; absent while a subject has only one kind. */
 export function TypeFilterBar({ active, available, onChange }: TypeFilterProps) {
   const { t } = useTranslation("attendance");
   if (available.size < 2) return null;
 
-  const allLabel = t("sessionTypes.all", { defaultValue: "Svi" });
-  const availableList = ALL_SESSION_TYPES.filter((type) => available.has(type));
-
   return (
-    <>
-      {/* Mobile: native select. Visibility lives on wrappers: the DS roots set their own
-          display, which would override a `hidden` passed through className. */}
-      <div className="w-full md:hidden">
-      <Select
-        className="w-full"
-        value={active ?? ""}
-        onChange={(e) => onChange(e.target.value === "" ? null : e.target.value as SessionType)}
-      >
-        <option value="">{allLabel}</option>
-        {availableList.map((type) => (
-          <option key={type} value={type}>
-            {t(`sessionTypes.${type}`, { defaultValue: type })}
-          </option>
-        ))}
-      </Select>
-      </div>
-
-      {/* Desktop: pill tabs */}
-      <div className="hidden md:block">
-      <SegmentedTabs
-        activeId={active ?? ""}
-        onChange={(next) => onChange(next === "" ? null : (next as SessionType))}
-        items={[
-          { id: "", label: allLabel, icon: <UserCheck size={14} /> },
-          ...availableList.map((type) => ({
-            id: type,
-            label: t(`sessionTypes.${type}`, { defaultValue: type }),
-            icon: <Clock size={14} className={TYPE_ICON_CLS[type]} />,
-          })),
-        ]}
-      />
-      </div>
-    </>
+    <div className="flex flex-wrap gap-2">
+      <FilterChip icon={<UserCheck size={13} />} label={t("sessionTypes.all", { defaultValue: "Svi" })} active={active === null} onClick={() => onChange(null)} />
+      {ALL_SESSION_TYPES.filter((type) => available.has(type)).map((type) => (
+        <FilterChip key={type} icon={<Clock size={13} />} label={t(`sessionTypes.${type}`, { defaultValue: type })} active={active === type} onClick={() => onChange(type)} />
+      ))}
+    </div>
   );
 }
-
-

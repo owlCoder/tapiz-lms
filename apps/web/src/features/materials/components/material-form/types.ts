@@ -1,12 +1,9 @@
-import type { ChangeEvent, RefObject } from "react";
 import type { MaterialAttachmentDto } from "../../models/MaterialAttachmentDto";
 import type { MaterialDetailDto } from "../../models/MaterialDetailDto";
 
 export interface MaterialFormProps {
   subjectId: number;
   material?: MaterialDetailDto | null;
-  /** Controls the SidePanel open/close (drives the slide animation). Defaults to true. */
-  isOpen?: boolean;
   onDone: () => void;
   onCancel: () => void;
   invalidateKey: readonly unknown[];
@@ -35,13 +32,11 @@ export interface MaterialFormManager {
   deletingId: number | null;
   error: string | null;
   setError: (value: string | null) => void;
-  fileInputRef: RefObject<HTMLInputElement | null>;
   savePending: boolean;
-  handleFileSelect: (e: ChangeEvent<HTMLInputElement>) => Promise<void>;
+  addFiles: (files: File[]) => Promise<void>;
   handleDeleteAttachment: (attachmentId: number) => Promise<void>;
   handleDownload: (attachmentId: number) => Promise<void>;
   removePendingFile: (index: number) => void;
-  openFilePicker: () => void;
   clearSchedule: () => void;
   handleSave: () => void;
 }

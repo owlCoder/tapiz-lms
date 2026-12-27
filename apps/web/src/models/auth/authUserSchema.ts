@@ -4,7 +4,6 @@ import { USER_ROLES } from "../../types/UserRole";
 const authUserRoleSchema = z.enum(USER_ROLES);
 
 export const storedAuthUserSchema = z.object({
-  token: z.string().min(1),
   role: authUserRoleSchema,
   firstName: z.string().catch(""),
   lastName: z.string().catch(""),

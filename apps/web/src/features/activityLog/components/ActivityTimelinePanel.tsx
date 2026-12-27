@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Calendar, History, Panel, SegmentedTabs } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useMyActivity, useFacultyActivity } from "../hooks/useActivityLog";
 import { ActivityTimeline } from "./ActivityTimeline";
@@ -26,44 +27,29 @@ export function ActivityTimelinePanel({ mode = "my" }: ActivityTimelinePanelProp
   const totalPages = data?.totalPages ?? 1;
   const totalItems = data?.total ?? 0;
 
-  const handleRangeChange = (nextDays: 7 | 14 | 30) => {
-    setDays(nextDays);
-    setPage(1);
-  };
-
   return (
-    <div className="tapiz-card p-4">
-      <div className="mb-3 flex items-center gap-2">
-        <span className="text-sm font-medium text-txt-1">{t("activity.title")}</span>
-        <div className="ml-auto flex gap-1">
-          {([7, 14, 30] as const).map((d) => (
-            <button
-              key={d}
-              type="button"
-              onClick={() => handleRangeChange(d)}
-              className={`rounded-md px-2 py-1 text-xs transition-colors ${
-                days === d
-                  ? "bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
-                  : "bg-ink-300 text-txt-2 hover:bg-ink-400"
-              }`}
-            >
-              {t("activity.rangeDays", { count: d })}
-            </button>
-          ))}
-        </div>
+    <Panel
+      title={t("activity.title")}
+      icon={<History size={16} />}
+      action={
+        <SegmentedTabs
+          items={([7, 14, 30] as const).map((d) => ({ id: String(d), label: t("activity.rangeDays", { count: d }), icon: <Calendar size={14} /> }))}
+          activeId={String(days)}
+          onChange={(id) => {
+            setDays(Number(id));
+            setPage(1);
+          }}
+        />
+      }
+    >
+      <div className="border-t border-(--tapiz-card-border) p-4">
+        <ActivityTimeline items={items} loading={isLoading} />
+        {!isLoading && totalPages > 1 ? (
+          <div className="mt-4">
+            <Pagination page={page} totalPages={totalPages} onChange={setPage} totalItems={totalItems} pageSize={PAGE_SIZE} />
+          </div>
+        ) : null}
       </div>
-      <ActivityTimeline items={items} loading={isLoading} />
-      {!isLoading && totalPages > 1 ? (
-        <div className="mt-4 pt-2">
-          <Pagination
-            page={page}
-            totalPages={totalPages}
-            onChange={setPage}
-            totalItems={totalItems}
-            pageSize={PAGE_SIZE}
-          />
-        </div>
-      ) : null}
-    </div>
+    </Panel>
   );
 }

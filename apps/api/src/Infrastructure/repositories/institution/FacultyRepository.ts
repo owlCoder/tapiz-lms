@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { faculties } from "../../db/schema";
+import { assistants, departments, faculties, facultyManagers, students, studyPrograms } from "../../db/schema";
 import type { Faculty } from "../../../Domain/models/Faculty";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import { MessageCode } from "../../../shared/errorCode";
@@ -21,7 +21,6 @@ function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
     website: row.website,
     plan: row.plan as Faculty["plan"],
     licenseActive: row.licenseActive,
-    licenseId: row.licenseId ?? null,
     licenseExpiresAt: row.licenseExpiresAt,
     licenseUpdatedAt: row.licenseUpdatedAt,
     isActive: row.isActive,
@@ -89,6 +88,15 @@ export class FacultyRepository implements IFacultyRepository {
       this.logger.error("[FacultyRepository.update]", err);
       return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
+  }
+
+  /** Whether people or academic structure still belong to the faculty. */
+  hasDependents(id: number): Promise<Result<boolean>> {
+    return repoTry("FacultyRepository.hasDependents", MessageCode.INTERNAL_ERROR, async () => {
+      const found = await Promise.all([students, assistants, facultyManagers, departments, studyPrograms].map((table) =>
+        this.db.select({ id: table.id }).from(table).where(eq(table.facultyId, id)).limit(1)));
+      return found.some((rows) => rows.length > 0);
+    });
   }
 
   delete(id: number): Promise<Result<void>> {

@@ -6,7 +6,7 @@ interface AuthHeadingProps {
   subtitle?: ReactNode;
 }
 
-/** The top of an auth card: a lime icon tile beside the page title. */
+/** The top of an auth card: an accent icon tile beside the page title. */
 export function AuthHeading({ icon, title, subtitle }: AuthHeadingProps) {
   return (
     <div className="auth-heading">

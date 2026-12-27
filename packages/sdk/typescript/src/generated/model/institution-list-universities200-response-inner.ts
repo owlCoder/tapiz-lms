@@ -24,7 +24,6 @@ export interface InstitutionListUniversities200ResponseInner {
     'website': string | null;
     'plan': InstitutionListUniversities200ResponseInnerPlanEnum;
     'licenseActive': boolean | null;
-    'licenseId'?: number | null;
     'licenseExpiresAt': string | null;
     'licenseUpdatedAt': string | null;
     'isActive': boolean | null;

@@ -42,6 +42,8 @@ import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { DraftDelete200Response } from '../model';
 // @ts-ignore
+import type { FmActivateAssistantRequest } from '../model';
+// @ts-ignore
 import type { InstitutionListChairsByDepartment200ResponseInner } from '../model';
 // @ts-ignore
 import type { InstitutionListDepartmentsByFaculty200ResponseInner } from '../model';
@@ -56,6 +58,90 @@ import type { InstitutionListUniversities200ResponseInner } from '../model';
  */
 export const InstitutionsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @param {number} id 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminInstitutionArchiveChair: async (id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('adminInstitutionArchiveChair', 'id', id)
+            // verify required parameter 'fmActivateAssistantRequest' is not null or undefined
+            assertParamExists('adminInstitutionArchiveChair', 'fmActivateAssistantRequest', fmActivateAssistantRequest)
+            const localVarPath = `/institutions/admin/chairs/{id}/archive`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(fmActivateAssistantRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminInstitutionArchiveDepartment: async (id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('adminInstitutionArchiveDepartment', 'id', id)
+            // verify required parameter 'fmActivateAssistantRequest' is not null or undefined
+            assertParamExists('adminInstitutionArchiveDepartment', 'fmActivateAssistantRequest', fmActivateAssistantRequest)
+            const localVarPath = `/institutions/admin/departments/{id}/archive`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(fmActivateAssistantRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @param {AdminInstitutionCreateChairRequest} adminInstitutionCreateChairRequest 
@@ -778,6 +864,32 @@ export const InstitutionsApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @param {number} id 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminInstitutionArchiveChair(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstitutionListChairsByDepartment200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminInstitutionArchiveChair(id, fmActivateAssistantRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['InstitutionsApi.adminInstitutionArchiveChair']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminInstitutionArchiveDepartment(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstitutionListDepartmentsByFaculty200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminInstitutionArchiveDepartment(id, fmActivateAssistantRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['InstitutionsApi.adminInstitutionArchiveDepartment']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {AdminInstitutionCreateChairRequest} adminInstitutionCreateChairRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1018,6 +1130,26 @@ export const InstitutionsApiFactory = function (configuration?: Configuration, b
     return {
         /**
          * 
+         * @param {number} id 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminInstitutionArchiveChair(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListChairsByDepartment200ResponseInner> {
+            return localVarFp.adminInstitutionArchiveChair(id, fmActivateAssistantRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminInstitutionArchiveDepartment(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListDepartmentsByFaculty200ResponseInner> {
+            return localVarFp.adminInstitutionArchiveDepartment(id, fmActivateAssistantRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {AdminInstitutionCreateChairRequest} adminInstitutionCreateChairRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1199,6 +1331,24 @@ export const InstitutionsApiFactory = function (configuration?: Configuration, b
 export interface InstitutionsApiInterface {
     /**
      * 
+     * @param {number} id 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    adminInstitutionArchiveChair(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListChairsByDepartment200ResponseInner>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    adminInstitutionArchiveDepartment(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListDepartmentsByFaculty200ResponseInner>;
+
+    /**
+     * 
      * @param {AdminInstitutionCreateChairRequest} adminInstitutionCreateChairRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1358,6 +1508,28 @@ export interface InstitutionsApiInterface {
  * InstitutionsApi - object-oriented interface
  */
 export class InstitutionsApi extends BaseAPI implements InstitutionsApiInterface {
+    /**
+     * 
+     * @param {number} id 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public adminInstitutionArchiveChair(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig) {
+        return InstitutionsApiFp(this.configuration).adminInstitutionArchiveChair(id, fmActivateAssistantRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {FmActivateAssistantRequest} fmActivateAssistantRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public adminInstitutionArchiveDepartment(id: number, fmActivateAssistantRequest: FmActivateAssistantRequest, options?: RawAxiosRequestConfig) {
+        return InstitutionsApiFp(this.configuration).adminInstitutionArchiveDepartment(id, fmActivateAssistantRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @param {AdminInstitutionCreateChairRequest} adminInstitutionCreateChairRequest 

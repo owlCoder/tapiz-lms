@@ -1,76 +1,28 @@
 {
   "close": "Bezárás",
-  "backToSettings": "Vissza a beállításokhoz",
   "sidebar": {
     "settings": "Beállítások"
   },
   "page": {
-    "intro": "Kezelje fiókját, biztonságát és a Tapiz működését.",
-    "chooseSection": "Beállítási kategória kiválasztása",
     "security": "Biztonság",
-    "descriptions": {
-      "account": "Személyes adatok, fiókállapot és a szerepköréhez elérhető tárhely.",
-      "security": "Védje a hozzáférést jelszóval, kétlépcsős ellenőrzéssel, passkey-kulcsokkal és bejelentkezési előzményekkel.",
-      "appearance": "Állítsa be a témát és a megjelenítés sűrűségét a tartalom módosítása nélkül.",
-      "notifications": "Válassza ki a hasznos e-mail jelentéseket.",
-      "accessibility": "Állítsa be az olvashatóságot, a szövegméretet és az animációkat.",
-      "language": "Válassza ki a navigáció és a vezérlők nyelvét.",
-      "guide": "Tekintse át újra a szerepköréhez tartozó legfontosabb funkciókat.",
-      "about": "Alkalmazásverzió, rendszerállapot és jogi hivatkozások."
-    },
-    "groups": {
-      "account": "Fiók",
-      "preferences": "Személyre szabás",
-      "help": "Súgó és információ"
-    },
+    "descriptions": {},
+    "groups": {},
     "back": "Összes beállítás",
-    "search": "Beállítások keresése",
-    "searchEmpty": "Nincs a keresésnek megfelelő beállítás."
+    "search": "Beállítások keresése"
   },
   "nav": {
-    "account": "Fiók",
-    "appearance": "Megjelenés",
     "notifications": "Értesítések",
-    "language": "Nyelv",
-    "guide": "Útmutató",
-    "about": "Infó",
-    "accessibility": "Akadálymentesség"
+    "about": "Infó"
   },
-  "sections": {
-    "account": "Fiók",
-    "appearance": "Megjelenés",
-    "notifications": "Értesítések",
-    "language": "Nyelv",
-    "guide": "Útmutató",
-    "appInfo": "Alkalmazásinformáció",
-    "accessibility": "Akadálymentesség"
-  },
+  "sections": {},
   "appearance": {
-    "title": "Megjelenés",
-    "subtitle": "Téma és megjelenítési sűrűség",
-    "preferencesTitle": "Téma és megjelenítés",
-    "themeTitle": "Téma",
-    "themeDesc": "Válassz világos vagy sötét módot.",
-    "light": "Világos",
-    "dark": "Sötét",
-    "auto": "Automatikus",
-    "densityTitle": "Megjelenítési sűrűség",
     "densityDesc": "A tömör nézet szűkebbre veszi a táblázatokat, a menüt és a térközöket, így több sor fér el.",
-    "density": {
-      "comfortable": "Kényelmes",
-      "compact": "Tömör"
-    },
-    "homeTitle": "Kezdőlap",
-    "homeDesc": "A kártyákat és parancsikonokat magán a kezdőlapon, a Testreszabás gombbal választhatja ki.",
-    "homeReset": "Alapértelmezés visszaállítása",
+    "density": {},
     "pinsTitle": "Kitűzött oldalak",
-    "pinsDesc": "Tűzzön ki egy oldalt a menüből a gombostű ikonnal. A kitűzött oldalak a menü tetején jelennek meg.",
     "pinsCount": "Kitűzve: {{count}}",
     "pinsClear": "Összes levétele"
   },
   "notifications": {
-    "title": "E-mail értesítések",
-    "description": "Válassza ki, mely automatikus leveleket szeretné megkapni.",
     "loadError": "Az értesítési beállítások nem tölthetők be.",
     "retry": "Újra",
     "sessionSummary": {
@@ -93,7 +45,6 @@
     },
     "categories": {
       "title": "Amit megkap",
-      "description": "Válassza ki a kategóriákat és csatornákat. Az alkalmazáson belüli értesítések a harangnál jelennek meg. Az e-mail akkor használható, ha elérhető.",
       "loadError": "Az értesítési kategóriákat nem sikerült betölteni.",
       "updateError": "Az értesítési beállítás nem lett mentve. Az előző érték visszaállt.",
       "channels": {
@@ -130,8 +81,7 @@
       },
       "target": {
         "label": "Kapcsolódó elem",
-        "placeholder": "Válasszon egy elemet",
-        "focused": "Megjelenítve: {{item}}"
+        "placeholder": "Válasszon egy elemet"
       }
     }
   },
@@ -141,14 +91,7 @@
     "assistant": "Oktatói Személyzet",
     "student": "Hallgató"
   },
-  "security": {
-    "signInTitle": "Bejelentkezési módok",
-    "signInDesc": "Kezelje jelszavát, a kétlépcsős ellenőrzést és a hozzáférési kulcsokat.",
-    "activityTitle": "Munkamenetek és aktivitás",
-    "activityDesc": "Tekintse át az eszközöket és helyeket, ahol a fiókját használták.",
-    "connectionsTitle": "Bejelentkezés és kapcsolatok",
-    "connectionsDesc": "Jelentkezzen be másik eszközön QR-kóddal, és kezelje a kapcsolt alkalmazásokat."
-  },
+  "security": {},
   "sessions": {
     "current": "Ez az eszköz",
     "unknownClient": "Ismeretlen eszköz",
@@ -168,19 +111,13 @@
     "selectLabel": "Kiválasztott nyelv",
     "current": "Jelenleg kiválasztva: {{language}}."
   },
-  "guide": {
-    "overviewTitle": "Gyors áttekintés"
-  },
   "account": {
     "institutionTitle": "Intézmény",
-    "institutionDesc": "A fiókjához tartozó kar és egyetem.",
     "security": "Biztonság",
     "changePassword": "Jelszó módosítása",
-    "changePasswordDesc": "Frissítse bejelentkezési jelszavát. Erős jelszó ajánlott.",
     "activeSession": "Aktív munkamenet",
     "activeSessionDesc": "Jelenlegi bejelentkezési adatok megtekintése.",
     "qrLogin": "QR-bejelentkezés másik eszközön",
-    "qrLoginDesc": "Olvassa be a másik eszköz képernyőjén megjelenő QR-kódot jelszó nélküli bejelentkezéshez.",
     "qrScanning": "QR-kód beolvasása",
     "qrScanInstruction": "Irányítsa a kamerát a képernyőn megjelenő QR-kódra.",
     "qrScanError": "Kamera-hozzáférés megtagadva. Engedélyezze a böngésző beállításaiban.",
@@ -189,19 +126,14 @@
     "qrScanExpired": "A QR-kód lejárt. Frissítse az oldalt a másik eszközön.",
     "qrScanFail": "Megerősítési hiba. Kérjük, próbálja újra.",
     "qrScanClose": "Szkenner bezárása",
-    "personalData": "Személyes adatok",
     "editData": "Adatok szerkesztése",
-    "editDataDescAssistant": "Módosítsa keresztnevét, vezetéknevét vagy e-mail-címét.",
-    "editDataDescStudent": "Módosítsa keresztnevét, vezetéknevét vagy csoportszámát.",
-    "deactivate": "Fiók deaktiválása",
-    "deactivateDesc": "Véglegesen letiltja a hozzáférést. Az adatok megmaradnak."
+    "deactivate": "Fiók deaktiválása"
   },
   "storage": {
     "title": "Tárhely",
     "byosLabel": "Saját tárhely használata",
     "byosDescEnabled": "A fájlok a saját bucket-jében tárolódnak.",
     "byosDescDisabled": "A fájlok a Tapiz megosztott tárhelyén tárolódnak.",
-    "enableCta": "Saját bucket csatlakoztatása",
     "disableCta": "Kapcsolat bontása",
     "formTitle": "Csatlakoztassa saját S3-kompatibilis tárhelyét",
     "formDesc": "Adja meg a bucket kapcsolódási adatait. A hitelesítő adatok titkosítva tárolódnak, és többé nem jelennek meg.",
@@ -220,21 +152,11 @@
     "successDisabled": "Visszaállítva a Tapiz megosztott tárhelyére."
   },
   "profile": {
-    "title": "Fiókadatok szerkesztése",
     "descAssistant": "Frissítse keresztnevét, vezetéknevét vagy e-mail-címét.",
     "descStudent": "Frissítse keresztnevét, vezetéknevét vagy csoportszámát.",
-    "identityTitle": "Alapadatok",
-    "identityDescription": "A neve megjelenik az oktatók, hallgatók és a nyilvántartások számára.",
-    "contactTitle": "Kapcsolattartási adatok",
-    "contactDescription": "Ezt az e-mail-címet használjuk bejelentkezéshez és fontos fiókértesítésekhez.",
-    "studyTitle": "Tanulmányi adatok",
-    "studyDescription": "A csoportszám segíti az órák szervezését, és üresen is hagyható.",
     "firstName": "Keresztnév",
-    "firstNamePlaceholder": "Adja meg a keresztnevet",
     "lastName": "Vezetéknév",
-    "lastNamePlaceholder": "Adja meg a vezetéknevet",
     "email": "E-mail",
-    "emailPlaceholder": "Adja meg az e-mail-t",
     "group": "Csoport (opcionális)",
     "groupPlaceholder": "pl. 1",
     "save": "Változtatások mentése",
@@ -248,9 +170,7 @@
     "loadError": "A fiókadatok jelenleg nem érhetők el. Próbálja újra."
   },
   "deactivation": {
-    "title": "Fiók deaktiválása",
     "description": "Ez a művelet végleges és nem vonható vissza. Adja meg jelenlegi jelszavát a deaktiválás megerősítéséhez.",
-    "confirmationTitle": "Személyazonosság megerősítése",
     "confirmationDescription": "A véletlen deaktiválás elkerüléséhez kétszer adja meg jelenlegi jelszavát.",
     "currentPassword": "Jelenlegi jelszó",
     "confirmPassword": "Jelenlegi jelszó ismét",
@@ -265,8 +185,6 @@
   "password": {
     "title": "Jelszó módosítása",
     "description": "Adja meg jelenlegi jelszavát és válasszon újat.",
-    "identityDescription": "Erősítse meg, hogy Ön a fiók tulajdonosa a jelenlegi jelszó megadásával.",
-    "newDescription": "Használjon legalább 8 karaktert, és kerülje a más szolgáltatásokban használt jelszavakat.",
     "currentPassword": "Jelenlegi jelszó",
     "newPassword": "Új jelszó",
     "minChars": "Legalább 8 karakter",
@@ -295,5 +213,14 @@
     "underlineLinksDesc": "A linkek mindig aláhúzva jelennek meg, így szín nélkül is felismerhetők.",
     "highContrast": "Nagy kontraszt",
     "highContrastDesc": "Erősebb szöveg és szegélyek, tömör felületek és jól látható fókusz. A díszítő grafikák elrejtve."
+  },
+  "overview": {
+    "change": "Módosítás",
+    "show": "Megnyitás",
+    "scan": "Beolvasás",
+    "qrHint": "A bejelentkezéshez olvassa be a számítógépen látható kódot.",
+    "display": "Megjelenés és olvasás",
+    "compact": "Tömör nézet",
+    "group": "Csoport"
   }
 }

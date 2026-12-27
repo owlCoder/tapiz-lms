@@ -2,6 +2,7 @@ import { useState } from "react";
 import { SegmentedTabs, Surface } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockDepartments } from "../../models/mockDepartments";
+import { Briefcase } from "@tapizlabs/ui";
 
 export function DepartmentAnalyticsDemo() {
   const { t } = useNamespace("productTour");
@@ -14,7 +15,7 @@ export function DepartmentAnalyticsDemo() {
   return (
     <div className="lp-tour-analytics">
       <SegmentedTabs
-        items={departments.map((dept) => ({ id: dept.id, label: dept.name }))}
+        items={departments.map((dept) => ({ id: dept.id, label: dept.name, icon: <Briefcase size={14} /> }))}
         activeId={activeId}
         onChange={setActiveId}
       />

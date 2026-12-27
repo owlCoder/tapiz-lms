@@ -1,7 +1,8 @@
-// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export { AddStudentModal } from "./AddStudentModal";
-export { EditStudentModal } from "./EditStudentModal";
-export { StudentTable } from "./StudentTable";
-;
-export type {  AddStudentPayload,  } from "./add-student-modal";
+export { AddStudentDialog } from "./AddStudentDialog";
+export { EditStudentDialog } from "./EditStudentDialog";
+export { ResetPasswordDialog } from "./ResetPasswordDialog";
+export { RegisteredStudentsPanel } from "./RegisteredStudentsPanel";
+export { PendingStudentsPanel } from "./PendingStudentsPanel";
+export type { PendingStudent } from "./PendingStudentRow";
+export type { AddStudentPayload } from "./add-student-modal";
 export { BulkApproveStudents } from "./bulk-approval";

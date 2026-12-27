@@ -1,1 +1,6 @@
-export type AnalyticsTab = "overview" | "rang" | "detalji" | "trend" | "heatmap";
+export interface StudentActivityFilters {
+  search: string;
+  smer: string;
+  year: string;
+  subjectId: number | null;
+}

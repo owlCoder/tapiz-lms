@@ -1,9 +1,10 @@
-import { Plus, Select, Surface } from "@tapizlabs/ui";
+import { Button, Plus, Select } from "@tapizlabs/ui";
 import { NewScoreColumnForm } from "../../../../../scoresheet";
 import type { QuizFormState, ScoreColumnOption } from "./types";
 
 interface QuizScoreColumnSectionProps {
   t: (key: string) => string;
+  subjectId: number;
   form: QuizFormState;
   setForm: React.Dispatch<React.SetStateAction<QuizFormState>>;
   sheets: Array<{ id: number; name: string }>;
@@ -17,6 +18,7 @@ const NO_COLUMN = "";
 
 export function QuizScoreColumnSection({
   t,
+  subjectId,
   form,
   setForm,
   sheets,
@@ -25,7 +27,7 @@ export function QuizScoreColumnSection({
   setShowNewColumnForm,
 }: QuizScoreColumnSectionProps) {
   return (
-    <Surface radius="xl" padding="sm">
+    <div>
       <label className="mb-2 block text-xs font-semibold text-txt-3" htmlFor="quiz-score-column">
         {t("quiz.scoreColumn")}{" "}
         <span className="normal-case font-normal text-txt-4">{t("quiz.scoreColumnOptional")}</span>
@@ -65,15 +67,12 @@ export function QuizScoreColumnSection({
           </Select>
 
           {!showNewColumnForm ? (
-            <button
-              type="button"
-              className="flex items-center gap-1.5 py-1 text-xs font-semibold text-primary-300"
-              onClick={() => setShowNewColumnForm(true)}
-            >
-              <Plus size={12} /> {t("quiz.newColumn")}
-            </button>
+            <Button type="button" size="sm" variant="secondary" icon={<Plus size={15} />} onClick={() => setShowNewColumnForm(true)}>
+              {t("quiz.newColumn")}
+            </Button>
           ) : (
             <NewScoreColumnForm
+              subjectId={subjectId}
               sheets={sheets}
               onCreated={(columnId) => {
                 setForm((currentForm) => ({ ...currentForm, scoreColumnId: columnId }));
@@ -84,6 +83,6 @@ export function QuizScoreColumnSection({
           )}
         </div>
       )}
-    </Surface>
+    </div>
   );
 }

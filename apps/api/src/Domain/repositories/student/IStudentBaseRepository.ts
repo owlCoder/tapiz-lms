@@ -73,7 +73,7 @@ export interface IStudentBaseRepository {
 
 export interface StudentApprover {
   id: number;
-  role: "assistant" | "faculty_manager";
+  role: "assistant" | "faculty_manager" | "super_admin";
 }
 
 export interface StudentApprovalOutcome {

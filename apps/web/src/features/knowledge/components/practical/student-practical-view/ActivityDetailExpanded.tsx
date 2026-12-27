@@ -6,14 +6,13 @@ import { qk } from "../../../../../shared/queryKeys";
 import { practicalService } from "@tapizlabs/sdk/knowledge";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../../shared/hooks/useApiError";
-import { Button } from "@tapizlabs/ui";
+import { Button, EmptyState } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { FileDropzone } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
 import { PostEditor } from "../../../../posts/components/PostEditor";
 import * as Icon from "@tapizlabs/ui";
 import { formatBytes, isJsonContent } from "./utils";
-import { TableEmptyState } from "../../../../../shared/components/shared/TableEmptyState";
 
 interface ActivityDetailExpandedProps {
   activityId: number;
@@ -70,7 +69,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
   if (!activity) return null;
 
   return (
-    <div className="divide-y divide-border/50 rounded-b-2xl border-x border-b border-border/60 bg-ink-200/90 px-4 shadow-sm">
+    <div className="divide-y divide-(--tapiz-card-border) border-t border-(--tapiz-card-border) px-4">
       {activity.description && (
         <div className="py-4">
           <p className="mb-1 text-xs font-semibold text-txt-3">{t("practical.taskDescription")}</p>
@@ -134,10 +133,11 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
         )}
 
         {!submission || submission.files.length === 0 ? (
-          <TableEmptyState
-            glyph="materials"
-            size="compact"
-            message={uploadOpen ? t("practical.noFilesSubmitted") : t("practical.submissionClosed")}
+          <EmptyState
+            size="inline"
+            surface={false}
+            icon={<Icon.FileText size={18} />}
+            title={uploadOpen ? t("practical.noFilesSubmitted") : t("practical.submissionClosed")}
           />
         ) : (
           <div className="space-y-1">

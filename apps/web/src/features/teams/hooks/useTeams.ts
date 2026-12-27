@@ -37,10 +37,11 @@ export function useCreateTeam(subjectId: number) {
   });
 }
 
-export function useRenameTeam(subjectId: number) {
+export function useUpdateTeam(subjectId: number) {
   const invalidate = useInvalidateTeams(subjectId);
   return useMutation({
-    mutationFn: ({ teamId, name }: { teamId: number; name: string }) => teamService.rename(teamId, name),
+    mutationFn: ({ teamId, ...data }: { teamId: number; name: string; scoreColumnId: number | null }) =>
+      teamService.update(teamId, data),
     onSuccess: invalidate,
   });
 }

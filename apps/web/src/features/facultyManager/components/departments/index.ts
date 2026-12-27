@@ -1,6 +1,7 @@
-export { FMDepartmentsTable } from "./FMDepartmentsTable";
-export { FMChairsTable } from "./FMChairsTable";
-export { FMChairAssistantsPanel } from "./FMChairAssistantsPanel";
+export { AssignList } from "./AssignList";
+export { DepartmentChairs } from "./DepartmentChairs";
+export { DepartmentList } from "./DepartmentList";
+export { DepartmentSubjects } from "./DepartmentSubjects";
+export { DepartmentSummary } from "./DepartmentSummary";
 export { FMDepartmentQuotaPanel } from "./FMDepartmentQuotaPanel";
-export { FMSubjectDepartmentPanel } from "./FMSubjectDepartmentPanel";
-export type { FMDepartment, FMChair, FMAssistantRow } from "./types";
+export type { FMDepartment, FMChair, FMAssistantRow, AssignItem } from "./types";

@@ -10,7 +10,8 @@ import {
 interface SegmentedTabItem<T extends string> {
   id: T;
   label: ReactNode;
-  icon?: ReactNode;
+  /** Every tab carries an icon beside its text. */
+  icon: ReactNode;
   badge?: ReactNode;
 }
 
@@ -44,6 +45,11 @@ export function SegmentedTabs<T extends string>({
         width: activeNode.offsetWidth,
         height: activeNode.offsetHeight,
       });
+      // On a phone the tabs are one scrolling line: keep the chosen one in view.
+      const line = containerRef.current;
+      if (line && line.scrollWidth > line.clientWidth) {
+        line.scrollLeft = activeNode.offsetLeft - (line.clientWidth - activeNode.offsetWidth) / 2;
+      }
     };
     update();
     // Re-measure when the container reflows (tabs wrap to a new row on narrow screens).
@@ -55,10 +61,10 @@ export function SegmentedTabs<T extends string>({
   }, [activeId, items]);
 
   return (
-    <div ref={containerRef} className={`${segmentedTabContainerClass} relative ${className}`}>
+    <div ref={containerRef} data-help="tabs" className={`${segmentedTabContainerClass} relative ${className}`}>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute rounded-lg bg-(--tapiz-icon-tile-bg) shadow-(--tapiz-card-shadow) transition-[left,top,width,height] duration-400 ease-editorial motion-reduce:transition-none"
+        className="pointer-events-none absolute rounded-lg bg-(--tapiz-bg-surface) shadow-xs dark:bg-ink-100 dark:shadow-none transition-[left,top,width,height] duration-400 ease-editorial motion-reduce:transition-none"
         style={{ left: indicator.left, top: indicator.top, width: indicator.width, height: indicator.height }}
       />
       {items.map((item, index) => {

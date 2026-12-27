@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { universities } from "../../db/schema";
+import { assistants, faculties, students, universities } from "../../db/schema";
 import type { University } from "../../../Domain/models/University";
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
 import { MessageCode } from "../../../shared/errorCode";
@@ -20,7 +20,6 @@ function rowToUniversity(row: typeof universities.$inferSelect): University {
     website: row.website,
     plan: row.plan as University["plan"],
     licenseActive: row.licenseActive,
-    licenseId: row.licenseId ?? null,
     licenseExpiresAt: row.licenseExpiresAt,
     licenseUpdatedAt: row.licenseUpdatedAt,
     isActive: row.isActive,
@@ -76,6 +75,15 @@ export class UniversityRepository implements IUniversityRepository {
       await invalidateUniversityRow(id);
       if (!row) return ErrCode(MessageCode.UNIVERSITY_NOT_FOUND);
       return rowToUniversity(row);
+    });
+  }
+
+  /** Whether faculties or people still belong to the university. */
+  hasDependents(id: number): Promise<Result<boolean>> {
+    return repoTry("UniversityRepository.hasDependents", MessageCode.INTERNAL_ERROR, async () => {
+      const found = await Promise.all([faculties, students, assistants].map((table) =>
+        this.db.select({ id: table.id }).from(table).where(eq(table.universityId, id)).limit(1)));
+      return found.some((rows) => rows.length > 0);
     });
   }
 

@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { LmsMark } from "../../shared/components/ui/LmsMark";
 import { PoweredBy } from "../../shared/components/ui/PoweredBy";
-import { WeekStrip } from "../../shared/components/ui/WeekStrip";
 import "./error-shell.css";
 
 interface ErrorPageShellProps {
@@ -26,8 +25,6 @@ export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: Er
       <div className="err__card animate-fade-in-up">
         <div className="err__head">
           {code ? <p className="err__code">{code}</p> : <span className="err__icon">{icon}</span>}
-          {/* The week that is missing from the semester. */}
-          <WeekStrip gap={9} />
         </div>
         <div className="err__body">
           <span className="err__tag">{tag}</span>

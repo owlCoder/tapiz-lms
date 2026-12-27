@@ -3,24 +3,12 @@ import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoa
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { bankService } from "@tapizlabs/sdk/knowledge";
-import {
-  Button,
-  Check,
-  Checkbox,
-  FieldLabel,
-  FormError,
-  InfoBanner,
-  Input,
-  Layers,
-  Pagination,
-  SidePanel,
-  X,
-  CheckSquare,
-} from "@tapizlabs/ui";
+import { BaseModal, Button, Check, CheckSquare, EmptyState, FieldLabel, FormError, InfoBanner, Layers, X } from "@tapizlabs/ui";
 import { MAX_PUBLISHED_FLASHCARD_QUESTIONS } from "@tapizlabs/sdk/flashcards";
 import { usePublishFromBank } from "../hooks/usePublishedFlashcards";
 import { useApiError } from "../../../shared/hooks/useApiError";
-import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
+import { CheckMark } from "../../../shared/components/ui/CheckMark";
+import { Pagination } from "../../../shared/components/shared/Pagination";
 
 interface PublishFlashcardsPanelProps {
   isOpen: boolean;
@@ -110,43 +98,31 @@ export function PublishFlashcardsPanel({
   if (!isOpen) return null;
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen={isOpen}
       onClose={onClose}
+      size="xl"
       title={t("publish.title")}
       subtitle={bankName}
-      icon={<Layers size={18} className="text-txt-3" />}
-      width="md"
-      closeLabel={t("publish.cancel")}
-      footer={
-        <div className="flex gap-2">
-          <Button fullWidth icon={<Check size={14} />} disabled={!canSubmit} loading={isPending} onClick={submit}>
-            {t("publish.submit")}
-          </Button>
-          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onClose} disabled={isPending}>
-            {t("publish.cancel")}
-          </Button>
-        </div>
-      }
+      icon={<Layers size={18} />}
+      footer={(
+        <>
+          <Button variant="secondary" icon={<X size={15} />} onClick={onClose} disabled={isPending}>{t("publish.cancel")}</Button>
+          <Button icon={<Check size={15} />} disabled={!canSubmit} loading={isPending} onClick={submit}>{t("publish.submit")}</Button>
+        </>
+      )}
     >
-      <div className="space-y-4">
-        <InfoBanner text={t("publish.info")} />
+      <div className="space-y-3 text-left">
+        <p className="text-sm text-txt-3">{t("publish.info")}</p>
 
-        <div className="space-y-1.5">
+        <div>
           <FieldLabel htmlFor="publish-set-name">{t("publish.nameLabel")}</FieldLabel>
-          <Input
-            id="publish-set-name"
-            placeholder={t("publish.namePlaceholder")}
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-          />
+          <input id="publish-set-name" className="input-field w-full" placeholder={t("publish.namePlaceholder")} value={name} onChange={(event) => setName(event.target.value)} />
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm text-txt-4">
-            {t("publish.selectedCount", { count: selectedIds.length })}
-          </p>
-          <Button icon={<CheckSquare size={14} />} size="sm" variant="secondary" onClick={selectPage} disabled={questions.length === 0 || atCap}>
+          <p className="text-sm font-semibold text-txt-1">{t("publish.selectedCount", { count: selectedIds.length })}</p>
+          <Button icon={<CheckSquare size={15} />} size="sm" variant="secondary" onClick={selectPage} disabled={questions.length === 0 || atCap}>
             {t("publish.selectPage")}
           </Button>
         </div>
@@ -158,37 +134,39 @@ export function PublishFlashcardsPanel({
         {isLoading ? (
           <PageLoadingState />
         ) : questions.length === 0 ? (
-          <TableEmptyState size="compact" glyph="knowledge" message={t("publish.noQuestions")} />
+          <EmptyState size="compact" surface={false} icon={<Layers />} title={t("publish.noQuestions")} />
         ) : (
           <>
-            <div className="space-y-2">
+            <ul className="overflow-hidden rounded-xl border border-border">
               {questions.map((question) => {
                 const isSelected = selectedSet.has(question.id);
                 return (
-                  <label
-                    key={question.id}
-                    className="flex cursor-pointer gap-3 tapiz-card p-3 transition-colors hover:border-border-hi"
-                  >
-                    <Checkbox
-                      checked={isSelected}
+                  <li key={question.id} className="border-t border-border first:border-t-0">
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={isSelected}
                       disabled={!isSelected && atCap}
-                      onChange={() => toggle(question.id)}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm text-txt-1">{question.text}</p>
-                      <p className="mt-1 truncate text-2xs text-txt-4">
-                        {t("publish.answerPreview", {
-                          answer:
-                            question.explanation?.trim()
-                            || question.options.filter((option) => option.is_correct).map((option) => option.text).join(", ")
-                            || t("publish.noAnswer"),
-                        })}
-                      </p>
-                    </div>
-                  </label>
+                      onClick={() => toggle(question.id)}
+                      className="flex w-full cursor-pointer items-start gap-3 px-3 py-2.5 text-left hover:bg-(--tapiz-bg-soft) disabled:cursor-default disabled:opacity-50"
+                    >
+                      <span className="mt-0.5"><CheckMark checked={isSelected} /></span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm text-txt-1">{question.text}</span>
+                        <span className="block truncate text-xs text-txt-4">
+                          {t("publish.answerPreview", {
+                            answer:
+                              question.explanation?.trim()
+                              || question.options.filter((option) => option.is_correct).map((option) => option.text).join(", ")
+                              || t("publish.noAnswer"),
+                          })}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
             <Pagination
               page={page}
               totalPages={totalPages}
@@ -201,6 +179,6 @@ export function PublishFlashcardsPanel({
 
         {error && <FormError message={error} />}
       </div>
-    </SidePanel>
+    </BaseModal>
   );
 }

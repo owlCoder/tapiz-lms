@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { CompareOp, EligibilityCondition, ExamTerm } from "@tapizlabs/sdk/exams";
-import { Button, FormError, Select, SidePanel } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import type { EligibilityCondition, ExamTerm } from "@tapizlabs/sdk/exams";
+import { BaseModal, Button, Calendar, Check, FieldLabel, FormError, X } from "@tapizlabs/ui";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useSheets } from "../../scoresheet";
@@ -12,6 +11,9 @@ import {
   useSetEligibilityConditions,
   useUpdateExamTerm,
 } from "../hooks/useExams";
+import { ExamEligibilityFields } from "./ExamEligibilityFields";
+import type { EditableCondition } from "./examTermForm.types";
+import { DateTimeField } from "../../../shared/components/ui/date/DateTimeField";
 
 interface ExamTermFormProps {
   subjectId: number;
@@ -21,17 +23,6 @@ interface ExamTermFormProps {
   onDone: (ok: boolean) => void;
 }
 
-/** Row being edited - ids/threshold stay unset/string until the assistant fills them in. */
-interface EditableCondition {
-  sheetId: number | null;
-  columnId: number | null;
-  operator: CompareOp;
-  thresholdValue: string;
-}
-
-/** Most common gate (`>=`) first; same vocabulary as the scoresheet formula engine. */
-const OPERATORS: readonly CompareOp[] = [">=", ">", "<=", "<", "==", "!="];
-
 function seedConditions(data: EligibilityCondition[] | undefined): EditableCondition[] {
   return (data ?? []).map((c) => ({
     sheetId: c.sheetId,
@@ -40,9 +31,6 @@ function seedConditions(data: EligibilityCondition[] | undefined): EditableCondi
     thresholdValue: String(c.thresholdValue),
   }));
 }
-
-const labelCls = "mb-1.5 block text-xs font-semibold text-txt-3";
-const inputCls = "input-field";
 
 export function ExamTermForm({ subjectId, term, isOpen, onDone }: ExamTermFormProps) {
   const { t } = useTranslation("subjects");
@@ -92,11 +80,6 @@ export function ExamTermForm({ subjectId, term, isOpen, onDone }: ExamTermFormPr
   const updateMutation = useUpdateExamTerm(subjectId);
   const eligibilityMutation = useSetEligibilityConditions(term?.id ?? 0);
   const isPending = createMutation.isPending || updateMutation.isPending || eligibilityMutation.isPending;
-
-  const columnsForSheet = (sheetId: number | null) =>
-    [...(sheets.find((s) => s.id === sheetId)?.columns ?? [])]
-      .filter((c) => c.type !== "text")
-      .sort((a, b) => a.position - b.position);
 
   const updateCondition = (index: number, patch: Partial<EditableCondition>) => {
     setConditions((prev) => prev.map((c, i) => (i === index ? { ...c, ...patch } : c)));
@@ -160,136 +143,63 @@ export function ExamTermForm({ subjectId, term, isOpen, onDone }: ExamTermFormPr
   };
 
   return (
-    <SidePanel
+    <BaseModal
       isOpen={isOpen}
       onClose={() => onDone(false)}
+      size="xl"
+      icon={<Calendar size={18} />}
       title={term ? t("exams.form.editTitle") : t("exams.form.title")}
       subtitle={t("exams.form.subtitle")}
-      icon={<Icon.Calendar size={18} className="text-txt-3" />}
-      closeLabel={t("exams.form.cancel")}
-      footer={
-        <div className="flex gap-2">
-          <Button type="button" fullWidth icon={<Icon.Check size={14} />} loading={isPending} onClick={handleSubmit}>
+      footer={(
+        <>
+          <Button type="button" variant="secondary" icon={<X size={15} />} onClick={() => onDone(false)}>{t("exams.form.cancel")}</Button>
+          <Button type="button" icon={<Check size={15} />} loading={isPending} onClick={handleSubmit}>
             {isPending ? t("exams.form.saving") : t("exams.form.save")}
           </Button>
-          <Button type="button" variant="secondary" fullWidth icon={<Icon.X size={14} />} onClick={() => onDone(false)}>
-            {t("exams.form.cancel")}
-          </Button>
-        </div>
-      }
+        </>
+      )}
     >
-      <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
+      <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4 text-left">
         <div>
-          <label className={labelCls}>{t("exams.form.nameLabel")}</label>
-          <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("exams.form.namePlaceholder")} className={inputCls} maxLength={200} required />
+          <FieldLabel htmlFor="exam-name">{t("exams.form.nameLabel")}</FieldLabel>
+          <input id="exam-name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("exams.form.namePlaceholder")} className="input-field w-full" maxLength={200} required />
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label className={labelCls}>{t("exams.form.examAtLabel")}</label>
-            <input type="datetime-local" value={examAt} onChange={(e) => setExamAt(e.target.value)} className={inputCls} required />
+          <div className="min-w-0">
+            <FieldLabel htmlFor="exam-at">{t("exams.form.examAtLabel")}</FieldLabel>
+            <DateTimeField id="exam-at" value={examAt} onChange={setExamAt} required />
           </div>
-          <div>
-            <label className={labelCls}>{t("exams.form.deadlineLabel")}</label>
-            <input type="datetime-local" value={deadline} onChange={(e) => setDeadline(e.target.value)} className={inputCls} />
+          <div className="min-w-0">
+            <FieldLabel htmlFor="exam-deadline">{t("exams.form.deadlineLabel")}</FieldLabel>
+            <DateTimeField id="exam-deadline" value={deadline} onChange={setDeadline} defaultTime="23:59" />
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label className={labelCls}>{t("exams.form.locationLabel")}</label>
-            <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder={t("exams.form.locationPlaceholder")} className={inputCls} maxLength={200} />
+          <div className="min-w-0">
+            <FieldLabel htmlFor="exam-location">{t("exams.form.locationLabel")}</FieldLabel>
+            <input id="exam-location" type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder={t("exams.form.locationPlaceholder")} className="input-field w-full" maxLength={200} />
           </div>
-          <div>
-            <label className={labelCls}>{t("exams.form.maxSeatsLabel")}</label>
-            <input type="number" value={maxSeats} onChange={(e) => setMaxSeats(e.target.value)} min={1} max={10000} placeholder={t("exams.form.maxSeatsPlaceholder")} className={inputCls} />
+          <div className="min-w-0">
+            <FieldLabel htmlFor="exam-seats">{t("exams.form.maxSeatsLabel")}</FieldLabel>
+            <input id="exam-seats" type="number" value={maxSeats} onChange={(e) => setMaxSeats(e.target.value)} min={1} max={10000} placeholder={t("exams.form.maxSeatsPlaceholder")} className="input-field w-full" />
           </div>
         </div>
 
         <div>
-          <label className={labelCls}>{t("exams.form.notesLabel")}</label>
-          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className={inputCls} maxLength={5000} />
+          <FieldLabel htmlFor="exam-notes">{t("exams.form.notesLabel")}</FieldLabel>
+          <textarea id="exam-notes" value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className="input-field w-full" maxLength={5000} />
         </div>
 
         {term && sheets.length > 0 && (
-          <div>
-            <label className={labelCls}>{t("exams.form.eligibility.sectionTitle")}</label>
-            <p className="mb-2 text-xs text-txt-4">{t("exams.form.eligibility.hint")}</p>
-            <div className="space-y-1.5">
-              {conditions.map((cond, index) => (
-                <div key={index} className="flex flex-wrap items-end gap-2 tapiz-card p-2.5">
-                  {sheets.length > 1 && (
-                    <div className="min-w-32 flex-1">
-                      <label className={labelCls}>{t("exams.form.eligibility.sheetLabel")}</label>
-                      <Select
-                        value={cond.sheetId ?? ""}
-                        onChange={(e) => updateCondition(index, {
-                          sheetId: e.target.value ? Number(e.target.value) : null,
-                          columnId: null,
-                        })}
-                        className={inputCls}
-                      >
-                        <option value="">-</option>
-                        {sheets.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-                      </Select>
-                    </div>
-                  )}
-                  <div className="min-w-32 flex-1">
-                    <label className={labelCls}>{t("exams.form.eligibility.columnLabel")}</label>
-                    <Select
-                      value={cond.columnId ?? ""}
-                      onChange={(e) => updateCondition(index, { columnId: e.target.value ? Number(e.target.value) : null })}
-                      className={inputCls}
-                    >
-                      <option value="">-</option>
-                      {columnsForSheet(cond.sheetId).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                    </Select>
-                  </div>
-                  <div className="w-18">
-                    <label className={labelCls}>{t("exams.form.eligibility.operatorLabel")}</label>
-                    <Select
-                      value={cond.operator}
-                      onChange={(e) => updateCondition(index, { operator: e.target.value as CompareOp })}
-                      className={inputCls}
-                    >
-                      {OPERATORS.map((op) => <option key={op} value={op}>{op}</option>)}
-                    </Select>
-                  </div>
-                  <div className="w-20">
-                    <label className={labelCls}>{t("exams.form.eligibility.thresholdLabel")}</label>
-                    <input
-                      type="number"
-                      value={cond.thresholdValue}
-                      onChange={(e) => updateCondition(index, { thresholdValue: e.target.value })}
-                      className={inputCls}
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => removeCondition(index)}
-                    aria-label={t("exams.form.eligibility.removeCondition")}
-                    title={t("exams.form.eligibility.removeCondition")}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-txt-3 transition-colors hover:bg-ink-200 hover:text-warn"
-                  >
-                    <Icon.Trash size={14} />
-                  </button>
-                </div>
-              ))}
-            </div>
-            <Button
-              type="button"
-              variant="secondary"
-              icon={<Icon.Plus size={14} />}
-              onClick={addCondition}
-              className="mt-2"
-            >
-              {t("exams.form.eligibility.addCondition")}
-            </Button>
-          </div>
+          <ExamEligibilityFields sheets={sheets} conditions={conditions} onChange={updateCondition} onAdd={addCondition} onRemove={removeCondition} />
         )}
 
         <FormError message={error} />
+        {/* The footer button sits outside the form; this keeps Enter working. */}
+        <button type="submit" hidden />
       </form>
-    </SidePanel>
+    </BaseModal>
   );
 }

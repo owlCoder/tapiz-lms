@@ -20,17 +20,14 @@ which are a separate system with their own rules.
 
 ## Illustration conventions
 
-Follow the existing components (`DecksIllustration.tsx` is the reference):
+Draw inside `ArtFrame` (`viewBox="0 0 640 280"`):
 
-- `width="640" height="360" viewBox="0 0 640 360"`, `className="w-full rounded-lg border border-border"`.
-- **Token colours only** — `var(--tapiz-bg-surface)`, `var(--tapiz-bg-surface-muted)`,
-  `var(--tapiz-bg-surface-raised)`, `var(--color-primary-300)`, `var(--color-signal-400)`,
-  `var(--color-border)`, `var(--color-border-hi)`. Never a hardcoded hex: these render on both
-  light and dark themes and under all 8 skins.
-- Abstract the UI (bars, cards, swatches) rather than lettering it — the illustration is not
-  localized, so it must carry meaning without text.
-- Use `var(--color-primary-300)` for the element the release is about, so the eye lands on the
-  new thing; keep supporting furniture in border tokens.
+- **Token colours**: `var(--color-ink-200)`, `var(--color-ink-400)`, `var(--color-border)`,
+  `var(--color-txt-1)`, `var(--tapiz-accent)`, `var(--color-cat-violet)`, `var(--color-signal-400)`.
+  The drawings render on both themes. A hex is allowed only for white on an accent or violet fill.
+- Abstract the UI (bars, cards, tabs) rather than lettering it: the drawing is not localized.
+- The accent marks the thing the slide is about.
+- Only the newest release has slides, so delete the drawings of the previous one.
 
 ## Adding a release
 

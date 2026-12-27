@@ -1,32 +1,23 @@
 {
   "scan": {
     "page": {
-      "title": "Scanner le code QR",
-      "subtitle": "Pointez votre caméra vers le code QR sur l'écran de l'enseignant",
-      "info": "Scannez le code QR sur l'écran de l'enseignant et attendez la confirmation de présence."
+      "title": "Code QR",
+      "subtitle": "Visez le code affiché à l'écran de la salle",
+      "closeCode": "Fermer"
     },
     "camera": {
       "inactive": "Caméra inactive",
-      "emptyDescription": "Démarrez la caméra lorsque vous êtes prêt. Le scan ne commence qu'après votre confirmation.",
       "start": "Démarrer la caméra",
       "stop": "Arrêter la caméra",
       "noAccess": "Impossible d'accéder à la caméra",
-      "starting": "Démarrage de la caméra",
       "retry": "Réessayer",
-      "stopping": "Arrêt",
       "scanFailed": "Échec du scan. Veuillez réessayer.",
-      "steps": {
-        "camera": "Autorisez l'accès à votre caméra",
-        "point": "Pointez votre appareil vers le code QR",
-        "confirmation": "Attendez la confirmation de présence"
-      }
+      "again": "Scanner à nouveau"
     }
   },
   "myQr": {
     "page": {
       "title": "Mon code QR",
-      "subtitle": "Montrez ce code à l'assistant pour enregistrer votre présence",
-      "info": "Montrez votre code QR personnel à l'assistant. Il se renouvelle automatiquement et ne peut pas être réutilisé.",
       "loadError": "Impossible de charger votre code QR. Vérifiez votre connexion et réessayez.",
       "refreshesIn": "Actualisation dans {{seconds}}s",
       "refreshing": "Actualisation…",
@@ -34,9 +25,7 @@
     }
   },
   "status": {
-    "label": "// statut du système",
     "kicker": "Tapiz LMS · en direct",
-    "navLabel": "Statut",
     "title": "Un statut clair, sans approximation.",
     "intro": "Nous vérifions ici les composants essentiels du LMS. En cas d'incident ou de maintenance, nous indiquons les fonctions concernées et la prochaine mise à jour prévue.",
     "loading": "Chargement...",
@@ -86,7 +75,7 @@
         "impact": "Les données pédagogiques restent disponibles ; certains envois peuvent être retardés."
       },
       "storage": {
-        "name": "Stockage",
+        "name": "Fichiers",
         "description": "Envoi, téléchargement et pièces jointes des supports.",
         "impact": "Les données texte restent disponibles ; les fichiers peuvent être affectés."
       },
@@ -106,24 +95,16 @@
         "impact": "Les événements chargés peuvent être exportés localement."
       }
     },
-    "path": "/status",
-    "operational": "Opérationnel",
-    "app": "Application",
-    "database": "Base de données",
-    "fullStatusLink": "Statut de tous les services Tapiz",
     "sections": {
-      "services": "Services",
-      "componentsKicker": "Composants",
-      "components": "Ce que nous vérifions actuellement",
       "core": "Cœur LMS",
       "integrations": "Services auxiliaires"
     },
-    "componentsIntro": "Cette vue présente l'état des composants essentiels actuellement utilisés par Tapiz LMS.",
-    "incidentsTitle": "Incidents et historique",
-    "incidentsDescription": "Consultez la page de statut centrale pour voir les produits Tapiz, les événements passés et les notifications.",
     "affected": "Concernés :",
     "autoRefresh": "Actualisation automatique chaque minute",
-    "refresh": "Actualiser"
+    "refresh": "Actualiser",
+    "groupCount": "{{up}} sur {{total}} fonctionnent",
+    "uptime": "{{percent}} % des vérifications réussies",
+    "historySummary": "Vérifications échouées : {{failed}}, au total : {{total}}"
   },
   "attendance": {
     "status": {
@@ -135,11 +116,6 @@
   "session": {
     "comparisonPage": {
       "title": "Comparaison de séances",
-      "subtitle": "Comparez la présence des étudiants entre deux séances",
-      "info": "Intersection de présence entre deux séances sélectionnées : quels étudiants ont assisté aux deux, à une seule ou à aucune.",
-      "selectorTitle": "Sélectionner la matière et les séances",
-      "selectorSubtitle": "Les étudiants seront groupés selon leur présence aux séances choisies",
-      "subjectLabel": "Matière",
       "termA": "Séance A",
       "termB": "Séance B",
       "tabBoth": "Les deux séances",
@@ -150,26 +126,22 @@
       "tooltipOnlyA": "Étudiants présents à la séance A mais absents à la séance B",
       "tooltipOnlyB": "Étudiants présents à la séance B mais absents à la séance A",
       "tooltipNeither": "Étudiants absents aux séances A et B",
-      "kpiBoth": "Deux séances",
-      "kpiOnlyA": "Seulement séance A",
-      "kpiOnlyB": "Seulement séance B",
-      "kpiNeither": "Aucune séance",
       "searchPlaceholder": "Rechercher des étudiants...",
       "emptySearch": "Aucun résultat pour cette recherche",
       "emptyGroup": "Aucun étudiant dans ce groupe",
-      "selectBoth": "Sélectionnez une matière et deux séances pour voir la comparaison",
       "emptyTitle": "Choisissez deux séances",
-      "emptyBody": "Sélectionnez la séance A et la séance B ci-dessus. Les étudiants sont ensuite regroupés selon leur présence à ces deux séances."
+      "emptyBody": "Sélectionnez la séance A et la séance B ci-dessus. Les étudiants sont ensuite regroupés selon leur présence à ces deux séances.",
+      "total_one": "{{count}} présence",
+      "total_other": "{{count}} présences",
+      "tooFewTitle": "Deux séances sont nécessaires",
+      "tooFewBody": "La comparaison est possible dès que la matière compte au moins deux séances."
     }
   },
   "todos": {
-    "title": "Mes tâches",
-    "subtitle": "Liste de tâches personnelles",
+    "title": "Tâches",
     "subtitleProgress": "{{done}} / {{total}} terminées",
-    "placeholder": "Nouvelle tâche... (Entrée pour ajouter)",
+    "placeholder": "Que faut-il faire ?",
     "add": "Ajouter",
-    "empty": "Aucune tâche. Ajoutez la première !",
-    "emptyPending": "Aucune tâche active",
     "emptyDone": "Aucune tâche terminée",
     "pending": "En attente",
     "done": "Terminées",
@@ -177,20 +149,19 @@
     "ariaToggleOff": "Marquer comme terminée",
     "ariaEdit": "Modifier",
     "ariaDelete": "Supprimer",
-    "successCreate": "Tâche ajoutée.",
-    "successEdit": "Tâche mise à jour.",
-    "successDelete": "Tâche supprimée.",
     "errorCreate": "Échec de l'ajout de la tâche.",
     "errorUpdate": "Échec de la mise à jour de la tâche.",
     "errorEdit": "Échec de la modification de la tâche.",
     "errorDelete": "Échec de la suppression de la tâche.",
-    "info": "Suivez vos tâches, notes et devoirs en un seul endroit.",
     "deleteTitle": "Supprimer la tâche",
     "deleteDesc": "Êtes-vous sûr de vouloir supprimer la tâche \"{{content}}\" ?",
     "save": "Enregistrer",
     "cancel": "Annuler",
     "emptyTitle": "Aucune tâche en cours",
-    "emptyBody": "Saisissez une tâche dans le champ ci-dessus et appuyez sur Entrée. Elle reste ici jusqu'à ce que vous la terminiez."
+    "emptyBody": "Saisissez une tâche ci-dessus. Elle reste jusqu’à ce que vous la cochiez.",
+    "emptyDoneHint": "Les tâches cochées arrivent ici.",
+    "doneEmptyTitle": "Rien de terminé",
+    "doneEmptyBody": "Une tâche cochée passe dans cette colonne."
   },
   "shared": {
     "closeTitle": "Fermer",
@@ -263,7 +234,8 @@
     "dismissButton": "Compris",
     "back": "Retour",
     "next": "Suivant",
-    "headline": "Les nouveautés de cette version"
+    "progress": "{{current}} sur {{total}}",
+    "goTo": "Aller à la nouveauté {{number}}"
   },
   "offline": {
     "title": "Aucune connexion",
@@ -274,26 +246,6 @@
       "over": "Score : {{score}}",
       "hint": "Déplacez-vous pour esquiver les comètes - attrapez les étoiles violettes pour +5"
     }
-  },
-  "news": {
-    "metaTitle": "Actualités",
-    "metaDescription": "Dernières actualités Tapiz et annonces de maintenance.",
-    "label": "Actualités",
-    "title": "Actualités et annonces",
-    "listIntro": "Aperçu rapide des actualités. Cliquez sur une carte pour ouvrir la publication complète.",
-    "detailIntro": "Affichage détaillé de la publication.",
-    "loading": "Chargement...",
-    "empty": "Aucune actualité publiée pour le moment.",
-    "readMore": "Lire la publication",
-    "notFound": "Publication introuvable.",
-    "backToList": "Retour à la liste",
-    "types": {
-      "maintenance": "Maintenance",
-      "news": "Actualités",
-      "info": "Informations"
-    },
-    "searchPlaceholder": "Rechercher des publications...",
-    "noResults": "Aucune publication ne correspond à la recherche."
   },
   "serverError": {
     "title": "Une nouvelle version est disponible",
@@ -323,5 +275,35 @@
     "about": "Page d’accueil",
     "privacy": "Confidentialité",
     "terms": "Conditions d’utilisation"
+  },
+  "exampleDays": {
+    "title": "À venir",
+    "badge": "Exemple",
+    "days": {
+      "today": "Aujourd'hui",
+      "tomorrow": "Demain",
+      "later": "Dans 9 jours",
+      "exam": "22 janvier"
+    },
+    "rows": {
+      "lab": {
+        "title": "TP : Bases de données",
+        "detail": "Salle 3, deuxième étage",
+        "chip": "Présence QR"
+      },
+      "quiz": {
+        "title": "Quiz 6 : Transactions",
+        "detail": "Bases de données"
+      },
+      "project": {
+        "title": "Remise du projet, phase 2",
+        "detail": "Génie logiciel"
+      },
+      "exam": {
+        "title": "Examen : Bases de données",
+        "detail": "Amphithéâtre",
+        "chip": "Inscription ouverte"
+      }
+    }
   }
 }

@@ -2,7 +2,7 @@
 import { Line } from "react-chartjs-2";
 import "../../../../lib/chartSetup";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
-import { EmptyState } from "@tapizlabs/ui";
+import { Activity, EmptyState } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { StudentProgressPoint } from "../../utils/studentProgressSeries";
 
@@ -15,7 +15,7 @@ export function StudentRateTrendChart({ points }: Props) {
 
   if (points.length === 0) {
     return (
-      <EmptyState glyph="attendance" size="compact" surface={false} className="h-full min-h-32" message={t("studentProgress.rateTrend.noData")} />
+      <EmptyState size="compact" surface={false} icon={<Activity size={20} />} title={t("studentProgress.rateTrend.noData")} />
     );
   }
 

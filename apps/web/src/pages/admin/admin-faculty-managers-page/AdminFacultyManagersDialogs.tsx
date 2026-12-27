@@ -94,23 +94,22 @@ export function AdminFacultyManagersDialogs({
       )}
 
       {resetResult && (
-        <BaseModal isOpen onClose={onCloseResetResult} title={t("facultyManagers.confirm.resetSuccessTitle")} icon={<RefreshCw size={22} />} xShown size="sm">
+        <BaseModal isOpen onClose={onCloseResetResult} title={t("facultyManagers.confirm.resetSuccessTitle")}
+          icon={<RefreshCw size={18} />}
+          size="sm"
+          footer={<Button variant="primary" icon={<Check size={14} />} onClick={onCloseResetResult}>{t("facultyManagers.confirm.resetPasswordClose")}</Button>}
+        >
           <div className="space-y-4">
-            <p className="text-sm text-ink-500">
+            <p className="text-sm text-txt-2">
               {t("facultyManagers.confirm.resetSuccessDesc", {
                 firstName: resetResult.manager.firstName,
                 lastName: resetResult.manager.lastName,
               })}
             </p>
-            <div className="flex items-center gap-2 rounded-md border border-border/60 bg-ink-100 px-3 py-2">
-              <code className="flex-1 select-all break-all text-sm text-primary-400">{resetResult.temporaryPassword}</code>
+            <div className="flex items-center gap-2 rounded-xl border border-(--tapiz-card-border) bg-(--tapiz-bg-surface-muted) px-3 py-2">
+              <code className="flex-1 select-all break-all text-sm font-semibold text-txt-1">{resetResult.temporaryPassword}</code>
               <Button variant="secondary" icon={<Copy size={13} />} onClick={onCopyPassword} className="shrink-0">
                 {copied ? t("facultyManagers.confirm.resetPasswordCopied") : t("facultyManagers.confirm.resetPasswordCopy")}
-              </Button>
-            </div>
-            <div className="flex justify-end">
-              <Button variant="primary" icon={<Check size={13} />} onClick={onCloseResetResult}>
-                {t("facultyManagers.confirm.resetPasswordClose")}
               </Button>
             </div>
           </div>

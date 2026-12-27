@@ -6,6 +6,8 @@ import { logRouteAudit } from "../shared/auditRouteHelper";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import {
+  adminInstitutionArchiveChairContract,
+  adminInstitutionArchiveDepartmentContract,
   adminInstitutionContractManifest,
   adminInstitutionCreateChairContract,
   adminInstitutionCreateDepartmentContract,
@@ -240,6 +242,31 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
         entityId: params.id,
       });
       return respond(c, adminInstitutionDeleteChairContract, 200, { message: "Katedra obrisana" });
+    },
+
+    // ── Archiving ─────────────────────────────────────────────────────────────
+    adminInstitutionArchiveDepartment: async (c, { params, body }) => {
+      const result = await svc.updateDepartment(params.id, { isActive: body.isActive });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      await logRouteAudit(c, auditService, {
+        facultyId: result.value.facultyId,
+        action: body.isActive ? "department_updated" : "department_archived",
+        entityType: "department",
+        entityId: params.id,
+      });
+      return respond(c, adminInstitutionArchiveDepartmentContract, 200, result.value);
+    },
+
+    adminInstitutionArchiveChair: async (c, { params, body }) => {
+      const result = await svc.updateChair(params.id, { isActive: body.isActive });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      await logRouteAudit(c, auditService, {
+        facultyId: null,
+        action: body.isActive ? "chair_updated" : "chair_archived",
+        entityType: "chair",
+        entityId: params.id,
+      });
+      return respond(c, adminInstitutionArchiveChairContract, 200, result.value);
     },
   });
 

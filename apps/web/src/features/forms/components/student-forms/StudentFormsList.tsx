@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { Button, Check, Clock, Edit, Eye, FileText } from "@tapizlabs/ui";
+import { Button, Edit, EmptyState, Eye, FileText, StatusBadge } from "@tapizlabs/ui";
 import type { StudentFormSummary } from "@tapizlabs/sdk/contracts";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { formatPublicFormDateTime } from "../public-form/utils";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
-import { TableEmptyState } from "../../../../shared/components/shared/TableEmptyState";
 
 const PAGE_SIZE = 6;
 
@@ -12,6 +11,7 @@ interface StudentFormsListProps {
   forms: StudentFormSummary[];
   isLoading: boolean;
   emptyLabel: string;
+  emptyHint: string;
   respondedLabel: string;
   notRespondedLabel: string;
   openUntilLabel: string;
@@ -24,6 +24,7 @@ export function StudentFormsList({
   forms,
   isLoading,
   emptyLabel,
+  emptyHint,
   respondedLabel,
   notRespondedLabel,
   openUntilLabel,
@@ -41,7 +42,7 @@ export function StudentFormsList({
 
   if (forms.length === 0) {
     return (
-      <TableEmptyState glyph="forms" message={emptyLabel} />
+      <EmptyState icon={<FileText size={22} />} title={emptyLabel} description={emptyHint} />
     );
   }
 
@@ -54,41 +55,28 @@ export function StudentFormsList({
       {pagedForms.map((form) => (
         <article
           key={form.id}
-          className="tapiz-card tapiz-card-interactive flex w-full flex-col gap-4 p-4 [contain-intrinsic-size:auto_112px] [content-visibility:auto] sm:flex-row sm:items-center sm:justify-between"
+          className="flex w-full flex-col gap-3 rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) p-4 shadow-(--tapiz-card-shadow) [contain-intrinsic-size:auto_112px] [content-visibility:auto] sm:flex-row sm:items-center sm:justify-between"
         >
-          <div className="flex min-w-0 items-start gap-3">
-            <span className="tapiz-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
-              <FileText size={16} />
-            </span>
-            <div className="min-w-0 space-y-1">
-              <p className="truncate text-sm font-semibold text-txt-1">{form.title}</p>
-              {form.description ? <p className="line-clamp-2 text-xs leading-relaxed text-txt-3">{form.description}</p> : null}
-              {form.closeAt ? (
-                <p className="flex items-center gap-1.5 text-xs text-txt-4">
-                  <Clock size={12} className="shrink-0" />
-                  {openUntilLabel} <strong className="font-medium text-txt-3">{formatPublicFormDateTime(form.closeAt)}</strong>
-                </p>
-              ) : null}
-            </div>
+          <div className="min-w-0 space-y-1">
+            <p className="text-sm font-semibold text-txt-1">{form.title}</p>
+            {form.description ? <p className="line-clamp-2 text-sm text-txt-3">{form.description}</p> : null}
+            {form.closeAt ? (
+              <p className="text-xs text-txt-3">
+                {openUntilLabel} {formatPublicFormDateTime(form.closeAt)}
+              </p>
+            ) : null}
+            <StatusBadge variant={form.hasResponded ? "success" : "pending"} label={form.hasResponded ? respondedLabel : notRespondedLabel} />
           </div>
-
-          <div className="flex shrink-0 items-center justify-between gap-2 sm:flex-col sm:items-end">
-            {form.hasResponded ? (
-              <span className="flex items-center gap-1 rounded-full bg-(--tapiz-bg-surface-muted) px-2.5 py-1 text-xs font-semibold text-txt-2">
-                <Check size={12} /> {respondedLabel}
-              </span>
-            ) : (
-              <span className="rounded-full bg-ink-300 px-2.5 py-1 text-xs font-medium text-txt-3">{notRespondedLabel}</span>
-            )}
-            <Button
-              variant="secondary"
-              size="xs"
-              icon={form.hasResponded ? <Eye size={13} /> : <Edit size={13} />}
-              onClick={() => onOpen(form.id)}
-            >
-              {form.hasResponded ? viewMyAnswerLabel : fillLabel}
-            </Button>
-          </div>
+          <Button
+            variant={form.hasResponded ? "secondary" : "primary"}
+            size="sm"
+            fullWidth
+            className="sm:w-auto"
+            icon={form.hasResponded ? <Eye size={14} /> : <Edit size={14} />}
+            onClick={() => onOpen(form.id)}
+          >
+            {form.hasResponded ? viewMyAnswerLabel : fillLabel}
+          </Button>
         </article>
       ))}
 

@@ -21,7 +21,7 @@ export function AttemptQuestionBody({
   const { t } = useTranslation("knowledge");
 
   return (
-    <div className="flex-1 overflow-y-auto px-6 py-6">
+    <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
       <div className="mx-auto max-w-2xl space-y-6">
         <div>
           <p className="mb-2 text-xs font-semibold text-txt-4">
@@ -55,23 +55,24 @@ export function AttemptQuestionBody({
               <button
                 key={option.id}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => onToggleOption(question.id, option.id, question.type)}
-                className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors duration-150 ${
+                className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors duration-150 ${
                   selected
                     ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft)"
-                    : "border-border/60 bg-ink-300"
+                    : "border-(--tapiz-card-border) bg-(--tapiz-card-bg)"
                 }`}
               >
                 <span
-                  className={`flex h-4 w-4 shrink-0 items-center justify-center border ${
+                  className={`flex size-5 shrink-0 items-center justify-center border-2 ${
                     radioLike ? "rounded-full" : "rounded-sm"
                   } ${
                     selected
                       ? "border-(--tapiz-selected) bg-(--tapiz-selected)"
-                      : "border-border/60 bg-transparent"
+                      : "border-(--tapiz-control-border) bg-transparent"
                   }`}
                 >
-                  {selected && <Icon.Check size={10} className="text-black" />}
+                  {selected && <Icon.Check size={12} className="text-(--tapiz-selected-fg)" />}
                 </span>
                 <MathText
                   text={option.text}

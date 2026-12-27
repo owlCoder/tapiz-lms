@@ -17,6 +17,17 @@ function shuffle<T>(items: T[]): T[] {
   return items;
 }
 
+/** One past the highest number in use under this prefix, so deleted teams never make names repeat. */
+function nextTeamNumber(names: string[], prefix: string): number {
+  const start = `${prefix.toLowerCase()} `;
+  const used = names
+    .map((name) => name.trim().toLowerCase())
+    .filter((name) => name.startsWith(start))
+    .map((name) => Number(name.slice(start.length)))
+    .filter(Number.isInteger);
+  return Math.max(0, ...used) + 1;
+}
+
 export class TeamService implements ITeamService {
   constructor(
     private readonly repo: ITeamRepository,
@@ -114,11 +125,10 @@ export class TeamService implements ITeamService {
       ? Math.min(dto.teamCount, pool.length)
       : Math.max(1, Math.ceil(pool.length / (dto.teamSize && dto.teamSize > 0 ? dto.teamSize : DEFAULT_TEAM_SIZE)));
 
-    // Numbering continues after existing teams so a second randomize run doesn't collide names.
     const existing = await this.repo.listBySubject(subjectId);
     if (!existing.ok) return existing;
-    const startIndex = existing.value.length + 1;
     const prefix = dto.namePrefix?.trim() || "Tim";
+    const startIndex = nextTeamNumber(existing.value.map((team) => team.name), prefix);
 
     // Round-robin keeps team sizes within 1 of each other.
     const buckets: number[][] = Array.from({ length: teamCount }, () => []);

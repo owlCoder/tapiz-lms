@@ -1,26 +1,20 @@
-import { useTranslation } from "react-i18next";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
-import styles from "./QuestionTagSelector.module.css";
 
 interface Props {
   questionTags: QuestionTagDto[];
 }
 
+/** The tags of one question: the colour is a dot, so the name stays readable in both themes. */
 export function QuestionTagSelector({ questionTags }: Props) {
-  const { t } = useTranslation("knowledge");
-
+  if (questionTags.length === 0) return null;
   return (
-    <div className={styles.wrap}>
-      {questionTags.length === 0 && <span className={styles.empty}>{t("banks.tags.empty")}</span>}
+    <span className="inline-flex flex-wrap items-center gap-2">
       {questionTags.map((tag) => (
-        <span
-          key={tag.id}
-          className={styles.badge}
-          style={{ borderColor: tag.color, color: tag.color, background: `${tag.color}22` }}
-        >
+        <span key={tag.id} className="inline-flex items-center gap-1 font-semibold text-txt-3">
+          <span aria-hidden="true" className="size-2 rounded-full" style={{ backgroundColor: tag.color }} />
           {tag.name}
         </span>
       ))}
-    </div>
+    </span>
   );
 }

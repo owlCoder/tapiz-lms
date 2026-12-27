@@ -10,7 +10,6 @@ export interface Faculty {
   /** Stored from the time of paid plans; nothing depends on it. */
   plan: "starter" | "pro" | "institution";
   licenseActive: boolean | null;
-  licenseId?: number | null;
   licenseExpiresAt: Date | null;
   licenseUpdatedAt: Date | null;
   isActive: boolean | null;

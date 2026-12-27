@@ -1,218 +1,113 @@
-import { useEffect, useRef, useState } from "react";
-import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapizlabs/ui";
-import { ConfirmDialog } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
+import { ActionMenu, Book, Button, ConfirmDialog, Download, Edit, Ellipsis, EmptyState, Layers, Pdf, Plus, StatusBadge, Trash, X } from "@tapizlabs/ui";
 import { Pagination } from "../../../../../shared/components/shared/Pagination";
 import { SearchInput } from "../../../../../shared/components/shared/SearchInput";
-import { Book, Check, Edit, Eye, Plus, Trash, X } from "@tapizlabs/ui";
-import {
-  QuestionCard,
-  QuestionInlineForm,
-  useQuestionBankDetailManager,
-  type QuestionWithTags,
-} from "./question-bank-detail";
-import { TableEmptyState } from "../../../../../shared/components/shared/TableEmptyState";
+import { DetailPane } from "../../../../../shared/components/ui/DetailPane";
+import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
+import type { QuestionBankSummaryDto } from "../../../models/QuestionBank";
+import { QuestionCard, useQuestionBankDetailManager, type QuestionWithTags } from "./question-bank-detail";
+import { QuestionFormDialog } from "./QuestionFormDialog";
 
 interface Props {
-  isOpen: boolean;
-  bankId: number;
-  bankName: string;
+  bank: QuestionBankSummaryDto;
   subjectId: number;
-  autoOpenForm?: boolean;
-  mode?: "questions" | "new-question";
-  onClose: () => void;
-  onOpenTags?: () => void;
+  exporting: boolean;
+  loadingPdf: boolean;
+  onBack: () => void;
+  onOpenTags: () => void;
+  onRename: () => void;
+  onExport: () => void;
+  onPdfExport: () => void;
+  onDelete: () => void;
+  onUnlink: () => void;
+  onPublishFlashcards: () => void;
 }
 
-const FORM_CLOSE_DELAY_MS = 180;
-
-function QuestionListSkeleton() {
-  return (
-    <PageLoadingState />
-  );
-}
-
+/** The selected bank with its questions on the page. */
 export function QuestionBankDetail({
-  isOpen,
-  bankId,
-  bankName,
-  subjectId,
-  autoOpenForm = false,
-  mode = "questions",
-  onClose,
-  onOpenTags,
+  bank, subjectId, exporting, loadingPdf, onBack, onOpenTags, onRename, onExport, onPdfExport, onDelete, onUnlink, onPublishFlashcards,
 }: Props) {
   const { t } = useTranslation("knowledge");
-  const [isFormClosing, setIsFormClosing] = useState(false);
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const manager = useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm });
-
-  useEffect(() => {
-    return () => {
-      if (closeTimerRef.current) {
-        clearTimeout(closeTimerRef.current);
-      }
-    };
-  }, []);
-
-  const showQuestionList = mode === "questions" && !manager.isFormOpen;
-  const showForm = mode === "new-question" || manager.isFormOpen || isFormClosing;
-  const isEditing = manager.editingQuestion !== null;
-
-  const handleCancelForm = () => {
-    if (mode === "new-question") {
-      onClose();
-      return;
-    }
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-    }
-    setIsFormClosing(true);
-    closeTimerRef.current = setTimeout(() => {
-      closeTimerRef.current = null;
-      setIsFormClosing(false);
-      manager.cancelForm();
-    }, FORM_CLOSE_DELAY_MS);
-  };
-
-  // SidePanel header reflects the current activity; the form no longer repeats
-  // its own title card, and the question list no longer repeats this header.
-  const panelTitle = showForm
-    ? isEditing
-      ? t("banks.editQuestionTitle")
-      : t("banks.newQuestion")
-    : t("banks.viewQuestions");
-  const panelIcon = showForm ? (
-    isEditing ? <Edit size={18} className="text-txt-3" /> : <Plus size={18} className="text-txt-3" />
-  ) : (
-    <Eye size={18} className="text-txt-3" />
-  );
-
-  // Action buttons always live at the bottom of the SidePanel (footer slot).
-  const footer = showForm ? (
-    <div className="flex gap-2">
-      <Button
-        fullWidth
-        icon={<Check size={14} />}
-        disabled={!manager.canSubmitForm}
-        loading={manager.isSaving}
-        onClick={manager.submitQuestion}
-      >
-        {t("banks.saveQuestion")}
-      </Button>
-      <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={handleCancelForm} disabled={manager.isSaving}>
-        {t("banks.cancel")}
-      </Button>
-    </div>
-  ) : undefined;
+  const manager = useQuestionBankDetailManager({ bankId: bank.id, subjectId });
+  const toDelete = manager.confirmDeleteQuestion;
 
   return (
-    <SidePanel
-      isOpen={isOpen}
-      onClose={onClose}
-      title={panelTitle}
-      subtitle={bankName}
-      icon={panelIcon}
-      closeLabel={t("banks.cancel")}
-      footer={footer}
-    >
-      {manager.isLoading || !manager.bank ? (
-        <PageLoadingState />
-      ) : (
-        <div className="space-y-4">
-          {showQuestionList && (
-            <div className="tapiz-card p-4">
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-                <div>
-                  <p className="mt-1 text-sm text-txt-4">
-                    {t("banks.questions_other", { count: manager.totalQuestions })}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {onOpenTags && (
-                    <Button size="sm" variant="secondary" icon={<Book size={14} />} onClick={onOpenTags}>
-                      {t("banks.tags.panelTitle")}
-                    </Button>
-                  )}
-                  <Button size="sm" icon={<Plus size={15} />} onClick={manager.openNew}>
-                    {t("banks.addQuestion")}
-                  </Button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {showForm && (
-            <div className={`transition-all duration-200 ${isFormClosing ? "translate-x-2 opacity-0" : "translate-x-0 opacity-100"}`}>
-              <QuestionInlineForm
-                form={manager.form}
-                setForm={manager.setForm}
-                bankTags={manager.bankTags}
-                selectedTagIds={manager.selectedTagIds}
-                onToggleTag={manager.toggleTag}
-              />
-            </div>
-          )}
-
-          {showQuestionList && (
-            <div className="tapiz-card p-3">
-              <SearchInput
-                value={manager.searchInput}
-                onChange={manager.setSearchInput}
-                placeholder={t("banks.searchQuestions")}
-                className="w-full"
-                inputClassName="input-field w-full text-sm"
-              />
-            </div>
-          )}
-
-          {showQuestionList && manager.isQuestionsLoading ? (
-            <QuestionListSkeleton />
-          ) : showQuestionList && manager.totalQuestions === 0 ? (
-            <TableEmptyState
-              glyph={manager.search ? "search" : "knowledge"}
-              message={manager.search ? t("banks.noQuestionsSearch") : t("banks.noQuestionsEmpty")}
-            />
-          ) : showQuestionList ? (
-            <>
-              <div className="space-y-3">
-                {manager.questions.map((question: QuestionWithTags, index) => (
-                  <QuestionCard
-                    key={question.id}
-                    question={question}
-                    index={(manager.page - 1) * manager.PAGE_SIZE + index}
-                    typeLabel={t(`banks.typeLabels.${question.type}`)}
-                    pointLabel={question.points === 1 ? t("banks.pointSingular") : t("banks.pointPlural")}
-                    explanationPrefix={t("banks.explanationPrefix")}
-                    onEdit={manager.openEdit}
-                    onDelete={(targetQuestion) => manager.setConfirmDeleteQuestion(targetQuestion)}
-                    editTitle={t("banks.editQuestion")}
-                    deleteTitle={t("banks.deleteQuestion")}
-                  />
-                ))}
-              </div>
-              <Pagination page={manager.page} totalPages={manager.totalPages} onChange={manager.setPage} totalItems={manager.totalQuestions} pageSize={manager.PAGE_SIZE} />
-            </>
-          ) : null}
-
-          {manager.confirmDeleteQuestion && (
-            <ConfirmDialog
-              title={t("banks.deleteQuestionTitle")}
-              description={`Pitanje "${manager.confirmDeleteQuestion.text.slice(0, 60)}${
-                manager.confirmDeleteQuestion.text.length > 60 ? "..." : ""
-              }" će biti trajno obrisano.`}
-              confirmLabel={t("banks.deleteQuestionConfirm")}
-              danger
-              icon={<Trash size={16} />}
-              loading={manager.isDeleting}
-              onConfirm={() => manager.confirmDelete(manager.confirmDeleteQuestion!.id)}
-              onCancel={() => manager.setConfirmDeleteQuestion(null)}
-            />
-          )}
-        </div>
+    <DetailPane
+      title={bank.name}
+      back={{ label: t("banks.backToList"), onBack }}
+      meta={(
+        <>
+          {bank.isLinked && <StatusBadge variant="info" label={t("banks.link.linkedBadge")} />}
+          <span>{t("banks.questions", { count: bank.questionCount })}</span>
+        </>
       )}
-    </SidePanel>
+      actions={(
+        <>
+          <Button size="sm" icon={<Plus size={15} />} onClick={manager.openNew}>{t("banks.newQuestion")}</Button>
+          <Button size="sm" variant="secondary" icon={<Book size={15} />} onClick={onOpenTags}>{t("banks.tags.panelTitle")}</Button>
+          <ActionMenu
+            label={t("banks.actions")}
+            icon={<Ellipsis size={16} />}
+            buttonVariant="ghost"
+            buttonIconOnly
+            items={[
+              // A bank with no questions has nothing to turn into cards.
+              { key: "publish-flashcards", label: t("banks.publishFlashcards"), icon: <Layers size={15} />, disabled: bank.questionCount === 0, onSelect: onPublishFlashcards },
+              { key: "rename", label: t("banks.rename"), icon: <Edit size={15} />, onSelect: onRename },
+              { key: "export", label: t("banks.export"), icon: <Download size={15} />, disabled: exporting, onSelect: onExport },
+              { key: "pdf", label: t("banks.pdfExport"), icon: <Pdf size={15} />, disabled: loadingPdf, onSelect: onPdfExport },
+              bank.isLinked
+                ? { key: "unlink", label: t("banks.link.unlinkFromSubject"), icon: <X size={15} />, danger: true, onSelect: onUnlink }
+                : { key: "delete", label: t("banks.deleteBank"), icon: <Trash size={15} />, danger: true, onSelect: onDelete },
+            ]}
+          />
+        </>
+      )}
+      footer={manager.totalPages > 1
+        ? <Pagination page={manager.page} totalPages={manager.totalPages} onChange={manager.setPage} totalItems={manager.totalQuestions} pageSize={manager.PAGE_SIZE} />
+        : undefined}
+    >
+      {(bank.questionCount > 0 || manager.search) && (
+        <SearchInput value={manager.searchInput} onChange={manager.setSearchInput} placeholder={t("banks.searchQuestions")} />
+      )}
+
+      {manager.isLoading || manager.isQuestionsLoading ? (
+        <PageLoadingState />
+      ) : manager.totalQuestions === 0 ? (
+        <EmptyState size="compact" surface={false} icon={<Book />} title={manager.search ? t("banks.noQuestionsSearch") : t("banks.noQuestionsEmpty")} />
+      ) : (
+        <ul className="space-y-3">
+          {manager.questions.map((question: QuestionWithTags, index) => (
+            <QuestionCard
+              key={question.id}
+              question={question}
+              index={(manager.page - 1) * manager.PAGE_SIZE + index}
+              typeLabel={t(`banks.typeLabels.${question.type}`)}
+              pointLabel={question.points === 1 ? t("banks.pointSingular") : t("banks.pointPlural")}
+              explanationPrefix={t("banks.explanationPrefix")}
+              onEdit={manager.openEdit}
+              onDelete={manager.setConfirmDeleteQuestion}
+              editTitle={t("banks.editQuestion")}
+              deleteTitle={t("banks.deleteQuestion")}
+            />
+          ))}
+        </ul>
+      )}
+
+      {manager.isFormOpen && <QuestionFormDialog bankName={bank.name} manager={manager} />}
+
+      {toDelete && (
+        <ConfirmDialog
+          title={t("banks.deleteQuestionTitle")}
+          description={t("banks.deleteQuestionDesc", { text: toDelete.text.slice(0, 60) })}
+          confirmLabel={t("banks.deleteQuestionConfirm")}
+          danger
+          icon={<Trash size={20} className="text-warn" />}
+          loading={manager.isDeleting}
+          onConfirm={() => manager.confirmDelete(toDelete.id)}
+          onCancel={() => manager.setConfirmDeleteQuestion(null)}
+        />
+      )}
+    </DetailPane>
   );
 }

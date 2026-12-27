@@ -3,33 +3,25 @@
     "overview": "Áttekintés",
     "teaching": "Oktatás",
     "calendar": "Naptár",
-    "myWeek": "Hetem",
     "myPoints": "Pontjaim",
     "transcript": "Leckekönyv",
-    "flashcards": "Tanulókártyák",
     "attendance": "Jelenlét",
-    "scanQr": "QR beolvasás",
-    "myQr": "Saját QR",
-    "scanStudents": "Hallgatók beolvasása",
     "home": "Főoldal",
     "universities": "Egyetemek",
     "institutions": "Intézmények",
     "faculties": "Karok",
     "departments": "Tanszékek",
-    "departmentUsage": "Tanszéki használat",
     "costDashboard": "Költség irányítópult",
     "users": "Felhasználók",
     "assistants": "Oktatók",
     "students": "Hallgatók",
     "managers": "Felelősök",
     "status": "Incidensek",
-    "news": "Hírek",
     "analytics": "Analitika",
     "courseHealth": "Kurzusáttekintés",
     "forms": "Űrlapok",
     "activity": "Hallgatói aktivitás",
     "subjects": "Tárgyak",
-    "sessions": "Foglalkozások",
     "scoresheets": "Pontlapok",
     "posts": "Bejegyzések",
     "materials": "Anyagok",
@@ -41,11 +33,7 @@
     "audit": "Tevékenységnapló",
     "studyPrograms": "Szakirányok",
     "attendances": "Nyilvántartás",
-    "absences": "Hiányzások",
-    "compare": "Alkalmak összehasonlítása",
     "qrCode": "QR kód",
-    "reports": "Jelentések",
-    "comparison": "Tantárgyak összehasonlítása",
     "docs": "Dokumentáció",
     "mail": "Levelek",
     "integrationCatalog": "Integrációs katalógus",
@@ -62,12 +50,9 @@
     "documents": "Dokumentumok",
     "slides": "Prezentációk",
     "storage": "Tárhely",
-    "storageQuotas": "Kvóták",
-    "storageFileTypes": "Fájltípusok",
-    "storageStatistics": "Statisztika",
-    "storageAudit": "Előzmények",
-    "storageProvider": "Kihasználtság",
-    "exams": "Vizsgák",
+    "storageQuotas": "Szabályok",
+    "storageProvider": "Használat",
+    "exams": "Vizsgaidőpontok",
     "teams": "Csapatok",
     "syllabus": "Munkaterv",
     "coursePreview": "Hallgatói nézet",
@@ -86,8 +71,23 @@
     "content": "Tartalom",
     "schedule": "Órarend",
     "learning": "Tanulás",
-    "attendanceCalendar": "Jelenléti naptár",
-    "attendanceAnalytics": "Jelenlét-elemzés"
+    "attendanceAnalytics": "Jelenlét-elemzés",
+    "communication": "Kommunikáció",
+    "sectionPeople": "Tárgyak és hallgatók",
+    "sectionPlanning": "Tervezés",
+    "sectionRecording": "Rögzítés",
+    "sectionRecords": "Előzmények",
+    "checkIn": "Jelenlétfelvétel",
+    "sectionGrades": "Jegyek",
+    "sectionChecks": "Tudásfelmérés",
+    "sectionExam": "Vizsga",
+    "banks": "Kérdésbankok",
+    "quizzes": "Kvízek",
+    "practical": "Gyakorlati feladatok",
+    "flashcardSets": "Tanulókártyák",
+    "examPapers": "Vizsgasor összeállítása",
+    "examDraw": "Kérdéssorsolás",
+    "staffShort": "Oktatók"
   },
   "roles": {
     "student": "Hallgató",
@@ -102,8 +102,6 @@
   "sidebar": {
     "logout": "Kijelentkezés",
     "settings": "Beállítások",
-    "appearance": "Megjelenés",
-    "guide": "eÚtmutató",
     "whatsNew": "Újdonságok",
     "more": "Több",
     "language": "Nyelv",
@@ -112,14 +110,15 @@
     "search": "Keresés",
     "skipToContent": "Ugrás a tartalomra",
     "privacy": "Adatvédelem",
-    "terms": "Felhasználási feltételek"
+    "terms": "Felhasználási feltételek",
+    "help": "Súgó",
+    "about": "Névjegy"
   },
   "mobile": {
-    "more": "Több",
+    "more": "Menü",
     "account": "Fiók",
     "settings": "Beállítások",
     "appearance": "Megjelenés",
-    "guide": "eÚtmutató",
     "logout": "Kijelentkezés"
   },
   "common": {
@@ -152,7 +151,7 @@
     "new": "ÚJ",
     "beta": "Stabil",
     "operational": "Működőképes",
-    "version": "v{{version}} · A/B",
+    "version": "v{{version}}",
     "build": "© 2026 Stative Software Solutions",
     "copyright": "© {{year}} Stative Software Solutions · minden jog fenntartva",
     "clearSearch": "Keresés törlése",
@@ -195,13 +194,11 @@
     "frShort": "FR"
   },
   "commandPalette": {
-    "placeholder": "Keresse az oldalt, fogalmat...",
+    "placeholder": "Oldal, tárgy, hallgató vagy művelet",
     "noResults": "Nincs találat",
     "recent": "Legutóbbi",
-    "suggested": "Ajánlott",
     "navigate": "navigálás",
     "select": "kiválasztás",
-    "commandsGroup": "Parancsok",
     "commands": {
       "themeDark": "Váltás sötét témára",
       "themeLight": "Váltás világos témára",
@@ -215,7 +212,18 @@
         "hu": "Nyelv váltása magyarra"
       }
     },
-    "pages": "Oldalak"
+    "pages": "Oldalak",
+    "filters": {
+      "all": "Minden",
+      "page": "Oldalak",
+      "subject": "Tárgyak",
+      "student": "Hallgatók",
+      "action": "Műveletek"
+    },
+    "typeStudent": "Írjon be nevet vagy azonosítót, legalább két karaktert.",
+    "searching": "Keresés…",
+    "clearRecent": "Előzmények törlése",
+    "noResultsHint": "Próbáljon másik kifejezést."
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · beállítások",
@@ -486,7 +494,10 @@
     "COURSE_DESIGN_PUBLISH_BLOCKED": "Közzététel előtt oldja meg a tantárgyi terv kritikus hibáit.",
     "TWO_FA_DELIVERY_ERROR": "Az ellenőrző kódot nem sikerült elküldeni. Próbálja újra.",
     "TWO_FA_INTERNAL_ERROR": "Az ellenőrző kódot nem sikerült ellenőrizni. Próbálja újra.",
-    "BOT_CHECK_FAILED": "A robotok elleni ellenőrzés nem sikerült. Várjon egy pillanatot, és próbálja újra."
+    "BOT_CHECK_FAILED": "A robotok elleni ellenőrzés nem sikerült. Várjon egy pillanatot, és próbálja újra.",
+    "TRANSCRIPT_PDF_UNAVAILABLE": "Az igazolás PDF-je nem készült el. Próbálja újra.",
+    "FACULTY_HAS_DATA": "A kar nem törölhető, mert még vannak hozzá tartozó fiókok, tanszékek vagy képzések.",
+    "UNIVERSITY_HAS_DATA": "Az egyetem nem törölhető, mert még vannak hozzá tartozó karok vagy fiókok."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Sikeres regisztráció.",
@@ -556,7 +567,6 @@
   "academicCalendar": {
     "title": "Munkanaptár",
     "subtitle": "A kar munkanaptára félévekkel, oktatási napokkal, munkaszüneti napokkal és vizsgaidőszakokkal.",
-    "scope": "Naptár ehhez",
     "faculty": "Kar",
     "university": "Egyetem",
     "rangeStart": "Kezdete",
@@ -567,25 +577,10 @@
     "addEntry": "Dátum hozzáadása",
     "emptyManager": "Adjon hozzá féléveket, oktatási napokat, munkaszüneti napokat, pótnapokat, vizsgaidőszakokat és fontos dátumokat.",
     "emptyReadOnly": "A kari felelős még nem adott meg dátumokat erre a tanévre.",
-    "readOnly": "Tekintse át a hivatalos oktatási napokat, munkaszüneti napokat, pótlásokat és vizsgaidőszakokat, majd töltse le a naptárt PDF formátumban.",
-    "viewerDescription": "Tekintse át a kar munkarendjét és a tanév valamennyi fontos dátumát.",
     "academicYearLabel": "Akadémiai év",
     "academicYearPlaceholder": "2026/2027",
     "overview": "Munkanaptár áttekintése",
     "facultyWorkCalendar": "A kar munkanaptára",
-    "facultyWorkCalendarDescription": "Tervezze meg kara féléveit, oktatási napjait, munkaszüneti napjait, pótnapjait és vizsgaidőszakait.",
-    "semesters": {
-      "winter": "Téli félév",
-      "summer": "Nyári félév"
-    },
-    "tabs": {
-      "semesters": "Félévek",
-      "exams": "Vizsgaidőszakok"
-    },
-    "views": {
-      "overview": "Éves áttekintés",
-      "exams": "Vizsgaidőszakok"
-    },
     "defineSemester": "Félév meghatározása",
     "weekdays": {
       "monday": "Hétfő",
@@ -605,7 +600,6 @@
       "saturday": "Szo",
       "sunday": "Va"
     },
-    "legend": "Jelmagyarázat",
     "legendManagement": {
       "title": "Jelmagyarázat kezelése",
       "description": "Válassza ki a naptárbejegyzésekhez használt színeket és neveket.",
@@ -688,7 +682,8 @@
       "duplicateRows": "Egyes dátumok már léteznek, ezért kimaradtak.",
       "success": "A naptár importálása sikerült. {{count}} dátum hozzáadva.",
       "error": "A naptár importálása nem sikerült.",
-      "importedRows": "Importált dátumok"
+      "importedRows": "Importált dátumok",
+      "done": "A naptár importálva."
     },
     "template": {
       "title": "Kezdés az előző tanév naptárával",
@@ -704,14 +699,6 @@
       "overwriteWarning": "Ehhez a tanévhez már tartoznak dátumok. Válassza ki, hogy hozzáadja vagy lecseréli őket.",
       "success": "Az előző naptár másolása sikerült.",
       "error": "Az előző naptár másolása nem sikerült."
-    },
-    "summary": {
-      "semesters": "Félévek",
-      "teaching": "Oktatás",
-      "nonWorking": "Munkaszüneti napok",
-      "makeUp": "Pótnapok",
-      "exams": "Vizsgaidőszakok",
-      "important": "Fontos dátumok"
     },
     "months": {
       "0": "Január",
@@ -767,6 +754,24 @@
         "important": "Fontos dátum",
         "custom": "Egyéni"
       }
+    },
+    "listTitle": "Dátumok",
+    "yearTitle": "Havonta",
+    "now": "Folyamatban",
+    "inDays_one": "{{count}} nap múlva",
+    "inDays_other": "{{count}} nap múlva",
+    "past": "Korábbi dátumok ({{count}})",
+    "noneOnDay": "Ezen a napon nincs bejegyzés.",
+    "emptyTitle": "A naptár üres",
+    "previousMonth": "Előző hónap",
+    "nextMonth": "Következő hónap",
+    "actions": "Naptárműveletek",
+    "dialog": {
+      "editPeriod": "Időszak szerkesztése",
+      "editBlackout": "Munkaszüneti nap szerkesztése",
+      "deleteTitle": "Törli a következőt: „{{name}}”?",
+      "deleteDescription": "A bejegyzés mindenki naptárából eltűnik. Ez nem vonható vissza.",
+      "deleted": "Törölve a naptárból."
     }
   },
   "bulkApproval": {
@@ -783,5 +788,52 @@
     "error": "A fiókok jóváhagyása nem sikerült. Próbáld újra.",
     "selectAll": "Az összes megjelenített kijelölése",
     "selectRow": "{{name}} kijelölése"
+  },
+  "theme": {
+    "label": "Téma",
+    "light": "Világos",
+    "dark": "Sötét",
+    "auto": "Auto"
+  },
+  "noSubjects": {
+    "title": "Nincs aktív tárgy",
+    "hint": "Ez az oldal egy tárgyon belül működik.",
+    "open": "Ugrás a tárgyakhoz"
+  },
+  "datePicker": {
+    "placeholderDate": "Válasszon dátumot",
+    "placeholderDateTime": "Válasszon dátumot és időt",
+    "prevMonth": "Előző hónap",
+    "nextMonth": "Következő hónap",
+    "hour": "Óra",
+    "minute": "Perc",
+    "clear": "Törlés",
+    "done": "Kész"
+  },
+  "accent": {
+    "label": "Szín",
+    "steel": "Acél",
+    "lime": "Limezöld",
+    "teal": "Türkiz",
+    "forest": "Erdő",
+    "plum": "Szilva",
+    "graphite": "Grafit"
+  },
+  "about": {
+    "system": "Névjegy",
+    "support": "Támogatás",
+    "website": "Weboldal"
+  },
+  "footer": {
+    "rights": "Minden jog fenntartva. A nevek és védjegyek az adott jogtulajdonosok tulajdonát képezik."
+  },
+  "facultySwitcher": {
+    "label": "Kar",
+    "all": "Minden kar",
+    "allShort": "Mind",
+    "search": "Kar keresése",
+    "noResults": "Nincs a keresésnek megfelelő kar.",
+    "emptyTitle": "Nincs kar",
+    "emptyDescription": "Vegyen fel egyetemet és kart, majd itt kezelheti a tagjait és képzéseit."
   }
 }

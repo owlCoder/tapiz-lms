@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Column } from "../../../../shared/models/Column";
 import { ColHeader } from "../sheet/SheetColumnHeader";
 import { SortIcon } from "./SortIcon";
+import { columnLetter } from "./columnLetter";
 
 interface SheetTableHeaderProps {
   visibleCols: Column[];
@@ -17,6 +18,7 @@ interface SheetTableHeaderProps {
   onDragOver: (e: React.DragEvent, id: number) => void;
   onDrop: (id: number) => void;
   deleteEnabled: boolean;
+  selectedColId: number | null;
 }
 
 export function SheetTableHeader({
@@ -32,6 +34,7 @@ export function SheetTableHeader({
   onDragOver,
   onDrop,
   deleteEnabled,
+  selectedColId,
 }: SheetTableHeaderProps) {
   const { t } = useTranslation("scoresheet");
   const handleStudentSort = () => onSort("studentName");
@@ -39,10 +42,19 @@ export function SheetTableHeader({
 
   return (
     <thead className="sticky top-0 z-10">
+      <tr className="sheet-letters" aria-hidden="true">
+        <th className="sheet-row-head z-20" />
+        <th className="scoresheet-frozen-student z-20">A</th>
+        <th className="scoresheet-frozen-index z-20">B</th>
+        {visibleCols.map((col, index) => (
+          <th key={col.id} data-current={col.id === selectedColId ? "true" : undefined}>{columnLetter(index + 2)}</th>
+        ))}
+        {deleteEnabled && <th />}
+      </tr>
       <tr>
-        {}
+        <th className="sheet-row-head z-20" aria-hidden="true">1</th>
         <th
-          className="scoresheet-frozen-student z-20 cursor-pointer select-none px-3 py-2.5 text-left"
+          className="scoresheet-frozen-student z-20 cursor-pointer select-none px-2 py-1.5 text-left"
           onClick={handleStudentSort}
         >
           <div className="flex items-center gap-1">
@@ -51,9 +63,8 @@ export function SheetTableHeader({
           </div>
         </th>
 
-        {}
         <th
-          className="scoresheet-frozen-index z-20 cursor-pointer select-none whitespace-nowrap px-3 py-2.5 text-left"
+          className="scoresheet-frozen-index z-20 cursor-pointer select-none whitespace-nowrap px-2 py-1.5 text-left"
           onClick={handleIndexSort}
         >
           <div className="flex items-center gap-1">
@@ -62,7 +73,6 @@ export function SheetTableHeader({
           </div>
         </th>
 
-        {}
         {visibleCols.map(col => (
           <ColHeader
             key={col.id}
@@ -82,7 +92,7 @@ export function SheetTableHeader({
         ))}
 
         {deleteEnabled && (
-          <th className="select-none px-3 py-2.5 text-center whitespace-nowrap">
+          <th className="select-none px-2 py-1.5 text-center whitespace-nowrap">
             {t("grid.deleteColHeader")}
           </th>
         )}

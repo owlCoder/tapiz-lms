@@ -12,7 +12,6 @@ export interface BarOptionProps {
   text: string;
   count: number;
   percentage: number;
-  color: string;
 }
 
 export interface TextAnswersProps {

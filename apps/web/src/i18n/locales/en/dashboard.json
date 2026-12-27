@@ -3,8 +3,6 @@
     "uptime": "Uptime",
     "api": "API",
     "database": "Database",
-    "infrastructure": "Infrastructure",
-    "operational": "Operational",
     "allOk": "All systems operational",
     "issues": "Issues detected",
     "unavailable": "Server unavailable"
@@ -26,15 +24,10 @@
   },
   "student": {
     "kpi": {
-      "attendanceRate": "Attendance rate",
-      "present": "Present",
-      "absent": "Absent",
-      "streak": "Streak",
-      "sessions": "sessions",
-      "consecutive": "consecutive",
       "requirementMet": "Requirement met",
-      "remainingAbsences": "{{count}} more allowed",
-      "thresholdExceeded": "Threshold exceeded!"
+      "thresholdExceeded": "Threshold exceeded!",
+      "remainingAbsences_one": "{{count}} absence left",
+      "remainingAbsences_other": "{{count}} absences left"
     },
     "exam": {
       "canMiss": "Can miss {{count}} more for exam ({{pct}}%)",
@@ -47,7 +40,7 @@
       "announcements": "Announcements",
       "materials": "Materials",
       "quizzes": "Quizzes",
-      "practical": "Practical",
+      "practical": "Practical work",
       "attendanceByType": "Attendance",
       "about": "About app",
       "officeHours": "Office hours",
@@ -59,7 +52,6 @@
     },
     "bento": {
       "recorded": "{{attended}} of {{total}} sessions attended",
-      "status": "Status",
       "atRisk": "Attendance below requirement",
       "allGood": "Attendance on track"
     },
@@ -77,16 +69,18 @@
     "attendance": {
       "loadError": "Attendance could not be loaded. Try again.",
       "retry": "Try again",
-      "attendanceCard": "Attendance",
-      "presentAbsent": "Present / absent",
       "recordedSessions": "Recorded sessions",
-      "absent0": "0 abs.",
-      "threshold": "{{count}} abs. (threshold)",
       "noAttendance": "No recorded attendance for this session type.",
-      "noSessions": "No sessions for this subject."
+      "noSessions": "No sessions for this subject.",
+      "summary": "{{attended}} of {{total}} sessions",
+      "allowed_one": "{{count}} absence allowed",
+      "allowed_other": "{{count}} absences allowed",
+      "missed_one": "{{count}} absence",
+      "missed_other": "{{count}} absences",
+      "streak": "In a row: {{count}}",
+      "session": "Session {{number}}",
+      "noSessionsHint": "Sessions appear once the teaching staff schedule them."
     },
-    "heroScanMeta": "Check in to class",
-    "heroMyQrMeta": "Show your code to staff",
     "greetingFallback": "student"
   },
   "atRiskCard": {
@@ -177,39 +171,27 @@
       "locked": "locked",
       "graded": "graded",
       "submitted": "submitted"
-    }
+    },
+    "emptyHint": "Posts, materials and quizzes show here as soon as someone adds them."
   },
   "admin": {
-    "label": "Super admin · Tapiz LMS",
-    "description": "You manage the information system · Data correction and review",
     "sections": {
-      "system": "System status",
-      "stats": "System in numbers",
-      "modules": "Modules",
-      "about": "About app"
+      "system": "System status"
     },
-    "kpi": {
-      "universities": "Universities",
-      "assistants": "Assistants",
-      "students": "Students",
-      "managers": "Coordinators",
-      "registered": "registered",
-      "facultyManagers": "faculty coordinators",
-      "active": "active"
-    },
+    "kpi": {},
     "modules": {
-      "universities": "Universities",
-      "universitiesDesc": "Manage universities",
-      "faculties": "Faculties",
-      "facultiesDesc": "Manage faculties",
-      "departments": "Departments",
-      "departmentsDesc": "Manage departments and chairs",
-      "assistants": "Assistants",
-      "assistantsDesc": "Manage teaching staff",
+      "assistants": "Teaching staff",
+      "assistantsDesc": "Accounts and access",
       "students": "Students",
       "studentsDesc": "Manage students",
       "managers": "Coordinators",
-      "managersDesc": "Faculty responsible persons"
+      "managersDesc": "Faculty responsible persons",
+      "institutions": "Institutions",
+      "institutionsDesc": "Universities, faculties and chairs"
+    },
+    "overview": {
+      "noInstitutions": "No institutions",
+      "noInstitutionsHint": "Add a university and its faculties on the Institutions page."
     }
   },
   "systemStatus": {
@@ -263,26 +245,14 @@
     "nextTitle": "Next page"
   },
   "profileCard": {
-    "account": "User account",
     "copyEmail": "Copy email address",
     "copied": "Copied!",
     "lastLogin": "Last login:",
     "created": "Account created:"
   },
   "aboutSection": {
-    "appDesc": "Digital attendance and score tracking for educational institutions. Fast, accurate, secure.",
-    "version": "Version",
-    "environment": "Environment",
-    "platform": "Platform",
-    "author": "Author",
-    "lastUpdate": "Last update",
-    "resources": "Resources and support",
-    "resourcesDesc": "Product updates and the current availability of Tapiz services.",
-    "legal": "Legal information",
-    "legalDesc": "Terms governing the use of Tapiz LMS and your account.",
     "changelog": "Changelog",
     "statusSystem": "System status",
-    "copyright": "© {{year}} Stative Software Solutions · All rights reserved",
     "terms": "Terms of use"
   },
   "twoFactor": {
@@ -291,10 +261,6 @@
     "emailActive": "Codes are sent to your registered email. Click to disable or set up an authenticator app.",
     "disabled": "Enable 2FA for additional account protection. Available options: email or authenticator app.",
     "setupAuthenticator": "Set up authenticator",
-    "authenticatorActive": "Authenticator app",
-    "authenticatorActiveDesc": "Time-based codes from your authenticator app protect this account.",
-    "emailMethod": "Email verification",
-    "authenticatorOptionDesc": "For stronger protection, add an authenticator app instead of relying only on email codes.",
     "settings": "Settings",
     "retry": "Try again",
     "errLoad": "Two-factor authentication status could not be loaded.",
@@ -305,48 +271,29 @@
   },
   "signIns": {
     "title": "Recent sign-ins",
-    "loading": "Loading...",
     "desc": "See where your account has been used lately",
-    "explainer": "A list of recent sign-ins to your account. If you see one you do not recognize, change your password and turn on two-factor authentication.",
-    "done": "Done",
     "empty": "No sign-ins recorded yet.",
     "unknownDevice": "Unknown device",
     "newBadge": "New",
-    "recognizedDevice": "Previously used device",
     "timeLabel": "Sign-in time",
     "networkLabel": "Network",
-    "networkUnavailable": "Network unavailable",
     "error": "Sign-in history could not be loaded.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "emptyHint": "New sign-ins to your account will show up here."
   },
   "fm": {
-    "label": "Faculty coordinator · Tapiz LMS",
-    "sections": {
-      "facultyOverview": "Faculty overview",
-      "modules": "Modules",
-      "healthScore": "Institution health score",
-      "subjectAnalytics": "Subject analytics",
-      "assistantWorkload": "Assistant workload",
-      "departmentComparison": "Department comparison",
-      "about": "About app"
-    },
-    "kpi": {
-      "assistants": "Assistants",
-      "students": "Students",
-      "departments": "Departments",
-      "teachingStaff": "teaching staff",
-      "enrolledStudents": "enrolled students",
-      "orgUnits": "org. units"
-    },
+    "sections": {},
+    "kpi": {},
     "modules": {
-      "assistants": "Assistants",
-      "assistantsDesc": "Faculty teaching staff",
+      "assistants": "Teaching staff",
+      "assistantsDesc": "Accounts and subjects",
       "students": "Students",
       "studentsDesc": "Students enrolled in faculty",
       "departments": "Departments",
-      "departmentsDesc": "Faculty departments and chairs",
-      "studyPrograms": "Study Programs",
-      "studyProgramsDesc": "Manage faculty study programs"
+      "departmentsDesc": "Departments and chairs of the faculty"
+    },
+    "overview": {
+      "pending": "Waiting for approval: {{total}}"
     }
   },
   "customize": {
@@ -368,39 +315,159 @@
     "deviceNote": "Changes apply only to you, on this device."
   },
   "studentHome": {
-    "timeline": "Semester timeline",
-    "today": "Today",
-    "exams": "Exams",
-    "week": "week {{current}} of {{total}}",
-    "timelineLabel": "{{name}}: week {{current}} of {{total}}",
-    "nextBadge": "Up next",
-    "liveBadge": "Attendance is open",
-    "liveScan": "Record attendance",
-    "liveDone": "Attendance recorded",
-    "sessionNumber": "Session {{number}}",
-    "nothingTitle": "Nothing scheduled",
-    "nothingText": "No deadlines or appointments in the next 31 days.",
-    "scan": "Scan QR",
-    "view": "Open",
-    "myQr": "My QR",
-    "deadlines": "Deadlines",
+    "allPoints": "All points",
     "allDeadlines": "All deadlines",
-    "deadlinesEmpty": "No deadlines in the next 31 days.",
-    "start": "Start",
-    "register": "Register",
     "news": "Notifications",
     "markRead": "Mark as read",
     "newsEmpty": "No notifications.",
-    "subjects": "My subjects",
-    "allPoints": "All points",
-    "subject": "Subject",
-    "points": "Points so far",
-    "attendance": "Attendance",
-    "open": "Open",
-    "noPoints": "No points yet",
-    "seePoints": "See under points",
-    "subjectsEmpty": "You are not enrolled in any subject.",
+    "loadError": "Deadlines cannot be loaded right now. Reload the page.",
+    "now": {
+      "next": "Up next",
+      "live": "Attendance is open",
+      "recorded": "Attendance recorded",
+      "record": "Record attendance",
+      "session": "{{type}}, session {{number}}",
+      "emptyTitle": "Nothing scheduled",
+      "emptyText": "There are no deadlines or exams right now.",
+      "scan": "Scan QR",
+      "myQr": "My QR"
+    },
+    "action": {
+      "start": "Start",
+      "handIn": "Hand in",
+      "fillIn": "Fill in",
+      "register": "Register",
+      "scan": "Record",
+      "view": "Open"
+    },
+    "state": {
+      "submitted": "Handed in",
+      "filled": "Filled in",
+      "registered": "Registered",
+      "present": "You attended",
+      "notRecorded": "Not recorded",
+      "booked": "Booked",
+      "notYetOpen": "Not open yet",
+      "closed": "Closed",
+      "full": "Full",
+      "registrationClosed": "Registration closed"
+    },
+    "waiting": {
+      "title": "Waiting for you",
+      "tasks_one": "deadline to meet",
+      "tasks_other": "deadlines to meet",
+      "exams_one": "exam to register for",
+      "exams_other": "exams to register for",
+      "risk_one": "subject below the condition",
+      "risk_other": "subjects below the condition"
+    },
+    "subjects": {
+      "title": "My subjects",
+      "empty": "You are not enrolled in any subject.",
+      "enroll": "Enrol",
+      "open": "Open {{subject}}",
+      "attended": "attended {{attended}} of {{total}} sessions",
+      "points": "Points: {{earned}} of {{max}}",
+      "seePoints": "Points are on the subject page",
+      "noPoints": "No points yet",
+      "standing": {
+        "belowExam": "below the {{pct}}% needed for the exam",
+        "overLimit": "too many absences",
+        "atLimit": "no absences left",
+        "meetsExam": "exam condition met",
+        "fine": "condition met",
+        "noSessions": "No sessions yet"
+      },
+      "emptyHint": "Enroll with the code from class or from the list of subjects."
+    },
     "breadcrumb": "Breadcrumb",
-    "overview": "Overview"
+    "overview": "Overview",
+    "newsEmptyHint": "Points, deadlines and announcements arrive here."
+  },
+  "overview": {
+    "today": "Today",
+    "notify": "Notify",
+    "newPost": "New post",
+    "newMaterial": "New material",
+    "open": "Open",
+    "now": {
+      "chip": "Attendance",
+      "none": "No sessions yet",
+      "noneHint": "Open the first session and show students the QR code.",
+      "last": "Last one: session {{number}}, {{date}}",
+      "enrolled_one": "{{count}} enrolled",
+      "enrolled_other": "{{count}} enrolled",
+      "held_one": "{{count}} session held",
+      "held_other": "{{count}} sessions held",
+      "openQr": "Open the QR code",
+      "scan": "Scan",
+      "manual": "Enter by hand"
+    },
+    "days": {
+      "prev": "Previous week",
+      "next": "Next week",
+      "label": "Calendar by day",
+      "session": "Session {{number}}",
+      "officeHours": "Office hr",
+      "exam": "Exam",
+      "practical": "Hand-in",
+      "quiz": "Quiz",
+      "holiday": "No class",
+      "form": "Form",
+      "registration": "Sign-up"
+    },
+    "agenda": {
+      "title": "What’s next",
+      "all": "All",
+      "teaching": "Teaching",
+      "deadlines": "Deadlines",
+      "empty": "Nothing scheduled.",
+      "tomorrow": "Tomorrow",
+      "session": "Session {{number}}",
+      "officeHours": "Office hours",
+      "exam": "Exam",
+      "practical": "Hand-in due",
+      "quiz": "Quiz closes",
+      "holiday": "Days off",
+      "present": "{{count}} of {{total}} attended",
+      "handedIn": "{{count}} of {{total}} handed in",
+      "officeHoursCount_one": "{{count}} booking",
+      "officeHoursCount_other": "{{count}} bookings",
+      "examCount_one": "{{count}} registered",
+      "examCount_other": "{{count}} registered",
+      "form": "Form closes",
+      "registration": "Exam registration closes",
+      "full": "Full schedule"
+    },
+    "queue": {
+      "title": "Waiting for you",
+      "grading_one": "submission to grade",
+      "grading_other": "submissions to grade",
+      "todos_one": "open task",
+      "todos_other": "open tasks",
+      "atRisk_one": "student below the condition",
+      "atRisk_other": "students below the condition"
+    },
+    "subjects": {
+      "title": "Attendance by subject",
+      "empty": "You have no subjects yet.",
+      "noSessions": "No sessions yet",
+      "noRisk": "Everyone meets the condition",
+      "open": "Open attendance for {{subject}}",
+      "atRisk_one": "{{count}} student below the condition",
+      "atRisk_other": "{{count}} students below the condition",
+      "emptyHint": "Once you add a subject and enroll students, their attendance shows here.",
+      "emptyAction": "Go to subjects"
+    }
+  },
+  "schedule": {
+    "title": "Schedule",
+    "export": "Download .ics",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "listLabel": "From the chosen day",
+    "emptyTitle": "Nothing from this day on",
+    "emptyBody": "Sessions, deadlines and days off of your subjects appear here.",
+    "loadError": "Part of the schedule did not load. Refresh the page."
   }
 }

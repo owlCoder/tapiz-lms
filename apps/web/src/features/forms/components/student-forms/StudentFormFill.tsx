@@ -35,7 +35,7 @@ export function StudentFormFill({ formId, subjectId, onBack }: StudentFormFillPr
     <button
       type="button"
       onClick={onBack}
-      className="mb-3 flex items-center gap-1.5 text-xs font-semibold text-txt-3 transition-colors hover:text-txt-1"
+      className="mb-2 flex min-h-10 cursor-pointer items-center gap-1.5 text-sm font-semibold text-txt-3 transition-colors hover:text-txt-1"
     >
       <ArrowLeft size={14} /> {t("student.backToList")}
     </button>
@@ -54,7 +54,7 @@ export function StudentFormFill({ formId, subjectId, onBack }: StudentFormFillPr
     return (
       <div>
         {back}
-        <div className="space-y-4 rounded-2xl border border-border bg-ink-100 p-5">
+        <div className="space-y-4 rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) p-4 shadow-(--tapiz-card-shadow) sm:p-5">
           <div className="flex items-center gap-2 text-sm font-semibold text-primary-300">
             <Check size={16} /> {t("student.submittedThanks")}
           </div>
@@ -107,7 +107,7 @@ export function StudentFormFill({ formId, subjectId, onBack }: StudentFormFillPr
   return (
     <div>
       {back}
-      <div className="space-y-4 rounded-2xl border border-border bg-ink-100 p-5">
+      <div className="space-y-4 rounded-(--tapiz-radius-card) border border-(--tapiz-card-border) bg-(--tapiz-card-bg) p-4 shadow-(--tapiz-card-shadow) sm:p-5">
         <div>
           <h3 className="text-base font-bold text-txt-1">{form.title}</h3>
           {form.description && <p className="mt-1 text-sm leading-relaxed text-txt-2">{form.description}</p>}

@@ -32,7 +32,7 @@ export function ShareLinkSection({ setId }: ShareLinkSectionProps) {
   };
 
   return (
-    <div className="space-y-3 rounded-xl border border-border/60 bg-ink-200/60 p-3">
+    <div className="space-y-3 rounded-xl border border-(--tapiz-card-border) p-3">
       <span className="flex items-center gap-2 text-sm font-medium text-txt-2">
         <Link2 size={14} className="text-txt-3" />
         {t("detail.share")}
@@ -54,7 +54,7 @@ export function ShareLinkSection({ setId }: ShareLinkSectionProps) {
           </Button>
           <Button
             size="xs"
-            variant="danger"
+            variant="outline-danger"
             icon={<X size={12} />}
             loading={isRevoking}
             onClick={() => setConfirmRevoke(true)}

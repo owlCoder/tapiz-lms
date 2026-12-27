@@ -8,6 +8,7 @@ export const qk = {
   studentsPending:   ()               => ["students", "pending"]              as const,
   subjects:          ()               => ["subjects"]                         as const,
   subjectsMy:        ()               => ["subjects", "my"]                   as const,
+  searchStudents:    (term: string)   => ["students", "search", term]           as const,
   subjectsMyInactive:()               => ["subjects", "my", "inactive"]       as const,
   subjectsEnrolled:  ()               => ["subjects", "enrolled"]             as const,
   subjectsBrowsable: ()               => ["subjects", "browsable"]            as const,
@@ -24,9 +25,6 @@ export const qk = {
   attendanceMy:      (sid: number)    => ["attendances", "my", sid]           as const,
   attendanceMyAll:   ()               => ["attendances", "my-all"]           as const,
   myQrToken:         ()               => ["attendances", "my-qr-token"]       as const,
-  attendanceStudentStats: (sid: number, page: number, limit: number, search: string | undefined, sortKey: string, sortDir: string, threshold: number) =>
-    ["attendances", sid, "student-stats", page, limit, search, sortKey, sortDir, threshold] as const,
-  attendanceWeeklyTrend: (sid: number) => ["attendances", sid, "weekly-trend"] as const,
   attendanceHeatmap: (sid: number, minSessions: number) => ["attendances", sid, "heatmap", minSessions] as const,
   sheets:            (sid: number)    => ["sheets", sid]                      as const,
   sheet:             (id: number)     => ["sheet", id]                        as const,

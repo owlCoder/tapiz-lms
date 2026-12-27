@@ -3,33 +3,25 @@
     "overview": "Pregled",
     "teaching": "Nastava",
     "calendar": "Kalendar",
-    "myWeek": "Moja nedelja",
     "myPoints": "Moji poeni",
     "transcript": "Uverenje",
-    "flashcards": "Kartice za učenje",
     "attendance": "Prisustvo",
-    "scanQr": "Skeniraj QR",
-    "myQr": "Moj QR",
-    "scanStudents": "Skeniraj studente",
     "home": "Početna",
     "universities": "Univerziteti",
     "institutions": "Ustanove",
     "faculties": "Fakulteti",
     "departments": "Departmani",
-    "departmentUsage": "Potrošnja departmana",
     "costDashboard": "Kontrolna tabla troškova",
     "users": "Korisnici",
-    "assistants": "Asistenti",
+    "assistants": "Nastavno osoblje",
     "students": "Studenti",
     "managers": "Zadužena lica",
     "status": "Incidenti",
-    "news": "Vesti",
     "analytics": "Analitika",
     "courseHealth": "Uvid u predmet",
     "forms": "Forme",
     "activity": "Aktivnost studenata",
     "subjects": "Predmeti",
-    "sessions": "Termini",
     "scoresheets": "Tabele poena",
     "posts": "Objave",
     "materials": "Materijali",
@@ -41,11 +33,7 @@
     "audit": "Evidencija aktivnosti",
     "studyPrograms": "Smerovi",
     "attendances": "Evidencija",
-    "absences": "Izostanci",
-    "compare": "Poređenje termina",
     "qrCode": "QR kod",
-    "reports": "Izveštaji",
-    "comparison": "Poređenje predmeta",
     "docs": "Dokumentacija",
     "mail": "Pošta",
     "integrationCatalog": "Povezane usluge",
@@ -62,12 +50,9 @@
     "documents": "Dokumenti",
     "slides": "Prezentacije",
     "storage": "Skladište",
-    "storageQuotas": "Kvote",
-    "storageFileTypes": "Tipovi fajlova",
-    "storageStatistics": "Statistika",
-    "storageAudit": "Istorija promena",
-    "storageProvider": "Iskorišćenost",
-    "exams": "Ispiti",
+    "storageQuotas": "Pravila",
+    "storageProvider": "Potrošnja",
+    "exams": "Ispitni rokovi",
     "teams": "Timovi",
     "syllabus": "Plan rada",
     "coursePreview": "Studentski prikaz",
@@ -86,8 +71,23 @@
     "content": "Sadržaj",
     "schedule": "Raspored",
     "learning": "Učenje",
-    "attendanceCalendar": "Kalendar prisustva",
-    "attendanceAnalytics": "Analitika prisustva"
+    "attendanceAnalytics": "Analitika prisustva",
+    "communication": "Komunikacija",
+    "sectionPeople": "Predmeti i studenti",
+    "sectionPlanning": "Planiranje",
+    "sectionRecording": "Upis prisustva",
+    "sectionRecords": "Pregledi",
+    "checkIn": "Evidentiranje",
+    "sectionGrades": "Ocene",
+    "sectionChecks": "Provera znanja",
+    "sectionExam": "Ispit",
+    "banks": "Banke pitanja",
+    "quizzes": "Kvizovi",
+    "practical": "Praktične provere",
+    "flashcardSets": "Kartice",
+    "examPapers": "Sastavljanje ispita",
+    "examDraw": "Izvlačenje pitanja",
+    "staffShort": "Osoblje"
   },
   "roles": {
     "student": "Student",
@@ -100,10 +100,8 @@
     "badge_super_admin": "Administrator"
   },
   "sidebar": {
-    "logout": "Odjava",
+    "logout": "Odjavi se",
     "settings": "Podešavanja",
-    "appearance": "Izgled",
-    "guide": "eUputstvo",
     "whatsNew": "Šta je novo",
     "more": "Više",
     "language": "Jezik",
@@ -112,14 +110,15 @@
     "search": "Pretraga",
     "skipToContent": "Preskoči na sadržaj",
     "privacy": "Privatnost",
-    "terms": "Uslovi korišćenja"
+    "terms": "Uslovi korišćenja",
+    "help": "Pomoć",
+    "about": "O aplikaciji"
   },
   "mobile": {
-    "more": "Više",
+    "more": "Meni",
     "account": "Nalog",
     "settings": "Podešavanja",
     "appearance": "Izgled",
-    "guide": "eUputstvo",
     "logout": "Odjava"
   },
   "common": {
@@ -152,7 +151,7 @@
     "new": "Novo",
     "beta": "Stabilno",
     "operational": "Operativno",
-    "version": "v{{version}} · A/B",
+    "version": "v{{version}}",
     "build": "© 2026 Stative Software Solutions",
     "copyright": "© {{year}} Stative Software Solutions · sva prava zadržana",
     "clearSearch": "Brisanje pretrage",
@@ -195,13 +194,11 @@
     "frShort": "FR"
   },
   "commandPalette": {
-    "placeholder": "Pretražite stranicu, pojam...",
+    "placeholder": "Stranica, predmet, student ili radnja",
     "noResults": "Nema rezultata",
     "recent": "Nedavno",
-    "suggested": "Preporučeno",
     "navigate": "navigacija",
     "select": "odaberi",
-    "commandsGroup": "Komande",
     "commands": {
       "themeDark": "Pređi na tamnu temu",
       "themeLight": "Pređi na svetlu temu",
@@ -215,7 +212,18 @@
         "hu": "Promeni jezik na mađarski"
       }
     },
-    "pages": "Stranice"
+    "pages": "Stranice",
+    "filters": {
+      "all": "Sve",
+      "page": "Stranice",
+      "subject": "Predmeti",
+      "student": "Studenti",
+      "action": "Radnje"
+    },
+    "typeStudent": "Ukucajte ime ili broj indeksa, bar dva znaka.",
+    "searching": "Tražim…",
+    "clearRecent": "Obriši nedavne",
+    "noResultsHint": "Pokušajte drugi pojam."
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · podešavanje",
@@ -486,7 +494,10 @@
     "COURSE_DESIGN_PUBLISH_BLOCKED": "Rešite kritične probleme u planu predmeta pre objave.",
     "TWO_FA_DELIVERY_ERROR": "Verifikacioni kod nije mogao da se pošalje. Pokušajte ponovo.",
     "TWO_FA_INTERNAL_ERROR": "Verifikacioni kod nije mogao da se proveri. Pokušajte ponovo.",
-    "BOT_CHECK_FAILED": "Provera da niste bot nije uspela. Sačekajte trenutak i pokušajte ponovo."
+    "BOT_CHECK_FAILED": "Provera da niste bot nije uspela. Sačekajte trenutak i pokušajte ponovo.",
+    "TRANSCRIPT_PDF_UNAVAILABLE": "PDF uverenja nije mogao da se pripremi. Pokušajte ponovo.",
+    "FACULTY_HAS_DATA": "Fakultet ne može da se obriše jer ima naloge, departmane ili studijske programe.",
+    "UNIVERSITY_HAS_DATA": "Univerzitet ne može da se obriše jer ima fakultete ili naloge."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Registracija uspešna.",
@@ -520,7 +531,7 @@
     "subtitle": "Organizujte nastavne sadržaje u zajedničke kolekcije.",
     "collection": "Kolekcija",
     "references": "Reference",
-    "empty": "Još nema kolekcija.",
+    "empty": "Nema kolekcija.",
     "emptyDescription": "Kreirajte kolekciju koja povezuje dokumente, prezentacije, forme i aktivnosti zajedno.",
     "create": "Nova kolekcija",
     "createTitle": "Kreiraj kolekciju",
@@ -556,36 +567,20 @@
   "academicCalendar": {
     "title": "Radni kalendar",
     "subtitle": "Radni kalendar fakulteta za semestre, nastavu, neradne dane, nadoknade i ispitne rokove.",
-    "scope": "Kalendar za",
     "faculty": "Fakultet",
     "university": "Univerzitet",
     "rangeStart": "Od",
     "rangeEnd": "Do",
     "periods": "Akademski periodi",
-    "periodsEmpty": "Još nema unetih datuma.",
+    "periodsEmpty": "Nema unetih datuma.",
     "periodAction": "Dodaj period",
     "addEntry": "Dodaj datum",
     "emptyManager": "Dodajte semestre, nastavne dane, neradne dane, nadoknade, ispitne rokove i važne datume.",
     "emptyReadOnly": "Zaduženo lice fakulteta još nije unelo datume za ovu akademsku godinu.",
-    "readOnly": "Pratite zvanične termine nastave, neradne dane, nadoknade i ispitne rokove i preuzmite kalendar u PDF formatu.",
-    "viewerDescription": "Pregledajte radni kalendar fakulteta sa svim važnim datumima u toku akademske godine.",
     "academicYearLabel": "Akademska godina",
     "academicYearPlaceholder": "2026/2027",
     "overview": "Pregled radnog kalendara",
     "facultyWorkCalendar": "Radni kalendar fakulteta",
-    "facultyWorkCalendarDescription": "Planirajte semestre, nastavne dane, neradne dane, nadoknade i ispitne rokove za svoj fakultet.",
-    "semesters": {
-      "winter": "Zimski semestar",
-      "summer": "Letnji semestar"
-    },
-    "tabs": {
-      "semesters": "Semestri",
-      "exams": "Ispitni rokovi"
-    },
-    "views": {
-      "overview": "Pregled godine",
-      "exams": "Ispitni rokovi"
-    },
     "defineSemester": "Definiši semestar",
     "weekdays": {
       "monday": "Ponedeljak",
@@ -605,7 +600,6 @@
       "saturday": "Sub",
       "sunday": "Ned"
     },
-    "legend": "Legenda",
     "legendManagement": {
       "title": "Upravljanje legendom",
       "description": "Izaberite boje i nazive koji se koriste za datume u kalendaru.",
@@ -615,11 +609,11 @@
       "categoryName": "Naziv kategorije",
       "categoryColor": "Boja kategorije",
       "save": "Sačuvaj izmene",
-      "cancel": "Otkaži",
+      "cancel": "Odustani",
       "restoreDefaults": "Vrati podrazumevane kategorije",
       "defaultCategories": "Podrazumevane kategorije",
       "customCategories": "Vaše kategorije",
-      "empty": "Još nema dodatih kategorija.",
+      "empty": "Nema dodatih kategorija.",
       "success": "Legenda je uspešno ažurirana.",
       "error": "Legenda nije mogla da se ažurira.",
       "deleteTitle": "Obrisati ovu kategoriju?",
@@ -679,7 +673,7 @@
       "fileRequirements": "Dozvoljene su samo CSV datoteke veličine do 5 MB.",
       "preview": "Pregled datuma",
       "importButton": "Uvezi kalendar",
-      "cancel": "Otkaži",
+      "cancel": "Odustani",
       "noFile": "Izaberite CSV datoteku da biste nastavili.",
       "invalidFile": "Ova datoteka nije ispravna CSV datoteka.",
       "invalidFormat": "Format CSV datoteke nije prepoznat. Preuzmite šablon i pokušajte ponovo.",
@@ -688,7 +682,8 @@
       "duplicateRows": "Neki datumi već postoje i preskočeni su.",
       "success": "Kalendar je uspešno uvezen. Dodato je {{count}} datuma.",
       "error": "Kalendar nije mogao da se uveze.",
-      "importedRows": "Uvezeni datumi"
+      "importedRows": "Uvezeni datumi",
+      "done": "Kalendar je uvezen."
     },
     "template": {
       "title": "Počnite od prethodne akademske godine",
@@ -705,14 +700,6 @@
       "success": "Prethodni kalendar je uspešno kopiran.",
       "error": "Prethodni kalendar nije mogao da se kopira."
     },
-    "summary": {
-      "semesters": "Semestri",
-      "teaching": "Nastava",
-      "nonWorking": "Neradni dani",
-      "makeUp": "Nadoknade",
-      "exams": "Ispitni rokovi",
-      "important": "Važni datumi"
-    },
     "months": {
       "0": "Januar",
       "1": "Februar",
@@ -728,7 +715,7 @@
       "11": "Decembar"
     },
     "blackouts": "Neradni dani",
-    "blackoutsEmpty": "Još nema neradnih dana.",
+    "blackoutsEmpty": "Nema neradnih dana.",
     "blackoutAction": "Dodaj neradni dan",
     "releases": "Zakazane objave",
     "releasesEmpty": "Nema objava u ovom periodu.",
@@ -767,6 +754,25 @@
         "important": "Važan datum",
         "custom": "Prilagođeno"
       }
+    },
+    "listTitle": "Datumi",
+    "yearTitle": "Po mesecima",
+    "now": "U toku",
+    "inDays_one": "Za {{count}} dan",
+    "inDays_few": "Za {{count}} dana",
+    "inDays_other": "Za {{count}} dana",
+    "past": "Prošli datumi ({{count}})",
+    "noneOnDay": "Nema unosa za ovaj dan.",
+    "emptyTitle": "Kalendar je prazan",
+    "previousMonth": "Prethodni mesec",
+    "nextMonth": "Sledeći mesec",
+    "actions": "Radnje kalendara",
+    "dialog": {
+      "editPeriod": "Izmena perioda",
+      "editBlackout": "Izmena neradnog dana",
+      "deleteTitle": "Obrisati „{{name}}“?",
+      "deleteDescription": "Stavka nestaje iz kalendara za sve. Ovo se ne može poništiti.",
+      "deleted": "Obrisano iz kalendara."
     }
   },
   "bulkApproval": {
@@ -786,5 +792,52 @@
     "error": "Nalozi nisu odobreni. Pokušajte ponovo.",
     "selectAll": "Izaberi sve prikazane",
     "selectRow": "Izaberi {{name}}"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Svetla",
+    "dark": "Tamna",
+    "auto": "Auto"
+  },
+  "noSubjects": {
+    "title": "Nema aktivnih predmeta",
+    "hint": "Ova stranica radi u okviru predmeta.",
+    "open": "Idi na predmete"
+  },
+  "datePicker": {
+    "placeholderDate": "Izaberi datum",
+    "placeholderDateTime": "Izaberi datum i vreme",
+    "prevMonth": "Prethodni mesec",
+    "nextMonth": "Sledeći mesec",
+    "hour": "Sati",
+    "minute": "Minuti",
+    "clear": "Obriši",
+    "done": "Gotovo"
+  },
+  "accent": {
+    "label": "Boja",
+    "steel": "Čelik",
+    "lime": "Limeta",
+    "teal": "Tirkiz",
+    "forest": "Šuma",
+    "plum": "Šljiva",
+    "graphite": "Grafit"
+  },
+  "about": {
+    "system": "O sistemu",
+    "support": "Podrška",
+    "website": "Sajt"
+  },
+  "footer": {
+    "rights": "Sva prava zadržana. Svi nazivi i zaštitni znaci vlasništvo su njihovih respektivnih vlasnika."
+  },
+  "facultySwitcher": {
+    "label": "Fakultet",
+    "all": "Svi fakulteti",
+    "allShort": "Svi",
+    "search": "Pretraži fakultete",
+    "noResults": "Nema fakulteta za tu pretragu.",
+    "emptyTitle": "Nema fakulteta",
+    "emptyDescription": "Dodajte univerzitet i fakultet, pa se ovde uređuju njegovi ljudi i programi."
   }
 }

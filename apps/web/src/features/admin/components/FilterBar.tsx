@@ -1,5 +1,4 @@
 import { useNamespace } from "../../../i18n/useNamespace";
-import { adminLabelClass } from "./adminFormStyles";
 import { Input, Select } from "@tapizlabs/ui";
 
 interface FilterBarProps {
@@ -26,9 +25,7 @@ export function FilterBar({
   const { t } = useNamespace("admin");
 
   return (
-    <div className="tapiz-card px-4 py-3.5">
-      <span className={adminLabelClass}>{t("shared.filters.label")}</span>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div data-help="filters" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Select
           value={universityId ?? ""}
           onChange={(e) => {
@@ -66,7 +63,6 @@ export function FilterBar({
             aria-label={t("shared.filters.majorPlaceholder")}
           />
         )}
-      </div>
     </div>
   );
 }

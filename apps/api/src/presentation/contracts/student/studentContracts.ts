@@ -55,6 +55,19 @@ export const studentMeContract = defineContract({
   }, [401, 403, 404, 500]),
 });
 
+export const studentTranscriptPdfContract = defineContract({
+  operationId: "studentTranscriptPdf",
+  tags: ["students"],
+  method: "get",
+  path: "/me/transcript.pdf",
+  security: { type: "bearer", roles: ["student"] },
+  clientTargets: ["typescript"],
+  request: {},
+  responses: withErrors({
+    200: { binary: true, contentType: "application/pdf" },
+  }, [401, 403, 404, 500, 503]),
+});
+
 export const studentUpdateContract = defineContract({
   operationId: "studentUpdate",
   tags: ["students"],
@@ -73,7 +86,7 @@ export const studentDeleteContract = defineContract({
   tags: ["students"],
   method: "delete",
   path: "/:id",
-  security: { type: "bearer", roles: ["assistant", "faculty_manager"] },
+  security: { type: "bearer", roles: ["assistant", "faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: studentIdParamSchema },
   responses: withErrors({
@@ -87,7 +100,7 @@ export const studentContractManifest = defineContractRouter({
     studentFilterOptionsContract,
     studentListContract,
     studentPendingContract,
-    studentMeContract,
+    studentMeContract, studentTranscriptPdfContract,
     studentUpdateContract,
     studentDeleteContract,
   ],

@@ -1,9 +1,11 @@
 {
   "institutions": {
     "title": "Institutions",
-    "subtitle": "Universities, faculties, departments and chairs - all in one place.",
-    "info": "The full organizational structure - from universities down to faculties, departments and chairs.",
-    "section": "Universities"
+    "subtitle": "Universities, faculties, departments and chairs.",
+    "actionsFor": "Actions for {{name}}",
+    "back": "Faculties",
+    "pickTitle": "Choose a faculty",
+    "pickHint": "Its departments and chairs show here."
   },
   "universities": {
     "title": "Universities",
@@ -21,9 +23,11 @@
     "empty": "No universities",
     "confirm": {
       "deleteTitle": "Delete \"{{name}}\"?",
-      "deleteDesc": "This action is irreversible. All data associated with this university will be lost.",
+      "deleteDesc": "Only a university without faculties or accounts can be deleted. This cannot be undone.",
       "delete": "Delete"
-    }
+    },
+    "emptyHint": "Add the first university, then add its faculties.",
+    "editTitle": "Edit university"
   },
   "shared": {
     "status": {
@@ -71,13 +75,16 @@
       "deactivate": "Deactivate",
       "activate": "Activate",
       "create": "Create",
-      "change": "Change"
+      "change": "Change",
+      "add": "Add"
     },
     "errors": {
       "createError": "Error creating record.",
       "createErrorCheck": "Error creating record. Check the data.",
       "deleteDataLost": "This action is irreversible. All data associated with this record will be lost.",
-      "enrollmentWarn": "This action deletes the student's previous enrollment data."
+      "enrollmentWarn": "This action deletes the student's previous enrollment data.",
+      "saveError": "Saving failed. Check the fields.",
+      "deleteError": "That did not work. The record is probably in use."
     },
     "forms": {
       "newUniversity": "New university",
@@ -86,8 +93,7 @@
     }
   },
   "assistants": {
-    "title": "Assistants",
-    "subtitle": "Institutional link and activation · {{count}} teaching staff member(s)",
+    "title": "Teaching staff",
     "section": "Assistant list",
     "columns": {
       "name": "Name",
@@ -101,16 +107,18 @@
     "searchPlaceholder": "Search by name or email...",
     "confirm": {
       "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
-      "deactivateDesc": "Assistant will not be able to sign in to the system.",
+      "deactivateDesc": "This account will no longer be able to sign in.",
       "activateTitle": "Activate {{firstName}} {{lastName}}?",
-      "activateDesc": "Assistant will be able to sign in again.",
+      "activateDesc": "This account will be able to sign in again.",
       "deactivateLabel": "Deactivate",
       "activateLabel": "Activate"
     },
     "toasts": {
-      "toggleError": "Failed to update assistant status"
+      "toggleError": "The account status was not changed"
     },
-    "emptyDesc": "Add an assistant to help run subjects and grading."
+    "emptyDesc": "Add an account for a person who runs subjects and grades.",
+    "subtitle_one": "{{count}} teaching account",
+    "subtitle_other": "{{count}} teaching accounts"
   },
   "faculties": {
     "title": "Faculties",
@@ -130,34 +138,28 @@
     "info": "Manage faculties by university and edit their details.",
     "confirm": {
       "deleteTitle": "Delete \"{{name}}\"?",
-      "deleteDesc": "This action is irreversible. All data associated with this faculty will be lost.",
+      "deleteDesc": "Only a faculty without accounts, departments or study programmes can be deleted. This cannot be undone.",
       "deleteLabel": "Delete"
     },
     "logo": {
-      "section": "Branding - faculty logo",
-      "hint": "Click to select a PNG or JPG logo (max. 2 MB)",
-      "selectFile": "Select file",
-      "save": "Save logo",
-      "cancel": "Cancel",
+      "hint": "Choose a PNG or JPG, 2 MB at most",
       "remove": "Remove",
       "errorUpload": "Logo upload failed.",
       "errorDelete": "Error deleting logo.",
       "errorFormat": "Allowed formats: PNG and JPG/JPEG.",
       "errorSize": "Maximum size: 2 MB.",
-      "toggleClose": "Close",
-      "preview": "Preview",
-      "previewTitle": "Logo preview",
-      "previewNavbarLabel": "Top navbar",
-      "previewSidebarLabel": "Sidebar"
-    }
+      "title": "Faculty logo"
+    },
+    "emptyHint": "Add a faculty to this university.",
+    "editTitle": "Edit faculty"
   },
   "departments": {
     "title": "Departments and chairs",
-    "subtitle": "Hierarchy of organizational units",
+    "subtitle": "Students, quota, chairs and subjects by department",
     "sectionContext": "Context selection",
     "sectionDepts": "Departments",
     "sectionChairs": "Chairs",
-    "sectionSelectDept": "Select department",
+    "sectionSelectDept": "Choose a department",
     "universityLabel": "University",
     "facultyLabel": "Faculty",
     "newDept": "New department",
@@ -169,7 +171,6 @@
     "formEditDept": "Edit - {{name}}",
     "formEditChair": "Edit - {{name}}",
     "emptyDepts": "No departments",
-    "emptyChairs": "Click on a department to view chairs",
     "emptyChairsNone": "No chairs",
     "info": "Manage departments and chairs. Deletion is not allowed - use archiving to preserve data consistency.",
     "nameLabel": "Name",
@@ -178,12 +179,21 @@
     "saveLabel": "Save",
     "confirm": {
       "archiveTitle": "Archive \"{{name}}\"?",
-      "restoreTitle": "Restore \"{{name}}\"?"
-    }
+      "restoreTitle": "Restore \"{{name}}\"?",
+      "archiveDesc": "The record is kept and can be restored.",
+      "restoreDesc": "It will be in use again."
+    },
+    "emptyDeptsHint": "Add the first department of this faculty.",
+    "emptyChairsHint": "This department has no chair.",
+    "chairsOf": "Chairs: {{name}}",
+    "editDeptTitle": "Edit department",
+    "editChairTitle": "Edit chair",
+    "archive": "Archive",
+    "restore": "Restore",
+    "emptyChairs": "Chairs appear once you pick a department."
   },
   "students": {
     "title": "Students",
-    "subtitle": "Activation and faculty · {{count}} students",
     "section": "Student list",
     "columns": {
       "name": "Name",
@@ -204,7 +214,9 @@
       "deactivateLabel": "Deactivate",
       "activateLabel": "Activate"
     },
-    "emptyDesc": "Import your student list or wait for accounts to be approved."
+    "emptyDesc": "Import your student list or wait for accounts to be approved.",
+    "subtitle_one": "Activation and faculty · {{count}} student",
+    "subtitle_other": "Activation and faculty · {{count}} students"
   },
   "facultyManagers": {
     "title": "Faculty coordinators",
@@ -242,27 +254,18 @@
     }
   },
   "departmentUsage": {
-    "title": "Department Usage",
-    "subtitle": "Allocated storage/seat quota and active students per department.",
-    "info": "Active student counts are approximated from subject enrollment through each department's assistants - not a direct department roster.",
     "columns": {
-      "name": "Department",
       "activeStudents": "Active students",
       "maxStorage": "Storage quota"
     },
     "noQuota": "Not set",
-    "empty": "No departments found.",
-    "smer": "Track",
     "studentCountCaveat": "Active student counts are an approximation based on subject enrollment, not a direct department roster.",
-    "errors": {
-      "generic": "Failed to load department usage."
-    },
-    "emptyDesc": "Departments appear here once quotas are assigned."
+    "errors": {}
   },
   "fm": {
     "assistantForm": {
-      "sectionTitle": "New assistant",
-      "subtitle": "Assistant account and department assignment",
+      "sectionTitle": "New teaching staff account",
+      "subtitle": "Sign-in details and department",
       "firstName": "First name",
       "lastName": "Last name",
       "email": "Email",
@@ -275,7 +278,7 @@
       "create": "Create"
     },
     "assistants": {
-      "title": "Faculty assistants",
+      "title": "Teaching staff",
       "section": "Assistant list",
       "columns": {
         "name": "Name",
@@ -283,27 +286,27 @@
         "status": "Status",
         "actions": "Actions"
       },
-      "subtitle": "Teaching staff · {{count}} assistants",
-      "info": "Overview and management of assistants - account creation, data editing and access control.",
-      "toggleOpen": "New assistant",
+      "info": "Teaching staff accounts: creating, editing and access.",
+      "toggleOpen": "New account",
       "toggleClose": "Close",
       "viewSubjects": "Subjects",
-      "noSubjects": "This assistant is not assigned to any subject.",
+      "noSubjects": "This account is not assigned to any subject.",
       "confirm": {
         "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
-        "deactivateDesc": "Assistant will not be able to sign in to the system.",
+        "deactivateDesc": "This account will no longer be able to sign in.",
         "activateTitle": "Activate {{firstName}} {{lastName}}?",
-        "activateDesc": "Assistant will be able to sign in again.",
+        "activateDesc": "This account will be able to sign in again.",
         "deactivateLabel": "Deactivate",
         "activateLabel": "Activate"
       },
       "toasts": {
-        "toggleError": "Failed to update assistant status"
-      }
+        "toggleError": "The account status was not changed"
+      },
+      "subtitle_one": "{{count}} account",
+      "subtitle_other": "{{count}} accounts"
     },
     "students": {
       "title": "Faculty students",
-      "subtitle": "Overview and activation · {{count}} students",
       "info": "Overview of all faculty students with search and account status change.",
       "columns": {
         "name": "Name",
@@ -396,7 +399,9 @@
         "errors": {
           "generic": "The file could not be processed"
         }
-      }
+      },
+      "subtitle_one": "{{count}} student",
+      "subtitle_other": "{{count}} students"
     },
     "departments": {
       "info": "Manage departments and chairs - create, view and delete organizational units of the faculty.",
@@ -418,13 +423,15 @@
         "deleteLabel": "Delete"
       },
       "chairAssistants": {
-        "title": "Chair assistants",
-        "assign": "Assign assistant",
+        "title": "Chair teaching staff",
+        "assign": "Assign",
         "unassign": "Remove",
-        "empty": "No assigned assistants",
-        "noOptions": "All assistants are already assigned",
+        "empty": "Nobody is assigned",
+        "noOptions": "Everyone is already assigned",
         "viewAll": "Staff",
-        "searchPlaceholder": "Search assistants..."
+        "searchPlaceholder": "Search teaching staff...",
+        "assigned": "In this chair",
+        "available": "Other staff"
       },
       "quota": {
         "action": "Quota",
@@ -441,12 +448,15 @@
         "action": "Subjects",
         "title": "Subject assignment",
         "subtitle": "{{name}} - assign subjects to this department",
-        "assign": "Assign subject",
+        "assign": "Assign",
         "unassign": "Remove",
         "empty": "No subjects assigned",
         "searchPlaceholder": "Search subjects...",
         "toastSaved": "Subject department updated",
-        "toastError": "Failed to update subject department"
+        "toastError": "Failed to update subject department",
+        "assigned": "In this department",
+        "available": "Other subjects",
+        "noOptions": "No other subjects"
       },
       "searchDepts": "Search departments",
       "searchChairs": "Search chairs",
@@ -462,7 +472,6 @@
       "newSubtitle": "Enter the program details to add it to the faculty.",
       "editTitle": "Edit - {{name}}",
       "editSubtitle": "Update the study program details",
-      "section": "Study programs",
       "empty": "No study programs defined",
       "fields": {
         "name": "Program name",
@@ -477,7 +486,9 @@
         "fullName": "Full name",
         "english": "English",
         "status": "Status",
-        "actions": "Actions"
+        "actions": "Actions",
+        "students": "Students",
+        "code": "Code"
       },
       "confirm": {
         "deactivateTitle": "Deactivate \"{{name}}\"?",
@@ -491,39 +502,37 @@
       "noMatchesDesc": "Try a different name or clear the search."
     },
     "kpiDashboard": {
-      "loading": "Loading analytics...",
-      "activeAssistants": "Active assistants",
-      "activeStudents": "Active students",
-      "subjects": "Subjects",
-      "atRiskStudents": "At-risk students",
-      "subjectActivityTitle": "Activity by subject (last 30 days)",
-      "colSubject": "Subject",
-      "colQuizzes": "Quizzes",
-      "colPosts": "Posts",
+      "subjectActivityTitle": "Subjects, last 30 days",
       "atRiskStudentsTitle": "At-risk students",
       "absencesSuffix": "absences",
-      "workloadTitle": "Assistant workload (last 30 days)",
-      "colAssistant": "Assistant",
-      "colSubjects": "Subjects",
-      "colSessions": "Sessions",
-      "colStudents": "Students",
-      "departmentComparisonTitle": "Departments (last 30 days)",
-      "colDepartment": "Department",
-      "colAssistants": "Assistants",
+      "workloadTitle": "Workload, last 30 days",
+      "departmentComparisonTitle": "Departments, last 30 days",
       "colAvgAttendance": "Avg. attendance",
       "colAvgGrade": "Avg. pass rate",
       "unassigned": "Unassigned",
-      "noData": "-",
-      "colBalance": "Relative load",
       "balanceHigh": "Above typical",
       "balanceLow": "Below typical",
-      "balanceTypical": "Typical",
-      "balanceCaption": "Compared with the faculty median of {{count}} sessions."
+      "balanceCaption": "Compared with the faculty median of {{count}} sessions.",
+      "noSubjects": "No subjects",
+      "noAtRisk": "No one is close to the absence limit",
+      "showAll": "Show all {{count}}",
+      "showFewer": "Show fewer",
+      "quizCount_one": "{{count}} quiz",
+      "quizCount_other": "{{count}} quizzes",
+      "postCount_one": "{{count}} post",
+      "postCount_other": "{{count}} posts",
+      "subjectCount_one": "{{count}} subject",
+      "subjectCount_other": "{{count}} subjects",
+      "sessionCount_one": "{{count}} session",
+      "sessionCount_other": "{{count}} sessions",
+      "studentCount_one": "{{count}} student",
+      "studentCount_other": "{{count}} students",
+      "assistantCount_one": "{{count}} staff member",
+      "assistantCount_other": "{{count}} staff members",
+      "assistantCount_few": "{{count}} staff members"
     },
     "healthScore": {
-      "loading": "Computing health score...",
       "title": "Institution health score",
-      "subtitle": "A single 0-100 score summarizing how healthy your faculty looks right now, based on attendance, grades and activity.",
       "bandGreen": "Healthy",
       "bandYellow": "Needs attention",
       "bandRed": "At risk",
@@ -532,54 +541,8 @@
       "grades": "Grades",
       "gradesDetail": "Pass rate across graded scoresheet columns",
       "activity": "Activity",
-      "activityDetail": "Assistant login recency + platform usage",
-      "noData": "No data yet"
+      "activityDetail": "Assistant login recency + platform usage"
     }
-  },
-  "news": {
-    "pageTitle": "News management",
-    "subtitle": "Create and publish posts for the public /news page.",
-    "sectionKicker": "Public newsroom control",
-    "banner": "Overview of all public posts, scheduled maintenance updates, and service announcements.",
-    "openComposer": "New post",
-    "closeComposer": "Close editor",
-    "newPost": "New post",
-    "titlePlaceholder": "Title",
-    "summaryPlaceholder": "Short summary",
-    "contentPlaceholder": "Markdown content...",
-    "compressing": "Compressing...",
-    "addImage": "Add image",
-    "saving": "Saving...",
-    "saveDraft": "Save draft",
-    "postsTitle": "Posts",
-    "loading": "Loading...",
-    "empty": "No posts.",
-    "publish": "Publish",
-    "unpublish": "Remove from news",
-    "delete": "Delete",
-    "types": {
-      "maintenance": "Maintenance",
-      "news": "News",
-      "info": "Info"
-    },
-    "editPost": "Edit post",
-    "updatePost": "Update post",
-    "edit": "Edit",
-    "cancel": "Cancel",
-    "requiredError": "Title, summary and content are required.",
-    "toastCreated": "Post saved.",
-    "toastUpdated": "Post updated.",
-    "toastDeleted": "Post deleted.",
-    "toastDeleteError": "Failed to delete post.",
-    "toastPublished": "Post published.",
-    "toastUnpublished": "Post removed from public news.",
-    "toastPublishError": "Failed to update publish state.",
-    "toastCreateError": "Failed to save post.",
-    "toastUpdateError": "Failed to update post.",
-    "toastLoadError": "Failed to load posts.",
-    "create": "Create",
-    "searchPlaceholder": "Search posts...",
-    "noResults": "No posts match your search."
   },
   "dataQuality": {
     "title": "Data Quality Exception Center",
@@ -725,7 +688,6 @@
   },
   "apiKeys": {
     "title": "API Keys",
-    "subtitle": "Manage machine-to-machine access keys · {{count}} record(s)",
     "info": "API keys let external systems (e.g. a university student-records office) read data from LMS without a human login. The plaintext key is shown only once, right after creation.",
     "createSection": "New API key",
     "createSectionSubtitle": "Name the key and choose which scopes it can access.",
@@ -772,8 +734,33 @@
       "intro": "Give the key to the external system's developer along with the base URL below. It authenticates by sending the key as a Bearer token - no login, no session, no cookies.",
       "authHeader": "Every request needs this header:",
       "endpoints": "What each permission unlocks:",
-      "note": "The subject and student identifiers are internal Tapiz identifiers. Find them in an existing report, or ask an assistant or the faculty coordinator.",
+      "note": "Subject and student IDs are Tapiz's internal IDs. Find them in an existing report or ask the teaching staff or the faculty's responsible person.",
       "tryIt": "Try it now:"
-    }
+    },
+    "show": "Show",
+    "hide": "Hide",
+    "subtitle_one": "{{count}} key for other systems",
+    "subtitle_other": "{{count}} keys for other systems"
+  },
+  "directory": {
+    "name": "Name",
+    "status": "Status",
+    "back": "Back to the list",
+    "index": "Student number",
+    "institution": "Institution",
+    "department": "Department",
+    "chair": "Chair",
+    "lastLogin": "Last sign-in",
+    "never": "Never",
+    "created": "Account created",
+    "twoFactor": "Two-step sign-in",
+    "on": "On",
+    "off": "Off",
+    "sessionsHeld": "Sessions held",
+    "studentsTaught": "Students taught",
+    "studyProgram": "Study programme",
+    "enrollmentYear": "Enrolled in",
+    "group": "Group",
+    "absences": "Absences near the limit"
   }
 }

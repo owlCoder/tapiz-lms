@@ -4,26 +4,6 @@
     "description": "Isprobajte Tapiz LMS kao student, asistent, zaduženo lice fakulteta ili administrator. Živa demo verzija, bez naloga."
   },
   "navLabel": "Pregled proizvoda",
-  "hero": {
-    "pill": "Pregled proizvoda",
-    "title": "Isprobajte Tapiz LMS uživo",
-    "description": "Ovo je stvarni interfejs Tapiz LMS-a, popunjen oglednim semestrom. Izmenite ocenu, evidentirajte termin ili filtrirajte dnevnik izmena i pogledajte kako bi izgledala Vaša nedelja.",
-    "note": "Bez registracije. Ništa što ovde uradite ne čuva se niti se šalje.",
-    "stats": {
-      "roles": {
-        "value": "4",
-        "label": "Uloge za istraživanje"
-      },
-      "screens": {
-        "value": "14",
-        "label": "Ekrana uživo"
-      },
-      "setup": {
-        "value": "0",
-        "label": "Minuta podešavanja"
-      }
-    }
-  },
   "demoLabels": {
     "demoNavAria": "Izaberite ekran za pregled",
     "rosterTitle": "Termin 7, računarske vežbe",
@@ -98,13 +78,13 @@
     "student": {
       "label": "Student",
       "tabTitle": "Šta vidi student",
-      "description": "Jasna slika svakog predmeta: šta je na redu, kako se ocenjuje i šta se dešavalo na poslednjem terminu.",
+      "description": "Šta je sledeće na predmetu, koliko bodova imate i kada ste bili odsutni.",
       "groups": [
-        "Svi predmeti, materijali i silabus na jednom mestu",
-        "Ocene koje se uvek poklapaju sa onim što vidi asistent",
-        "QR prijava i potpuna istorija prisustva",
-        "Kvizovi i vežbanja sa trenutnim rezultatima",
-        "Termin konsultacija zakazan za par klikova"
+        "Predmeti, materijali i silabus",
+        "Bodovi po delovima ocene, sa pragom za prolaz",
+        "Prijava prisustva skeniranjem QR koda",
+        "Kvizovi i kartice za učenje",
+        "Prijava za konsultacije"
       ],
       "preview": {
         "title": "Istorija prisustva, Veb razvoj"
@@ -113,35 +93,35 @@
         "grades": {
           "tab": "Ocene",
           "frameTitle": "Moje ocene",
-          "caption": "Svaki bod, razložen po aktivnostima, sa pragom za prolaz ucrtanim na traci. Otvorite predmet i vidite gde stojite."
+          "caption": "Bodovi po aktivnostima, sa pragom za prolaz na traci. Otvorite predmet."
         },
         "attendance": {
           "tab": "Prisustvo",
           "frameTitle": "Istorija prisustva, Veb razvoj",
-          "caption": "Potpuna evidencija svakog predavanja i vežbi, sa podatkom ko je držao termin i kada je prisustvo upisano."
+          "caption": "Svaki termin, ko ga je držao i kada je prisustvo upisano."
         },
         "officeHours": {
           "tab": "Konsultacije",
           "frameTitle": "Zakazivanje konsultacija",
-          "caption": "Vidite ko je slobodan, koliko mesta je ostalo i zakažite termin jednim klikom. Otkazivanje ide jednako brzo."
+          "caption": "Ko ima termin i koliko mesta je ostalo. Prijava i otkazivanje su jedan klik."
         },
         "todos": {
           "tab": "Obaveze",
           "frameTitle": "Moje obaveze",
-          "caption": "Lični podsetnik uz studije. Dodajte zadatak, štiklirajte ga i držite nedelju pod kontrolom."
+          "caption": "Lične obaveze uz studije. Dodajte zadatak i štiklirajte ga kada ga završite."
         }
       }
     },
     "assistant": {
       "label": "Asistent",
       "tabTitle": "Šta vidi asistent",
-      "description": "Svakodnevni alat za nastavu: evidentiraj prisustvo, oceni brzo i objavi obaveštenje na istom mestu.",
+      "description": "Prisustvo, bodovi i objave za predmete koje vodite.",
       "groups": [
-        "Prisustvo za ceo termin evidentirano za par sekundi",
-        "Jedna bodovna lista sa formulama, ne pet tabela",
-        "Masovni uvoz ocena, vidljiv spisku momentalno",
-        "Objave, materijali i kvizovi, zakazani ili trenutni",
-        "Termini konsultacija koje studenti sami zakazuju"
+        "Prisustvo skeniranjem ili ručnim unosom",
+        "Tabela bodova sa formulama",
+        "Uvoz bodova iz Excel datoteke",
+        "Objave, materijali i kvizovi, odmah ili zakazano",
+        "Termini konsultacija na koje se studenti prijavljuju"
       ],
       "preview": {
         "title": "Bodovna lista, Veb razvoj"
@@ -150,34 +130,34 @@
         "scoreSheet": {
           "tab": "Bodovna lista",
           "frameTitle": "Bodovna lista, Veb razvoj",
-          "caption": "Prava bodovna lista sa formulama, filterima i statistikom uživo. Izmenite ćeliju i zbir se odmah preračunava."
+          "caption": "Tabela sa formulama i filterima. Izmenite ćeliju i zbir se preračunava."
         },
         "roster": {
           "tab": "Prisustvo",
           "frameTitle": "Evidencija prisustva",
-          "caption": "Kliknite na ime da promenite status ili označite celu grupu odjednom. Brojač se ažurira dok radite."
+          "caption": "Kliknite na ime da promenite status ili označite celu grupu."
         },
         "officeHours": {
           "tab": "Konsultacije",
           "frameTitle": "Moji termini konsultacija",
-          "caption": "Objavite kada ste dostupni i pustite studente da popune termine. Popunjenost vidite na prvi pogled."
+          "caption": "Objavite termine i vidite koliko se studenata prijavilo."
         }
       }
     },
     "facultyManager": {
       "label": "Zaduženo lice fakulteta",
       "tabTitle": "Šta vidi zaduženo lice fakulteta",
-      "description": "Pregled celog fakulteta: ko šta predaje, kako je raspoređeno opterećenje i gde je potrebna pažnja.",
+      "description": "Katedre, predmeti i nalozi jednog fakulteta.",
       "groups": [
-        "Kompletna struktura fakulteta u jednoj hijerarhiji",
-        "Pregled korišćenja i troškova po katedrama",
-        "Nedeljni i mesečni izveštaji, generisani automatski",
-        "Upravljanje asistentima i studijskim programima",
-        "Izveštaji o odsustvima bez ručnog sastavljanja"
+        "Katedre sa predmetima i nastavnim osobljem",
+        "Nalozi studenata i nastavnog osoblja",
+        "Studijski programi i akademski kalendar",
+        "Prisustvo po katedrama",
+        "Dnevnik aktivnosti"
       ],
       "demo": {
         "frameTitle": "Pregled katedre",
-        "assistants": "Asistenata",
+        "assistants": "Nastavnog osoblja",
         "subjects": "Aktivnih predmeta",
         "students": "Studenata",
         "attendance": "Prosečno prisustvo",
@@ -187,60 +167,53 @@
         "departments": {
           "tab": "Katedre",
           "frameTitle": "Pregled katedri",
-          "caption": "Prebacujte se između katedri i uporedite kadar, predmete, broj studenata i prisustvo jedno uz drugo."
+          "caption": "Uporedite katedre po osoblju, predmetima, studentima i prisustvu."
         },
         "workload": {
           "tab": "Opterećenje",
           "frameTitle": "Opterećenje kadra",
-          "caption": "Odmah vidite ko nosi najteži semestar. Sortirajte po predmetima, studentima ili ukupnom opterećenju i reagujte na vreme."
+          "caption": "Ko drži koliko predmeta i studenata. Sortirajte po bilo kojoj koloni."
         },
         "trend": {
           "tab": "Kretanje",
           "frameTitle": "Kretanje prisustva",
-          "caption": "Pratite prisustvo iz nedelje u nedelju i uočite pad na predmetu mnogo pre ispitnog roka."
+          "caption": "Prisustvo iz nedelje u nedelju, po predmetu."
         }
       }
     },
     "admin": {
       "label": "Administrator",
       "tabTitle": "Šta vidi administrator",
-      "description": "Kontrola nad celom institucijom: fakulteti, nalozi, skladište i svaka osetljiva akcija, zabeležena i proverljiva.",
+      "description": "Ustanove, nalozi i skladište cele instalacije.",
       "groups": [
-        "Univerziteti, fakulteti i katedre na jednom mestu",
-        "Struktura i status svake institucije, na uvid",
-        "Potpuna evidencija svake osetljive akcije",
-        "Kvote skladišta i pravila za tipove fajlova",
-        "Upravljanje nalozima zaduženih lica i asistenata"
+        "Univerziteti, fakulteti i katedre",
+        "Nalozi zaduženih lica i nastavnog osoblja",
+        "Dnevnik svih važnih izmena",
+        "Kvote skladišta i dozvoljeni tipovi datoteka",
+        "API ključevi za povezivanje sa drugim sistemima"
       ],
       "demos": {
         "institutions": {
           "tab": "Institucije",
           "frameTitle": "Fakulteti i univerziteti",
-          "caption": "Sve institucije na platformi sa strukturom i statusom. Počnite da kucate i pronađite je odmah."
+          "caption": "Sve ustanove sa strukturom. Pretražite po nazivu."
         },
         "audit": {
           "tab": "Dnevnik izmena",
           "frameTitle": "Dnevnik izmena",
-          "caption": "Svaka osetljiva akcija, ko ju je izvršio i kada. Filtrirajte po ulozi i dobijte odgovor koji vam treba."
+          "caption": "Ko je šta promenio i kada. Filtrirajte po ulozi."
         },
         "storage": {
           "tab": "Skladište",
           "frameTitle": "Skladište i kvote",
-          "caption": "Pratite na šta institucija troši kvotu, od materijala i radova do dokumenata, pre nego što prostor ponestane."
+          "caption": "Koliko prostora troše materijali, radovi i dokumenti."
         }
       }
     }
   },
-  "cta": {
-    "eyebrow": "Sledeći korak",
-    "title": "Sada uradite isto sa svojim predmetom.",
-    "description": "Videli ste ogledni semestar. Sledeći može biti vaš: vaši studenti, vaša formula ocenjivanja, vaš prvi termin evidentiran još danas.",
-    "primary": "Napravite nalog",
-    "secondary": "Kontaktirajte nas",
-    "points": [
-      "Otvoren kod pod AGPL-3.0",
-      "Sve funkcije su otključane",
-      "Spremno za nekoliko minuta"
-    ]
+  "section": {
+    "eyebrow": "Demo",
+    "title": "Pogledajte ekrane",
+    "text": "Pravi ekrani sa izmišljenim podacima. Menjajte šta hoćete, ništa se ne čuva."
   }
 }

@@ -1,45 +1,23 @@
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useState, type FormEvent } from "react";
 import { Button, Input, Plus } from "@tapizlabs/ui";
+import { useNamespace } from "../../../i18n/useNamespace";
 
-interface Props {
-  onCreate: (content: string) => void;
-}
-
-export function TodoAddForm({ onCreate }: Props) {
-  const { t } = useTranslation("misc");
+export function TodoAddForm({ onCreate }: { onCreate: (content: string) => void }) {
+  const { t } = useNamespace("misc");
   const [value, setValue] = useState("");
 
-  const submit = () => {
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
     const trimmed = value.trim();
     if (!trimmed) return;
     onCreate(trimmed);
     setValue("");
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); }
-  };
-
   return (
-    <div className="tapiz-card flex flex-col gap-2 p-3 sm:flex-row">
-      <Input
-        type="text"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        onKeyDown={handleKeyDown}
-        placeholder={t("todos.placeholder")}
-        className="min-w-0 flex-1"
-      />
-      <Button
-        variant="primary"
-        icon={<Plus size={14} />}
-        onClick={submit}
-        disabled={!value.trim()}
-        className="w-full justify-center sm:w-auto"
-      >
-        {t("todos.add")}
-      </Button>
-    </div>
+    <form onSubmit={submit} className="flex gap-2 border-t border-(--tapiz-card-border) px-4 py-3">
+      <Input value={value} onChange={(event) => setValue(event.target.value)} placeholder={t("todos.placeholder")} aria-label={t("todos.placeholder")} className="min-w-0 flex-1" />
+      <Button type="submit" variant="primary" icon={<Plus size={15} />} disabled={!value.trim()}>{t("todos.add")}</Button>
+    </form>
   );
 }

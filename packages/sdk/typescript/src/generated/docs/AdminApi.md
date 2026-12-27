@@ -4,6 +4,8 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**adminInstitutionArchiveChair**](#admininstitutionarchivechair) | **PATCH** /institutions/admin/chairs/{id}/archive | |
+|[**adminInstitutionArchiveDepartment**](#admininstitutionarchivedepartment) | **PATCH** /institutions/admin/departments/{id}/archive | |
 |[**adminInstitutionCreateChair**](#admininstitutioncreatechair) | **POST** /institutions/admin/chairs | |
 |[**adminInstitutionCreateDepartment**](#admininstitutioncreatedepartment) | **POST** /institutions/admin/departments | |
 |[**adminInstitutionCreateFaculty**](#admininstitutioncreatefaculty) | **POST** /institutions/admin/faculties | |
@@ -23,6 +25,124 @@ All URIs are relative to */api*
 |[**departmentUsageList**](#departmentusagelist) | **GET** /admin/faculties/{facultyId}/department-usage | |
 |[**studentImportCommit**](#studentimportcommit) | **POST** /admin/students/import/commit | |
 |[**studentImportPreview**](#studentimportpreview) | **POST** /admin/students/import/preview | |
+
+# **adminInstitutionArchiveChair**
+> InstitutionListChairsByDepartment200ResponseInner adminInstitutionArchiveChair(fmActivateAssistantRequest)
+
+
+### Example
+
+```typescript
+import {
+    AdminApi,
+    Configuration,
+    FmActivateAssistantRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AdminApi(configuration);
+
+let id: number; // (default to undefined)
+let fmActivateAssistantRequest: FmActivateAssistantRequest; //
+
+const { status, data } = await apiInstance.adminInstitutionArchiveChair(
+    id,
+    fmActivateAssistantRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **fmActivateAssistantRequest** | **FmActivateAssistantRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**InstitutionListChairsByDepartment200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminInstitutionArchiveDepartment**
+> InstitutionListDepartmentsByFaculty200ResponseInner adminInstitutionArchiveDepartment(fmActivateAssistantRequest)
+
+
+### Example
+
+```typescript
+import {
+    AdminApi,
+    Configuration,
+    FmActivateAssistantRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AdminApi(configuration);
+
+let id: number; // (default to undefined)
+let fmActivateAssistantRequest: FmActivateAssistantRequest; //
+
+const { status, data } = await apiInstance.adminInstitutionArchiveDepartment(
+    id,
+    fmActivateAssistantRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **fmActivateAssistantRequest** | **FmActivateAssistantRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**InstitutionListDepartmentsByFaculty200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**400** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminInstitutionCreateChair**
 > InstitutionListChairsByDepartment200ResponseInner adminInstitutionCreateChair(adminInstitutionCreateChairRequest)
@@ -405,6 +525,7 @@ const { status, data } = await apiInstance.adminInstitutionDeleteFaculty(
 |**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**409** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -460,6 +581,7 @@ const { status, data } = await apiInstance.adminInstitutionDeleteUniversity(
 |**401** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**403** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**404** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
+|**409** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 |**500** | Error |  * X-Request-ID - Correlation id for support and server-log lookup. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

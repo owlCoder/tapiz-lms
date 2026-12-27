@@ -1,17 +1,15 @@
 import { useLayoutEffect } from "react";
-import { Activity, Clock } from "@tapizlabs/ui";
 import { useNamespace } from "../../i18n/useNamespace";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import {
   CORE_COMPONENTS,
   INTEGRATION_COMPONENTS,
   StatusComponentGroup,
-  StatusInfoCard,
   StatusOverview,
   useStatusView,
   useSystemStatusQuery,
 } from "../../features/status";
-import { SectionTitle, SiteLayout } from "../../features/landing";
+import { SiteLayout } from "../../features/landing";
 import "../../features/status/styles/status.css";
 
 export default function StatusPage() {
@@ -36,23 +34,9 @@ export default function StatusPage() {
         />
       </section>
 
-      <section className="site-wrap site-section">
-        <SectionTitle
-          icon={<Activity size={13} />}
-          eyebrow={t("status.sections.componentsKicker")}
-          title={t("status.sections.components")}
-          text={t("status.componentsIntro")}
-        />
-
-        <div className="st-groups">
-          <StatusComponentGroup label={t("status.sections.core")} keys={CORE_COMPONENTS} view={view} t={t} />
-          <StatusComponentGroup label={t("status.sections.integrations")} keys={INTEGRATION_COMPONENTS} view={view} t={t} />
-        </div>
-        <StatusInfoCard
-          icon={<Clock size={18} />}
-          title={t("status.incidentsTitle")}
-          description={t("status.incidentsDescription")}
-        />
+      <section className="site-wrap site-section st-groups">
+        <StatusComponentGroup label={t("status.sections.core")} keys={CORE_COMPONENTS} view={view} t={t} />
+        <StatusComponentGroup label={t("status.sections.integrations")} keys={INTEGRATION_COMPONENTS} view={view} t={t} />
       </section>
     </SiteLayout>
   );

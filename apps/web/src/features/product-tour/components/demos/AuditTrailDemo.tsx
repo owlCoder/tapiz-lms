@@ -1,9 +1,16 @@
 import { useMemo, useState } from "react";
-import { AuditLogTable } from "../../../audit/components/AuditLogTable";
+import { AuditLogList } from "../../../audit/components/AuditLogList";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockAuditEntries } from "../../models/mockAuditEntries";
+import { Briefcase, GraduationCap, Rows3, Shield } from "@tapizlabs/ui";
 
 const ROLE_FILTERS = ["all", "superAdmin", "facultyManager", "assistant"] as const;
+const ROLE_ICONS = {
+  all: <Rows3 size={14} />,
+  superAdmin: <Shield size={14} />,
+  facultyManager: <Briefcase size={14} />,
+  assistant: <GraduationCap size={14} />,
+};
 
 export function AuditTrailDemo() {
   const { t } = useNamespace(["productTour", "audit", "common"]);
@@ -24,18 +31,19 @@ export function AuditTrailDemo() {
             key={id}
             type="button"
             onClick={() => setRole(id)}
-            className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
               role === id
                 ? "border-(--tapiz-selected-border) bg-(--tapiz-selected-soft) text-primary-300"
                 : "border-border/55 bg-ink-200/70 text-txt-3 hover:bg-ink-100/40"
             }`}
           >
+            {ROLE_ICONS[id]}
             {t(`demoLabels.roleFilters.${id}`)}
           </button>
         ))}
       </div>
 
-      <AuditLogTable entries={filtered} isLoading={false} />
+      <AuditLogList entries={filtered} isLoading={false} />
     </div>
   );
 }

@@ -68,7 +68,7 @@ export const fmGetDepartmentsContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/departments",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -82,7 +82,7 @@ export const fmCreateDepartmentContract = defineContract({
   tags: ["faculty-manager"],
   method: "post",
   path: "/departments",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { body: createDepartmentSchema, contentType: "application/json" },
   responses: {
@@ -96,7 +96,7 @@ export const fmUpdateDepartmentContract = defineContract({
   tags: ["faculty-manager"],
   method: "patch",
   path: "/departments/:id",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema, body: updateDepartmentSchema, contentType: "application/json" },
   responses: {
@@ -111,7 +111,7 @@ export const fmDeleteDepartmentContract = defineContract({
   tags: ["faculty-manager"],
   method: "delete",
   path: "/departments/:id",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
   responses: {
@@ -128,7 +128,7 @@ export const fmGetChairsContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/departments/:deptId/chairs",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: departmentIdParamSchema },
   responses: {
@@ -142,7 +142,7 @@ export const fmCreateChairContract = defineContract({
   tags: ["faculty-manager"],
   method: "post",
   path: "/chairs",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { body: createChairSchema, contentType: "application/json" },
   responses: {
@@ -156,7 +156,7 @@ export const fmUpdateChairContract = defineContract({
   tags: ["faculty-manager"],
   method: "patch",
   path: "/chairs/:id",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema, body: updateChairSchema, contentType: "application/json" },
   responses: {
@@ -171,7 +171,7 @@ export const fmDeleteChairContract = defineContract({
   tags: ["faculty-manager"],
   method: "delete",
   path: "/chairs/:id",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
   responses: {
@@ -186,7 +186,7 @@ export const fmAssignAssistantToChairContract = defineContract({
   tags: ["faculty-manager"],
   method: "post",
   path: "/chairs/:id/assign-assistant",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema, body: assignAssistantSchema, contentType: "application/json" },
   responses: {
@@ -201,7 +201,7 @@ export const fmUnassignAssistantFromChairContract = defineContract({
   tags: ["faculty-manager"],
   method: "post",
   path: "/chairs/:id/unassign-assistant",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema, body: unassignAssistantSchema, contentType: "application/json" },
   responses: {
@@ -220,7 +220,7 @@ export const fmGetDepartmentSubjectsContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/subjects",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { query: getDepartmentSubjectsQuerySchema },
   responses: {
@@ -234,7 +234,7 @@ export const fmAssignSubjectDepartmentContract = defineContract({
   tags: ["faculty-manager"],
   method: "patch",
   path: "/subjects/:id/department",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema, body: assignSubjectDepartmentSchema, contentType: "application/json" },
   responses: {
@@ -250,7 +250,7 @@ export const fmGetAssistantsContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/assistants",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -264,7 +264,7 @@ export const fmGetAssistantByIdContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/assistants/:id",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
   responses: {
@@ -280,7 +280,7 @@ export const fmGetAssistantSubjectsContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/assistants/:id/subjects",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
   responses: {
@@ -295,7 +295,7 @@ export const fmCreateAssistantContract = defineContract({
   tags: ["faculty-manager"],
   method: "post",
   path: "/assistants",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { body: createAssistantSchema, contentType: "application/json" },
   responses: {
@@ -310,7 +310,7 @@ export const fmUpdateAssistantContract = defineContract({
   tags: ["faculty-manager"],
   method: "patch",
   path: "/assistants/:id",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema, body: updateAssistantSchema, contentType: "application/json" },
   responses: withErrors({
@@ -324,7 +324,7 @@ export const fmActivateAssistantContract = defineContract({
   tags: ["faculty-manager"],
   method: "patch",
   path: "/assistants/:id/activate",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema, body: activateSchema, contentType: "application/json" },
   responses: {
@@ -341,7 +341,7 @@ export const fmGetStudentsContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/students",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -355,7 +355,7 @@ export const fmGetPendingStudentsContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/students/pending",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -369,7 +369,7 @@ export const fmGetStudentByIdContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/students/:id",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
   responses: {
@@ -384,7 +384,7 @@ export const fmActivateStudentContract = defineContract({
   tags: ["faculty-manager"],
   method: "patch",
   path: "/students/:id/activate",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema, body: activateSchema, contentType: "application/json" },
   responses: {
@@ -399,7 +399,7 @@ export const fmApproveStudentContract = defineContract({
   tags: ["faculty-manager"],
   method: "patch",
   path: "/students/:id/approve",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
   responses: {
@@ -418,7 +418,7 @@ export const fmGetStudyProgramsContract = defineContract({
   path: "/study-programs",
   // Read-only, non-sensitive reference data (name/shortName) — assistants need this to pick a
   // subject's study program (SubjectForm.tsx) even though they can't create/edit programs.
-  security: { type: "bearer", roles: ["faculty_manager", "assistant"] },
+  security: { type: "bearer", roles: ["faculty_manager", "assistant", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -432,7 +432,7 @@ export const fmCreateStudyProgramContract = defineContract({
   tags: ["faculty-manager"],
   method: "post",
   path: "/study-programs",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { body: createStudyProgramSchema, contentType: "application/json" },
   responses: {
@@ -446,7 +446,7 @@ export const fmUpdateStudyProgramContract = defineContract({
   tags: ["faculty-manager"],
   method: "patch",
   path: "/study-programs/:id",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema, body: updateStudyProgramSchema, contentType: "application/json" },
   responses: {
@@ -461,7 +461,7 @@ export const fmSetStudyProgramActiveContract = defineContract({
   tags: ["faculty-manager"],
   method: "patch",
   path: "/study-programs/:id/activate",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: { params: idParamSchema, body: studyProgramActivateSchema, contentType: "application/json" },
   responses: {
@@ -480,7 +480,7 @@ export const fmGetAnalyticsKpiContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/analytics/kpi",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -499,7 +499,7 @@ export const fmGetHealthScoreContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/analytics/health-score",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -514,7 +514,7 @@ export const fmGetAssistantWorkloadContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/analytics/assistant-workload",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -533,7 +533,7 @@ export const fmGetDepartmentAnalyticsContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/analytics/departments",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  security: { type: "bearer", roles: ["faculty_manager", "super_admin"], facultyScoped: true },
   clientTargets: ["typescript"],
   request: {},
   responses: {

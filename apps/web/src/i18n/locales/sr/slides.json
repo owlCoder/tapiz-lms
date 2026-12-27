@@ -1,9 +1,6 @@
 {
   "page": {
-    "title": "Prezentacije",
-    "subtitle": "Napravite prezentaciju i pustite je preko celog ekrana.",
-    "info": "Prezentacije su organizovane po predmetima. Izaberite prezentaciju, a zatim uređujte slajd direktno na platnu.",
-    "noSubjects": "Nemate aktivnih predmeta."
+    "title": "Prezentacije"
   },
   "desktopOnly": {
     "title": "Pristup je dostupan na većem ekranu",
@@ -14,9 +11,9 @@
     "create": "Nova prezentacija",
     "newPlaceholder": "Naziv prezentacije",
     "loading": "Učitavanje…",
-    "empty": "Još nema prezentacija.",
-    "emptyTitle": "Pozornica je spremna",
-    "emptyDescription": "Napravite prezentaciju ili počnite od jedne od dizajniranih tema.",
+    "empty": "Nema prezentacija.",
+    "emptyTitle": "Nema prezentacija",
+    "emptyDescription": "Napravite prezentaciju od prazne strane ili od neke od tema.",
     "sharedWithMe": "Deljeno sa mnom",
     "slideCount_one": "{{count}} slajd",
     "slideCount_few": "{{count}} slajda",
@@ -93,17 +90,9 @@
     "exportPdf": "Preuzmi kao PDF",
     "exportPdfBusy": "Pripremamo PDF",
     "exportPdfHint": "Jedan slajd po strani, spremno za štampu i deljenje",
-    "about": "O aplikaciji",
     "readOnlyGroup": "Režim pregleda",
     "readOnlyTitle": "Prezentacija je samo za pregled",
     "readOnlyHint": "Uređivanje je onemogućeno; pregled i prezentovanje su dostupni.",
-    "tabs": {
-      "home": "Uređivanje",
-      "insert": "Umetanje",
-      "appearance": "Izgled",
-      "format": "Format",
-      "review": "Pregled"
-    },
     "zoomIn": "Uvećaj",
     "zoomOut": "Umanji",
     "zoomReset": "Vrati uklapanje",
@@ -135,26 +124,6 @@
     "addTable": "Tabela",
     "tableGroupHint": "Redovi i kolone",
     "tableSize": "Tabela {{rows}} x {{cols}}"
-  },
-  "about": {
-    "panelTitle": "O aplikaciji",
-    "panelSubtitle": "Verzija, mogućnosti i tehnički detalji",
-    "appName": "Tapiz Decks",
-    "badge": "Prezentacije",
-    "close": "Zatvori",
-    "release": "v{{version}}",
-    "description": "Osmislite, uredite i održite prezentaciju bez napuštanja svog Tapiz radnog prostora.",
-    "versionLabel": "Decks verzija",
-    "editorLabel": "Editor",
-    "editorValue": "Canvas 1920 × 1080",
-    "platformLabel": "Platforma",
-    "coreLabel": "Tapiz core",
-    "detailsTitle": "Detalji",
-    "aboutTitle": "O Tapiz Decks",
-    "aboutBody": "Vizuelni editor za predavanja, odbrane i interne prezentacije, sa slajdovima, temama, elementima i režimom za izlaganje na jednom mestu.",
-    "shortcutsBadge": "Brži rad",
-    "shortcutsTitle": "Prečice",
-    "shortcutsBody": "Ctrl+Z/Y vraća i ponavlja izmenu, Ctrl+D duplira slajd, Ctrl+C/X/V radi sa elementima, a strelice vode prezentaciju."
   },
   "inspector": {
     "slideTitle": "Slajd",
@@ -204,7 +173,7 @@
     "spacingDialogTitle": "Razmak teksta",
     "spacingDialogSubtitle": "Podesite tačan prored i razmak slova za izabrani tekst.",
     "spacingApply": "Primeni",
-    "spacingCancel": "Otkaži",
+    "spacingCancel": "Odustani",
     "lineHeightHint": "Umnožak veličine fonta, od 0,5 do 3.",
     "letterSpacingHint": "Dodatni prostor između slova, u pikselima.",
     "tracking": {
@@ -306,17 +275,11 @@
     "deckSubject": "Predmet"
   },
   "workspace": {
-    "kicker": "Powered by Stative Software Solutions",
-    "startTitle": "Napravite prezentaciju koja se pamti",
-    "noDeckSelected": "Izaberite postojeću prezentaciju ili počnite od jedne od više od 60 pažljivo dizajniranih tema.",
+    "startTitle": "Nijedna prezentacija nije otvorena",
+    "noDeckSelected": "Izaberite prezentaciju sa liste ili napravite novu.",
     "create": "Nova prezentacija",
-    "themesIncluded": "60+ dizajniranih tema",
-    "canvasIncluded": "16:9 platno",
-    "exportIncluded": "PDF i prenosivi fajl",
-    "featuredThemes": "Izdvojene teme",
-    "featuredThemesHint": "Pregledajte stil, a detalje izaberite u galeriji.",
-    "exploreThemes": "Pogledaj sve teme",
-    "previewTheme": "Otvori galeriju",
+    "featuredThemes": "Teme",
+    "exploreThemes": "Sve teme",
     "replaceConfirm": "Ovo će zameniti sve postojeće slajdove sa {{count}} početnih slajdova. Nastaviti?",
     "ungroupedYear": "Bez školske godine"
   },
@@ -334,7 +297,7 @@
     "action": "Podeli",
     "title": "Podeli prezentaciju",
     "sharedWith": "Podeljeno sa",
-    "noShares": "Niko još nema pristup za izmenu.",
+    "noShares": "Niko nema pristup za izmenu.",
     "newShare": "Dodeli pristup",
     "member": "Član predmeta",
     "choose": "Izaberite...",
@@ -345,7 +308,7 @@
     },
     "subjectHint": "Svi koji predaju na ovom predmetu već mogu da otvore prezentaciju. Dodelite pristup za izmenu da bi neko mogao da je menja.",
     "confirm": "Dodeli pristup",
-    "cancel": "Otkaži",
+    "cancel": "Odustani",
     "removeAccess": "Ukloni pristup",
     "success": "Pristup je dodeljen.",
     "error": "Dodeljivanje pristupa nije uspelo.",
@@ -353,9 +316,7 @@
     "removeError": "Uklanjanje pristupa nije uspelo.",
     "loadError": "Deljenja trenutno ne mogu da se učitaju. Pokušajte ponovo."
   },
-  "tree": {
-    "empty": "Ovde još nema ničega."
-  },
+  "tree": {},
   "errors": {
     "generic": "Nešto nije u redu. Probajte ponovo."
   },
@@ -366,23 +327,23 @@
     "viewOnlyHint": "Možete je otvoriti i prikazati, ali ne i menjati."
   },
   "folders": {
-    "create": "Nova fascikla",
-    "createSub": "Nova podfascikla",
-    "createTitle": "Nova fascikla",
+    "create": "Novi folder",
+    "createSub": "Novi podfolder",
+    "createTitle": "Novi folder",
     "createDescription": "Grupišite srodne prezentacije na jednom mestu.",
-    "renameTitle": "Preimenuj fasciklu",
-    "renameDescription": "Dajte fascikli jasnije ime.",
-    "nameLabel": "Naziv fascikle",
+    "renameTitle": "Preimenuj folder",
+    "renameDescription": "Dajte folderu jasnije ime.",
+    "nameLabel": "Naziv foldera",
     "namePlaceholder": "Na primer, Predavanja",
     "rename": "Preimenuj",
-    "delete": "Izbriši fasciklu",
-    "deleteTitle": "Izbrisati fasciklu?",
+    "delete": "Izbriši folder",
+    "deleteTitle": "Izbrisati folder?",
     "deleteDescription": "„{{name}}“ će biti izbrisana. Prezentacije iz nje vraćaju se na najviši nivo.",
-    "empty": "Ova fascikla je prazna.",
+    "empty": "Ovaj folder je prazan.",
     "save": "Sačuvaj",
-    "cancel": "Otkaži",
-    "created": "Fascikla je kreirana.",
-    "deleted": "Fascikla je izbrisana.",
+    "cancel": "Odustani",
+    "created": "Folder je kreiran.",
+    "deleted": "Folder je izbrisan.",
     "moved": "Premešteno.",
     "createAction": "Kreiraj"
   },
@@ -435,5 +396,44 @@
     "replace": "Zameni",
     "replaceAll": "Zameni sve",
     "close": "Zatvori pretragu"
+  },
+  "gallery": {
+    "deckCount_one": "{{count}} prezentacija",
+    "deckCount_few": "{{count}} prezentacije",
+    "deckCount_other": "{{count}} prezentacija",
+    "search": "Pretražite prezentacije...",
+    "path": "Putanja foldera",
+    "moveTo": "Premesti u: {{name}}",
+    "noMatches": "Nema prezentacije sa tim nazivom",
+    "deckActions": "Radnje za {{title}}",
+    "folderActions": "Radnje za folder {{title}}",
+    "shapes": "Oblici",
+    "properties": "Svojstva",
+    "more": "Ostale radnje"
+  },
+  "ribbon": {
+    "label": "Komande",
+    "clipboard": "Ostava",
+    "slides": "Slajdovi",
+    "font": "Font",
+    "insert": "Umetanje",
+    "design": "Dizajn",
+    "show": "Prezentacija",
+    "view": "Prikaz",
+    "allThemes": "Sve teme",
+    "fromStart": "Od početka",
+    "fromCurrent": "Od ovog",
+    "formatPane": "Oblikovanje",
+    "defaultColor": "Podrazumevana boja",
+    "slideOf": "Slajd {{n}} od {{total}}",
+    "paste": "Nalepi",
+    "cut": "Iseci",
+    "copy": "Kopiraj",
+    "duplicate": "Dupliraj",
+    "delete": "Obriši",
+    "notes": "Beleške"
+  },
+  "start": {
+    "blank": "Prazna prezentacija"
   }
 }

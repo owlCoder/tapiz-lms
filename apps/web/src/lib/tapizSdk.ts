@@ -8,6 +8,7 @@ export function configureAppSdk(appEnv: typeof env) {
       excelApi: appEnv.excelApiUrl,
       pdfApi: appEnv.pdfApiUrl,
       storageApi: appEnv.storageApiUrl,
+      authApi: appEnv.authApiUrl,
       prodUrl: appEnv.prodUrl,
     },
     runtime: { devEnv: appEnv.devEnv, qrExpirySeconds: appEnv.qrExpirySeconds },

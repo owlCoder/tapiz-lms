@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
 import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts";
 import type { Slide } from "../../models";
-import { SlideElementView } from "../canvas/SlideElementView";
+import { SlideThumb } from "../canvas/SlideThumb";
 import { MenuItem } from "../contextMenu";
 import { clampMenuPosition, useContextMenuDismiss, useMenuPortalHost } from "../contextMenuUtils";
 
@@ -20,7 +20,6 @@ interface SlideSorterProps {
   exitingSlideId: string | null;
   canPaste: boolean;
   onSelect: (index: number) => void;
-  onAdd: () => void;
   onDelete: (index: number) => void;
   onMove: (from: number, to: number) => void;
   onDuplicate: (index: number) => void;
@@ -29,8 +28,7 @@ interface SlideSorterProps {
   onPaste: (index: number) => void;
 }
 
-const THUMB_WIDTH = 184;
-const THUMB_SCALE = THUMB_WIDTH / DECK_CANVAS_WIDTH;
+const THUMB_WIDTH = 156;
 const MENU_WIDTH = 224;
 const MENU_HEIGHT = 250;
 
@@ -142,7 +140,6 @@ export function SlideSorter({
   exitingSlideId,
   canPaste,
   onSelect,
-  onAdd,
   onDelete,
   onMove,
   onDuplicate,
@@ -163,41 +160,29 @@ export function SlideSorter({
 
   return (
     <div
-      className="slides-filmstrip flex h-full shrink-0 flex-col border-r border-border/60 bg-ink-200/45"
+      className="slides-filmstrip flex h-full shrink-0 flex-col border-r border-(--tapiz-card-border) bg-(--tapiz-bg-surface)"
     >
-      <div className="slides-filmstrip-header flex items-center justify-between px-4 py-2.5">
-        <span className="text-2xs font-semibold uppercase tracking-[0.12em] text-txt-4">
-          {t("sorter.count", { count: slides.length })}
-        </span>
-        {editable ? (
-          <button
-            type="button"
-            onClick={onAdd}
-            title={t("sorter.add")}
-            className="flex h-7 items-center gap-1 rounded-lg border border-border/60 bg-ink-100 px-2 text-2xs font-semibold text-txt-2 hover:border-border-hi hover:text-txt-1"
-          >
-            <Icon.Plus size={13} />
-            {t("sorter.new")}
-          </button>
-        ) : null}
-      </div>
-
       <div
         ref={scrollerRef}
-        className="slides-filmstrip-scroll min-h-0 flex-1 space-y-3 overflow-y-auto overflow-x-hidden overscroll-contain px-4 pb-3"
+        className="slides-filmstrip-scroll min-h-0 flex-1 space-y-3 overflow-y-auto overflow-x-hidden overscroll-contain py-3 pr-3 pl-1"
       >
         {slides.map((slide, index) => (
           <div
             key={`${slide.id}-${index}`}
             data-slide-index={index}
-            className={`slides-filmstrip-item group relative transition-opacity ${
+            className={`slides-filmstrip-item group relative flex items-start gap-1.5 transition-opacity ${
               exitingSlideId === slide.id ? "slides-filmstrip-item-exit" : ""
             } ${
               cutSlideId === slide.id ? "opacity-45" : "opacity-100"
             }`}
           >
+            <span aria-hidden="true" className={`w-5 shrink-0 pt-0.5 text-right text-xs tabular-nums ${index === activeIndex ? "font-bold text-(--tapiz-accent-text)" : "text-txt-3"}`}>
+              {index + 1}
+            </span>
             <button
               type="button"
+              aria-label={t("ribbon.slideOf", { n: index + 1, total: slides.length })}
+              aria-current={index === activeIndex}
               onClick={(event) => {
                 if ((event.ctrlKey || event.metaKey) && onToggleSelect) {
                   onToggleSelect(slide.id);
@@ -211,47 +196,18 @@ export function SlideSorter({
                 onSelect(index);
                 setContextMenu({ index, x: event.clientX, y: event.clientY });
               }}
-              className={`slides-filmstrip-card mx-0.5 block overflow-hidden rounded-[10px] bg-white shadow-sm transition ${
-                index === activeIndex
-                  ? "is-active"
-                  : "hover:-translate-y-0.5"
+              className={`slides-filmstrip-card block shrink-0 overflow-hidden rounded-md bg-white transition ${
+                index === activeIndex ? "is-active" : ""
               } ${
                 selectedSlideIds?.includes(slide.id) ? "is-multi-selected" : ""
               }`}
-              style={{ width: THUMB_WIDTH, height: DECK_CANVAS_HEIGHT * THUMB_SCALE }}
+              style={{ width: THUMB_WIDTH, height: DECK_CANVAS_HEIGHT * THUMB_WIDTH / DECK_CANVAS_WIDTH }}
             >
-              <div
-                className="relative origin-top-left"
-                style={{
-                  width: DECK_CANVAS_WIDTH,
-                  height: DECK_CANVAS_HEIGHT,
-                  transform: `scale(${THUMB_SCALE})`,
-                  background: slide.background?.type === "color" ? slide.background.color : "#ffffff",
-                  pointerEvents: "none",
-                }}
-              >
-                {[...slide.elements].sort((a, b) => a.z - b.z).map((el) => (
-                  <div
-                    key={el.id}
-                    className="absolute"
-                    style={{
-                      left: el.x, top: el.y, width: el.w, height: el.h,
-                      transform: `rotate(${el.rotation}deg)`,
-                      opacity: el.opacity ?? 1,
-                    }}
-                  >
-                    <SlideElementView element={el} />
-                  </div>
-                ))}
-              </div>
+              <SlideThumb slide={slide} width={THUMB_WIDTH} />
             </button>
 
-            <span className="pointer-events-none absolute left-2 top-2 z-2 flex h-5 min-w-5 items-center justify-center rounded-full border border-border bg-ink-100/95 px-1 text-3xs font-semibold text-txt-2 shadow-sm backdrop-blur">
-              {index + 1}
-            </span>
-
             {editable ? (
-              <div className="absolute right-1.5 top-1.5 flex gap-1 opacity-0 transition group-hover:opacity-100">
+              <div className="absolute top-1 right-1 flex gap-1 opacity-0 transition group-hover:opacity-100">
                 {index > 0 ? (
                   <button
                     type="button"

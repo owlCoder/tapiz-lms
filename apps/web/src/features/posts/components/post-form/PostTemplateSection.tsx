@@ -2,8 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { postService } from "@tapizlabs/sdk/posts";
-import { Button, ConfirmDialog, FormError, Select } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { ActionMenu, Button, Check, ConfirmDialog, Ellipsis, FormError, Input, Plus, Select, Trash, X } from "@tapizlabs/ui";
 import type { PostTemplateDto } from "../../models/PostTemplateDto";
 
 interface PostTemplateSectionProps {
@@ -65,94 +64,46 @@ export function PostTemplateSection({ subjectId, title, content, onApply }: Post
   // A template with neither a title nor body would apply as a no-op.
   const canSave = Boolean(name.trim()) && Boolean(content.trim());
 
-  return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-2">
-        <Icon.FileText size={14} className="text-txt-3" />
-        <span className="text-sm font-semibold text-txt-2">{t("posts.templates.heading")}</span>
-      </div>
+  const menu = [
+    { key: "save", label: t("posts.templates.saveCurrentBtn"), icon: <Plus size={14} />, disabled: !content.trim(), onSelect: () => setSaving(true) },
+    ...(selected ? [{ key: "delete", label: t("posts.templates.deleteBtn"), icon: <Trash size={14} />, danger: true, onSelect: () => setDeleteTarget(selected) }] : []),
+  ];
 
-      {templates.length === 0 ? (
-        <p className="text-xs text-txt-3">{t("posts.templates.empty")}</p>
-      ) : (
-        <div className="flex flex-wrap items-end gap-2">
+  return (
+    <div className="flex flex-col gap-2">
+      {saving ? (
+        <div className="flex flex-wrap items-center gap-2">
           <div className="min-w-48 flex-1">
+            <Input autoFocus placeholder={t("posts.templates.namePlaceholder")} aria-label={t("posts.templates.namePlaceholder")} value={name} onChange={(event) => setName(event.target.value)} />
+          </div>
+          <Button type="button" variant="secondary" size="sm" icon={<X size={14} />} onClick={() => { setSaving(false); setName(""); setError(null); }}>
+            {t("posts.cancel")}
+          </Button>
+          <Button type="button" variant="inverse" size="sm" disabled={!canSave} loading={createMutation.isPending} icon={<Check size={14} />} onClick={() => createMutation.mutate()}>
+            {t("posts.templates.confirmSaveBtn")}
+          </Button>
+        </div>
+      ) : (
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">
             <Select
               value={selectedId}
-              onChange={(event) => setSelectedId(event.target.value)}
+              disabled={templates.length === 0}
+              onChange={(event) => {
+                setSelectedId(event.target.value);
+                const template = templates.find((item) => String(item.id) === event.target.value);
+                if (template) onApply(template);
+              }}
               aria-label={t("posts.templates.pickLabel")}
             >
-              <option value="">{t("posts.templates.pickPlaceholder")}</option>
-              {templates.map((tpl) => (
-                <option key={tpl.id} value={tpl.id}>{tpl.name}</option>
+              <option value="">{templates.length === 0 ? t("posts.templates.none") : t("posts.templates.pickPlaceholder")}</option>
+              {templates.map((template) => (
+                <option key={template.id} value={template.id}>{template.name}</option>
               ))}
             </Select>
           </div>
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={!selected}
-            icon={<Icon.Check size={14} />}
-            onClick={() => selected && onApply(selected)}
-          >
-            {t("posts.templates.applyBtn")}
-          </Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={!selected}
-            icon={<Icon.Trash size={14} />}
-            onClick={() => selected && setDeleteTarget(selected)}
-          >
-            {t("posts.templates.deleteBtn")}
-          </Button>
+          <ActionMenu label={t("posts.templates.heading")} icon={<Ellipsis size={16} />} buttonIconOnly items={menu} />
         </div>
-      )}
-
-      {saving ? (
-        <div className="flex flex-wrap items-end gap-2">
-          <div className="min-w-48 flex-1">
-            <input
-              autoFocus
-              className="input-field"
-              placeholder={t("posts.templates.namePlaceholder")}
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-          </div>
-          <Button
-            variant="primary"
-            size="sm"
-            disabled={!canSave}
-            loading={createMutation.isPending}
-            icon={<Icon.Check size={14} />}
-            onClick={() => createMutation.mutate()}
-          >
-            {t("posts.templates.confirmSaveBtn")}
-          </Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            icon={<Icon.X size={14} />}
-            onClick={() => { setSaving(false); setName(""); setError(null); }}
-          >
-            {t("posts.cancel")}
-          </Button>
-        </div>
-      ) : (
-        <Button
-          variant="secondary"
-          size="sm"
-          disabled={!content.trim()}
-          icon={<Icon.Plus size={14} />}
-          onClick={() => setSaving(true)}
-        >
-          {t("posts.templates.saveCurrentBtn")}
-        </Button>
-      )}
-
-      {!content.trim() && !saving && (
-        <p className="text-2xs text-txt-3">{t("posts.templates.needContentHint")}</p>
       )}
 
       {error && <FormError message={error} />}
@@ -163,6 +114,7 @@ export function PostTemplateSection({ subjectId, title, content, onApply }: Post
           description={t("posts.templates.deleteConfirmDescription", { name: deleteTarget.name })}
           confirmLabel={t("posts.templates.deleteBtn")}
           danger
+          icon={<Trash size={16} />}
           onConfirm={() => deleteMutation.mutate(deleteTarget.id)}
           onCancel={() => setDeleteTarget(null)}
         />

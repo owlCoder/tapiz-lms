@@ -23,9 +23,19 @@ const integrationHealthComponentSchema = z.object({
   status: integrationHealthStatusSchema,
   checkMode: integrationHealthCheckModeSchema,
   detailCode: integrationHealthDetailCodeSchema,
+  latencyMs: z.int().nonnegative().optional(),
+});
+
+const healthHistoryEntrySchema = z.object({
+  checkedAt: z.string().datetime(),
+  components: z.record(z.string(), z.object({
+    status: integrationHealthStatusSchema,
+    latencyMs: z.int().nonnegative().optional(),
+  })),
 });
 
 export const healthStatusResultSchema = z.object({
+  history: z.array(healthHistoryEntrySchema).optional(),
   overall: z.enum(["operational", "degraded", "outage", "unknown"]),
   checkedAt: z.string().datetime(),
   staleAfterSeconds: z.int().positive(),

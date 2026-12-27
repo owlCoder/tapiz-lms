@@ -1,5 +1,6 @@
-// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export { AttendanceFilters, ExportAttendancePdfDialog, PrintRosterDialog, RadialProgress, SessionAttendancePanel, AttendanceTable,    } from "./attendance";
-export {  AbsencePanel,   RollingQRCard } from "./qr";
-export {   AttendanceModal,   TypeBadge, TypeFilterBar, SessionsDesktopTable, SessionsMobileCards } from "./sessions";
-;
+export { ExportAttendancePdfDialog, PrintRosterDialog } from "./attendance";
+export { CellDialog, MatrixTable, TermDialog, matchesFilter, useAttendanceBoard, type MatrixFilter, type MatrixRow, type Term } from "./matrix";
+export { ArrivalsList, CardScanDialog, NewSessionDialog, type RecordedScan } from "./check-in";
+export { MyCodeDialog, ScanViewfinder, useQrScanner } from "./student";
+export { RollingQRCard } from "./qr";
+export { TypeBadge, TypeFilterBar } from "./sessions";

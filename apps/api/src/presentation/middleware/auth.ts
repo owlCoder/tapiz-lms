@@ -2,10 +2,12 @@ import { createMiddleware } from "hono/factory";
 import { HTTPException } from "hono/http-exception";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
+import { sendError } from "./errorHandler";
+import { structuredError } from "../../shared/result";
 import { isSessionRefreshRole, type JwtPayload, type UserRole } from "../../Domain/types";
 import { tenantFromJwt, type TenantContext } from "../../Infrastructure/tenancy/tenantContext";
 import { JWT_SECRET } from "../../shared/config";
-import { DevHintByMessageCode, type MessageCode } from "../../shared/errorCode";
+import { DevHintByMessageCode, MessageCode } from "../../shared/errorCode";
 import type { StructuredError } from "../../shared/result";
 import { isSessionFamilyAccessRevoked } from "../../Application/services/auth/token/sessionFamilyAccess";
 
@@ -120,6 +122,32 @@ export const requireBasicAuthHeader = createMiddleware(async (c, next) => {
   const header = c.req.header("authorization");
   if (!header?.startsWith("Basic ")) {
     throw new HTTPException(401, { message: "Basic auth required" });
+  }
+  await next();
+});
+
+/** Where a super admin says which faculty a faculty-scoped request is about. */
+export const ACTING_FACULTY_HEADER = "x-tapiz-faculty";
+
+type FacultyLookup = (id: number) => Promise<{ id: number; universityId: number } | null>;
+let findActingFaculty: FacultyLookup | null = null;
+export const setActingFacultyLookup = (lookup: FacultyLookup): void => {
+  findActingFaculty = lookup;
+};
+
+/**
+ * A super admin works inside one faculty at a time, so the faculty's own screens and rules serve
+ * both roles. A faculty manager keeps the faculty in their token, whatever the request says.
+ */
+export const actingFaculty = createMiddleware(async (c, next) => {
+  const user = c.get("user");
+  if (user?.role === "super_admin") {
+    const id = Number(c.req.header(ACTING_FACULTY_HEADER));
+    const faculty = Number.isInteger(id) && id > 0 ? await findActingFaculty?.(id) : null;
+    if (!faculty) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+    const scoped = { ...user, facultyId: faculty.id, universityId: faculty.universityId };
+    c.set("user", scoped);
+    c.set("tenant", tenantFromJwt(scoped));
   }
   await next();
 });

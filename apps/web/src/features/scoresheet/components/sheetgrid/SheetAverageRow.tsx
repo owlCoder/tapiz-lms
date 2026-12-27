@@ -20,6 +20,7 @@ export function SheetAverageRow({ rows, visibleCols, deleteEnabled }: Props) {
   return (
     <tfoot>
       <tr>
+        <td className="sheet-row-head" />
         <td className="scoresheet-frozen-student">{t("grid.average")}</td>
         <td className="scoresheet-frozen-index" />
         {stats.map(({ column, average, filled }) => (

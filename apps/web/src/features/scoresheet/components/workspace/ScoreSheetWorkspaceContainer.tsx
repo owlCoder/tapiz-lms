@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Book, Button, EmptyState, History, Plus, SidePanel, Table } from "@tapizlabs/ui";
+import { BaseModal, Book, Button, EmptyState, History, Plus, Table } from "@tapizlabs/ui";
 import { quizService } from "@tapizlabs/sdk/knowledge";
 import { BulkGradeImportDialog } from "../../../grades/components/BulkGradeImportDialog";
 import { useNamespace } from "../../../../i18n/useNamespace";
@@ -144,7 +144,7 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
         <PageLoadingState />
       ) : !sheet && sheets.length === 0 ? (
         <EmptyState
-          glyph="grades"
+         
           size="large"
           icon={<Table size={24} />}
           title={t("page.empty")}
@@ -232,7 +232,7 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
           }}
         />
       ) : (
-        <EmptyState glyph="knowledge" icon={<Book size={24} />} title={t("page.selectSheet")} description={t("page.info")} />
+        <EmptyState icon={<Book />} title={t("page.selectSheet")} />
       )}
 
       <ImportStudentsConfirmPanel
@@ -270,16 +270,16 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
       )}
 
       {sheet && (
-        <SidePanel
-          icon={<History size={18} className="text-txt-3" />}
+        <BaseModal
+          size="xl"
+          icon={<History size={18} />}
           isOpen={actions.showHistory}
           onClose={() => actions.setShowHistory(false)}
           title={t("history.title")}
           subtitle={t("history.subtitle")}
-          closeLabel={tCommon("common.cancel")}
         >
           <SheetHistoryContent sheet={sheet} />
-        </SidePanel>
+        </BaseModal>
       )}
     </>
   );

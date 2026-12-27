@@ -6,7 +6,8 @@ type HttpMethod = "get" | "post" | "put" | "patch" | "delete";
 export type ContractSecurity =
   | { type: "none" }
   | { type: "optionalBearer" }
-  | { type: "bearer"; roles: UserRole[] }
+  /** `facultyScoped`: acts within one faculty, which a super admin names per request. */
+  | { type: "bearer"; roles: UserRole[]; facultyScoped?: boolean }
   | { type: "basic" }
   | { type: "requiredHeader"; name: string; value?: string }
   | { type: "apiKey"; scope: string };

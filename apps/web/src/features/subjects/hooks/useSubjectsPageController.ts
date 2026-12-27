@@ -10,20 +10,19 @@ import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { subjectService } from "@tapizlabs/sdk/subjects";
 import { mapWithConcurrency } from "../../../utils/concurrency";
 import { useApiError } from "../../../shared/hooks/useApiError";
-import type { AvailableFilters, PanelTab, SubjectTab } from "../types";
+import type { AvailableFilters } from "../types";
 import { useSubjectForm } from "./useSubjectForm";
 import {
   useActivateSubject,
   useAvailableStudents,
   useDeactivateSubject,
-  useEnrollStudent,
   useInactiveSubjects,
   useMySubjects,
   useSubjectStudents,
   useUnenrollStudent,
 } from "./useSubjectQueries";
 
-const STUDENTS_PER_PAGE = 10;
+const AVAILABLE_PER_PAGE = 50;
 const EMPTY_AVAILABLE_FILTERS: AvailableFilters = { smer: "", enrollmentYear: "", search: "" };
 
 export function useSubjectsPageController() {
@@ -37,10 +36,8 @@ export function useSubjectsPageController() {
   const { data: inactiveSubjects = [] } = useInactiveSubjects();
   const activateSubject = useActivateSubject();
   const deactivateSubject = useDeactivateSubject();
-  const enrollStudent = useEnrollStudent();
   const unenrollStudent = useUnenrollStudent();
 
-  const [subjectTab, setSubjectTab] = useState<SubjectTab>("aktivni");
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [confirmDeactivate, setConfirmDeactivate] = useState<Subject | null>(null);
   const [confirmActivate, setConfirmActivate] = useState<Subject | null>(null);
@@ -49,9 +46,8 @@ export function useSubjectsPageController() {
   const [batchUnenrollLoading, setBatchUnenrollLoading] = useState(false);
   const [availablePage, setAvailablePage] = useState(1);
   const [enrolledPage, setEnrolledPage] = useState(1);
-  const [panelTab, setPanelTab] = useState<PanelTab>("studenti");
   const [availableFilters, setAvailableFilters] = useState<AvailableFilters>(EMPTY_AVAILABLE_FILTERS);
-  const debouncedAvailableSearch = useDebounce(availableFilters.search, 1500);
+  const debouncedAvailableSearch = useDebounce(availableFilters.search, 300);
   const subjects = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
   const { data: enrolledStudents = [], isLoading: loadingEnrolled } = useSubjectStudents(selectedSubject?.id ?? null);
   const availableQueryFilters = useMemo(() => ({
@@ -62,14 +58,14 @@ export function useSubjectsPageController() {
   const { data: availablePageResult, isLoading: loadingAvailable } = useAvailableStudents(
     selectedSubject?.id ?? null,
     availablePage,
-    STUDENTS_PER_PAGE,
+    AVAILABLE_PER_PAGE,
     availableQueryFilters,
   );
 
   const invalidateAvailableStudents = useCallback(() => {
     if (!selectedSubject) return;
     queryClient.invalidateQueries({
-      queryKey: qk.availableStudents(selectedSubject.id, availablePage, STUDENTS_PER_PAGE, availableQueryFilters),
+      queryKey: qk.availableStudents(selectedSubject.id, availablePage, AVAILABLE_PER_PAGE, availableQueryFilters),
     });
   }, [availablePage, availableQueryFilters, queryClient, selectedSubject]);
 
@@ -126,29 +122,19 @@ export function useSubjectsPageController() {
     });
   };
 
-  const handleEnroll = async (studentId: number) => {
-    if (!selectedSubject) return;
-    setEnrollLoading(studentId);
-    enrollStudent.mutate({ subjectId: selectedSubject.id, studentId }, {
-      onSuccess: () => {
-        showToast(t("toasts.studentEnrolled"), true);
-        invalidateAvailableStudents();
-      },
-      onError: (error) => showToast(resolveApiError(error, t("toasts.bulkEnrollError")), false),
-      onSettled: () => setEnrollLoading(null),
-    });
-  };
-
+  /** True when the students were enrolled, so the dialog may close. */
   const handleEnrollBulk = async (studentIds: number[]) => {
-    if (!selectedSubject) return;
+    if (!selectedSubject) return false;
     setBatchEnrollLoading(true);
     try {
       const response = await subjectService.enrollStudentBulk(selectedSubject.id, studentIds);
       queryClient.invalidateQueries({ queryKey: qk.subjectStudents(selectedSubject.id) });
       invalidateAvailableStudents();
       showToast(resolveApiSuccess(response.data, t("toasts.bulkEnrolled", { defaultValue: "" })), true);
+      return true;
     } catch (error) {
       showToast(resolveApiError(error, t("toasts.bulkEnrollError")), false);
+      return false;
     } finally {
       setBatchEnrollLoading(false);
     }
@@ -173,13 +159,9 @@ export function useSubjectsPageController() {
     const subjectId = selectedSubject.id;
     setBatchUnenrollLoading(true);
     // Run every unenroll regardless of individual failures, then report how many succeeded.
+    // mutateAsync, because callbacks given to mutate() run only for the latest of several calls.
     const outcomes = await mapWithConcurrency(studentIds, 4, (studentId) =>
-      new Promise<boolean>((resolve) => {
-        unenrollStudent.mutate(
-          { subjectId, studentId },
-          { onSuccess: () => resolve(true), onError: () => resolve(false) },
-        );
-      }),
+      unenrollStudent.mutateAsync({ subjectId, studentId }).then(() => true, () => false),
     );
     const succeeded = outcomes.filter(Boolean).length;
     queryClient.invalidateQueries({ queryKey: qk.subjectStudents(subjectId) });
@@ -207,24 +189,12 @@ export function useSubjectsPageController() {
 
   const selectSubject = (subject: Subject) => {
     setSelectedSubject(subject);
-    setPanelTab("studenti");
     setEnrolledPage(1);
     setAvailablePage(1);
     setAvailableFilters(EMPTY_AVAILABLE_FILTERS);
   };
 
-  const handleSubjectTabChange = (tab: SubjectTab) => {
-    setSubjectTab(tab);
-    setSelectedSubject(null);
-  };
-
-  const handleSubjectSelect = (subject: Subject) => {
-    if (subjectTab === "aktivni") {
-      selectSubject(subject);
-      return;
-    }
-    setSelectedSubject(subject);
-  };
+  const clearSelection = () => setSelectedSubject(null);
 
   const handleAvailableFilterChange = (key: string, value: unknown) => {
     setAvailableFilters((prev) => ({ ...prev, [key]: value as string }));
@@ -249,8 +219,6 @@ export function useSubjectsPageController() {
     subjects,
     inactiveSubjects,
     selectedSubject,
-    subjectTab,
-    panelTab,
     confirmDeactivate,
     confirmActivate,
     activateSubject,
@@ -270,20 +238,17 @@ export function useSubjectsPageController() {
     showToast,
     setConfirmDeactivate,
     setConfirmActivate,
-    setPanelTab,
     setAvailablePage,
     setEnrolledPage,
     handleActivate,
     handleDeactivate,
     handleAvailableFilterChange,
     handleBatchUnenroll,
-    handleEnroll,
     handleEnrollBulk,
     handleHover,
     handleReorder,
     handleSubjectCreated,
-    handleSubjectSelect,
-    handleSubjectTabChange,
+    clearSelection,
     handleSubjectUpdated,
     handleToggleSelfEnrollment,
     handleUnenroll,

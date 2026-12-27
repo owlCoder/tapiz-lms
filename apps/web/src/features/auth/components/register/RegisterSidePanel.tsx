@@ -1,6 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Check } from "@tapizlabs/ui";
-import { StativeMark } from "../../../../shared/components/ui/StativeMark";
 
 interface RegisterSidePanelProps {
   step: number;
@@ -19,7 +18,6 @@ export function RegisterSidePanel({ step, stepsCount }: RegisterSidePanelProps) 
 
   return (
     <>
-      <span className="auth-watermark" aria-hidden="true"><StativeMark size={340} /></span>
       <p className="auth-hero">{t("register.headline")}</p>
       <p className="auth-lede">{t("register.subheadline", { steps: stepsCount })}</p>
 

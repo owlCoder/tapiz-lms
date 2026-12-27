@@ -20,10 +20,26 @@ import jwt from "jsonwebtoken";
 import { ANDROID_ADMIN_CLIENT, type SessionRefreshRole, type UserRole } from "../../../Domain/types";
 import { JWT_EXPIRY, JWT_SECRET } from "../../../shared/config";
 
-/** Students and assistants always get a refresh session; a super admin only on the Android admin app. */
-function canHoldRefreshSession(role: string | undefined, allowStaffRefresh: boolean): role is SessionRefreshRole {
+/** The web app keeps its access token in memory only, so it can be short-lived. */
+const WEB_ACCESS_EXPIRY = "1h";
+/** How long a staff browser may keep renewing after signing in. */
+const STAFF_WEB_SESSION_MS = 8 * 60 * 60 * 1000;
+
+interface SessionOptions {
+  jti?: string;
+  familyId?: string;
+  familyCreatedAt?: Date;
+  clientName?: string | null;
+  allowStaffRefresh?: boolean;
+  /** Signing in from the web app, whose refresh token goes into an httpOnly cookie. */
+  web?: boolean;
+}
+
+/** Students and assistants always get a refresh session; staff only on the web app or Android admin. */
+function canHoldRefreshSession(role: string | undefined, { allowStaffRefresh, web }: SessionOptions): role is SessionRefreshRole {
   if (role === "assistant" || role === "student") return true;
-  return role === "super_admin" && allowStaffRefresh;
+  if (role === "super_admin") return Boolean(allowStaffRefresh || web);
+  return role === "faculty_manager" && Boolean(web);
 }
 
 export class AuthService implements IAuthService {
@@ -40,11 +56,19 @@ export class AuthService implements IAuthService {
   verifySessionPassword(userId: number, role: UserRole, password: string): Promise<Result<void>> {
     return this.loginService.verifySessionPassword(userId, role, password);
   }
-  async login(email: string, password: string, clientName?: string | null): Promise<Result<LoginResult>> {
-    return await this.withRefreshToken(await this.loginService.login(email, password), { clientName, allowStaffRefresh: clientName === ANDROID_ADMIN_CLIENT });
+  async login(email: string, password: string, clientName?: string | null, web?: boolean): Promise<Result<LoginResult>> {
+    return await this.withRefreshToken(await this.loginService.login(email, password), { clientName, web, allowStaffRefresh: clientName === ANDROID_ADMIN_CLIENT });
   }
-  async verify2FA(email: string, code: string, challengeToken: string, clientName?: string | null): Promise<Result<LoginResult>> {
-    return await this.withRefreshToken(await this.loginService.verify2FA(email, code, challengeToken), { clientName, allowStaffRefresh: clientName === ANDROID_ADMIN_CLIENT });
+  async verify2FA(email: string, code: string, challengeToken: string, clientName?: string | null, web?: boolean): Promise<Result<LoginResult>> {
+    return await this.withRefreshToken(await this.loginService.verify2FA(email, code, challengeToken), { clientName, web, allowStaffRefresh: clientName === ANDROID_ADMIN_CLIENT });
+  }
+  /** A session for a sign-in that did not go through a password here: QR code or first TOTP setup. */
+  async openWebSession(result: LoginResult, clientName?: string | null): Promise<Result<LoginResult>> {
+    return await this.withRefreshToken({ ok: true, value: result }, { clientName, web: true });
+  }
+  /** Sign-out: the refresh token is revoked together with the access tokens of its session. */
+  async endSession(refreshToken: string): Promise<void> {
+    await this.refreshTokenService.revoke(refreshToken);
   }
   async refreshToken(userId: number, role: SessionRefreshRole, sessionFamilyId?: string, clientName?: string | null): Promise<Result<LoginResult>> {
     return await this.withRefreshToken(await this.loginService.refreshToken(userId, role), { familyId: sessionFamilyId, clientName });
@@ -58,32 +82,39 @@ export class AuthService implements IAuthService {
    * side effect inside `consume`, which revokes the whole family so the copy the attacker holds
    * stops working too.
    */
-  async refreshSession(refreshToken: string, clientName?: string | null): Promise<Result<LoginResult>> {
+  async refreshSession(refreshToken: string, clientName?: string | null, web?: boolean): Promise<Result<LoginResult>> {
     const verified = await this.refreshTokenService.consume(refreshToken);
     if (!verified.ok) return ErrCode(MessageCode.REFRESH_TOKEN_INVALID);
+    const { role } = verified.identity;
+    const staffBrowser = (role === "faculty_manager" || role === "super_admin") && verified.clientName !== ANDROID_ADMIN_CLIENT;
+    if (staffBrowser && verified.familyCreatedAt && Date.now() - verified.familyCreatedAt.getTime() > STAFF_WEB_SESSION_MS) {
+      // Ordinary expiry, not a refused credential: the browser is simply asked to sign in again.
+      return ErrCode(MessageCode.REFRESH_TOKEN_REQUIRED);
+    }
     // The replacement is issued under the successor id `consume` already reserved, so the spent
     // row's `replaced_by` points at a token that actually exists and the rotation chain can be
     // followed from any link.
     return this.withRefreshToken(
       await this.loginService.refreshToken(verified.identity.userId, verified.identity.role),
-      // A super admin can only hold this token because the Android admin app signed in with it.
-      { jti: verified.successorJti, familyId: verified.familyId, familyCreatedAt: verified.familyCreatedAt, clientName: verified.clientName ?? clientName, allowStaffRefresh: true },
+      // Staff can only hold this token because they signed in where one is issued to them.
+      { jti: verified.successorJti, familyId: verified.familyId, familyCreatedAt: verified.familyCreatedAt, clientName: verified.clientName ?? clientName, allowStaffRefresh: true, web },
     );
   }
 
   private async withRefreshToken(
     result: Result<LoginResult>,
-    { allowStaffRefresh = false, ...issueOptions }: { jti?: string; familyId?: string; familyCreatedAt?: Date; clientName?: string | null; allowStaffRefresh?: boolean } = {},
+    options: SessionOptions = {},
   ): Promise<Result<LoginResult>> {
     if (!result.ok || !result.value.token) return result;
     const role = result.value.role;
-    if (!canHoldRefreshSession(role, allowStaffRefresh)) return result;
+    if (!canHoldRefreshSession(role, options)) return result;
+    const { allowStaffRefresh: _allowStaffRefresh, web, ...issueOptions } = options;
     const issued = await this.refreshTokenService.issueForAccessToken(result.value.token, role, issueOptions);
     return {
       ok: true,
       value: {
         ...result.value,
-        token: addSessionFamilyClaim(result.value.token, issued.familyId),
+        token: addSessionFamilyClaim(result.value.token, issued.familyId, web),
         refreshToken: issued.token,
       },
     };
@@ -165,13 +196,13 @@ export class AuthService implements IAuthService {
   }
 }
 
-function addSessionFamilyClaim(accessToken: string, familyId: string): string {
+function addSessionFamilyClaim(accessToken: string, familyId: string, web?: boolean): string {
   const decoded = jwt.decode(accessToken);
   if (!decoded || typeof decoded === "string") throw new Error("Unable to create a session-bound access token");
   const { iat: _iat, exp: _exp, nbf: _nbf, ...payload } = decoded;
   return jwt.sign(
-    { ...payload, sessionFamilyId: familyId },
+    { ...payload, sessionFamilyId: familyId, ...(web ? { web: true } : {}) },
     JWT_SECRET,
-    { expiresIn: JWT_EXPIRY as jwt.SignOptions["expiresIn"] },
+    { expiresIn: (web ? WEB_ACCESS_EXPIRY : JWT_EXPIRY) as jwt.SignOptions["expiresIn"] },
   );
 }

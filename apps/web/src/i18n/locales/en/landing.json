@@ -8,9 +8,9 @@
     "login": "Sign in",
     "dashboard": "Dashboard →",
     "closeMenu": "Close menu",
-    "toggleTheme": "Toggle theme",
-    "toggleAccessibility": "Accessibility options",
-    "roles": "Roles"
+    "roles": "Roles",
+    "preferences": "Display and language",
+    "accessibility": "Accessibility"
   },
   "hero": {
     "goToDashboard": "Open dashboard",
@@ -135,8 +135,7 @@
       }
     ],
     "legalIntro": "These documents explain how Tapiz LMS processes data, how the platform may be used and which obligations apply to users and institutions.",
-    "copyright": "© 2026 Stative Software Solutions | All rights reserved.",
-    "tagline": "Attendance, points, materials and deadlines for the whole semester, in one place.",
+    "tagline": "Open source software for course attendance, points and materials.",
     "groups": {
       "product": "Product",
       "account": "Account",
@@ -149,30 +148,10 @@
     "sections": "Sections: {{value}}"
   },
   "home": {
-    "seoTitle": "Tapiz LMS: the whole semester in one place",
-    "lead": "Attendance, points, materials, quizzes, deadlines and notifications for schools, faculties and universities. Students see what comes next, teachers enter things once, and the institution keeps a record it can check.",
+    "seoTitle": "Tapiz LMS: attendance, points and materials for faculties and schools",
+    "lead": "Teachers take attendance with a QR code, publish materials and enter points, and students see them once published. The code is open and you can run it on your own server.",
     "signIn": "Sign in",
     "preview": {
-      "caption": "Sample semester",
-      "week": "week 12 of 15",
-      "label": "Sample semester of 15 weeks",
-      "midterm": "Midterm",
-      "today": "Today",
-      "exam": "Exam",
-      "items": {
-        "quiz": {
-          "title": "Quiz 6: Transactions",
-          "when": "by Friday"
-        },
-        "project": {
-          "title": "Project hand-in, phase 2",
-          "when": "in 9 days"
-        },
-        "exam": {
-          "title": "Exam: Databases",
-          "when": "22 January"
-        }
-      },
       "points": {
         "title": "Course points",
         "value": "62 of 100",
@@ -184,39 +163,8 @@
         "state": "Exam requirement met"
       }
     },
-    "roles": {
-      "title": "What each role gets",
-      "students": {
-        "title": "Students",
-        "points": [
-          "Deadlines and tasks week by week",
-          "Points per part and the distance to each grade",
-          "Attendance by QR code",
-          "Materials, quizzes and hand-ins"
-        ]
-      },
-      "teachers": {
-        "title": "Teaching staff",
-        "points": [
-          "Score sheets with change history",
-          "Attendance by scanning, no roll call",
-          "Quizzes, practical tasks and exam terms",
-          "PDF and Excel export"
-        ]
-      },
-      "institutions": {
-        "title": "Institutions",
-        "points": [
-          "Faculties, departments and study programmes",
-          "Academic calendar and user roles",
-          "Activity log and data quality",
-          "Overview by department and subject"
-        ]
-      },
-      "text": "Each role sees what it needs, and nothing beyond that."
-    },
     "features": {
-      "title": "Tools for every teaching day",
+      "title": "What is in it",
       "attendance": {
         "title": "Attendance",
         "text": "The teacher opens a session, students scan the code. Exam eligibility rules are worked out for you.",
@@ -258,10 +206,10 @@
         "title": "Analytics",
         "text": "Attendance and results per subject, with the students who need attention."
       },
-      "lead": "Everything a course uses during the semester, tied to the same list of students."
+      "lead": "Every part uses the same list of students on the course."
     },
     "records": {
-      "title": "A record you can trust",
+      "title": "Changes to points are recorded",
       "history": {
         "title": "Change history",
         "text": "Changes to points are recorded, with their time and author."
@@ -278,27 +226,27 @@
         "title": "Data export",
         "text": "Sheets and certificates as PDF and Excel."
       },
-      "lead": "Grades are a record. Every change is logged, and results that were entered do not disappear.",
+      "lead": "Each change shows who made it and when. A course is archived, not deleted.",
       "log": {
         "title": "Example change history",
         "rows": [
           {
-            "when": "Week 12, 14:02",
+            "when": "14 December, 14:02",
             "who": "Assistant",
             "what": "Labs: 8 → 10"
           },
           {
-            "when": "Week 12, 09:40",
+            "when": "14 December, 09:40",
             "who": "Teacher",
             "what": "Midterm column published"
           },
           {
-            "when": "Week 11, 16:15",
+            "when": "8 December, 16:15",
             "who": "Assistant",
             "what": "Project points entered"
           },
           {
-            "when": "Week 10, 11:05",
+            "when": "1 December, 11:05",
             "who": "Teacher",
             "what": "Pass threshold: 51"
           }
@@ -335,13 +283,13 @@
       }
     },
     "start": {
-      "title": "Ready for the semester?",
-      "text": "Create an account or see what your institution gets.",
+      "title": "Open an account",
+      "text": "The faculty approves student accounts.",
       "register": "Create an account"
     },
     "eyebrow": "For schools, faculties and universities",
-    "titleStart": "The whole semester",
-    "titleAccent": "in one place",
+    "titleStart": "Attendance, points",
+    "titleAccent": "and materials",
     "facts": {
       "languages": "Five languages",
       "android": "Android app",
@@ -350,8 +298,8 @@
     },
     "steps": {
       "eyebrow": "Semester flow",
-      "title": "From the first session to the grade",
-      "text": "One flow for the whole course. What is entered in one stage is used in the next, without copying.",
+      "title": "What happens during a semester",
+      "text": "You set the score columns and conditions once, and points and attendance are then counted against them.",
       "before": {
         "when": "Before it starts",
         "title": "Course setup",
@@ -389,15 +337,6 @@
         ]
       }
     },
-    "visual": {
-      "next": "To grade 8",
-      "missing": "9 more points",
-      "student": "Student {{letter}}",
-      "departments": {
-        "a": "Informatics",
-        "b": "Mathematics",
-        "c": "Electrical eng."
-      }
-    }
+    "visual": {}
   }
 }

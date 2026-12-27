@@ -58,4 +58,14 @@ export class FacultyManagerLoginStrategy implements LoginRoleStrategy {
     const { token, facultyLogoUrl } = await this.buildFacultyManagerToken(manager);
     return Ok({ token, role: this.role, firstName: manager.firstName, lastName: manager.lastName, facultyLogoUrl });
   }
+
+  /** Web session refresh: a deactivated manager cannot renew. */
+  async refreshToken(userId: number): Promise<Result<LoginResult>> {
+    const result = await this.facultyManagerRepo.findById(userId);
+    if (!result.ok) return result;
+    const manager = result.value;
+    if (!manager || !manager.isActive) return ErrCode(MessageCode.USER_NOT_ACTIVE);
+    const { token, facultyLogoUrl } = await this.buildFacultyManagerToken(manager);
+    return Ok({ token, role: this.role, firstName: manager.firstName, lastName: manager.lastName, facultyLogoUrl });
+  }
 }

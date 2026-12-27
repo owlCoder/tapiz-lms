@@ -3,14 +3,13 @@ import {
   CalendarCheck,
   FormError,
   InfoBanner,
-  Input,
   Save,
   Spinner,
-  Surface,
   Trash,
   Users,
 } from "@tapizlabs/ui";
 import type { TeamWindowRow } from "./useQuizAvailabilityManager";
+import { DateTimeField } from "../../../../../../shared/components/ui/date/DateTimeField";
 
 interface QuizAvailabilitySectionProps {
   t: (key: string, options?: Record<string, unknown>) => string;
@@ -44,9 +43,9 @@ export function QuizAvailabilitySection({
   isDirty,
 }: QuizAvailabilitySectionProps) {
   return (
-    <Surface radius="lg" padding="md" bordered className="space-y-3">
+    <div className="space-y-3">
       <div className="flex items-start gap-2.5">
-        <span className="mt-0.5 text-primary-300">
+        <span className="mt-0.5 text-txt-3">
           <CalendarCheck size={16} />
         </span>
         <div className="space-y-1">
@@ -74,7 +73,7 @@ export function QuizAvailabilitySection({
             const isSaving = savingTeamId === row.teamId;
             return (
               <li key={row.teamId}>
-                <Surface radius="lg" padding="sm" bordered className="space-y-2">
+                <div className="space-y-2 rounded-xl border border-border p-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="truncate text-xs-plus font-semibold text-txt-2">{row.teamName}</span>
                     <span className="shrink-0 text-2xs text-txt-4">
@@ -84,25 +83,24 @@ export function QuizAvailabilitySection({
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <div>
                       <label className="mb-1 block text-2xs font-semibold text-txt-3">
                         {t("quiz.opensAt")}
                       </label>
-                      <Input
-                        type="datetime-local"
+                      <DateTimeField
                         value={row.opensAt}
-                        onChange={(event) => onChange(row.teamId, "opensAt", event.target.value)}
+                        onChange={(value) => onChange(row.teamId, "opensAt", value)}
                       />
                     </div>
                     <div>
                       <label className="mb-1 block text-2xs font-semibold text-txt-3">
                         {t("quiz.closesAt")}
                       </label>
-                      <Input
-                        type="datetime-local"
+                      <DateTimeField
                         value={row.closesAt}
-                        onChange={(event) => onChange(row.teamId, "closesAt", event.target.value)}
+                        defaultTime="23:59"
+                        onChange={(value) => onChange(row.teamId, "closesAt", value)}
                       />
                     </div>
                   </div>
@@ -129,12 +127,12 @@ export function QuizAvailabilitySection({
                       </Button>
                     )}
                   </div>
-                </Surface>
+                </div>
               </li>
             );
           })}
         </ul>
       )}
-    </Surface>
+    </div>
   );
 }
