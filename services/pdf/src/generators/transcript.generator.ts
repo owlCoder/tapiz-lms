@@ -25,12 +25,12 @@ export function generateTranscriptPdf(body: TranscriptBody): Uint8Array {
   const overallAttended = subjects.reduce((sum, s) => sum + s.attendedAllTime, 0);
   const overallTotal    = subjects.reduce((sum, s) => sum + s.totalSessionsAllTime, 0);
   const overallPct      = overallTotal > 0 ? Math.round((overallAttended / overallTotal) * 100) : 0;
-  const passedExams     = subjects.reduce((sum, s) => sum + s.examsPassed, 0);
+  const heldExams       = subjects.reduce((sum, s) => sum + s.examsPassed, 0);
 
   y = kpiCards(doc, pageW, y, [
     { label: "Predmeta",          value: String(subjects.length), color: C.primary },
     { label: "Ukupno prisustvo",  value: `${overallPct}%`,        color: overallPct >= 75 ? C.emerald : C.amber },
-    { label: "Polozenih ispita",  value: String(passedExams),     color: C.blue },
+    { label: "Odrzanih rokova",   value: String(heldExams),       color: C.blue },
   ]);
   y += 8;
 
@@ -52,7 +52,7 @@ export function generateTranscriptPdf(body: TranscriptBody): Uint8Array {
 
   autoTable(doc, {
     startY: y,
-    head: [["Predmet", "Tabele", "Prisustvo", "Polozeno", "Predstojeci ispiti"]],
+    head: [["Predmet", "Tabele", "Prisustvo", "Odrzani rokovi", "Predstojeci rokovi"]],
     body: bodyRows,
     headStyles: tableHeadStyles,
     bodyStyles: tableBodyStyles,

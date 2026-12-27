@@ -11,7 +11,7 @@ const STAFF_EXPORTS = [
   "sessions", "question-bank", "quiz-scores", "teams",
 ].map((name) => `/api/pdf/${name}`);
 const TRANSCRIPT = "/api/pdf/transcript";
-const SERVER_ONLY = ["invoice", "timetable", "room-occupancy", "academic-calendar"].map(
+const SERVER_ONLY = ["transcript", "invoice", "timetable", "room-occupancy", "academic-calendar"].map(
   (name) => `/api/pdf/${name}`,
 );
 
@@ -64,10 +64,10 @@ const transcriptBody = {
 describe("every generating route requires a caller", () => {
   test("the lists above cover every POST route of the app", () => {
     const registered = [...new Set(app.routes.filter((r) => r.method === "POST").map((r) => r.path))];
-    assert.deepEqual(registered.sort(), [...STAFF_EXPORTS, TRANSCRIPT, ...SERVER_ONLY].sort());
+    assert.deepEqual(registered.sort(), [...STAFF_EXPORTS, ...SERVER_ONLY].sort());
   });
 
-  for (const path of [...STAFF_EXPORTS, TRANSCRIPT, ...SERVER_ONLY]) {
+  for (const path of [...STAFF_EXPORTS, ...SERVER_ONLY]) {
     test(`${path} rejects an anonymous request and a wrong secret`, async () => {
       assert.equal((await post(path)).status, 401);
       assert.equal((await post(path, { "x-api-secret": "wrong" })).status, 401);
@@ -108,10 +108,6 @@ describe("roles", () => {
         assert.equal((await post(path, bearer(token({ role })))).status, 400, path);
       }
     });
-
-    test(`${role} cannot produce a transcript`, async () => {
-      assert.equal((await post(TRANSCRIPT, bearer(token({ role })), transcriptBody)).status, 403);
-    });
   }
 
   test("a student is refused on every staff export", async () => {
@@ -126,30 +122,29 @@ describe("roles", () => {
     }
   });
 
-  test("a student's transcript carries the name from the token, not the posted one", async () => {
-    const response = await post(TRANSCRIPT, bearer(token({ role: "student" })), transcriptBody);
-    assert.equal(response.status, 200);
-    assert.equal(response.headers.get("content-type"), "application/pdf");
-    const disposition = response.headers.get("content-disposition") ?? "";
-    assert.match(disposition, /uverenje_Test_Osoba_/);
-    assert.doesNotMatch(disposition, /Neko/);
+  test("no browser token can produce a transcript, the student's own included", async () => {
+    for (const role of ["student", "assistant", "faculty_manager", "super_admin"]) {
+      assert.equal((await post(TRANSCRIPT, bearer(token({ role })), transcriptBody)).status, 401, role);
+    }
   });
 
-  test("a student token without a name gets no transcript", async () => {
-    const nameless = token({ role: "student", firstName: undefined, lastName: undefined });
-    assert.equal((await post(TRANSCRIPT, bearer(nameless), transcriptBody)).status, 403);
+  test("apps/api gets the transcript it asked for", async () => {
+    const response = await post(TRANSCRIPT, { "x-api-secret": SERVICE_SECRET }, transcriptBody);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-type"), "application/pdf");
+    assert.match(response.headers.get("content-disposition") ?? "", /uverenje_Neko_Drugi_/);
   });
 });
 
 describe("server-to-server and browser transport", () => {
   test("x-api-secret is accepted on the export routes", async () => {
-    for (const path of [...STAFF_EXPORTS, TRANSCRIPT]) {
+    for (const path of STAFF_EXPORTS) {
       assert.equal((await post(path, { "x-api-secret": SERVICE_SECRET })).status, 400, path);
     }
   });
 
   test("the CORS preflight allows the Authorization header without credentials", async () => {
-    const response = await app.request(TRANSCRIPT, {
+    const response = await app.request(STAFF_EXPORTS[0]!, {
       method: "OPTIONS",
       headers: {
         origin: "http://localhost:5173",
@@ -172,11 +167,6 @@ describe("PDF_AUTH_MODE=report (rollout only)", () => {
 
   test("never opens the server-to-server routes", async () => {
     for (const path of SERVER_ONLY) assert.equal((await post(path)).status, 401, path);
-  });
-
-  test("still names a signed-in student's transcript from the token", async () => {
-    const response = await post(TRANSCRIPT, bearer(token({ role: "student" })), transcriptBody);
-    assert.match(response.headers.get("content-disposition") ?? "", /uverenje_Test_Osoba_/);
   });
 
   test("any other value of the variable enforces", async () => {

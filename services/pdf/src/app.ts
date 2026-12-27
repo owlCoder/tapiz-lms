@@ -32,7 +32,6 @@ app.use("/api/pdf/*", bodyLimit({ maxSize: 50 * 1024 * 1024 }));
 // that the LMS UI offers each export to; the server-to-server routes below check `x-api-secret`
 // themselves and take no user token.
 const staffOnly = requireLmsUser(STAFF_ROLES);
-const studentOnly = requireLmsUser(["student"]);
 
 function mountExport(path: string, guard: typeof staffOnly, router: Hono): void {
   app.use(`${path}/*`, guard);
@@ -48,8 +47,8 @@ mountExport("/api/pdf/sessions",      staffOnly,   sessionsRouter);
 mountExport("/api/pdf/question-bank", staffOnly,   questionBankRouter);
 mountExport("/api/pdf/quiz-scores",   staffOnly,   quizScoresRouter);
 mountExport("/api/pdf/teams",         staffOnly,   teamsRouter);
-mountExport("/api/pdf/transcript",    studentOnly, transcriptRouter);
 
+app.route("/api/pdf/transcript",        transcriptRouter);
 app.route("/api/pdf/invoice",           invoiceRouter);
 app.route("/api/pdf/timetable",         timetableRouter);
 app.route("/api/pdf/room-occupancy",    roomOccupancyRouter);

@@ -5,9 +5,8 @@ caller:
 
 - **Browser-called exports** (`apps/web`) are mounted through `mountExport` in
   `src/app.ts` with the roles the LMS UI offers them to (`src/middleware/lmsAuth.ts`,
-  LMS user token). `x-api-secret` is also accepted there. A student's transcript
-  takes the student name from the token, never from the body.
-- **Server-to-server routes** (invoice, timetable, room-occupancy,
+  LMS user token). `x-api-secret` is also accepted there.
+- **Server-to-server routes** (transcript, invoice, timetable, room-occupancy,
   academic-calendar) check `x-api-secret` inline and accept no user token.
 - `PDF_AUTH_MODE=report` only logs rejections of browser routes; it is for the
   rollout and must not stay set.

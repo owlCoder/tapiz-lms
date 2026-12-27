@@ -13,7 +13,7 @@ Nijedna ruta koja generiše dokument ne sme biti bez auth.
 * `pdf` i `excel`: rute koje zove browser (`apps/web`) traže LMS access token
   korisnika (`src/middleware/lmsAuth.ts`, HS256, `PDF_LMS_JWT_SECRET` /
   `EXCEL_LMS_JWT_SECRET` = `JWT_SECRET` iz `apps/api`) i proveravaju rolu.
-  `pdf` server-to-server rute (invoice, timetable, room-occupancy,
+  `pdf` server-to-server rute (transcript, invoice, timetable, room-occupancy,
   academic-calendar) traže `x-api-secret` (`PDF_SERVICE_SECRET`).
 * `mail`, `storage` (`/api/v2/*`) imaju servis-wide `apiKeyAuth` middleware —
   pozivani su isključivo server-to-server iz `apps/api`.
