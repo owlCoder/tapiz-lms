@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { materialService } from "@tapizlabs/sdk/materials";
 import { draftService } from "@tapizlabs/sdk/drafts";
-import { startSpan } from "@tapizlabs/telemetry";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { useDraftAutosave } from "../../../drafts/useDraftAutosave";
 import { ALLOWED_MIME_TYPES } from "./constants";
@@ -46,7 +45,7 @@ export function useMaterialFormManager({
   });
 
   const saveMutation = useMutation({
-    mutationFn: async () => startSpan("material-save", async () => {
+    mutationFn: async () => {
       if (!title.trim()) throw new Error(t("materials.titleRequired"));
       if (publishAt && expiresAt && new Date(expiresAt) <= new Date(publishAt)) {
         throw new Error(t("materials.expiryBeforePublish"));
@@ -79,7 +78,7 @@ export function useMaterialFormManager({
         showToast(t("materialsPage.fileNotUploaded"), false);
       }
       draftService.delete("material", null).catch(() => undefined);
-    }),
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: invalidateKey });
       onDone();

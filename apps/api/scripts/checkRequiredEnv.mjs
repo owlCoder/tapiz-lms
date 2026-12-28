@@ -3,9 +3,9 @@
 //
 // Each of these is read at module scope in `src/shared/config.ts`, so a missing one
 // throws while the module is still being evaluated — before Hono's error handler is
-// registered and before telemetry init runs. The result is the whole API answering
-// 500 on every route. `bootstrapTelemetry.ts` now reports that when it happens; this
-// script exists so it doesn't have to, by catching it before a deploy goes out.
+// registered. The result is the whole API answering 503 on every route. `api/index.ts`
+// logs that when it happens; this script exists so it doesn't have to, by catching it
+// before a deploy goes out.
 //
 //   node scripts/checkRequiredEnv.mjs                 # check the current environment
 //   vercel env pull .env.check && node scripts/... --file .env.check

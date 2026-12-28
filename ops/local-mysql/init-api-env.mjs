@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 
 // Writes ops/local-mysql/api.env for running apps/api against the isolated local stack.
 // Fresh secrets every time; production values are never copied. Mail, storage, PDF/Excel,
-// mailbox and telemetry targets are written EMPTY rather than left out: `src/index.ts` imports
+// and mailbox targets are written EMPTY rather than left out: `src/index.ts` imports
 // `dotenv/config`, which fills every missing key from apps/api/.env, and that file may hold real
 // service URLs. An explicit empty value is never overwritten. (init-storage-env.mjs later points
 // STORAGE_SERVICE_URL at the local storage service.)
@@ -37,7 +37,7 @@ const contents = [
   "CLIENT_URL=http://localhost:5173",
   "LOG_LEVEL=info",
   ...["MAIL_SERVICE_URL", "MAIL_SERVICE_SECRET", "MAILBOX_SERVICE_URL", "MAILBOX_SERVICE_SECRET",
-    "PDF_SERVICE_URL", "PDF_SERVICE_SECRET", "EXCEL_SERVICE_URL", "TELEMETRY_URL", "TELEMETRY_KEY",
+    "PDF_SERVICE_URL", "PDF_SERVICE_SECRET", "EXCEL_SERVICE_URL",
     "ABLY_API_KEY", "DATABASE_URL", "STORAGE_SERVICE_URL", "STORAGE_SERVICE_SECRET"].map((name) => `${name}=`),
   "",
 ].join("\n");

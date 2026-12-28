@@ -11,10 +11,8 @@ import { getAppLogger } from "../logging/appLogger";
  *
  * Two things are preserved that a bare catch throws away:
  *  - the error is logged through pino, so it carries the request's `correlationId`;
- *  - the original error is attached as `cause`, so `errorHandler` can report it to Sentinel
- *    with a real stack trace. Reporting happens there, once per request, rather than here —
- *    telemetry must be flushed before the serverless instance freezes, and one flush per
- *    failed query would multiply that cost exactly when the database is already degraded.
+ *  - the original error is attached as `cause`, with its stack trace; it is never serialized to the
+ *    client.
  *
  * `op` is the log label; use `"ClassName.methodName"` so a log line points at one call site.
  */

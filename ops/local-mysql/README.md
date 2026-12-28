@@ -96,13 +96,13 @@ deletion command; remove these only through an explicitly targeted cleanup
 after confirming the exact local project and volume names.
 
 This stack contains no production URLs, external networks, automatic SQL
-migrations, API/web processes, or email, billing, webhook, and telemetry
+migrations, API/web processes, or email or webhook
 integrations.
 
 ## Local API isolation
 
 `init-api-env.mjs` writes `api.env` with every outbound service target (mail,
-mailbox, PDF, Excel, telemetry, storage, OAuth clients) set to an explicit
+mailbox, PDF, Excel, storage, OAuth clients) set to an explicit
 empty value and `DB_SSL=false`. This matters: `src/index.ts` imports
 `dotenv/config`, which fills every key missing from the process environment
 from `apps/api/.env`, and that file can hold real service URLs. The
