@@ -11,9 +11,10 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { TransferStudentsStep } from "./TransferStudentsStep";
 import { TransferSourceStep, type SheetOption } from "./TransferSourceStep";
 import type { PreviewCell, StudentPickerRow } from "./TransferStudentsStep";
+import { transferSourceSubjects } from "../../models/transferSources";
 
-export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
-  isOpen: boolean; sheet: SheetFull; allSheets?: SheetSummary[]; onClose: () => void; onDone: () => void;
+export function TransferWizard({ isOpen, sheet, subjectId, onClose, onDone }: {
+  isOpen: boolean; sheet: SheetFull; subjectId: number; allSheets?: SheetSummary[]; onClose: () => void; onDone: () => void;
 }) {
   const { t } = useNamespace("scoresheet");
   const [sourceId, setSourceId]       = useState<number | "">("");
@@ -24,7 +25,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
   const [result, setResult]           = useState<{ transferred: number } | null>(null);
   const [step, setStep]               = useState<"source" | "students">("source");
 
-  // All sheets across all subjects the assistant has access to
+  // Tables of this course, this year and earlier ones
   const [allOptions, setAllOptions]   = useState<SheetOption[]>([]);
   const [loadingAll, setLoadingAll]   = useState(true);
 
@@ -42,7 +43,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
     (async () => {
       setLoadingAll(true);
       try {
-        const subjects = await subjectService.getMy().then(r => r.data);
+        const subjects = transferSourceSubjects(await subjectService.getMy().then(r => r.data), subjectId);
         const lists = await mapWithConcurrency(subjects, 4, s =>
           scoreSheetService.list(s.id)
             .then(r => r.data.map(sh => ({ sheet: sh, subjectName: s.name, subjectCode: s.code })))
@@ -54,7 +55,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
         setLoadingAll(false);
       }
     })();
-  }, [sheet.id, isOpen]);
+  }, [sheet.id, subjectId, isOpen]);
 
   const loadSourceRequestIdRef = useRef(0);
   const loadSource = async (id: number) => {

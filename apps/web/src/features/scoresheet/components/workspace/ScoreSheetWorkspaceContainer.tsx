@@ -112,6 +112,7 @@ export function ScoreSheetWorkspaceContainer({ subjectId }: ScoreSheetWorkspaceC
   return (
     <>
       <SheetModalsRenderer
+        subjectId={subjectId}
         showNewSheet={actions.showNewSheet}
         onCloseNewSheet={() => actions.setShowNewSheet(false)}
         onCreateSheet={actions.handleCreateSheet}

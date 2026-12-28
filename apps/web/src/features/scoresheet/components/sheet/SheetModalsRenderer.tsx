@@ -21,6 +21,7 @@ type ColumnUpdates = {
 };
 
 interface SheetModalsRendererProps {
+  subjectId: number;
   showNewSheet: boolean;
   onCloseNewSheet: () => void;
   onCreateSheet: (name: string, year: string) => void;
@@ -68,6 +69,7 @@ export function SheetModalsRenderer({
   exportingPdf,
   onExportConfirm,
   onExportCancel,
+  subjectId,
 }: SheetModalsRendererProps) {
   return (
     <>
@@ -99,6 +101,7 @@ export function SheetModalsRenderer({
         <TransferWizard
           isOpen={showTransfer}
           sheet={sheet}
+          subjectId={subjectId}
           allSheets={sheets}
           onClose={onCloseTransfer}
           onDone={onTransferDone}
