@@ -2,7 +2,7 @@
   "name": "@stative/sdk",
   "version": "0.1.27",
   "type": "module",
-  "private": false,
+  "private": true,
   "description": "Framework-agnostic TypeScript SDK for Tapiz APIs.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -204,15 +204,9 @@
     "build": "npm run clean && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "prepublishOnly": "npm run typecheck && npm test",
     "clean": "node scripts/clean.mjs",
     "dev:watch": "tsc -p tsconfig.json --watch --preserveWatchOutput",
-    "pack:check": "npm pack --dry-run",
-    "prepack": "npm run build",
-    "release:patch": "npm version patch",
-    "release:minor": "npm version minor",
-    "release:major": "npm version major",
-    "publish:public": "npm publish --access public"
+    "prepack": "npm run build"
   },
   "dependencies": {
     "axios": "^1.23.0",
@@ -224,25 +218,5 @@
     "vitest": "^5.1.2"
   },
   "license": "MIT",
-  "sideEffects": false,
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/owlCoder/tapiz-sdk.git"
-  },
-  "bugs": {
-    "url": "https://github.com/owlCoder/tapiz-sdk/issues"
-  },
-  "homepage": "https://github.com/owlCoder/tapiz-sdk#readme",
-  "keywords": [
-    "tapiz",
-    "sdk",
-    "typescript",
-    "api-client",
-    "frontend",
-    "react",
-    "angular"
-  ],
-  "publishConfig": {
-    "access": "public"
-  }
+  "sideEffects": false
 }

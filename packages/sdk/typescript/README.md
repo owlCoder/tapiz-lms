@@ -1,54 +1,13 @@
 # @stative/sdk
 
-[![npm version](https://img.shields.io/npm/v/@stative/sdk.svg)](https://www.npmjs.com/package/@stative/sdk)
-[![CI](https://github.com/owlCoder/tapiz-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/owlCoder/tapiz-sdk/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/@stative/sdk.svg)](./LICENSE)
-[![types](https://img.shields.io/npm/types/@stative/sdk.svg)](https://www.npmjs.com/package/@stative/sdk)
-
 Framework-agnostic TypeScript SDK for Tapiz frontends.
 
 The SDK contains API clients, contracts, error handling and runtime configuration for Tapiz services. It does not depend on React, Angular, Vue, or any UI framework.
 
-## Install
+## Use
 
-```bash
-npm install @stative/sdk
-```
-
-This package now lives in the `tapiz-lms` monorepo at `packages/sdk/typescript` and is linked into `apps/web` via npm workspaces automatically — no local `file:` dependency needed for in-monorepo development.
-
-## Publish workflow
-
-This package is ready for public npm publishing.
-
-```bash
-npm ci
-npm run typecheck
-npm test
-npm run build
-npm run pack:check
-npm publish --access public
-```
-
-For scoped public npm packages, the package uses:
-
-```json
-{
-  "publishConfig": {
-    "access": "public"
-  }
-}
-```
-
-Release version helpers:
-
-```bash
-npm run release:patch
-npm run release:minor
-npm run release:major
-```
-
-Then push the tag and publish through GitHub Releases or run `npm publish --access public` locally.
+The SDK is a workspace package of the `tapiz-lms` monorepo and is not published to npm.
+`apps/web` links it through npm workspaces.
 
 ## Local development with apps/web
 
@@ -101,9 +60,9 @@ import { authService } from "@stative/sdk/auth";
 
 configureTapizSdk({
   baseUrls: {
-    restApi: "https://api.tapiz.rs/api",
-    excelApi: "https://tapiz-excel-api.vercel.app",
-    pdfApi: "https://tapiz-pdf-api.vercel.app",
+    restApi: "https://lms.example.org/api",
+    excelApi: "https://excel.example.org",
+    pdfApi: "https://pdf.example.org",
   },
 });
 
@@ -197,9 +156,9 @@ import { createTapizSdk } from "@stative/sdk";
 
 const tapiz = createTapizSdk({
   baseUrls: {
-    restApi: "https://api.tapiz.rs/api",
-    excelApi: "https://tapiz-excel-api.vercel.app",
-    pdfApi: "https://tapiz-pdf-api.vercel.app",
+    restApi: "https://lms.example.org/api",
+    excelApi: "https://excel.example.org",
+    pdfApi: "https://pdf.example.org",
   },
 });
 
@@ -222,9 +181,9 @@ Browser adapters are provided by default. For SSR, tests, or non-browser runtime
 ```ts
 createTapizSdk({
   baseUrls: {
-    restApi: "https://api.tapiz.rs/api",
-    excelApi: "https://tapiz-excel-api.vercel.app",
-    pdfApi: "https://tapiz-pdf-api.vercel.app",
+    restApi: "https://lms.example.org/api",
+    excelApi: "https://excel.example.org",
+    pdfApi: "https://pdf.example.org",
   },
   storage: {
     getItem: (key) => memory.get(key) ?? null,
@@ -266,5 +225,3 @@ npm run typecheck
 npm test
 npm run build
 ```
-
-`prepublishOnly` runs typecheck and build before publishing.

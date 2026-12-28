@@ -1,7 +1,7 @@
 # tapiz-lms / packages/sdk/typescript — Map
 
 > Per-package navigation map. Read this before exploring. See [`AGENTS.md`](AGENTS.md) for rules.
-> Published as `@stative/sdk`. Not the legacy standalone `tapiz-sdk` repo.
+> Workspace package `@stative/sdk`, not published to npm.
 
 ## Structure
 

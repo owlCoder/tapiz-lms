@@ -10,5 +10,3 @@ npm run dev:watch
 ```
 
 `apps/web`'s `prebuild` script (`npm run build --workspace=@stative/sdk`) rebuilds the workspace SDK before `vite build`, so a plain `npm run build` always picks up local SDK changes.
-
-To test against the published npm package instead of the workspace build, bump the version pin in `apps/web/package.json`'s `@stative/sdk` dependency and run `npm install` from the `tapiz-lms` root.
