@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { CollectionScope, ContentCollection, ContentReference, ContentType } from "@tapizlabs/sdk/content-library";
+import type { CollectionScope, ContentCollection, ContentReference, ContentType } from "@stative/sdk/content-library";
 import type { ContentSourceCatalogItem } from "../../../shared/hooks/useContentSourceCatalog";
 import { CONTENT_TYPES, referenceKey } from "../models/content";
 import type { CollectionReferenceDraft, SaveCollectionDraftInput } from "./useContentLibrary";

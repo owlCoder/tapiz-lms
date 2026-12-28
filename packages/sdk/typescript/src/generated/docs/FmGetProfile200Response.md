@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FmGetProfile200Response } from '@tapizlabs/sdk-generated-ts';
+import { FmGetProfile200Response } from '@stative/sdk-generated-ts';
 
 const instance: FmGetProfile200Response = {
     id,

@@ -1,4 +1,4 @@
-import { BaseModal, Button, Check, FormError, Layers, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, FormError, Layers, X } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { MaterialFormAttachmentsSection } from "./MaterialFormAttachmentsSection";
 import { MaterialFormFields } from "./MaterialFormFields";

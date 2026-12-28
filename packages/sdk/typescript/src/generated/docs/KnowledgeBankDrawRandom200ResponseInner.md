@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeBankDrawRandom200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeBankDrawRandom200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeBankDrawRandom200ResponseInner = {
     id,

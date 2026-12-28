@@ -1,5 +1,5 @@
-import { FormError, Switch } from "@tapizlabs/ui";
-import type { NotificationCategory, NotificationChannel } from "@tapizlabs/sdk/contracts";
+import { FormError, Switch } from "@stative/ui";
+import type { NotificationCategory, NotificationChannel } from "@stative/sdk/contracts";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useCategoryPreferences } from "../../hooks/useCategoryPreferences";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, ConfirmDialog, EmptyState, InfoBanner, Layers, Plus, Search, Trash } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, InfoBanner, Layers, Plus, Search, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { ListSearchInput } from "../../../shared/components/ui/ListSearchInput";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";

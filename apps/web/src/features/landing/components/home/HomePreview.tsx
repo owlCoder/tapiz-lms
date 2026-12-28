@@ -1,4 +1,4 @@
-import { CheckCircle, QrCode, Table } from "@tapizlabs/ui";
+import { CheckCircle, QrCode, Table } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { ExampleAgenda } from "../../../../shared/components/ui/ExampleAgenda";
 

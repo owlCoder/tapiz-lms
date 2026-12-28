@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Folder, Search, StatusBadge } from "@tapizlabs/ui";
+import { Folder, Search, StatusBadge } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { ListSearchInput } from "../../../../shared/components/ui/ListSearchInput";
 import { timeAgo } from "../../../../utils/date";

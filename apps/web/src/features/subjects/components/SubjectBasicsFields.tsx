@@ -1,4 +1,4 @@
-import { Select } from "@tapizlabs/ui";
+import { Select } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/academicYear";
 import type { SubjectFormProps } from "./SubjectForm.types";

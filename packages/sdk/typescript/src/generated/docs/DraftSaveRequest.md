@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DraftSaveRequest } from '@tapizlabs/sdk-generated-ts';
+import { DraftSaveRequest } from '@stative/sdk-generated-ts';
 
 const instance: DraftSaveRequest = {
     entityType,

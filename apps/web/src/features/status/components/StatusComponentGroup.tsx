@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { TFunction } from "i18next";
-import { ChevronDown } from "@tapizlabs/ui";
+import { ChevronDown } from "@stative/ui";
 import { useLanguage } from "../../../shared/hooks/useLanguage";
 import type { SystemStatusComponentKey } from "../models/SystemStatus";
 import type { StatusView } from "../hooks/useStatusView";

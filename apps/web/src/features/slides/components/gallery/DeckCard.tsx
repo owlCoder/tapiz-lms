@@ -1,4 +1,4 @@
-import { ActionMenu, Lock, Ellipsis, type ActionMenuItem } from "@tapizlabs/ui";
+import { ActionMenu, Lock, Ellipsis, type ActionMenuItem } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { timeAgo } from "../../../../utils/date";
 import type { DeckNodeDto } from "../../models";

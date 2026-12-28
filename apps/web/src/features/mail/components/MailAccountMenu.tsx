@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActionMenu, Check, ConfirmDialog, Mail, Plus, Trash, User } from "@tapizlabs/ui";
-import type { MailboxAccountDto } from "@tapizlabs/sdk/mailbox";
+import { ActionMenu, Check, ConfirmDialog, Mail, Plus, Trash, User } from "@stative/ui";
+import type { MailboxAccountDto } from "@stative/sdk/mailbox";
 import { useDeleteMailAccount } from "../hooks/useMailbox";
 
 interface MailAccountMenuProps {

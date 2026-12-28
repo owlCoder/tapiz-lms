@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import type { ApiSuccessBody } from "@tapizlabs/sdk/contracts";
+import type { ApiSuccessBody } from "@stative/sdk/contracts";
 
 /**
  * Maps a Tapiz API success response to localized text (mirror of useApiError).

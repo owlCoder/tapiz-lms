@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Select } from "@tapizlabs/ui";
-import type { MailboxFolderDto } from "@tapizlabs/sdk/mailbox";
+import { Select } from "@stative/ui";
+import type { MailboxFolderDto } from "@stative/sdk/mailbox";
 import { FolderIcon } from "./FolderIcon";
 
 interface MailFoldersProps {

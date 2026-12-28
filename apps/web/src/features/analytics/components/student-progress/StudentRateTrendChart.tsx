@@ -2,7 +2,7 @@
 import { Line } from "react-chartjs-2";
 import "../../../../lib/chartSetup";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
-import { Activity, EmptyState } from "@tapizlabs/ui";
+import { Activity, EmptyState } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { StudentProgressPoint } from "../../utils/studentProgressSeries";
 

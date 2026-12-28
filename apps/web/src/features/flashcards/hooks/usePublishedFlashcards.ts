@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { publishedFlashcardService } from "@tapizlabs/sdk/flashcards";
-import type { PublishFromBankPayload } from "@tapizlabs/sdk/flashcards";
+import { publishedFlashcardService } from "@stative/sdk/flashcards";
+import type { PublishFromBankPayload } from "@stative/sdk/flashcards";
 
 /**
  * Assistant-curated flashcard sets published to a subject's students.

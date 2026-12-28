@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeMySubmission200Response } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeMySubmission200Response } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeMySubmission200Response = {
     id,

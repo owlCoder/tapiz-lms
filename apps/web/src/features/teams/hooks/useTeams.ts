@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { teamService } from "@tapizlabs/sdk/teams";
-import type { RandomizeTeamsPayload } from "@tapizlabs/sdk/teams";
+import { teamService } from "@stative/sdk/teams";
+import type { RandomizeTeamsPayload } from "@stative/sdk/teams";
 
 const teamKeys = {
   bySubject: (subjectId: number) => ["teams", "subject", subjectId] as const,

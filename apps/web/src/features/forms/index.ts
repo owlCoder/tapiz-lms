@@ -3,4 +3,4 @@ export {  FormBuilder,  FormWorkspace,   PublicFormContent, PublicFormLoading, P
 ;
 export {   useForms, usePublicFormPage, usePublicFormStats,     } from "./hooks";
 export type { Form,       } from "./models";
-export { formService } from "@tapizlabs/sdk/forms";
+export { formService } from "@stative/sdk/forms";

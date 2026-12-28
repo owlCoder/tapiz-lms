@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Book, Faculty as FacultyIcon, FormError, Info, Select, University as UniversityIcon } from "@tapizlabs/ui";
-import { authService } from "@tapizlabs/sdk/auth";
+import { Book, Faculty as FacultyIcon, FormError, Info, Select, University as UniversityIcon } from "@stative/ui";
+import { authService } from "@stative/sdk/auth";
 import { BRAND } from "../../../../config/brand";
 import { type RegisterForm } from "../../../../utils/register";
 import { AuthField } from "../layout/AuthField";

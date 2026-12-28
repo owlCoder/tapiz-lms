@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AdminInstitutionUpdateUniversityRequest } from '@tapizlabs/sdk-generated-ts';
+import { AdminInstitutionUpdateUniversityRequest } from '@stative/sdk-generated-ts';
 
 const instance: AdminInstitutionUpdateUniversityRequest = {
     name,

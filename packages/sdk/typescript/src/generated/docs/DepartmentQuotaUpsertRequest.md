@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DepartmentQuotaUpsertRequest } from '@tapizlabs/sdk-generated-ts';
+import { DepartmentQuotaUpsertRequest } from '@stative/sdk-generated-ts';
 
 const instance: DepartmentQuotaUpsertRequest = {
     maxStorageBytes,

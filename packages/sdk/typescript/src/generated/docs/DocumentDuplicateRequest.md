@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentDuplicateRequest } from '@tapizlabs/sdk-generated-ts';
+import { DocumentDuplicateRequest } from '@stative/sdk-generated-ts';
 
 const instance: DocumentDuplicateRequest = {
     title,

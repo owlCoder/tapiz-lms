@@ -1,4 +1,4 @@
-import { Select } from "@tapizlabs/ui";
+import { Select } from "@stative/ui";
 import { useStudyProgramOptions } from "../hooks/useStudyProgramOptions";
 
 interface StudyProgramSelectProps {

@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SessionList200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { SessionList200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: SessionList200ResponseInner = {
     id,

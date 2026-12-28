@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExamPaperPackageCreateRequestQuestionsInner } from '@tapizlabs/sdk-generated-ts';
+import { ExamPaperPackageCreateRequestQuestionsInner } from '@stative/sdk-generated-ts';
 
 const instance: ExamPaperPackageCreateRequestQuestionsInner = {
     questionId,

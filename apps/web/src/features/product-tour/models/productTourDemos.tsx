@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BarChart, CalendarCheck, CheckSquare, HardDrive, Layers, OfficeHours, ScrollText, Table, University, Users } from "@tapizlabs/ui";
+import { BarChart, CalendarCheck, CheckSquare, HardDrive, Layers, OfficeHours, ScrollText, Table, University, Users } from "@stative/ui";
 import { AttendanceDemo } from "../components/demos/AttendanceDemo";
 import { AttendanceTrendDemo } from "../components/demos/AttendanceTrendDemo";
 import { AuditTrailDemo } from "../components/demos/AuditTrailDemo";

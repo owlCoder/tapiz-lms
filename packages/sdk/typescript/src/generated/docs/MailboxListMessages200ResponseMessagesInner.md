@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxListMessages200ResponseMessagesInner } from '@tapizlabs/sdk-generated-ts';
+import { MailboxListMessages200ResponseMessagesInner } from '@stative/sdk-generated-ts';
 
 const instance: MailboxListMessages200ResponseMessagesInner = {
     id,

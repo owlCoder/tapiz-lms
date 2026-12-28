@@ -1,6 +1,6 @@
-import type { CollectionScope, CollectionState, ContentLibraryTaxonomy, ContentType } from "@tapizlabs/sdk/content-library";
+import type { CollectionScope, CollectionState, ContentLibraryTaxonomy, ContentType } from "@stative/sdk/content-library";
 import { useState } from "react";
-import { Button, ChevronDown, ChevronUp, SearchInput, Select, SlidersHorizontal, X } from "@tapizlabs/ui";
+import { Button, ChevronDown, ChevronUp, SearchInput, Select, SlidersHorizontal, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useContentTypeLabels } from "../hooks/useContentTypeLabels";
 import { CONTENT_TYPES } from "../models/content";

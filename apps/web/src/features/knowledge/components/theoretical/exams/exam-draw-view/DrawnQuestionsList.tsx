@@ -1,4 +1,4 @@
-import { EmptyState, FileText } from "@tapizlabs/ui";
+import { EmptyState, FileText } from "@stative/ui";
 import { MathText } from "../../../shared/MathText";
 import type { QuestionDrawDto } from "../../../../models/QuestionBank";
 

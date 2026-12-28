@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Button } from "@tapizlabs/ui";
+import { Button } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { AgendaChip } from "../../../shared/components/ui/days/AgendaChip";
 import { AgendaLine } from "../../../shared/components/ui/days/AgendaLine";

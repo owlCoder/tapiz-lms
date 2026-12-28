@@ -32,7 +32,7 @@ All URIs are relative to */api*
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -92,7 +92,7 @@ const { status, data } = await apiInstance.attendanceAll(
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -146,7 +146,7 @@ const { status, data } = await apiInstance.attendanceBySession(
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -204,7 +204,7 @@ const { status, data } = await apiInstance.attendanceDelete(
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -262,7 +262,7 @@ import {
     AttendanceApi,
     Configuration,
     AttendanceManualAddRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -318,7 +318,7 @@ import {
     AttendanceApi,
     Configuration,
     AttendanceManualBulkAddRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -373,7 +373,7 @@ const { status, data } = await apiInstance.attendanceManualBulkAdd(
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -427,7 +427,7 @@ const { status, data } = await apiInstance.attendanceMatrix(
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -481,7 +481,7 @@ const { status, data } = await apiInstance.attendanceMy(
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -527,7 +527,7 @@ This endpoint does not have any parameters.
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -574,7 +574,7 @@ import {
     AttendanceApi,
     Configuration,
     AttendanceScanRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -630,7 +630,7 @@ import {
     AttendanceApi,
     Configuration,
     AttendanceScanStudentRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -686,7 +686,7 @@ const { status, data } = await apiInstance.attendanceScanStudent(
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -741,7 +741,7 @@ const { status, data } = await apiInstance.attendanceSessionBuffer(
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -796,7 +796,7 @@ const { status, data } = await apiInstance.attendanceSessionRoster(
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -850,7 +850,7 @@ const { status, data } = await apiInstance.attendanceStats(
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);
@@ -922,7 +922,7 @@ const { status, data } = await apiInstance.attendanceStudentStats(
 import {
     AttendanceApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AttendanceApi(configuration);

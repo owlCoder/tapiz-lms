@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import type { ApiErrorBody } from "@tapizlabs/sdk/contracts";
-import type { StudentExamTerm } from "@tapizlabs/sdk/exams";
-import { Calendar, Clock, ConfirmDialog, EmptyState, Panel, X } from "@tapizlabs/ui";
+import type { ApiErrorBody } from "@stative/sdk/contracts";
+import type { StudentExamTerm } from "@stative/sdk/exams";
+import { Calendar, Clock, ConfirmDialog, EmptyState, Panel, X } from "@stative/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useMyExamTerms, useRegisterExam, useUnregisterExam } from "../hooks/useExams";

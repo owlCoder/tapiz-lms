@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Pin } from "@tapizlabs/ui";
+import { Pin } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { flattenNav, usePinnedPages } from "../../../../features/personalization";
 import type { NavEntry } from "../../../../types/NavItem";

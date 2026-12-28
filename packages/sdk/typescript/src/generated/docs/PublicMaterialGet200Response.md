@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PublicMaterialGet200Response } from '@tapizlabs/sdk-generated-ts';
+import { PublicMaterialGet200Response } from '@stative/sdk-generated-ts';
 
 const instance: PublicMaterialGet200Response = {
     id,

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Input, Key, Select, Switch } from "@tapizlabs/ui";
-import type { ApiKeyScope, CreateApiKeyPayload } from "@tapizlabs/sdk/api-keys";
+import { Input, Key, Select, Switch } from "@stative/ui";
+import type { ApiKeyScope, CreateApiKeyPayload } from "@stative/sdk/api-keys";
 import { useFacultiesByUniversity, useUniversities } from "../../admin";
 import { FormDialog } from "../../../shared/components/ui/FormDialog";
 import { ALL_SCOPES } from "../scopes";

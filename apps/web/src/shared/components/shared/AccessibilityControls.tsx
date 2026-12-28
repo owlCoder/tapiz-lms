@@ -1,7 +1,7 @@
 // Shared accessibility controls (font scale, reduce motion, underline links) - used by
 // both the in-app Settings panel and the landing-page navbar popover.
 import { useTranslation } from "react-i18next";
-import { Activity, Check, Link2, Switch } from "@tapizlabs/ui";
+import { Activity, Check, Link2, Switch } from "@stative/ui";
 import { useAccessibility, type A11yFontScale } from "../../hooks/useAccessibility";
 
 const FONT_OPTIONS: A11yFontScale[] = ["sm", "md", "lg", "xl"];

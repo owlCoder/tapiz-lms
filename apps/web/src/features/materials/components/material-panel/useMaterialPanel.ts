@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { materialService } from "@tapizlabs/sdk/materials";
+import { materialService } from "@stative/sdk/materials";
 import { qk } from "../../../../shared/queryKeys";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 import { useToast } from "../../../../shared/hooks/useToast";

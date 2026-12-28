@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ApiUsageSeries200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { ApiUsageSeries200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: ApiUsageSeries200ResponseInner = {
     bucketStart,

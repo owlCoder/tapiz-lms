@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { ConfirmDialog } from "@stative/ui";
+import * as Icon from "@stative/ui";
 import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDecksWorkspaceManager } from "../../hooks";
 import { InlineImageLibraryPanel } from "../../../../shared/components/InlineImageLibraryPanel";
 import type { Subject } from "../../../../shared/models/Subject";
@@ -27,8 +27,8 @@ import { useSlidesWorkspaceShortcuts } from "../editor/useSlidesWorkspaceShortcu
 import { TemplateGallery } from "../toolbar/TemplateGallery";
 import { getTemplateSlideCount } from "../../templates/deckTemplates";
 import { useArchiveImport, TAPIZ_DECK_ACCEPT } from "../../../../shared/hooks/useArchiveImport";
-import { deckService } from "@tapizlabs/sdk/decks";
-import type { InlineImageLibraryItemDto } from "@tapizlabs/sdk/contracts";
+import { deckService } from "@stative/sdk/decks";
+import type { InlineImageLibraryItemDto } from "@stative/sdk/contracts";
 import { deckTreeKey } from "../../hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTapizFullscreen } from "../../../../shared/hooks/useTapizFullscreen";

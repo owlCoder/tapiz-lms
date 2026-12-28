@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { ContentLibraryTaxonomy, TaxonomyKind } from "@tapizlabs/sdk/content-library";
-import { BaseModal, Button, ConfirmDialog, Plus, Select, Tag, Trash, X } from "@tapizlabs/ui";
+import type { ContentLibraryTaxonomy, TaxonomyKind } from "@stative/sdk/content-library";
+import { BaseModal, Button, ConfirmDialog, Plus, Select, Tag, Trash, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { TaxonomyRow } from "./TaxonomyRow";
 

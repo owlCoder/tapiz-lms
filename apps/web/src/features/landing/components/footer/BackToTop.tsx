@@ -1,4 +1,4 @@
-import { ArrowRight } from "@tapizlabs/ui";
+import { ArrowRight } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useBackToTopVisibility } from "../../hooks/useBackToTopVisibility";
 

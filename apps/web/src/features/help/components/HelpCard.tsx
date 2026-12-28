@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, ChevronLeft, ChevronRight, Rows3, X } from "@tapizlabs/ui";
+import { Check, ChevronLeft, ChevronRight, Rows3, X } from "@stative/ui";
 import type { HelpStep } from "../models/resolveSteps";
 import { HelpStepList } from "./HelpStepList";
 

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { InfoBanner } from "@tapizlabs/ui";
-import type { SessionBufferStatus as BufferStatus } from "@tapizlabs/sdk/attendance";
+import { InfoBanner } from "@stative/ui";
+import type { SessionBufferStatus as BufferStatus } from "@stative/sdk/attendance";
 import { dateLocale } from "../../../../utils/date";
 
 interface Props {

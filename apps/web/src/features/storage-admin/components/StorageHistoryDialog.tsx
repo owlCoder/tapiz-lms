@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, ChevronLeft, ChevronRight, History, Input } from "@tapizlabs/ui";
+import { BaseModal, Button, ChevronLeft, ChevronRight, History, Input } from "@stative/ui";
 import { useStorageAudit } from "../hooks/useStorageAudit";
 import { StorageAuditList } from "./StorageAuditList";
 

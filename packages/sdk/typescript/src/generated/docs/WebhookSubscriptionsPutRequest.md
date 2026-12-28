@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { WebhookSubscriptionsPutRequest } from '@tapizlabs/sdk-generated-ts';
+import { WebhookSubscriptionsPutRequest } from '@stative/sdk-generated-ts';
 
 const instance: WebhookSubscriptionsPutRequest = {
     events,

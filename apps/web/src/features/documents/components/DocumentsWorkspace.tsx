@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { documentService } from "@tapizlabs/sdk/documents";
+import { documentService } from "@stative/sdk/documents";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Subject } from "../../../shared/models/Subject";
 import { useArchiveImport, TAPIZ_DOC_ACCEPT } from "../../../shared/hooks/useArchiveImport";

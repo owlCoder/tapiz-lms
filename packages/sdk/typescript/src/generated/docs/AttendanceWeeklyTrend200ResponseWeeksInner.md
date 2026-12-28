@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AttendanceWeeklyTrend200ResponseWeeksInner } from '@tapizlabs/sdk-generated-ts';
+import { AttendanceWeeklyTrend200ResponseWeeksInner } from '@stative/sdk-generated-ts';
 
 const instance: AttendanceWeeklyTrend200ResponseWeeksInner = {
     weekStart,

@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { materialService } from "@tapizlabs/sdk/materials";
-import type { SyllabusWeek } from "@tapizlabs/sdk/syllabus";
-import { Button, Download, Edit, Layers, Trash } from "@tapizlabs/ui";
+import { materialService } from "@stative/sdk/materials";
+import type { SyllabusWeek } from "@stative/sdk/syllabus";
+import { Button, Download, Edit, Layers, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useToast } from "../../../shared/hooks/useToast";

@@ -1,4 +1,4 @@
-import { Button, RefreshCw, WarningTriangle } from "@tapizlabs/ui";
+import { Button, RefreshCw, WarningTriangle } from "@stative/ui";
 
 interface SettingsErrorProps {
   message: string;

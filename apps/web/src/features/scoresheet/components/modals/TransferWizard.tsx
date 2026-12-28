@@ -2,11 +2,11 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
-import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
+import { scoreSheetService } from "@stative/sdk/score-sheets";
 import { subjectService } from "../../../../features/subjects";
 import { mapWithConcurrency } from "../../../../utils/concurrency";
-import { ArrowRight, Check, Repeat, X } from "@tapizlabs/ui";
-import { BaseModal, Button } from "@tapizlabs/ui";
+import { ArrowRight, Check, Repeat, X } from "@stative/ui";
+import { BaseModal, Button } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { TransferStudentsStep } from "./TransferStudentsStep";
 import { TransferSourceStep, type SheetOption } from "./TransferSourceStep";

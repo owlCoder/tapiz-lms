@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PersonalizationUpdateRequest } from '@tapizlabs/sdk-generated-ts';
+import { PersonalizationUpdateRequest } from '@stative/sdk-generated-ts';
 
 const instance: PersonalizationUpdateRequest = {
     pinnedPages,

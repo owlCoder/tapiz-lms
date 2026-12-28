@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { attendanceService } from "@tapizlabs/sdk/attendance";
+import { attendanceService } from "@stative/sdk/attendance";
 import { qk } from "../../../../shared/queryKeys";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useApiError } from "../../../../shared/hooks/useApiError";

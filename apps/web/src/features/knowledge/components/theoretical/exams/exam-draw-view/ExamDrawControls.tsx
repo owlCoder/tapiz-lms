@@ -1,4 +1,4 @@
-import { Button, FieldLabel, RefreshCw, Select, X } from "@tapizlabs/ui";
+import { Button, FieldLabel, RefreshCw, Select, X } from "@stative/ui";
 import type { ReactNode } from "react";
 import type { QuestionBankSummaryDto } from "../../../../models/QuestionBank";
 

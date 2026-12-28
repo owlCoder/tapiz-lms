@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthUnlockSessionRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthUnlockSessionRequest } from '@stative/sdk-generated-ts';
 
 const instance: AuthUnlockSessionRequest = {
     password,

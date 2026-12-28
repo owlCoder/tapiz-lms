@@ -1,4 +1,4 @@
-import { EmptyState, Grid, Panel } from "@tapizlabs/ui";
+import { EmptyState, Grid, Panel } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import type { FMDepartment } from "./types";

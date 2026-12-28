@@ -32,7 +32,7 @@ import {
     MaterialsApi,
     Configuration,
     MaterialCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -91,7 +91,7 @@ import {
     MaterialsApi,
     Configuration,
     MaterialCreatePublicTokenRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -149,7 +149,7 @@ const { status, data } = await apiInstance.materialCreatePublicToken(
 import {
     MaterialsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -204,7 +204,7 @@ const { status, data } = await apiInstance.materialDelete(
 import {
     MaterialsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -262,7 +262,7 @@ const { status, data } = await apiInstance.materialDeleteAttachment(
 import {
     MaterialsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -317,7 +317,7 @@ const { status, data } = await apiInstance.materialDownloadArchive(
 import {
     MaterialsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -372,7 +372,7 @@ const { status, data } = await apiInstance.materialGetAttachmentDownloadUrl(
 import {
     MaterialsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -427,7 +427,7 @@ const { status, data } = await apiInstance.materialGetById(
 import {
     MaterialsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -488,7 +488,7 @@ const { status, data } = await apiInstance.materialGetBySubject(
 import {
     MaterialsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -543,7 +543,7 @@ const { status, data } = await apiInstance.materialGetBySubjectGrouped(
 import {
     MaterialsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -599,7 +599,7 @@ import {
     MaterialsApi,
     Configuration,
     MaterialReorderRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -654,7 +654,7 @@ const { status, data } = await apiInstance.materialReorder(
 import {
     MaterialsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -710,7 +710,7 @@ import {
     MaterialsApi,
     Configuration,
     MaterialScheduleRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -769,7 +769,7 @@ import {
     MaterialsApi,
     Configuration,
     MaterialUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -827,7 +827,7 @@ const { status, data } = await apiInstance.materialUpdate(
 import {
     MaterialsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);
@@ -884,7 +884,7 @@ No authorization required
 import {
     MaterialsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MaterialsApi(configuration);

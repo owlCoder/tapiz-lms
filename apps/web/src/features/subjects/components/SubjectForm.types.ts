@@ -1,4 +1,4 @@
-import type { SubjectTemplateCopyOptions, SubjectTemplatePreview } from "@tapizlabs/sdk/subjects";
+import type { SubjectTemplateCopyOptions, SubjectTemplatePreview } from "@stative/sdk/subjects";
 import type { Subject } from "../../../shared/models/Subject";
 import type { StudyProgram } from "../../facultyManager";
 

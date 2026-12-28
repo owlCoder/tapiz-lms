@@ -1,4 +1,4 @@
-import { BaseModal, Button, EmptyState, FileText, FormError, Repeat } from "@tapizlabs/ui";
+import { BaseModal, Button, EmptyState, FileText, FormError, Repeat } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useMonthlyReport, useWeeklyReport } from "../../hooks/useReportQueries";

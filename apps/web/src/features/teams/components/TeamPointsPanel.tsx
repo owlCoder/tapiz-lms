@@ -1,5 +1,5 @@
-import type { Team } from "@tapizlabs/sdk/teams";
-import { Button, EmptyState, InfoBanner, Link2, Panel, Plus, Trophy, Users } from "@tapizlabs/ui";
+import type { Team } from "@stative/sdk/teams";
+import { Button, EmptyState, InfoBanner, Link2, Panel, Plus, Trophy, Users } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SkeletonRows } from "../../../shared/components/ui/skeleton/SkeletonLoaderRows";
 import { useApiError } from "../../../shared/hooks/useApiError";

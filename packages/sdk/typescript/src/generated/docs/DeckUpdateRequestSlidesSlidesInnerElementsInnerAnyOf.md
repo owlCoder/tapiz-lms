@@ -34,7 +34,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf } from '@tapizlabs/sdk-generated-ts';
+import { DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf } from '@stative/sdk-generated-ts';
 
 const instance: DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf = {
     id,

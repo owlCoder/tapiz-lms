@@ -89,7 +89,7 @@ node ops/local-mysql/init-env.mjs          # once: passwords for Docker
 node ops/local-mysql/init-api-env.mjs      # once: ops/local-mysql/api.env with fresh secrets
 docker compose --env-file ops/local-mysql/.env -f ops/local-mysql/compose.yaml up -d
 (cd apps/api && set -a && . ../../ops/local-mysql/api.env && set +a && npm run db:migrate && npm run seed:demo)
-npm run build --workspace=@tapizlabs/ui && npm run build --workspace=@tapizlabs/sdk
+npm run build --workspace=@stative/ui && npm run build --workspace=@stative/sdk
 npm run dev:local --workspace=apps/api     # API on http://localhost:3001
 npm run dev:local --workspace=apps/web     # web on http://localhost:5173
 ```
@@ -123,7 +123,7 @@ Start with [MAP.md](MAP.md).
 
 ```sh
 npm run typecheck --workspace=apps/api && npm run lint --workspace=apps/api && npm test --workspace=apps/api
-npm test --workspace=@tapizlabs/sdk
+npm test --workspace=@stative/sdk
 npm run lint --workspace=apps/web && npm run typecheck --workspace=apps/web && npm test --workspace=apps/web
 npm run audit:locales --workspace=apps/web && npm run audit:cycles --workspace=apps/web
 npm run generate:contracts:ts:check        # OpenAPI and SDK match the contracts
@@ -171,8 +171,8 @@ Bug reports, ideas and pull requests are welcome. Start with
 described in [SECURITY.md](SECURITY.md). Changes are listed in the
 [changelog](CHANGELOG.md).
 
-The `@tapizlabs/*` package names, the `rs.tapizlabs.*` application ids and the
-current domains are technical identifiers kept from the earlier name.
+The `rs.tapizlabs.*` application ids are technical identifiers kept from the
+earlier name.
 
 ## License
 

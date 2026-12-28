@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FmGetAnalyticsKpi200ResponseSubjectActivityInner } from '@tapizlabs/sdk-generated-ts';
+import { FmGetAnalyticsKpi200ResponseSubjectActivityInner } from '@stative/sdk-generated-ts';
 
 const instance: FmGetAnalyticsKpi200ResponseSubjectActivityInner = {
     subjectId,

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxTestConnection200Response } from '@tapizlabs/sdk-generated-ts';
+import { MailboxTestConnection200Response } from '@stative/sdk-generated-ts';
 
 const instance: MailboxTestConnection200Response = {
     imapOk,

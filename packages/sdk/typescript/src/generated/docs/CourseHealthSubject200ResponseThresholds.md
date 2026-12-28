@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CourseHealthSubject200ResponseThresholds } from '@tapizlabs/sdk-generated-ts';
+import { CourseHealthSubject200ResponseThresholds } from '@stative/sdk-generated-ts';
 
 const instance: CourseHealthSubject200ResponseThresholds = {
     minimumEntitySample,

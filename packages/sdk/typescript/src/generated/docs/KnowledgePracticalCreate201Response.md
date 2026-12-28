@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgePracticalCreate201Response } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgePracticalCreate201Response } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgePracticalCreate201Response = {
     id,

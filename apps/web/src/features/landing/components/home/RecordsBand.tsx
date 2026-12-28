@@ -1,4 +1,4 @@
-import { CheckCircle, Clock, Download, History, Lock, PenLine } from "@tapizlabs/ui";
+import { CheckCircle, Clock, Download, History, Lock, PenLine } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 const RECORDS = [

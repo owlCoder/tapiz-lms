@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExamPaperPackageCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { ExamPaperPackageCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: ExamPaperPackageCreateRequest = {
     title,

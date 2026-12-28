@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { StatusBadge, type StatusBadgeVariant } from "@tapizlabs/ui";
-import type { FacultyHealthScore } from "@tapizlabs/sdk/faculty-manager";
+import { StatusBadge, type StatusBadgeVariant } from "@stative/ui";
+import type { FacultyHealthScore } from "@stative/sdk/faculty-manager";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useFacultyHealthScore } from "../../hooks/useFacultyAnalytics";
 import { ScoreRow } from "../analytics/ScoreRow";

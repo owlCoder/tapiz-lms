@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FmUpdateAssistantRequest } from '@tapizlabs/sdk-generated-ts';
+import { FmUpdateAssistantRequest } from '@stative/sdk-generated-ts';
 
 const instance: FmUpdateAssistantRequest = {
     firstName,

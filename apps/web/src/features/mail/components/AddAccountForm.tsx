@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, FormError, InfoBanner, Input, Mail, Select, X, Zap } from "@tapizlabs/ui";
-import type { MailboxSecurity } from "@tapizlabs/sdk/mailbox";
+import { BaseModal, Button, Check, FormError, InfoBanner, Input, Mail, Select, X, Zap } from "@stative/ui";
+import type { MailboxSecurity } from "@stative/sdk/mailbox";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useCreateMailAccount, useMailPresets, useTestMailConnection } from "../hooks/useMailbox";
 

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { examService } from "@tapizlabs/sdk/exams";
-import { bankService } from "@tapizlabs/sdk/knowledge";
-import { BookOpen, Button, CheckSquare, ChevronLeft, Edit, EmptyState, FieldLabel, FormError, Input, Pagination, Plus, Select, Trash } from "@tapizlabs/ui";
+import { examService } from "@stative/sdk/exams";
+import { bankService } from "@stative/sdk/knowledge";
+import { BookOpen, Button, CheckSquare, ChevronLeft, Edit, EmptyState, FieldLabel, FormError, Input, Pagination, Plus, Select, Trash } from "@stative/ui";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { CheckMark } from "../../../shared/components/ui/CheckMark";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";

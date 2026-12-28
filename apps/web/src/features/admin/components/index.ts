@@ -1,6 +1,6 @@
 // Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
 export { FilterBar } from "./FilterBar";
-export { InfoBanner } from "@tapizlabs/ui";
+export { InfoBanner } from "@stative/ui";
 export { AssistantInstitutionDialog } from "./assistants";
 export type { AssistantRow } from "./assistants";
 export { UniversityPanel, FacultyStructure, FacultyLogoDialog, InstitutionFormDialog, InstitutionConfirmDialog, useInstitutionManagement } from "./institutions";

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Palette } from "@tapizlabs/ui";
+import { Palette } from "@stative/ui";
 import { RibbonButton } from "../../../../shared/components/ui/ribbon/RibbonButton";
 import { RibbonGroup } from "../../../../shared/components/ui/ribbon/RibbonGroup";
 import { DECK_TEMPLATES } from "../../templates/deckTemplates";

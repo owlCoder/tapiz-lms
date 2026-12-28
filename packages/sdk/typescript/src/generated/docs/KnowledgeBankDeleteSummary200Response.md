@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeBankDeleteSummary200Response } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeBankDeleteSummary200Response } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeBankDeleteSummary200Response = {
     hasCompletedAttempts,

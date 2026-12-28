@@ -1,7 +1,7 @@
 import { useState, useEffect, ReactNode } from "react";
 import { jwtDecode } from "jwt-decode";
-import { endSession, getAccessToken, refreshSession, setAccessToken } from "@tapizlabs/sdk/auth";
-import type { SessionEndReason } from "@tapizlabs/sdk/auth";
+import { endSession, getAccessToken, refreshSession, setAccessToken } from "@stative/sdk/auth";
+import type { SessionEndReason } from "@stative/sdk/auth";
 import { rememberSessionEnded } from "../features/auth/hooks/useSessionEndedNotice";
 import type { AuthUser } from "../models/auth/AuthUser";
 import { storedAuthUserSchema } from "../models/auth/authUserSchema";

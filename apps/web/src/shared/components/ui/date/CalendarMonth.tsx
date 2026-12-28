@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight } from "@tapizlabs/ui";
+import { ChevronLeft, ChevronRight } from "@stative/ui";
 import { dateLocale, daysInMonth, weekdayMon } from "../../../../utils/date";
 import { dayKey, type DateParts } from "./dateValue";
 

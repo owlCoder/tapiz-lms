@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Button, ChevronDown, ChevronUp, Pin, StatusBadge } from "@tapizlabs/ui";
-import { postService } from "@tapizlabs/sdk/posts";
+import { Button, ChevronDown, ChevronUp, Pin, StatusBadge } from "@stative/ui";
+import { postService } from "@stative/sdk/posts";
 import { qk } from "../../../../shared/queryKeys";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../shared/hooks/useApiError";

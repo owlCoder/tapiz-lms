@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { CourseDesignNode, CourseDesignWorkspace } from "@tapizlabs/sdk/course-design";
-import { Calendar, CalendarWeek, Clock, EmptyState, Panel } from "@tapizlabs/ui";
+import type { CourseDesignNode, CourseDesignWorkspace } from "@stative/sdk/course-design";
+import { Calendar, CalendarWeek, Clock, EmptyState, Panel } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { FilterChip } from "../../../shared/components/ui/FilterChip";
 import { dateLocale } from "../../../utils/date";

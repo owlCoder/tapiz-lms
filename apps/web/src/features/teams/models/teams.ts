@@ -1,4 +1,4 @@
-import type { Team } from "@tapizlabs/sdk/teams";
+import type { Team } from "@stative/sdk/teams";
 
 /** "Tim 2" before "Tim 10". */
 export const byTeamName = (a: Team, b: Team) => a.name.localeCompare(b.name, undefined, { numeric: true });

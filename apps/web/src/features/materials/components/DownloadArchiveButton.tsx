@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { materialService } from "@tapizlabs/sdk/materials";
-import { Button } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { materialService } from "@stative/sdk/materials";
+import { Button } from "@stative/ui";
+import * as Icon from "@stative/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 
 interface DownloadArchiveButtonProps {

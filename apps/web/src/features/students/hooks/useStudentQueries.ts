@@ -1,6 +1,6 @@
 // React Query hooks for student data and mutations.
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
-import { studentService } from "@tapizlabs/sdk/students";
+import { studentService } from "@stative/sdk/students";
 import type { Student } from "../../../shared/models/Student";
 import { qk } from "../../../shared/queryKeys";
 
@@ -60,7 +60,7 @@ export function useCreateStudent() {
 export function useResetStudentPassword() {
   return useMutation({
     mutationFn: (studentId: number) =>
-      import("@tapizlabs/sdk/auth").then((m) =>
+      import("@stative/sdk/auth").then((m) =>
         m.authService.resetStudentPassword(studentId).then((r) => r.data),
       ),
   });

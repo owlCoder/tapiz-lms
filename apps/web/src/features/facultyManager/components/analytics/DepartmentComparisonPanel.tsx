@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Layers, Panel, Progress } from "@tapizlabs/ui";
+import { Layers, Panel, Progress } from "@stative/ui";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useDepartmentComparison } from "../../hooks/useFacultyAnalytics";
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from "react";
-import { deckService } from "@tapizlabs/sdk/decks";
+import { deckService } from "@stative/sdk/decks";
 import { useInlineImages, type UseInlineImagesResult } from "../../../shared/hooks/useInlineImages";
 import type { DeckContent } from "../models";
 

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { systemService } from "@tapizlabs/sdk/system";
+import { systemService } from "@stative/sdk/system";
 import { qk } from "../../../shared/queryKeys";
 
 export function useSystemStatusQuery(options: { enabled?: boolean; poll?: boolean } = {}) {

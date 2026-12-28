@@ -1,5 +1,5 @@
-import { Pagination as TapizPagination } from "@tapizlabs/ui";
-import type { PaginationProps as TapizPaginationProps } from "@tapizlabs/ui";
+import { Pagination as TapizPagination } from "@stative/ui";
+import type { PaginationProps as TapizPaginationProps } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 
 type Props = Omit<TapizPaginationProps, "labels">;

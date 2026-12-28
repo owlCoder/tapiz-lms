@@ -4,7 +4,7 @@ import {
   type CoursePreviewQuery,
   type CoursePreviewResult,
   type CoursePreviewViewerOptions,
-} from "@tapizlabs/sdk/course-preview";
+} from "@stative/sdk/course-preview";
 
 export function useCoursePreviewViewers(subjectId: number | null) {
   return useQuery({

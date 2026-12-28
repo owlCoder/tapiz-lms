@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { attendanceService } from "@tapizlabs/sdk/attendance";
+import { attendanceService } from "@stative/sdk/attendance";
 import { qk } from "../../../../shared/queryKeys";
 import { buildQrDataUrl } from "../../../../utils/qrDataUrl";
 

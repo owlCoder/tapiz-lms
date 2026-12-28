@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SubjectRegenerateEnrollCode200Response } from '@tapizlabs/sdk-generated-ts';
+import { SubjectRegenerateEnrollCode200Response } from '@stative/sdk-generated-ts';
 
 const instance: SubjectRegenerateEnrollCode200Response = {
     enrollCode,

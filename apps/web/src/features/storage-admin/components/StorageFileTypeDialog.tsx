@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileText, Input } from "@tapizlabs/ui";
+import { FileText, Input } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { FormDialog } from "../../../shared/components/ui/FormDialog";
 import type { StorageFileTypePolicyDto } from "../models/storageAdminModels";

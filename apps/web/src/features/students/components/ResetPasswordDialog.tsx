@@ -1,4 +1,4 @@
-import { BaseModal, Button, Check, Copy, RefreshCw } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, Copy, RefreshCw } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface ResetPasswordDialogProps {

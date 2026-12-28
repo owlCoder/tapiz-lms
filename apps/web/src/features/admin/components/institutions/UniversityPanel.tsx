@@ -1,4 +1,4 @@
-import { ActionMenu, Button, Edit, Ellipsis, EmptyState, Image, Panel, Plus, Trash, University as UniversityIcon } from "@tapizlabs/ui";
+import { ActionMenu, Button, Edit, Ellipsis, EmptyState, Image, Panel, Plus, Trash, University as UniversityIcon } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { EntityRow } from "../../../../shared/components/ui/EntityRow";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";

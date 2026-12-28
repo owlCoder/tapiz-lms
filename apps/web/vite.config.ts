@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => ({
     host: "0.0.0.0",
     fs: {
       // "../.." covers the tapiz-lms monorepo, including the packages/ui workspace that
-      // @tapizlabs/ui symlinks to, so its bundled font files (dist/files/*.woff2) don't 403.
+      // @stative/ui symlinks to, so its bundled font files (dist/files/*.woff2) don't 403.
       allow: ["../.."],
     },
   },

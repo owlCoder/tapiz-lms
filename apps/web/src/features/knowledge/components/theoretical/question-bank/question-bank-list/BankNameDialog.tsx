@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Book, Button, Check, FieldLabel, X } from "@tapizlabs/ui";
+import { BaseModal, Book, Button, Check, FieldLabel, X } from "@stative/ui";
 
 interface BankNameDialogProps {
   title: string;

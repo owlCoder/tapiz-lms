@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DataQualityRemediationCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { DataQualityRemediationCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: DataQualityRemediationCreateRequest = {
     scope,

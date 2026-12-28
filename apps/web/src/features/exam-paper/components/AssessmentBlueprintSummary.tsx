@@ -1,4 +1,4 @@
-import type { AssessmentBlueprint } from "@tapizlabs/sdk/exams";
+import type { AssessmentBlueprint } from "@stative/sdk/exams";
 
 interface AssessmentBlueprintSummaryProps {
   blueprint: AssessmentBlueprint;

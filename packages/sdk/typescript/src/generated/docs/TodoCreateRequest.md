@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { TodoCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { TodoCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: TodoCreateRequest = {
     content,

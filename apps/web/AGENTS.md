@@ -14,12 +14,12 @@ React + TypeScript UI with feature-based architecture.
 
 ## API Calls — SDK First
 
-All API calls go through `@tapizlabs/sdk`. Do not write raw `axios`/`fetch`, except for the narrowly documented unload-keepalive path: a `beforeunload`/`pagehide` `fetch(..., { keepalive: true })` may be used for a final best-effort `PATCH`/`DELETE` when the browser is leaving the page and the normal async SDK request cannot be awaited reliably. Keep those calls isolated, authenticated with `unloadAuthHeaders()`, and never use this exception for normal foreground API traffic.
+All API calls go through `@stative/sdk`. Do not write raw `axios`/`fetch`, except for the narrowly documented unload-keepalive path: a `beforeunload`/`pagehide` `fetch(..., { keepalive: true })` may be used for a final best-effort `PATCH`/`DELETE` when the browser is leaving the page and the normal async SDK request cannot be awaited reliably. Keep those calls isolated, authenticated with `unloadAuthHeaders()`, and never use this exception for normal foreground API traffic.
 
 ```ts
 // Correct: import service from SDK subpath
-import { authService } from "@tapizlabs/sdk/auth";
-import { attendanceService } from "@tapizlabs/sdk/attendance";
+import { authService } from "@stative/sdk/auth";
+import { attendanceService } from "@stative/sdk/attendance";
 
 // Use in hooks with React Query
 queryFn: () => authService.login(payload).then(r => r.data)
@@ -27,16 +27,16 @@ queryFn: () => authService.login(payload).then(r => r.data)
 
 Available subpaths include `auth`, `attendance`, `admin`, `analytics`, `audit`, `decks`, `documents`, `drafts`, `exams`, `faculty-manager`, `flashcards`, `forms`, `grades`, `knowledge`, `mailbox`, `materials`, `news`, `notifications`, `oauth`, `office-hours`, `posts`, `reports`, `score-sheets`, `settings`, `storage`, `storage-settings`, `students`, `subjects`, `system`, `todos`, `activity-log`, and `api-keys`. `storage` is admin-plane only (Tapiz Storage v2, standalone service) — see the workspace root `CLAUDE.md`. `api-keys` is admin CRUD only; external systems call the `/integrations/*` API directly.
 
-Contracts/shared types: `import type { ... } from "@tapizlabs/sdk/contracts"`.
+Contracts/shared types: `import type { ... } from "@stative/sdk/contracts"`.
 
-## Design System — `@tapizlabs/ui`
+## Design System — `@stative/ui`
 
-Import all UI primitives from `@tapizlabs/ui`. Do not reimplement existing components.
+Import all UI primitives from `@stative/ui`. Do not reimplement existing components.
 
 - Form/mutation errors → `<FormError message={...} />` (not `<p className="text-warn">`)
 - Info/warning banners → `<InfoBanner>`
 - Modals → `<BaseModal>` or `<ConfirmDialog>`
-- Buttons, inputs, badges, tables, etc. → from `@tapizlabs/ui`
+- Buttons, inputs, badges, tables, etc. → from `@stative/ui`
 - Editorial layer (since 3.2.0): the shell is `tapiz-app-frame` + `tapiz-app-sheet`; heroes use `tapiz-editorial-panel`, cards on them `tapiz-glass`, display headings `font-editorial`. Decorative edge glyphs use `tapiz-glyph` / `tapiz-glyph-soft` (theme-aware color and opacity), never a hardcoded `opacity-[0.0x]`.
 - Theming: `contexts/ThemeContext.tsx` applies light/dark/auto. The reader may also pick the accent color (`shared/hooks/useAccent.ts`, `data-accent` on `<html>`; see the design guide). Accent-colored text and borders use `--tapiz-accent-text`, never `--tapiz-accent`. Display and accessibility prefs (font size, reduced motion, underlined links, high contrast `a11y-high-contrast`, density `data-density="compact"`) live in `shared/hooks/useAccessibility.ts`; their CSS is in `src/index.css`. Tables with fixed geometry opt out of compact density with `data-density-fixed`. Per-user personalization (pinned menu pages) is `features/personalization`: stored on the account (`GET`/`PATCH /personalization`, table `user_personalization`) with a local copy in localStorage for a flicker-free reload.
 
@@ -56,7 +56,7 @@ A page starts with `ScreenTitle`; lists are `Panel`s of rows (see "Lists of reco
 - Dialog behavior is also centralized: focus trap, initial/restore focus, Escape handling, backdrop dismissal, body scroll lock, `dialog`/`alertdialog` semantics, and responsive action order must not be reimplemented at call sites.
 - Body/explanatory copy defaults to 14px. Supporting metadata stays at 12–13px and must not carry the main message.
 - Apply the same patterns for student, assistant, faculty manager, and admin roles.
-- Never override DS component geometry from a page. Do not add `rounded-*`, fixed `h-*`, internal `px/py-*`, or border-strength classes to `Button`, `SegmentedTabs`, `ActionMenu`, `Input`, `EmptyState`, `PageHeader`, or `SidePanel`. Use their `size`, `variant`, `density`, and `padding` props. If the primitives do not align, fix `packages/ui` (`@tapizlabs/ui`) instead of adding a local exception.
+- Never override DS component geometry from a page. Do not add `rounded-*`, fixed `h-*`, internal `px/py-*`, or border-strength classes to `Button`, `SegmentedTabs`, `ActionMenu`, `Input`, `EmptyState`, `PageHeader`, or `SidePanel`. Use their `size`, `variant`, `density`, and `padding` props. If the primitives do not align, fix `packages/ui` (`@stative/ui`) instead of adding a local exception.
 
 ## Rules
 

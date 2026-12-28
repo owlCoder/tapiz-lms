@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ApiUsageSummary200ResponseTotals } from '@tapizlabs/sdk-generated-ts';
+import { ApiUsageSummary200ResponseTotals } from '@stative/sdk-generated-ts';
 
 const instance: ApiUsageSummary200ResponseTotals = {
     requests,

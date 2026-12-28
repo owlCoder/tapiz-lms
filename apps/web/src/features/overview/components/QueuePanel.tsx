@@ -1,4 +1,4 @@
-import { Inbox, Panel } from "@tapizlabs/ui";
+import { Inbox, Panel } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { CountTiles } from "../../../shared/components/ui/days/CountTiles";
 import { assistantRoutes } from "../../../app/routing/routeCatalog";

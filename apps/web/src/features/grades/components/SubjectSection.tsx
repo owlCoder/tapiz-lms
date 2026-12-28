@@ -1,7 +1,7 @@
 // Grouped section showing a subject's score sheets for the student grades view.
 import { useState } from "react";
 import { StudentSubjectWithSheets } from "../../../features/scoresheet";
-import { ChevronDown, ChevronUp } from "@tapizlabs/ui";
+import { ChevronDown, ChevronUp } from "@stative/ui";
 import { SheetCard } from "./SheetCard";
 
 interface SubjectSectionProps {

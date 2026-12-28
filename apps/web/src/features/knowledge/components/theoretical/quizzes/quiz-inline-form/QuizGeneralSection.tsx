@@ -1,4 +1,4 @@
-import { Input, Switch } from "@tapizlabs/ui";
+import { Input, Switch } from "@stative/ui";
 import type { QuizFormState } from "./types";
 import { DateTimeField } from "../../../../../../shared/components/ui/date/DateTimeField";
 

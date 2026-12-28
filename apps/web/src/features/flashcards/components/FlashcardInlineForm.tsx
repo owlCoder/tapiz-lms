@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Check, Textarea, X } from "@tapizlabs/ui";
+import { Button, Check, Textarea, X } from "@stative/ui";
 
 interface FlashcardInlineFormProps {
   initialQuestion?: string;

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Languages, LogOut, Monitor, Moon, Sun } from "@tapizlabs/ui";
+import { Languages, LogOut, Monitor, Moon, Sun } from "@stative/ui";
 import { useTheme } from "../../../shared/hooks/useTheme";
 import { useAuth } from "../../auth/hooks/useAuth";
 import type { SearchItem } from "../models/search";

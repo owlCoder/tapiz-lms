@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Button, Edit, EmptyState, Eye, FileText, StatusBadge } from "@tapizlabs/ui";
-import type { StudentFormSummary } from "@tapizlabs/sdk/contracts";
+import { Button, Edit, EmptyState, Eye, FileText, StatusBadge } from "@stative/ui";
+import type { StudentFormSummary } from "@stative/sdk/contracts";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { formatPublicFormDateTime } from "../public-form/utils";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";

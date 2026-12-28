@@ -6,7 +6,7 @@ export type {
   StorageProviderUsageDto,
   
   StorageProviderScopeBreakdownEntry,
-} from "@tapizlabs/sdk/contracts";
+} from "@stative/sdk/contracts";
 
 const BYTES_PER_GB = 1024 * 1024 * 1024;
 

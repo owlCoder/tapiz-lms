@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CalendarMonth, SectionIcons, Presentation, Eye, Grid, FileUpload, GraduationCap } from "@tapizlabs/ui";
+import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CalendarMonth, SectionIcons, Presentation, Eye, Grid, FileUpload, GraduationCap } from "@stative/ui";
 import { adminRoutes, assistantHomeRoute, assistantRoutes, facultyManagerRoutes } from "../app/routing/routeCatalog";
 
 /** How many things wait behind a menu row. */

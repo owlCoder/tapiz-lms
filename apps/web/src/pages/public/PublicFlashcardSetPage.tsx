@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
-import { BookOpen, Button, Eye, Layers, RotateCcw, WarningTriangle, X } from "@tapizlabs/ui";
+import { BookOpen, Button, Eye, Layers, RotateCcw, WarningTriangle, X } from "@stative/ui";
 import { PublicNotice } from "../../shared/components/ui/PublicNotice";
 import { PublicPageShell } from "../../shared/components/ui/PublicPageShell";
 import { useNamespace } from "../../i18n/useNamespace";

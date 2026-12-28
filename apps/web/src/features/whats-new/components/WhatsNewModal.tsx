@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { BaseModal, Button, Check, ChevronLeft, ChevronRight, History, Megaphone } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, ChevronLeft, ChevronRight, History, Megaphone } from "@stative/ui";
 import { useChangelogReleases } from "../../../pages/public/changelog/useChangelogReleases";
 import { formatChangelogDate } from "../../../pages/public/changelog/utils";
 import { shouldShowWhatsNew, markWhatsNewSeen } from "../storage";

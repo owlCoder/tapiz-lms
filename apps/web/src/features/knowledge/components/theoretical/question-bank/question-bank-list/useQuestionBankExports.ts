@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { bankService } from "@tapizlabs/sdk/knowledge";
+import { bankService } from "@stative/sdk/knowledge";
 import { env } from "../../../../../../lib/env";
 import { fetchAndDownloadExport } from "../../../../../../lib/exportApi";
 import type { QuestionDetailDto } from "../../../../models/QuestionBank";

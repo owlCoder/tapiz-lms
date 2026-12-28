@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { BookOpen, EmptyState } from "@tapizlabs/ui";
-import { facultyManagerService } from "@tapizlabs/sdk/faculty-manager";
+import { BookOpen, EmptyState } from "@stative/ui";
+import { facultyManagerService } from "@stative/sdk/faculty-manager";
 import { DirectoryFacts } from "../../../../shared/components/ui/directory/DirectoryFacts";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { formatDateLong, formatDateTime } from "../../../../utils/date";

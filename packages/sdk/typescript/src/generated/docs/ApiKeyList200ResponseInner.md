@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ApiKeyList200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { ApiKeyList200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: ApiKeyList200ResponseInner = {
     id,

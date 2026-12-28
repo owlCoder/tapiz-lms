@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { ExamTerm } from "@tapizlabs/sdk/exams";
-import { ActionMenu, Button, Clock, Download, Edit, Ellipsis, EmptyState, Grid, StatusBadge, Trash, Users } from "@tapizlabs/ui";
+import type { ExamTerm } from "@stative/sdk/exams";
+import { ActionMenu, Button, Clock, Download, Edit, Ellipsis, EmptyState, Grid, StatusBadge, Trash, Users } from "@stative/ui";
 import { env } from "../../../lib/env";
 import { fetchAndDownloadExport } from "../../../lib/exportApi";
 import { DetailPane } from "../../../shared/components/ui/DetailPane";

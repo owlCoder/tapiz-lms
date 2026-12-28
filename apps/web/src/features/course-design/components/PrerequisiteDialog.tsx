@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { CourseDesignNodeKey, CourseDesignPlan, CourseDesignWorkspace } from "@tapizlabs/sdk/course-design";
-import { BaseModal, Button, Combobox, Link2, Plus, X } from "@tapizlabs/ui";
+import type { CourseDesignNodeKey, CourseDesignPlan, CourseDesignWorkspace } from "@stative/sdk/course-design";
+import { BaseModal, Button, Combobox, Link2, Plus, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface PrerequisiteDialogProps {

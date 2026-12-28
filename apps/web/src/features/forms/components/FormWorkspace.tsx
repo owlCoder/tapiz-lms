@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, EmptyState, FormIcon, Plus, StatusBadge } from "@tapizlabs/ui";
+import { Button, EmptyState, FormIcon, Plus, StatusBadge } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { ListDetail } from "../../../shared/components/ui/ListDetail";
 import { SelectList } from "../../../shared/components/ui/SelectList";

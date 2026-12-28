@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExamAssignSlotRequest } from '@tapizlabs/sdk-generated-ts';
+import { ExamAssignSlotRequest } from '@stative/sdk-generated-ts';
 
 const instance: ExamAssignSlotRequest = {
     assignedSlotAt,

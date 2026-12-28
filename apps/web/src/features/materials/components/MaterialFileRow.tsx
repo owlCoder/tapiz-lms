@@ -1,4 +1,4 @@
-import { Button, Download, FileText, Trash } from "@tapizlabs/ui";
+import { Button, Download, FileText, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 function formatSize(bytes: number): string {

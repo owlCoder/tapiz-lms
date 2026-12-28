@@ -1,4 +1,4 @@
-import { useToast as useTapizToast } from "@tapizlabs/ui";
+import { useToast as useTapizToast } from "@stative/ui";
 
 export function useToast(durationMs = 5000) {
   const toast = useTapizToast();

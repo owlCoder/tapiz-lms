@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Checkbox, EmptyState, Mail, Panel, RefreshCw, Trash } from "@tapizlabs/ui";
-import type { MailboxMessageDto } from "@tapizlabs/sdk/mailbox";
+import { Button, Checkbox, EmptyState, Mail, Panel, RefreshCw, Trash } from "@stative/ui";
+import type { MailboxMessageDto } from "@stative/sdk/mailbox";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { SelectionBar } from "../../../shared/components/ui/SelectionBar";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";

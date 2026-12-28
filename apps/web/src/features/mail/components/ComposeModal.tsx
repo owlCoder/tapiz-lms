@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, FileText, FormError, Input, Mail, Send, Textarea, X } from "@tapizlabs/ui";
-import type { MailboxSendPayload } from "@tapizlabs/sdk/mailbox";
+import { BaseModal, Button, FileText, FormError, Input, Mail, Send, Textarea, X } from "@stative/ui";
+import type { MailboxSendPayload } from "@stative/sdk/mailbox";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useSendMail } from "../hooks/useMailbox";

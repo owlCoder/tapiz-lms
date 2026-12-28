@@ -18,7 +18,7 @@ All URIs are relative to */api*
 import {
     StorageSettingsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StorageSettingsApi(configuration);
@@ -65,7 +65,7 @@ This endpoint does not have any parameters.
 import {
     StorageSettingsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StorageSettingsApi(configuration);
@@ -113,7 +113,7 @@ import {
     StorageSettingsApi,
     Configuration,
     StorageSettingsEnableByosRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StorageSettingsApi(configuration);

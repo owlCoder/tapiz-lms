@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HardDrive, Input } from "@tapizlabs/ui";
+import { HardDrive, Input } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { FormDialog } from "../../../shared/components/ui/FormDialog";
 import { bytesToGb, gbToBytes, type StorageQuotaDto } from "../models/storageAdminModels";

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ActionMenu, Ellipsis, type ActionMenuItem } from "@tapizlabs/ui";
+import { ActionMenu, Ellipsis, type ActionMenuItem } from "@stative/ui";
 
 interface EntityRowProps {
   /** Short code or an icon, in the tile before the name. */

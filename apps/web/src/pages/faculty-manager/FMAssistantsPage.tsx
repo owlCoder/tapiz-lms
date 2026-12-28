@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Button, ConfirmDialog, Edit, Plus, UserCheck, UserMinus } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, Edit, Plus, UserCheck, UserMinus } from "@stative/ui";
 import {
   FMAssistantFormDialog,
   FMAssistantProfile,

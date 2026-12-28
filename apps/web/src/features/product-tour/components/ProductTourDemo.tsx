@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Play } from "@tapizlabs/ui";
+import { Play } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SectionTitle } from "../../landing";
 import { PRODUCT_TOUR_ROLE_IDS, type ProductTourRoleId } from "../models/productTourRoles";

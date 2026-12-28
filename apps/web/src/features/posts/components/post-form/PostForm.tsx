@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, FormError, Megaphone, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, FormError, Megaphone, X } from "@stative/ui";
 import { PostFormAttachmentsSection } from "./PostFormAttachmentsSection";
 import { PostFormFields } from "./PostFormFields";
 import { PostFormPollSection } from "./PostFormPollSection";

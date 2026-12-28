@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxSetFlagsRequest } from '@tapizlabs/sdk-generated-ts';
+import { MailboxSetFlagsRequest } from '@stative/sdk-generated-ts';
 
 const instance: MailboxSetFlagsRequest = {
     seen,

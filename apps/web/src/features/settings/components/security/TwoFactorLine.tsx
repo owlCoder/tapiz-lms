@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { authService } from "@tapizlabs/sdk/auth";
-import { BaseModal, Button, Gear, Switch, TwoFAIcon } from "@tapizlabs/ui";
+import { authService } from "@stative/sdk/auth";
+import { BaseModal, Button, Gear, Switch, TwoFAIcon } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import TotpSetupWizard from "../../../auth/components/TotpSetupWizard";
 import { useAuth } from "../../../auth/hooks/useAuth";

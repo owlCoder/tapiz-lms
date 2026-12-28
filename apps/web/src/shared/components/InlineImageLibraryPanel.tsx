@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, ConfirmDialog, EmptyState, Input } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
-import type { InlineImageLibraryItemDto } from "@tapizlabs/sdk/contracts";
+import { BaseModal, Button, ConfirmDialog, EmptyState, Input } from "@stative/ui";
+import * as Icon from "@stative/ui";
+import type { InlineImageLibraryItemDto } from "@stative/sdk/contracts";
 
 interface InlineImageLibraryPanelProps {
   isOpen: boolean;

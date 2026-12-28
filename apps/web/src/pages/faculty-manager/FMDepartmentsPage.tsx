@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BaseModal, Book, Button, Grid, Input, Layers, Plus, Users, useToast } from "@tapizlabs/ui";
+import { BaseModal, Book, Button, Grid, Input, Layers, Plus, Users, useToast } from "@stative/ui";
 import { useDepartmentUsage } from "../../features/admin";
 import { useFacultyScope } from "../../shared/faculty-switcher/useFacultyScope";
 import {

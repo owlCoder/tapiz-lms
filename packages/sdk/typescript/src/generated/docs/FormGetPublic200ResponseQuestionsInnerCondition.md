@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormGetPublic200ResponseQuestionsInnerCondition } from '@tapizlabs/sdk-generated-ts';
+import { FormGetPublic200ResponseQuestionsInnerCondition } from '@stative/sdk-generated-ts';
 
 const instance: FormGetPublic200ResponseQuestionsInnerCondition = {
     questionId,

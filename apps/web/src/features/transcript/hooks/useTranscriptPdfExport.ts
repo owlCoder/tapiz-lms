@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { studentService } from "@tapizlabs/sdk/students";
+import { studentService } from "@stative/sdk/students";
 import { useTranslation } from "react-i18next";
 import { downloadBlob } from "../../../lib/exportApi";
 import { useToast } from "../../../shared/hooks/useToast";

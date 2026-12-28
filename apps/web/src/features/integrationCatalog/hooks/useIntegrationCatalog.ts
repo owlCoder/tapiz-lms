@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { integrationCatalogService } from "@tapizlabs/sdk/integration-catalog";
+import { integrationCatalogService } from "@stative/sdk/integration-catalog";
 
 export function useIntegrationCatalog() {
   return useQuery({

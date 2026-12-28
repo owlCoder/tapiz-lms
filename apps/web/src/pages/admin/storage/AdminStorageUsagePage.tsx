@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BarChart, Button, Database, Edit, EmptyState, Server } from "@tapizlabs/ui";
+import { BarChart, Button, Database, Edit, EmptyState, Server } from "@stative/ui";
 import {
   StoragePanel,
   StorageProviderLimitDialog,

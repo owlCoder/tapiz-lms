@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Button, Check, Download, Edit, FieldLabel, StatusBadge, X } from "@tapizlabs/ui";
-import { practicalService } from "@tapizlabs/sdk/knowledge";
+import { Button, Check, Download, Edit, FieldLabel, StatusBadge, X } from "@stative/ui";
+import { practicalService } from "@stative/sdk/knowledge";
 import type { SubmissionDto } from "../../../models/PracticalActivity";
 
 interface SubmissionRowProps {

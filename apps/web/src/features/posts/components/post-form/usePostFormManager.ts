@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { postService } from "@tapizlabs/sdk/posts";
-import { draftService } from "@tapizlabs/sdk/posts";
+import { postService } from "@stative/sdk/posts";
+import { draftService } from "@stative/sdk/posts";
 import { usePostDraftAutosave } from "../../hooks/usePostDraftAutosave";
 import { ALLOWED_MIME_TYPES } from "./constants";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../../utils/date";

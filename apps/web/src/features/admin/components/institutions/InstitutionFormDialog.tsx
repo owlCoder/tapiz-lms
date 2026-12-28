@@ -1,4 +1,4 @@
-import { Input, Layers, University } from "@tapizlabs/ui";
+import { Input, Layers, University } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { FormDialog } from "../../../../shared/components/ui/FormDialog";

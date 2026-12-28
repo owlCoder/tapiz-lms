@@ -4,7 +4,7 @@
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Column } from "../../../shared/models/Column";
-import { BaseModal, Button, Check, Eye, FileUpload, FormError, InfoBanner, Info, Select, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, Eye, FileUpload, FormError, InfoBanner, Info, Select, X } from "@stative/ui";
 import { useBulkGradeImport } from "../hooks/useBulkGradeImport";
 import { BulkGradeImportPreviewTable } from "./BulkGradeImportPreviewTable";
 

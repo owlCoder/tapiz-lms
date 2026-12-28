@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { BaseModal, Button } from "@stative/ui";
+import * as Icon from "@stative/ui";
 
 export interface DeckFolderNameDialogState {
   /* `rename-deck` reuses this prompt rather than adding a second near-identical

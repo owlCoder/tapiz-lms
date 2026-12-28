@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { storageService } from "@tapizlabs/sdk/storage";
-import type { StorageAuditLogEntry, StorageAuditQueryParams } from "@tapizlabs/sdk/contracts";
+import { storageService } from "@stative/sdk/storage";
+import type { StorageAuditLogEntry, StorageAuditQueryParams } from "@stative/sdk/contracts";
 
 export interface StorageAuditFilters {
   scope?: string;

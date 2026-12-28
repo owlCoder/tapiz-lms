@@ -1,4 +1,4 @@
-import type { AgendaItemDto } from "@tapizlabs/sdk/contracts";
+import type { AgendaItemDto } from "@stative/sdk/contracts";
 
 const positiveId = (value: number | null): number | null => value !== null && Number.isSafeInteger(value) && value > 0 ? value : null;
 

@@ -24,7 +24,7 @@ All URIs are relative to */api*
 import {
     StudentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StudentsApi(configuration);
@@ -80,7 +80,7 @@ const { status, data } = await apiInstance.studentDelete(
 import {
     StudentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StudentsApi(configuration);
@@ -128,7 +128,7 @@ import {
     StudentsApi,
     Configuration,
     StudentImportPreviewRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StudentsApi(configuration);
@@ -183,7 +183,7 @@ import {
     StudentsApi,
     Configuration,
     StudentImportPreviewRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StudentsApi(configuration);
@@ -237,7 +237,7 @@ const { status, data } = await apiInstance.studentImportPreview(
 import {
     StudentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StudentsApi(configuration);
@@ -308,7 +308,7 @@ const { status, data } = await apiInstance.studentList(
 import {
     StudentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StudentsApi(configuration);
@@ -355,7 +355,7 @@ This endpoint does not have any parameters.
 import {
     StudentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StudentsApi(configuration);
@@ -402,7 +402,7 @@ This endpoint does not have any parameters.
 import {
     StudentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StudentsApi(configuration);
@@ -451,7 +451,7 @@ import {
     StudentsApi,
     Configuration,
     StudentUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new StudentsApi(configuration);

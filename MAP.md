@@ -11,7 +11,7 @@ workspace map before exploring its source tree.
 | `apps/web` | [`apps/web/MAP.md`](apps/web/MAP.md) | React features, pages, SDK usage |
 | `apps/android` | [`apps/android/MAP.md`](apps/android/MAP.md) | Student/assistant Compose client |
 | `apps/android-admin` | [`apps/android-admin/MAP.md`](apps/android-admin/MAP.md) | Separate admin Gradle root |
-| `packages/ui` | [`packages/ui/MAP.md`](packages/ui/MAP.md) | `@tapizlabs/ui` design system (tokens, theme.css, React primitives) |
+| `packages/ui` | [`packages/ui/MAP.md`](packages/ui/MAP.md) | `@stative/ui` design system (tokens, theme.css, React primitives) |
 | `packages/sdk/typescript` | [`packages/sdk/typescript/MAP.md`](packages/sdk/typescript/MAP.md) | Hand-written SDK facade and generated client |
 | `packages/sdk/android` | [`packages/sdk/android/MAP.md`](packages/sdk/android/MAP.md) | Generated Kotlin `:sdk-android` library |
 | `packages/sdk/generator` | [`packages/sdk/generator/MAP.md`](packages/sdk/generator/MAP.md) | OpenAPI and SDK generation scripts |

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Check, ConfirmDialog, Edit, Input, Trash, X } from "@tapizlabs/ui";
+import { Button, Check, ConfirmDialog, Edit, Input, Trash, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { CheckMark } from "../../../shared/components/ui/CheckMark";
 import type { TodoSummaryDto } from "../models/TodoDto";

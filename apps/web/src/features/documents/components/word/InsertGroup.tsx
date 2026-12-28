@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { Editor } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
-import { Image, Minus, Spinner } from "@tapizlabs/ui";
+import { Image, Minus, Spinner } from "@stative/ui";
 import { RibbonButton } from "../../../../shared/components/ui/ribbon/RibbonButton";
 import { RibbonGroup } from "../../../../shared/components/ui/ribbon/RibbonGroup";
 import { TableSizePicker } from "../../../../shared/components/ui/table/TableSizePicker";

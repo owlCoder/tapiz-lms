@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BaseModal, Button, CheckSquare, UserPlus, X, EmptyState, RotateCcw, Search, Users } from "@tapizlabs/ui";
+import { BaseModal, Button, CheckSquare, UserPlus, X, EmptyState, RotateCcw, Search, Users } from "@stative/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { SkeletonRows } from "../../../shared/components/ui/skeleton/SkeletonLoaderRows";
 import { useNamespace } from "../../../i18n/useNamespace";

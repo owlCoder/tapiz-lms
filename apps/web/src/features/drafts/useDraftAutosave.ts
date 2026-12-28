@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { draftService } from "@tapizlabs/sdk/drafts";
+import { draftService } from "@stative/sdk/drafts";
 
 interface AutosaveOptions {
   entityType?: "post" | "material" | "form";

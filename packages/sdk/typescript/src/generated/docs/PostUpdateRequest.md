@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PostUpdateRequest } from '@tapizlabs/sdk-generated-ts';
+import { PostUpdateRequest } from '@stative/sdk-generated-ts';
 
 const instance: PostUpdateRequest = {
     title,

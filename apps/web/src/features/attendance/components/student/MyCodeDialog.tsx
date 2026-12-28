@@ -1,4 +1,4 @@
-import { BaseModal, FormError, QrCode, RefreshCw } from "@tapizlabs/ui";
+import { BaseModal, FormError, QrCode, RefreshCw } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useMyQrCode } from "./useMyQrCode";
 

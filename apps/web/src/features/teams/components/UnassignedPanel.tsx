@@ -1,4 +1,4 @@
-import { ArrowLeft, Avatar, Button, Panel, Repeat, UserPlus } from "@tapizlabs/ui";
+import { ArrowLeft, Avatar, Button, Panel, Repeat, UserPlus } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Student } from "../../../shared/models/Student";
 import { fullName, indexLabel } from "../../../utils/studentNames";

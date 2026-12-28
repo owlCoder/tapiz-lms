@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ChevronDown } from "@tapizlabs/ui";
+import { ChevronDown } from "@stative/ui";
 
 interface InspectorSectionProps {
   title: string;

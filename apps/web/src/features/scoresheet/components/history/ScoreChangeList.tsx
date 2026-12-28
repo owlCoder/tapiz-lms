@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { EmptyState, History, Input } from "@tapizlabs/ui";
-import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
+import { EmptyState, History, Input } from "@stative/ui";
+import { scoreSheetService } from "@stative/sdk/score-sheets";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { formatDateTime } from "./formatDateTime";
 

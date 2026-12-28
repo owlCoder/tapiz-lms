@@ -1,4 +1,4 @@
-import { Avatar, Button, Edit, RefreshCw } from "@tapizlabs/ui";
+import { Avatar, Button, Edit, RefreshCw } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Student } from "../../../shared/models/Student";
 import { fullName, indexLabel } from "../../../utils/studentNames";

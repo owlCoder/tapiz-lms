@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Progress, WarningTriangle } from "@tapizlabs/ui";
-import type { AtRiskStudentKpi } from "@tapizlabs/sdk/faculty-manager";
+import { Progress, WarningTriangle } from "@stative/ui";
+import type { AtRiskStudentKpi } from "@stative/sdk/faculty-manager";
 
 /** Subjects a student is close to losing over absences. */
 export function FMStudentAbsences({ rows }: { rows: AtRiskStudentKpi[] }) {

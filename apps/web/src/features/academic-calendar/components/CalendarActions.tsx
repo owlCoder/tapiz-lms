@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { ActionMenu, Button, CalendarMonth, ChevronLeft, ChevronRight, Clock, Download, FileUpload, Gear, Palette, Plus, Printer } from "@tapizlabs/ui";
+import { ActionMenu, Button, CalendarMonth, ChevronLeft, ChevronRight, Clock, Download, FileUpload, Gear, Palette, Plus, Printer } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { shiftAcademicYear } from "../models/calendarEntries";
 

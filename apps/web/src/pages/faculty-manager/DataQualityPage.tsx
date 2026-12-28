@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Check, ClipboardCheck, EmptyState, FormError, Panel, RefreshCw, Select, Textarea, WarningTriangle } from "@tapizlabs/ui";
+import { Button, Check, ClipboardCheck, EmptyState, FormError, Panel, RefreshCw, Select, Textarea, WarningTriangle } from "@stative/ui";
 import { useAuth } from "../../features/auth";
 import { useFacultiesByUniversity, useUniversities } from "../../features/admin";
 import { useDataQuality } from "../../features/data-quality";

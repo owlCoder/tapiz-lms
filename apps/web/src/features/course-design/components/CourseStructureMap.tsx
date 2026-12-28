@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { CourseDesignNode, CourseDesignPlan, CourseDesignWorkspace } from "@tapizlabs/sdk/course-design";
-import { Activity, Book, Button, CalendarWeek, EmptyState, Link2, Panel, Plus, Trash } from "@tapizlabs/ui";
+import type { CourseDesignNode, CourseDesignPlan, CourseDesignWorkspace } from "@stative/sdk/course-design";
+import { Activity, Book, Button, CalendarWeek, EmptyState, Link2, Panel, Plus, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { NodeChip } from "./NodeChip";
 import { PrerequisiteDialog } from "./PrerequisiteDialog";

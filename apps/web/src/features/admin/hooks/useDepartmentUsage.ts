@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { adminService } from "@tapizlabs/sdk/admin";
+import { adminService } from "@stative/sdk/admin";
 
 export function useDepartmentUsage(facultyId: number | null) {
   const queryEnabled = facultyId != null;

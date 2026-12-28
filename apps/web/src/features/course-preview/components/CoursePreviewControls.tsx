@@ -1,5 +1,5 @@
-import { GraduationCap, Select, User, Users } from "@tapizlabs/ui";
-import type { CoursePreviewTargetType, CoursePreviewViewerOptions } from "@tapizlabs/sdk/course-preview";
+import { GraduationCap, Select, User, Users } from "@stative/ui";
+import type { CoursePreviewTargetType, CoursePreviewViewerOptions } from "@stative/sdk/course-preview";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 import { StudentSearchSelect } from "./StudentSearchSelect";

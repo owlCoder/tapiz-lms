@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MaterialGetById200Response } from '@tapizlabs/sdk-generated-ts';
+import { MaterialGetById200Response } from '@stative/sdk-generated-ts';
 
 const instance: MaterialGetById200Response = {
     id,

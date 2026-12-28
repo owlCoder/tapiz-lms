@@ -1,4 +1,4 @@
-import { EmptyState, Megaphone } from "@tapizlabs/ui";
+import { EmptyState, Megaphone } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/page-skeletons";

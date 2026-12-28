@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { WebhookDeliveryList200Response } from '@tapizlabs/sdk-generated-ts';
+import { WebhookDeliveryList200Response } from '@stative/sdk-generated-ts';
 
 const instance: WebhookDeliveryList200Response = {
     data,

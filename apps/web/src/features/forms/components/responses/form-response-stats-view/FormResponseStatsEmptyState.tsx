@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { BarChart, EmptyState } from "@tapizlabs/ui";
+import { BarChart, EmptyState } from "@stative/ui";
 
 export function FormResponseStatsEmptyState() {
   const { t } = useTranslation("forms");

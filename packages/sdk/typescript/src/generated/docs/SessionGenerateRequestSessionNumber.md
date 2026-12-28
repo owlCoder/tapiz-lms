@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SessionGenerateRequestSessionNumber } from '@tapizlabs/sdk-generated-ts';
+import { SessionGenerateRequestSessionNumber } from '@stative/sdk-generated-ts';
 
 const instance: SessionGenerateRequestSessionNumber = {
 };

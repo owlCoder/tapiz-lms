@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AttendanceSessionBuffer200Response } from '@tapizlabs/sdk-generated-ts';
+import { AttendanceSessionBuffer200Response } from '@stative/sdk-generated-ts';
 
 const instance: AttendanceSessionBuffer200Response = {
     cacheAvailable,

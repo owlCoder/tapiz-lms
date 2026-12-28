@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, Edit, FieldLabel, Plus, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, Edit, FieldLabel, Plus, X } from "@stative/ui";
 import { PostEditor } from "../../../../posts/components/PostEditor";
 import { ACTIVITY_TYPES } from "./constants";
 import type { ActivityFormMode, ActivityFormState } from "./types";

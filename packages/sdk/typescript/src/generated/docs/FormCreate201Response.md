@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormCreate201Response } from '@tapizlabs/sdk-generated-ts';
+import { FormCreate201Response } from '@stative/sdk-generated-ts';
 
 const instance: FormCreate201Response = {
     id,

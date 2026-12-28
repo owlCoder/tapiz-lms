@@ -1,5 +1,5 @@
 // Segmented control for choosing between numeric, formula, and text column types.
-import { FormulaIcon, NumberIcon, TextIcon, ToggleGroup } from "@tapizlabs/ui";
+import { FormulaIcon, NumberIcon, TextIcon, ToggleGroup } from "@stative/ui";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 
 export type ColumnType = "number" | "text" | "formula";

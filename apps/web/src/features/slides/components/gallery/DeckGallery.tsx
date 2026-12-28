@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Button, Copy, Edit, EmptyState, Folder, FolderPlus, Plus, Presentation, Search, Users, Trash, Upload, type ActionMenuItem,
-} from "@tapizlabs/ui";
+} from "@stative/ui";
 import { LibraryFrame } from "../../../../shared/components/ui/LibraryFrame";
 import { ListSearchInput } from "../../../../shared/components/ui/ListSearchInput";
 import { ScreenTitle } from "../../../../shared/components/ui/ScreenTitle";

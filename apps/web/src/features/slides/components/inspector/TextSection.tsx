@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AlignJustify, ChevronsLeftRight, Input, Select } from "@tapizlabs/ui";
+import { AlignJustify, ChevronsLeftRight, Input, Select } from "@stative/ui";
 import type { TextElement } from "../../models";
 import { DECK_FONT_CATEGORY_ORDER, deckFontsByCategory, isDeckFontId } from "../../templates/deckFonts";
 import { SpacingDialog } from "../dialogs/SpacingDialog";

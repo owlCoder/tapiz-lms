@@ -1,4 +1,4 @@
-import { BaseModal, Bell, Button, FormError, X } from "@tapizlabs/ui";
+import { BaseModal, Bell, Button, FormError, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { MessageField } from "./MessageField";
 import { NotificationTargetFields } from "./NotificationTargetFields";

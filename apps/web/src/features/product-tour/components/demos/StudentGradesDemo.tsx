@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, Table } from "@tapizlabs/ui";
+import { ChevronDown, Table } from "@stative/ui";
 import { ScoreBar } from "../../../grades/components/ScoreBar";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockGradedSubjects } from "../../models/mockStudentGrades";

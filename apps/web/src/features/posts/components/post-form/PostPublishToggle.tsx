@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Switch } from "@tapizlabs/ui";
+import { Switch } from "@stative/ui";
 
 interface PostPublishToggleProps {
   isPublished: boolean;

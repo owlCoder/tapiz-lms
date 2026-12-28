@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState, type RefObject, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { documentService } from "@tapizlabs/sdk/documents";
+import { documentService } from "@stative/sdk/documents";
 import { documentKey } from "./useDocument";
 import { documentTreeKey } from "./useDocumentTree";
 import { useToast } from "../../../shared/hooks/useToast";

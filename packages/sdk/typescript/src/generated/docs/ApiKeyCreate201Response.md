@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ApiKeyCreate201Response } from '@tapizlabs/sdk-generated-ts';
+import { ApiKeyCreate201Response } from '@stative/sdk-generated-ts';
 
 const instance: ApiKeyCreate201Response = {
     apiKey,

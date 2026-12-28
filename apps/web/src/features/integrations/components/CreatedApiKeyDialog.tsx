@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, Copy, Eye, EyeOff, InfoBanner, Key } from "@tapizlabs/ui";
-import type { ApiKey } from "@tapizlabs/sdk/api-keys";
+import { BaseModal, Button, Check, Copy, Eye, EyeOff, InfoBanner, Key } from "@stative/ui";
+import type { ApiKey } from "@stative/sdk/api-keys";
 import { env } from "../../../lib/env";
 import { SCOPE_ENDPOINTS } from "../scopes";
 

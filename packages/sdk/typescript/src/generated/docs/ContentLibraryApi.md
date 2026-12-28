@@ -28,7 +28,7 @@ All URIs are relative to */api*
 import {
     ContentLibraryApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -85,7 +85,7 @@ import {
     ContentLibraryApi,
     Configuration,
     ContentLibraryCollectionCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -141,7 +141,7 @@ const { status, data } = await apiInstance.contentLibraryCollectionCreate(
 import {
     ContentLibraryApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -197,7 +197,7 @@ const { status, data } = await apiInstance.contentLibraryCollectionGet(
 import {
     ContentLibraryApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -269,7 +269,7 @@ import {
     ContentLibraryApi,
     Configuration,
     ContentLibraryCollectionPatchRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -328,7 +328,7 @@ const { status, data } = await apiInstance.contentLibraryCollectionPatch(
 import {
     ContentLibraryApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -385,7 +385,7 @@ import {
     ContentLibraryApi,
     Configuration,
     ContentLibraryCollectionReferencesReplaceRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -444,7 +444,7 @@ const { status, data } = await apiInstance.contentLibraryCollectionReferencesRep
 import {
     ContentLibraryApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -513,7 +513,7 @@ import {
     ContentLibraryApi,
     Configuration,
     ContentLibraryReferenceTaxonomyReplaceRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -575,7 +575,7 @@ const { status, data } = await apiInstance.contentLibraryReferenceTaxonomyReplac
 import {
     ContentLibraryApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -632,7 +632,7 @@ import {
     ContentLibraryApi,
     Configuration,
     ContentLibraryTaxonomyCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -688,7 +688,7 @@ const { status, data } = await apiInstance.contentLibraryTaxonomyCreate(
 import {
     ContentLibraryApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);
@@ -745,7 +745,7 @@ import {
     ContentLibraryApi,
     Configuration,
     ContentLibraryTaxonomyRenameRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ContentLibraryApi(configuration);

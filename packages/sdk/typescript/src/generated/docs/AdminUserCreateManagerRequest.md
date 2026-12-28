@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AdminUserCreateManagerRequest } from '@tapizlabs/sdk-generated-ts';
+import { AdminUserCreateManagerRequest } from '@stative/sdk-generated-ts';
 
 const instance: AdminUserCreateManagerRequest = {
     facultyId,

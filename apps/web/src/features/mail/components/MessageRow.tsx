@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Checkbox, FileText } from "@tapizlabs/ui";
-import type { MailboxMessageDto } from "@tapizlabs/sdk/mailbox";
+import { Checkbox, FileText } from "@stative/ui";
+import type { MailboxMessageDto } from "@stative/sdk/mailbox";
 import { dateLocale, formatTime } from "../../../utils/date";
 
 interface MessageRowProps {

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ClipboardPaste, Copy, Scissors } from "@tapizlabs/ui";
+import { ClipboardPaste, Copy, Scissors } from "@stative/ui";
 import { RibbonButton } from "../../../../shared/components/ui/ribbon/RibbonButton";
 import { RibbonGroup } from "../../../../shared/components/ui/ribbon/RibbonGroup";
 import { RibbonStack } from "../../../../shared/components/ui/ribbon/RibbonStack";

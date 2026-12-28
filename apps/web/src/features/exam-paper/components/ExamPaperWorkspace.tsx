@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, EmptyState, Lock, Plus, StatusBadge } from "@tapizlabs/ui";
+import { Button, EmptyState, Lock, Plus, StatusBadge } from "@stative/ui";
 import { ListDetail } from "../../../shared/components/ui/ListDetail";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { SelectList } from "../../../shared/components/ui/SelectList";

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeQuizSyncGrades200Response } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeQuizSyncGrades200Response } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeQuizSyncGrades200Response = {
     written,

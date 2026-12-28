@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BaseModal, Button, CheckSquare, EmptyState, Search, UserPlus, X } from "@tapizlabs/ui";
+import { BaseModal, Button, CheckSquare, EmptyState, Search, UserPlus, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";

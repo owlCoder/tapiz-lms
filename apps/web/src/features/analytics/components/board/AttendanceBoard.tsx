@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ActionMenu, BarChart, Compare, Download, EmptyState, FileText, Grid, Panel, Printer, Select, Users } from "@tapizlabs/ui";
+import { ActionMenu, BarChart, Compare, Download, EmptyState, FileText, Grid, Panel, Printer, Select, Users } from "@stative/ui";
 import { TypeFilterBar, useAttendanceHeatmap } from "../../../attendance";
 import { useMySubjects } from "../../../subjects";
 import type { SessionType } from "../../../../constants/SessionTypes";

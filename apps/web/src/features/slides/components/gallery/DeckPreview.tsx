@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { deckService } from "@tapizlabs/sdk/decks";
-import { Presentation } from "@tapizlabs/ui";
+import { deckService } from "@stative/sdk/decks";
+import { Presentation } from "@stative/ui";
 import { useInView } from "../../../../shared/hooks/useInView";
 import { createConcurrencyLimiter } from "../../../../utils/concurrency";
 import { useDeckImageResolver, useDeckImages } from "../../hooks";

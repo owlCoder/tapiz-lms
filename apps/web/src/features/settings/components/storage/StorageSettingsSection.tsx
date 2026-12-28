@@ -5,10 +5,10 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { storageSettingsService } from "@tapizlabs/sdk/storage-settings";
+import { storageSettingsService } from "@stative/sdk/storage-settings";
 import { SettingsBlock } from "../shared/SettingsBlock";
 import { SInput } from "../shared/SInput";
-import { Button, Check, FormError, InfoBanner, Gear, ConfirmDialog, RefreshCw, Switch, WarningTriangle, X } from "@tapizlabs/ui";
+import { Button, Check, FormError, InfoBanner, Gear, ConfirmDialog, RefreshCw, Switch, WarningTriangle, X } from "@stative/ui";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useToast } from "../../../../shared/hooks/useToast";
 

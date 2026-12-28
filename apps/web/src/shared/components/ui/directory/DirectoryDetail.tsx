@@ -1,4 +1,4 @@
-import { Button, ChevronLeft, StatusBadge } from "@tapizlabs/ui";
+import { Button, ChevronLeft, StatusBadge } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { DirectoryFacts } from "./DirectoryFacts";
 import type { DirectoryPerson } from "./directory.types";

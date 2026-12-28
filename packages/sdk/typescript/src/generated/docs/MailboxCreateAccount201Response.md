@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxCreateAccount201Response } from '@tapizlabs/sdk-generated-ts';
+import { MailboxCreateAccount201Response } from '@stative/sdk-generated-ts';
 
 const instance: MailboxCreateAccount201Response = {
     account,

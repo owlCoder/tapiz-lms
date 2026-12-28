@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowUpDown, Surface } from "@tapizlabs/ui";
+import { ArrowUpDown, Surface } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockStaffWorkload } from "../../models/mockStaffWorkload";
 

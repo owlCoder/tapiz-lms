@@ -5,7 +5,7 @@ import type { AxiosError } from "axios";
 import { quizService } from "../../../features/knowledge";
 import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "../../../features/knowledge";
 import type { QuizAttemptPhase } from "./types";
-import { keepTokenFreshForUnload } from "@tapizlabs/sdk/auth";
+import { keepTokenFreshForUnload } from "@stative/sdk/auth";
 import { env } from "../../../lib/env";
 import { sendKeepaliveRequest } from "../../../lib/keepaliveTransport";
 

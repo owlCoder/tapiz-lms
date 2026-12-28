@@ -152,7 +152,7 @@ jobs:
 
       # The hand-written SDK facade the web and other products call.
       - name: SDK tests
-        run: npm test --workspace=@tapizlabs/sdk
+        run: npm test --workspace=@stative/sdk
 
   web:
     name: Web

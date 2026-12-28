@@ -8,7 +8,7 @@ import { qk } from "../../../shared/queryKeys";
 const setCell = vi.fn();
 const showToast = vi.fn();
 
-vi.mock("@tapizlabs/sdk/score-sheets", () => ({
+vi.mock("@stative/sdk/score-sheets", () => ({
   scoreSheetService: { setCell },
 }));
 vi.mock("./useAutoVersion", () => ({

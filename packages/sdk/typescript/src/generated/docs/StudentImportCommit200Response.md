@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { StudentImportCommit200Response } from '@tapizlabs/sdk-generated-ts';
+import { StudentImportCommit200Response } from '@stative/sdk-generated-ts';
 
 const instance: StudentImportCommit200Response = {
     created,

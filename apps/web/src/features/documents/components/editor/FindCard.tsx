@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, ChevronDown, ChevronUp, Input, Repeat, X } from "@tapizlabs/ui";
+import { Button, ChevronDown, ChevronUp, Input, Repeat, X } from "@stative/ui";
 import type { Editor } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
 import { ToolButton } from "../../../../shared/components/ui/ToolButton";

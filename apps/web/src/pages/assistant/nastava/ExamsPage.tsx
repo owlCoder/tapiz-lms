@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Plus } from "@tapizlabs/ui";
+import { Button, Plus } from "@stative/ui";
 import { AssistantExamsPanel } from "../../../features/exams";
 import { TeachingSubjectPage } from "../../../features/subjects";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";

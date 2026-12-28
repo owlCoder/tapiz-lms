@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-/** The colours of the accent, defined in `@tapizlabs/ui` theme.css. The first one is the default.
+/** The colours of the accent, defined in `@stative/ui` theme.css. The first one is the default.
     `index.html` applies the stored choice before the first paint. */
 export const ACCENTS = ["steel", "lime", "teal", "forest", "plum", "graphite"] as const;
 export type Accent = (typeof ACCENTS)[number];

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { EmptyState, FormError, Users } from "@tapizlabs/ui";
-import type { CoursePreviewQuery, CoursePreviewTargetType } from "@tapizlabs/sdk/course-preview";
+import { EmptyState, FormError, Users } from "@stative/ui";
+import type { CoursePreviewQuery, CoursePreviewTargetType } from "@stative/sdk/course-preview";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";

@@ -1,5 +1,5 @@
-import type { CourseDesignNode } from "@tapizlabs/sdk/course-design";
-import { Activity, Book, CheckSquare, FileText } from "@tapizlabs/ui";
+import type { CourseDesignNode } from "@stative/sdk/course-design";
+import { Activity, Book, CheckSquare, FileText } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 const ICONS = { material: FileText, quiz: CheckSquare, activity: Activity, syllabus: Book };

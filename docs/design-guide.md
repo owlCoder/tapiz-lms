@@ -50,7 +50,7 @@ Teal, Forest, Plum, Graphite. Only the accent changes. Therefore:
 - Spacing: 4, 8, 12, 16, 24, 32.
 - Type: Geist and Geist Mono (numbers). Screen title 24/700, block title 16/600, text 14, metadata 12.
 
-## Components (`@tapizlabs/ui`)
+## Components (`@stative/ui`)
 
 | Need | Use |
 | --- | --- |

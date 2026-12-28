@@ -1,6 +1,6 @@
-# Contributing to @tapizlabs/sdk
+# Contributing to @stative/sdk
 
-Thanks for your interest in improving `@tapizlabs/sdk`. This package is part of the
+Thanks for your interest in improving `@stative/sdk`. This package is part of the
 [Tapiz](https://tapizlms.vercel.app) ecosystem.
 
 ## Development
@@ -22,7 +22,7 @@ npm run typecheck  # tsc --noEmit
 ## Reporting issues
 
 Open a GitHub issue with a minimal reproduction, expected vs. actual behavior,
-and the package version (`npm ls @tapizlabs/sdk`).
+and the package version (`npm ls @stative/sdk`).
 
 ## License
 

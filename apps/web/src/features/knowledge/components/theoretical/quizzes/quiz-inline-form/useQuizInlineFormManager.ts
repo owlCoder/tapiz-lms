@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../../shared/queryKeys";
 import { useScoreColumnOptions } from "../../../../../scoresheet";
-import { bankService, quizService } from "@tapizlabs/sdk/knowledge";
+import { bankService, quizService } from "@stative/sdk/knowledge";
 import { localDatetimeToIso } from "../../../../../../utils/date";
 import type { QuestionTagDto } from "../../../../models/QuestionBank";
 import type { QuizInlineFormProps } from "./types";

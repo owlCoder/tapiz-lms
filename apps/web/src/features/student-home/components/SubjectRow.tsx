@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "@tapizlabs/ui";
+import { ArrowRight } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { SubjectPoints } from "../hooks/useSubjectPoints";
 import { isUnderCondition, type SubjectAttendance } from "../models/attendanceStanding";

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentFolderCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { DocumentFolderCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: DocumentFolderCreateRequest = {
     name,

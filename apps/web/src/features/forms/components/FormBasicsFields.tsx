@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Input, Select, Textarea } from "@tapizlabs/ui";
+import { Input, Select, Textarea } from "@stative/ui";
 import { useMySubjects } from "../../subjects";
 import { DateTimeField } from "../../../shared/components/ui/date/DateTimeField";
 

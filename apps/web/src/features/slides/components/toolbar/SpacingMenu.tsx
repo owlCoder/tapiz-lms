@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapizlabs/ui";
+import * as Icon from "@stative/ui";
 
 export interface SpacingPreset {
   /** Value written to the element when the row is picked. */

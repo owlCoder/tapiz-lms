@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActionMenu, Button, ChevronLeft, Download, Ellipsis, FileText, Maximize, Minimize, Pdf, Redo, Save, Search, Undo,
-} from "@tapizlabs/ui";
+} from "@stative/ui";
 import { ToolButton } from "../../../../shared/components/ui/ToolButton";
 
 interface DocumentTitleBarProps {

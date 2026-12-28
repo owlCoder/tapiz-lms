@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, CheckSquare, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, CheckSquare, X } from "@stative/ui";
 import {
   QuizAvailabilitySection,
   QuizGeneralSection,

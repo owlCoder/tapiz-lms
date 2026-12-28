@@ -19,7 +19,7 @@ import {
     ApiKeyApi,
     Configuration,
     ApiKeyCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ApiKeyApi(configuration);
@@ -73,7 +73,7 @@ const { status, data } = await apiInstance.apiKeyCreate(
 import {
     ApiKeyApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ApiKeyApi(configuration);
@@ -129,7 +129,7 @@ const { status, data } = await apiInstance.apiKeyList(
 import {
     ApiKeyApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ApiKeyApi(configuration);

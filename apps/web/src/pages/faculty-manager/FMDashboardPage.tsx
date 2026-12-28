@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Layers, UserCheck, Users } from "@tapizlabs/ui";
+import { Layers, UserCheck, Users } from "@stative/ui";
 import { facultyManagerRoutes } from "../../app/routing/routeCatalog";
 import { ActivityTimelinePanel } from "../../features/activityLog";
 import { useAuth } from "../../features/auth";

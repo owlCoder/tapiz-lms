@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ReportWeekly200Response } from '@tapizlabs/sdk-generated-ts';
+import { ReportWeekly200Response } from '@stative/sdk-generated-ts';
 
 const instance: ReportWeekly200Response = {
     period,

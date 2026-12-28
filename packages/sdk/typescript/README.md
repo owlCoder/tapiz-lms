@@ -1,9 +1,9 @@
-# @tapizlabs/sdk
+# @stative/sdk
 
-[![npm version](https://img.shields.io/npm/v/@tapizlabs/sdk.svg)](https://www.npmjs.com/package/@tapizlabs/sdk)
+[![npm version](https://img.shields.io/npm/v/@stative/sdk.svg)](https://www.npmjs.com/package/@stative/sdk)
 [![CI](https://github.com/owlCoder/tapiz-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/owlCoder/tapiz-sdk/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/@tapizlabs/sdk.svg)](./LICENSE)
-[![types](https://img.shields.io/npm/types/@tapizlabs/sdk.svg)](https://www.npmjs.com/package/@tapizlabs/sdk)
+[![license](https://img.shields.io/npm/l/@stative/sdk.svg)](./LICENSE)
+[![types](https://img.shields.io/npm/types/@stative/sdk.svg)](https://www.npmjs.com/package/@stative/sdk)
 
 Framework-agnostic TypeScript SDK for Tapiz frontends.
 
@@ -12,7 +12,7 @@ The SDK contains API clients, contracts, error handling and runtime configuratio
 ## Install
 
 ```bash
-npm install @tapizlabs/sdk
+npm install @stative/sdk
 ```
 
 This package now lives in the `tapiz-lms` monorepo at `packages/sdk/typescript` and is linked into `apps/web` via npm workspaces automatically — no local `file:` dependency needed for in-monorepo development.
@@ -76,7 +76,7 @@ export const env = {
 };
 
 // src/lib/tapizSdk.ts
-import { createTapizSdk } from "@tapizlabs/sdk";
+import { createTapizSdk } from "@stative/sdk";
 import { env } from "./env";
 
 export const tapiz = createTapizSdk({
@@ -96,8 +96,8 @@ export const tapiz = createTapizSdk({
 You can also configure once and import resource clients directly:
 
 ```ts
-import { configureTapizSdk } from "@tapizlabs/sdk/config";
-import { authService } from "@tapizlabs/sdk/auth";
+import { configureTapizSdk } from "@stative/sdk/config";
+import { authService } from "@stative/sdk/auth";
 
 configureTapizSdk({
   baseUrls: {
@@ -115,50 +115,50 @@ await authService.login("demo@example.com", "password");
 Prefer public SDK entrypoints instead of deep file paths:
 
 ```ts
-import { authService } from "@tapizlabs/sdk/auth";
-import { subjectService } from "@tapizlabs/sdk/subjects";
-import { scoreSheetService, excelService } from "@tapizlabs/sdk/score-sheets";
-import { documentService } from "@tapizlabs/sdk/documents";
-import apiClient from "@tapizlabs/sdk/client";
-import type { TapizSdkConfig } from "@tapizlabs/sdk/config";
+import { authService } from "@stative/sdk/auth";
+import { subjectService } from "@stative/sdk/subjects";
+import { scoreSheetService, excelService } from "@stative/sdk/score-sheets";
+import { documentService } from "@stative/sdk/documents";
+import apiClient from "@stative/sdk/client";
+import type { TapizSdkConfig } from "@stative/sdk/config";
 ```
 
 Available resource entrypoints include:
 
 ```txt
-@tapizlabs/sdk/activity-log
-@tapizlabs/sdk/admin
-@tapizlabs/sdk/analytics
-@tapizlabs/sdk/attendance
-@tapizlabs/sdk/audit
-@tapizlabs/sdk/auth
-@tapizlabs/sdk/contracts
-@tapizlabs/sdk/dashboard
-@tapizlabs/sdk/documents
-@tapizlabs/sdk/drafts
-@tapizlabs/sdk/faculty-manager
-@tapizlabs/sdk/forms
-@tapizlabs/sdk/grades
-@tapizlabs/sdk/knowledge
-@tapizlabs/sdk/materials
-@tapizlabs/sdk/news
-@tapizlabs/sdk/notifications
-@tapizlabs/sdk/oauth
-@tapizlabs/sdk/office-hours
-@tapizlabs/sdk/posts
-@tapizlabs/sdk/reports
-@tapizlabs/sdk/score-sheets
-@tapizlabs/sdk/settings
-@tapizlabs/sdk/students
-@tapizlabs/sdk/subjects
-@tapizlabs/sdk/todos
+@stative/sdk/activity-log
+@stative/sdk/admin
+@stative/sdk/analytics
+@stative/sdk/attendance
+@stative/sdk/audit
+@stative/sdk/auth
+@stative/sdk/contracts
+@stative/sdk/dashboard
+@stative/sdk/documents
+@stative/sdk/drafts
+@stative/sdk/faculty-manager
+@stative/sdk/forms
+@stative/sdk/grades
+@stative/sdk/knowledge
+@stative/sdk/materials
+@stative/sdk/news
+@stative/sdk/notifications
+@stative/sdk/oauth
+@stative/sdk/office-hours
+@stative/sdk/posts
+@stative/sdk/reports
+@stative/sdk/score-sheets
+@stative/sdk/settings
+@stative/sdk/students
+@stative/sdk/subjects
+@stative/sdk/todos
 ```
 
 ## React example
 
 ```ts
 // src/lib/tapiz.ts
-import { createTapizSdk } from "@tapizlabs/sdk";
+import { createTapizSdk } from "@stative/sdk";
 import { env } from "./env";
 
 export const tapiz = createTapizSdk({
@@ -193,7 +193,7 @@ export function useLogin() {
 // app/tapiz-api.service.ts
 import { Injectable } from "@angular/core";
 import { from } from "rxjs";
-import { createTapizSdk } from "@tapizlabs/sdk";
+import { createTapizSdk } from "@stative/sdk";
 
 const tapiz = createTapizSdk({
   baseUrls: {
@@ -247,7 +247,7 @@ createTapizSdk({
 Axios errors are normalized into `TapizApiError` by the SDK client.
 
 ```ts
-import { TapizApiError } from "@tapizlabs/sdk/errors";
+import { TapizApiError } from "@stative/sdk/errors";
 
 try {
   await tapiz.subjects.getAll();

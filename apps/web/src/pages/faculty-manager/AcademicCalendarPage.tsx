@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import type { AcademicCalendarScope } from "@tapizlabs/sdk/academic-calendar";
-import { ConfirmDialog, Trash } from "@tapizlabs/ui";
+import type { AcademicCalendarScope } from "@stative/sdk/academic-calendar";
+import { ConfirmDialog, Trash } from "@stative/ui";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useAuth } from "../../features/auth";
 import {

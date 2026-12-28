@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, ConfirmDialog, EmptyState, FileUpload, Plus, Trash } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, FileUpload, Plus, Trash } from "@stative/ui";
 import { ListDetail } from "../../../../shared/components/ui/ListDetail";
 import { ScreenTitle } from "../../../../shared/components/ui/ScreenTitle";
 import { SelectList } from "../../../../shared/components/ui/SelectList";

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { dataQualityService, type DataQualityScope } from "@tapizlabs/sdk/data-quality";
+import { dataQualityService, type DataQualityScope } from "@stative/sdk/data-quality";
 
 export function useDataQuality(scope: DataQualityScope) {
   const qc = useQueryClient();

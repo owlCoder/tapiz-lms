@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthSignInHistory200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { AuthSignInHistory200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: AuthSignInHistory200ResponseInner = {
     id,

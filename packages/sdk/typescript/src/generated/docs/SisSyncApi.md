@@ -29,7 +29,7 @@ All URIs are relative to */api*
 import {
     SisSyncApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -92,7 +92,7 @@ import {
     SisSyncApi,
     Configuration,
     SisConflictResolveRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -158,7 +158,7 @@ import {
     SisSyncApi,
     Configuration,
     SisConnectorCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -214,7 +214,7 @@ const { status, data } = await apiInstance.sisConnectorCreate(
 import {
     SisSyncApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -273,7 +273,7 @@ const { status, data } = await apiInstance.sisConnectorDelete(
 import {
     SisSyncApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -332,7 +332,7 @@ const { status, data } = await apiInstance.sisConnectorGet(
 import {
     SisSyncApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -389,7 +389,7 @@ import {
     SisSyncApi,
     Configuration,
     SisConnectorPatchRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -452,7 +452,7 @@ import {
     SisSyncApi,
     Configuration,
     SisConnectorTestRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -515,7 +515,7 @@ import {
     SisSyncApi,
     Configuration,
     SisConnectorTestRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -578,7 +578,7 @@ import {
     SisSyncApi,
     Configuration,
     SisConnectorTestRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -640,7 +640,7 @@ const { status, data } = await apiInstance.sisConnectorTest(
 import {
     SisSyncApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -700,7 +700,7 @@ import {
     SisSyncApi,
     Configuration,
     SisMappingUpsertRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -762,7 +762,7 @@ const { status, data } = await apiInstance.sisMappingUpsert(
 import {
     SisSyncApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);
@@ -824,7 +824,7 @@ const { status, data } = await apiInstance.sisRunGet(
 import {
     SisSyncApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SisSyncApi(configuration);

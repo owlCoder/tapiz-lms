@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ReleaseContentCatalog200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { ReleaseContentCatalog200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: ReleaseContentCatalog200ResponseInner = {
     contentType,

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FmAssignSubjectDepartmentRequest } from '@tapizlabs/sdk-generated-ts';
+import { FmAssignSubjectDepartmentRequest } from '@stative/sdk-generated-ts';
 
 const instance: FmAssignSubjectDepartmentRequest = {
     departmentId,

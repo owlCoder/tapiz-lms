@@ -1,4 +1,4 @@
-import { Monitor, Moon, SegmentedTabs, Sun } from "@tapizlabs/ui";
+import { Monitor, Moon, SegmentedTabs, Sun } from "@stative/ui";
 import type { ThemeMode } from "../../../../contexts/ThemeContext.types";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useTheme } from "../../../hooks/useTheme";

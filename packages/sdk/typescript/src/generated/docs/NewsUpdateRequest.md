@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NewsUpdateRequest } from '@tapizlabs/sdk-generated-ts';
+import { NewsUpdateRequest } from '@stative/sdk-generated-ts';
 
 const instance: NewsUpdateRequest = {
     title,

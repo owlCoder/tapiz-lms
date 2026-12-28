@@ -1,4 +1,4 @@
-import { Book, CheckSquare, Clock, Copy } from "@tapizlabs/ui";
+import { Book, CheckSquare, Clock, Copy } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SubjectAttendanceFields } from "./SubjectAttendanceFields";
 import { SubjectBasicsFields } from "./SubjectBasicsFields";

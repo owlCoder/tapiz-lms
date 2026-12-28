@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthRefreshRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthRefreshRequest } from '@stative/sdk-generated-ts';
 
 const instance: AuthRefreshRequest = {
     refreshToken,

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { authService, type DigestCadence } from "@tapizlabs/sdk/auth";
+import { authService, type DigestCadence } from "@stative/sdk/auth";
 
 /**
  * The union of both audiences' preferences. `sessionSummaryEmailEnabled` is simply absent for a

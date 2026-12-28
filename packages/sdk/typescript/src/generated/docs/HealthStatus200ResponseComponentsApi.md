@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { HealthStatus200ResponseComponentsApi } from '@tapizlabs/sdk-generated-ts';
+import { HealthStatus200ResponseComponentsApi } from '@stative/sdk-generated-ts';
 
 const instance: HealthStatus200ResponseComponentsApi = {
     status,

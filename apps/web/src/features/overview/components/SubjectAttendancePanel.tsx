@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, BookOpen, Button, EmptyState, Panel } from "@tapizlabs/ui";
+import { ArrowRight, BookOpen, Button, EmptyState, Panel } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { SubjectRowData } from "../models/overviewData";
 import { assistantRoutes } from "../../../app/routing/routeCatalog";

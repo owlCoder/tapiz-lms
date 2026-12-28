@@ -4,7 +4,7 @@ import { RollingQRCard } from "./RollingQRCard";
 import type { QRGenerateResponse } from "../../../../../shared/models/QRGenerateResponse";
 
 const { rotate } = vi.hoisted(() => ({ rotate: vi.fn() }));
-vi.mock("@tapizlabs/sdk/attendance", () => ({ sessionService: { rotate } }));
+vi.mock("@stative/sdk/attendance", () => ({ sessionService: { rotate } }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 const initial = (): QRGenerateResponse => ({
   sessionId: 1, sessionNumber: 1, sessionType: "Predavanja", qrDataUrl: "first.png",

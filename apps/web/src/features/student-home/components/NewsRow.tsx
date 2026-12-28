@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Bell, ListRow } from "@tapizlabs/ui";
+import { Bell, ListRow } from "@stative/ui";
 import type { AppNotification } from "../../../models/notifications/AppNotification";
 import { notificationTargetPath } from "../../../models/notifications/notificationTarget";
 import { dateLocale } from "../../../utils/date";

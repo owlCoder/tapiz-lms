@@ -1,4 +1,4 @@
-import { Textarea } from "@tapizlabs/ui";
+import { Textarea } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface MessageFieldProps {

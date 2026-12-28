@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SubjectAddAssistantRequest } from '@tapizlabs/sdk-generated-ts';
+import { SubjectAddAssistantRequest } from '@stative/sdk-generated-ts';
 
 const instance: SubjectAddAssistantRequest = {
     assistantId,

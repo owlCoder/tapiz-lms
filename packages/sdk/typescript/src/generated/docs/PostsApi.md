@@ -29,7 +29,7 @@ All URIs are relative to */api*
 import {
     PostsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -84,7 +84,7 @@ import {
     PostsApi,
     Configuration,
     PostCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -142,7 +142,7 @@ const { status, data } = await apiInstance.postCreate(
 import {
     PostsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -196,7 +196,7 @@ const { status, data } = await apiInstance.postDelete(
 import {
     PostsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -253,7 +253,7 @@ const { status, data } = await apiInstance.postDeleteAttachment(
 import {
     PostsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -307,7 +307,7 @@ const { status, data } = await apiInstance.postGetById(
 import {
     PostsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -368,7 +368,7 @@ import {
     PostsApi,
     Configuration,
     PostScheduleRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -427,7 +427,7 @@ import {
     PostsApi,
     Configuration,
     PostTemplateCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -481,7 +481,7 @@ const { status, data } = await apiInstance.postTemplateCreate(
 import {
     PostsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -535,7 +535,7 @@ const { status, data } = await apiInstance.postTemplateDelete(
 import {
     PostsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -582,7 +582,7 @@ import {
     PostsApi,
     Configuration,
     PostTemplateUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -641,7 +641,7 @@ import {
     PostsApi,
     Configuration,
     PostUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -699,7 +699,7 @@ const { status, data } = await apiInstance.postUpdate(
 import {
     PostsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);
@@ -757,7 +757,7 @@ import {
     PostsApi,
     Configuration,
     PostVotePollRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PostsApi(configuration);

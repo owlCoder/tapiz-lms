@@ -1,4 +1,4 @@
-import { setActingFaculty } from "@tapizlabs/sdk/faculty-manager";
+import { setActingFaculty } from "@stative/sdk/faculty-manager";
 
 /**
  * The faculty an administrator is working in. A faculty screen offers the list while it is on

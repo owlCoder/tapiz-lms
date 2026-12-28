@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, FormError, Input, Layers, Select, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, FormError, Input, Layers, Select, X } from "@stative/ui";
 import { useEnrolledSubjects } from "../../subjects/hooks/useSubjectQueries";
 
 interface FlashcardSetFormProps {

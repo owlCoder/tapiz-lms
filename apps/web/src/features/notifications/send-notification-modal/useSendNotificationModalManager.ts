@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useMySubjects, useSubjectStudents } from "../../subjects/hooks/useSubjectQueries";
-import { notificationService } from "@tapizlabs/sdk/notifications";
-import type { NotificationCategory, NotificationTargetType } from "@tapizlabs/sdk/contracts";
+import { notificationService } from "@stative/sdk/notifications";
+import type { NotificationCategory, NotificationTargetType } from "@stative/sdk/contracts";
 import type { RecipientMode, SendNotificationModalManager, SendNotificationModalProps } from "./types";
 
 interface UseSendNotificationModalManagerArgs {

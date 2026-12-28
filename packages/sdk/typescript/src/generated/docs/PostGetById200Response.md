@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PostGetById200Response } from '@tapizlabs/sdk-generated-ts';
+import { PostGetById200Response } from '@stative/sdk-generated-ts';
 
 const instance: PostGetById200Response = {
     id,

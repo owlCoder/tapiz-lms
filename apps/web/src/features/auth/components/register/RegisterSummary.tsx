@@ -1,4 +1,4 @@
-import { Book, Hash, Mail, User } from "@tapizlabs/ui";
+import { Book, Hash, Mail, User } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { RegisterForm } from "../../../../utils/register";
 

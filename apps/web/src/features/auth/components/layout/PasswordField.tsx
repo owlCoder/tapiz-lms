@@ -1,5 +1,5 @@
 import { useState, type InputHTMLAttributes, type ReactNode } from "react";
-import { Eye, EyeOff, Lock } from "@tapizlabs/ui";
+import { Eye, EyeOff, Lock } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { AuthField } from "./AuthField";
 

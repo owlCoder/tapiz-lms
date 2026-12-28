@@ -1,4 +1,4 @@
-import { Check } from "@tapizlabs/ui";
+import { Check } from "@stative/ui";
 
 /** The box of a row that is itself the checkbox. */
 export function CheckMark({ checked }: { checked: boolean }) {

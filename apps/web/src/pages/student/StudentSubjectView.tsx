@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
 import { useMyAttendance, useStudentSessions } from "../../features/attendance";
 import { useEnrolledSubjects } from "../../features/subjects";
-import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, Clock, FileText, Users, GraduationCap, ChevronLeft, InfoBanner, Button, RefreshCw } from "@tapizlabs/ui";
+import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, Clock, FileText, Users, GraduationCap, ChevronLeft, InfoBanner, Button, RefreshCw } from "@stative/ui";
 import { PostList } from "../../features/posts/components";
 import { StudentFormsView } from "../../features/forms";
 import { StudentMaterialView } from "../../features/materials/components";

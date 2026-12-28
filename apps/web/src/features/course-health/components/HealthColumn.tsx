@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { EmptyState } from "@tapizlabs/ui";
+import { EmptyState } from "@stative/ui";
 
 interface HealthColumnProps {
   title: string;

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { BookOpen, FileText, Rows3, SegmentedTabs, Users, Zap } from "@tapizlabs/ui";
+import { BookOpen, FileText, Rows3, SegmentedTabs, Users, Zap } from "@stative/ui";
 import type { SearchFilter } from "../models/search";
 
 const ICONS = {

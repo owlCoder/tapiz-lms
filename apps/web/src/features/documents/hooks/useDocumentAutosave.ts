@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { env } from "../../../lib/env";
-import { documentService } from "@tapizlabs/sdk/documents";
-import { keepTokenFreshForUnload } from "@tapizlabs/sdk/auth";
+import { documentService } from "@stative/sdk/documents";
+import { keepTokenFreshForUnload } from "@stative/sdk/auth";
 import { sendKeepaliveRequest } from "../../../lib/keepaliveTransport";
 import type { TiptapDoc } from "../models/DocumentContent";
 import type { HeaderConfig, FooterConfig, PageConfig } from "../models/DocumentConfig";

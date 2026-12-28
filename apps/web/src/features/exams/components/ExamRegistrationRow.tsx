@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { ExamRegistration } from "@tapizlabs/sdk/exams";
+import type { ExamRegistration } from "@stative/sdk/exams";
 import { CheckMark } from "../../../shared/components/ui/CheckMark";
 import { formatDateTime, isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
 import { DateTimeField } from "../../../shared/components/ui/date/DateTimeField";

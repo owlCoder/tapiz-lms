@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DepartmentUsageList200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { DepartmentUsageList200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: DepartmentUsageList200ResponseInner = {
     departmentId,

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, FormError, Input, OfficeHours, Select, Textarea, X } from "@tapizlabs/ui";
-import type { SlotDto } from "@tapizlabs/sdk/office-hours";
+import { BaseModal, Button, Check, FormError, Input, OfficeHours, Select, Textarea, X } from "@stative/ui";
+import type { SlotDto } from "@stative/sdk/office-hours";
 import { Stepper } from "../../../shared/components/ui/Stepper";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";

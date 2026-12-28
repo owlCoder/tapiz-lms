@@ -1,4 +1,4 @@
-import { Button, Plus, Select } from "@tapizlabs/ui";
+import { Button, Plus, Select } from "@stative/ui";
 import { NewScoreColumnForm } from "../../../../../scoresheet";
 import type { QuizFormState, ScoreColumnOption } from "./types";
 

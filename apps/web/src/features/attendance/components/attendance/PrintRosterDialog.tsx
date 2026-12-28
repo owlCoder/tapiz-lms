@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, FieldLabel, Printer, Select, X } from "@tapizlabs/ui";
+import { BaseModal, Button, FieldLabel, Printer, Select, X } from "@stative/ui";
 import type { Session } from "../../../../shared/models/Session";
 import { sessionOptionDetails } from "../../sessionOptionLabel";
 

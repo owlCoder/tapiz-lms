@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Book, Button, EmptyState } from "@tapizlabs/ui";
+import { Book, Button, EmptyState } from "@stative/ui";
 import { assistantRoutes } from "../../../app/routing/routeCatalog";
 import { useNamespace } from "../../../i18n/useNamespace";
 

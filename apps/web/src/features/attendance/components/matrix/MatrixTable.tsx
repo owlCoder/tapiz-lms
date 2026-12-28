@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { Check, Hourglass } from "@tapizlabs/ui";
+import { Check, Hourglass } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { dateLocale } from "../../../../utils/date";
 import type { Mark, MatrixRow, Term } from "./matrixModel";

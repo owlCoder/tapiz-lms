@@ -1,5 +1,5 @@
-import { Button, Surface } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { Button, Surface } from "@stative/ui";
+import * as Icon from "@stative/ui";
 import { useTranslation } from "react-i18next";
 
 interface AttemptErrorStateProps {

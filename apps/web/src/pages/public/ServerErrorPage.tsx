@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Button, Home, RefreshCw } from "@tapizlabs/ui";
+import { Button, Home, RefreshCw } from "@stative/ui";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useAuth } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";

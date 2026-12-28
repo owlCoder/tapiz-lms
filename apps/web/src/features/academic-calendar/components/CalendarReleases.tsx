@@ -1,4 +1,4 @@
-import { Button, Clock, Panel, Trash } from "@tapizlabs/ui";
+import { Button, Clock, Panel, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { formatDateTime } from "../../../utils/date";
 import type { ReleaseCalendarEntry } from "../types";

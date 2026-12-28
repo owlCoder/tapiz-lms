@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useToast } from "../../../shared/hooks/useToast";
 import { qk } from "../../../shared/queryKeys";
-import { bulkGradeImportService } from "@tapizlabs/sdk/grades";
+import { bulkGradeImportService } from "@stative/sdk/grades";
 import { selectCommitRows } from "../models/bulkGradeImport.helpers";
 import { getApiErrorMessage, getApiErrorStatus } from "../../../shared/hooks/apiErrorDetails";
 import type {

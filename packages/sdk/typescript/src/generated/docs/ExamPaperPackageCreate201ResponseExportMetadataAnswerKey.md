@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExamPaperPackageCreate201ResponseExportMetadataAnswerKey } from '@tapizlabs/sdk-generated-ts';
+import { ExamPaperPackageCreate201ResponseExportMetadataAnswerKey } from '@stative/sdk-generated-ts';
 
 const instance: ExamPaperPackageCreate201ResponseExportMetadataAnswerKey = {
     format,

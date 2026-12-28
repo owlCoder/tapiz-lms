@@ -6,7 +6,7 @@ import { NewSessionDialog } from "./NewSessionDialog";
 import type { Session } from "../../../../shared/models/Session";
 
 const { roster, generate } = vi.hoisted(() => ({ roster: vi.fn(), generate: vi.fn() }));
-vi.mock("@tapizlabs/sdk/attendance", () => ({ attendanceService: { getSessionRoster: roster }, sessionService: { generate } }));
+vi.mock("@stative/sdk/attendance", () => ({ attendanceService: { getSessionRoster: roster }, sessionService: { generate } }));
 vi.mock("../../../../utils/date", () => ({ dateLocale: () => "en-US" }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string, options?: { count?: number }) => options?.count !== undefined ? `${key}:${options.count}` : key }) }));
 vi.mock("../../../../shared/hooks/useApiError", () => ({ useApiError: () => ({ resolveApiError: () => "Request failed" }) }));

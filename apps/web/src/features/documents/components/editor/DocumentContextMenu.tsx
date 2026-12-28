@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import type { Editor } from "@tiptap/react";
 import { NodeSelection } from "@tiptap/pm/state";
-import * as Icon from "@tapizlabs/ui";
+import * as Icon from "@stative/ui";
 import { ScissorsIcon } from "./editorIcons";
 import { useClipboardActions } from "./useClipboardActions";
 

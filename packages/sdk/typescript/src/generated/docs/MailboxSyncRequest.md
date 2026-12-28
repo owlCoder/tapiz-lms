@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxSyncRequest } from '@tapizlabs/sdk-generated-ts';
+import { MailboxSyncRequest } from '@stative/sdk-generated-ts';
 
 const instance: MailboxSyncRequest = {
     accountId,

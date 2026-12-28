@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { EmptyState, FieldLabel, FormError, GraduationCap, Select } from "@tapizlabs/ui";
+import { EmptyState, FieldLabel, FormError, GraduationCap, Select } from "@stative/ui";
 import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { DrawnQuestionsList, ExamDrawControls, TagDistributionPanel, useExamDrawManager } from "./exam-draw-view";
 

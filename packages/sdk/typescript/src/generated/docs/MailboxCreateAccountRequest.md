@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxCreateAccountRequest } from '@tapizlabs/sdk-generated-ts';
+import { MailboxCreateAccountRequest } from '@stative/sdk-generated-ts';
 
 const instance: MailboxCreateAccountRequest = {
     imapHost,

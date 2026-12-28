@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthGetAssistantEmailPreferences200Response } from '@tapizlabs/sdk-generated-ts';
+import { AuthGetAssistantEmailPreferences200Response } from '@stative/sdk-generated-ts';
 
 const instance: AuthGetAssistantEmailPreferences200Response = {
     sessionSummaryEmailEnabled,

@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DataQualityRunList200Response } from '@tapizlabs/sdk-generated-ts';
+import { DataQualityRunList200Response } from '@stative/sdk-generated-ts';
 
 const instance: DataQualityRunList200Response = {
     data,

@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { IntegrationCatalogList200ResponseProvidersInner } from '@tapizlabs/sdk-generated-ts';
+import { IntegrationCatalogList200ResponseProvidersInner } from '@stative/sdk-generated-ts';
 
 const instance: IntegrationCatalogList200ResponseProvidersInner = {
     provider,

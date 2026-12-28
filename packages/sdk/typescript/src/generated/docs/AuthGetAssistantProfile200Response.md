@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthGetAssistantProfile200Response } from '@tapizlabs/sdk-generated-ts';
+import { AuthGetAssistantProfile200Response } from '@stative/sdk-generated-ts';
 
 const instance: AuthGetAssistantProfile200Response = {
     email,

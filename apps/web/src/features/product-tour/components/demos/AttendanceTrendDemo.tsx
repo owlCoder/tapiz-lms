@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Surface } from "@tapizlabs/ui";
+import { Surface } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockAttendanceTrend } from "../../models/mockAttendanceTrend";
 

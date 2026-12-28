@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxTestConnectionRequestOneOf1 } from '@tapizlabs/sdk-generated-ts';
+import { MailboxTestConnectionRequestOneOf1 } from '@stative/sdk-generated-ts';
 
 const instance: MailboxTestConnectionRequestOneOf1 = {
     accountId,

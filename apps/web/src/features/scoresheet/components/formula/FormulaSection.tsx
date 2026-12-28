@@ -1,7 +1,7 @@
 // Wrapper section that shows the formula input when a formula column is selected.
 import { Column } from "../../../../shared/models/Column";
 import { FormulaBuilder } from "./FormulaBuilder";
-import { Check, FormError } from "@tapizlabs/ui";
+import { Check, FormError } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface FormulaSectionProps {

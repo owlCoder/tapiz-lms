@@ -1,4 +1,4 @@
-import { Check } from "@tapizlabs/ui";
+import { Check } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { ACCENTS, useAccent } from "../../hooks/useAccent";
 import "./accent-swatches.css";

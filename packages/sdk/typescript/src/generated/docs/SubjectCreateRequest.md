@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SubjectCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { SubjectCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: SubjectCreateRequest = {
     name,

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ContentLibraryTaxonomyRenameRequest } from '@tapizlabs/sdk-generated-ts';
+import { ContentLibraryTaxonomyRenameRequest } from '@stative/sdk-generated-ts';
 
 const instance: ContentLibraryTaxonomyRenameRequest = {
     name,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, ConfirmDialog, EmptyState, Layers, Plus, Trash } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, Layers, Plus, Trash } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { ListDetail } from "../../../../shared/components/ui/ListDetail";
 import { ScreenTitle } from "../../../../shared/components/ui/ScreenTitle";

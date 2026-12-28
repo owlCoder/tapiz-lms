@@ -1,4 +1,4 @@
-import { configureTapizSdk } from "@tapizlabs/sdk/config";
+import { configureTapizSdk } from "@stative/sdk/config";
 import { env } from "./env";
 
 export function configureAppSdk(appEnv: typeof env) {

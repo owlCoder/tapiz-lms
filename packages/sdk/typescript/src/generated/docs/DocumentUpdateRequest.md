@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentUpdateRequest } from '@tapizlabs/sdk-generated-ts';
+import { DocumentUpdateRequest } from '@stative/sdk-generated-ts';
 
 const instance: DocumentUpdateRequest = {
     title,

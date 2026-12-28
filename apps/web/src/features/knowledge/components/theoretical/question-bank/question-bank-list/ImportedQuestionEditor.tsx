@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Input, Plus, Select, Textarea, Trash } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Input, Plus, Select, Textarea, Trash } from "@stative/ui";
+import { Button } from "@stative/ui";
 import { ImportedOptionRow } from "./ImportedOptionRow";
 import type { ImportedQuestionEditorProps, QuestionType } from "./types";
 import { ensureValidOptions, getTagsCsv, parseTagsCsv } from "./utils";

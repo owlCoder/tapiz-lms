@@ -1,6 +1,6 @@
 export { AuditLogList } from "./components/AuditLogList";
 export { AuditActionFilter } from "./components/AuditActionFilter";
-import { auditService as sdkAuditService } from "@tapizlabs/sdk/audit";
+import { auditService as sdkAuditService } from "@stative/sdk/audit";
 import type { AuditPageResult } from "./models/auditModels";
 
 export type {  AuditPageResult,  } from "./models/auditModels";

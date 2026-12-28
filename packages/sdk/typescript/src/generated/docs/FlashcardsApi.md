@@ -35,7 +35,7 @@ import {
     FlashcardsApi,
     Configuration,
     FlashcardCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -92,7 +92,7 @@ const { status, data } = await apiInstance.flashcardCreate(
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -149,7 +149,7 @@ const { status, data } = await apiInstance.flashcardDelete(
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -203,7 +203,7 @@ import {
     FlashcardsApi,
     Configuration,
     FlashcardSetCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -257,7 +257,7 @@ const { status, data } = await apiInstance.flashcardSetCreate(
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -310,7 +310,7 @@ const { status, data } = await apiInstance.flashcardSetDelete(
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -357,7 +357,7 @@ import {
     FlashcardsApi,
     Configuration,
     FlashcardSetUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -415,7 +415,7 @@ import {
     FlashcardsApi,
     Configuration,
     MaterialCreatePublicTokenRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -472,7 +472,7 @@ const { status, data } = await apiInstance.flashcardShareLinkCreate(
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -525,7 +525,7 @@ const { status, data } = await apiInstance.flashcardShareLinkGet(
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -579,7 +579,7 @@ import {
     FlashcardsApi,
     Configuration,
     FlashcardUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -640,7 +640,7 @@ const { status, data } = await apiInstance.flashcardUpdate(
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -694,7 +694,7 @@ No authorization required
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -748,7 +748,7 @@ import {
     FlashcardsApi,
     Configuration,
     PublishedFlashcardSetCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -805,7 +805,7 @@ const { status, data } = await apiInstance.publishedFlashcardSetCreate(
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -858,7 +858,7 @@ const { status, data } = await apiInstance.publishedFlashcardSetDelete(
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -905,7 +905,7 @@ import {
     FlashcardsApi,
     Configuration,
     PublishedFlashcardSetPublishRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -962,7 +962,7 @@ const { status, data } = await apiInstance.publishedFlashcardSetPublish(
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);
@@ -1015,7 +1015,7 @@ const { status, data } = await apiInstance.studentPublishedFlashcardCards(
 import {
     FlashcardsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FlashcardsApi(configuration);

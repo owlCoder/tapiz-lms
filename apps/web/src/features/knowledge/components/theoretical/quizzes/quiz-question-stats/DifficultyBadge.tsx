@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { StatusBadge } from "@tapizlabs/ui";
+import { StatusBadge } from "@stative/ui";
 import { DIFFICULTY_LABEL_KEYS, DIFFICULTY_VARIANTS } from "./constants";
 import type { DifficultyBadgeProps } from "./types";
 

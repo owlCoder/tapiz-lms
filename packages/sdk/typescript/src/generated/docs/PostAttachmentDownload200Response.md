@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PostAttachmentDownload200Response } from '@tapizlabs/sdk-generated-ts';
+import { PostAttachmentDownload200Response } from '@stative/sdk-generated-ts';
 
 const instance: PostAttachmentDownload200Response = {
     url,

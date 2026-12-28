@@ -1,9 +1,9 @@
 // Presentational preview table for student roster import rows.
 import { useMemo } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { DataTable, EmptyState, Users } from "@tapizlabs/ui";
-import type { Column } from "@tapizlabs/ui";
-import type { StudentImportRowDto } from "@tapizlabs/sdk/admin";
+import { DataTable, EmptyState, Users } from "@stative/ui";
+import type { Column } from "@stative/ui";
+import type { StudentImportRowDto } from "@stative/sdk/admin";
 
 interface StudentImportPreviewTableProps {
   rows: StudentImportRowDto[];

@@ -38,7 +38,7 @@ import {
     DecksApi,
     Configuration,
     DocumentAcquireLeaseRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -99,7 +99,7 @@ import {
     DecksApi,
     Configuration,
     DeckCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -154,7 +154,7 @@ const { status, data } = await apiInstance.deckCreate(
 import {
     DecksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -211,7 +211,7 @@ import {
     DecksApi,
     Configuration,
     DeckDuplicateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -269,7 +269,7 @@ const { status, data } = await apiInstance.deckDuplicate(
 import {
     DecksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -325,7 +325,7 @@ import {
     DecksApi,
     Configuration,
     DocumentExportArchiveBulkRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -381,7 +381,7 @@ import {
     DecksApi,
     Configuration,
     DocumentFolderCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -436,7 +436,7 @@ const { status, data } = await apiInstance.deckFolderCreate(
 import {
     DecksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -492,7 +492,7 @@ import {
     DecksApi,
     Configuration,
     DocumentFolderMoveRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -551,7 +551,7 @@ import {
     DecksApi,
     Configuration,
     FormShareRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -609,7 +609,7 @@ const { status, data } = await apiInstance.deckFolderShare(
 import {
     DecksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -668,7 +668,7 @@ import {
     DecksApi,
     Configuration,
     DocumentFolderUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -726,7 +726,7 @@ const { status, data } = await apiInstance.deckFolderUpdate(
 import {
     DecksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -781,7 +781,7 @@ const { status, data } = await apiInstance.deckGetById(
 import {
     DecksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -837,7 +837,7 @@ import {
     DecksApi,
     Configuration,
     DocumentMoveRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -897,7 +897,7 @@ import {
     DecksApi,
     Configuration,
     DocumentAcquireLeaseRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -958,7 +958,7 @@ import {
     DecksApi,
     Configuration,
     DocumentAcquireLeaseRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -1017,7 +1017,7 @@ import {
     DecksApi,
     Configuration,
     DeckSetLockRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -1076,7 +1076,7 @@ import {
     DecksApi,
     Configuration,
     FormShareRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -1134,7 +1134,7 @@ const { status, data } = await apiInstance.deckShare(
 import {
     DecksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -1188,7 +1188,7 @@ const { status, data } = await apiInstance.deckTree(
 import {
     DecksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
@@ -1247,7 +1247,7 @@ import {
     DecksApi,
     Configuration,
     DeckUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);

@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { BulkGradeImportPreview200Response } from '@tapizlabs/sdk-generated-ts';
+import { BulkGradeImportPreview200Response } from '@stative/sdk-generated-ts';
 
 const instance: BulkGradeImportPreview200Response = {
     sheetId,

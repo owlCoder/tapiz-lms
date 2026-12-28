@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SubjectGetAll200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { SubjectGetAll200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: SubjectGetAll200ResponseInner = {
     id,

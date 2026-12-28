@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { solveChallengeWorkers, type Challenge } from "altcha-lib";
-import { authService } from "@tapizlabs/sdk/auth";
+import { authService } from "@stative/sdk/auth";
 
 export type BotCheckStatus = "off" | "working" | "done" | "failed" | "insecure";
 

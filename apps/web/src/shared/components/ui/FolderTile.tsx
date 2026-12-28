@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ActionMenu, Folder, Ellipsis } from "@tapizlabs/ui";
+import { ActionMenu, Folder, Ellipsis } from "@stative/ui";
 import type { LibraryFolder } from "./LibraryFrame.types";
 
 interface FolderTileProps {

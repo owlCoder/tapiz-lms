@@ -1,7 +1,7 @@
 // Attendance of a subject as one table: students down, terms across.
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ActionMenu, CheckSquare, EmptyState, InfoBanner, Pdf, Printer, QrCode, Button, Search, UserMinus, Users, Activity } from "@tapizlabs/ui";
+import { ActionMenu, CheckSquare, EmptyState, InfoBanner, Pdf, Printer, QrCode, Button, Search, UserMinus, Users, Activity } from "@stative/ui";
 import { assistantRoutes } from "../../../app/routing/routeCatalog";
 import { usePdfExport } from "../../../features/analytics";
 import {

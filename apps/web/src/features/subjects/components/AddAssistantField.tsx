@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Avatar, Button, Input, UserPlus } from "@tapizlabs/ui";
+import { Avatar, Button, Input, UserPlus } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useAddAssistant, useAllAssistants } from "../hooks/useSubjectQueries";
 

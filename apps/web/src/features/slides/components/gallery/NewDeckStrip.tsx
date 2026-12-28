@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Grid, Plus, Spinner } from "@tapizlabs/ui";
+import { Grid, Plus, Spinner } from "@stative/ui";
 import { DECK_TEMPLATES } from "../../templates/deckTemplates";
 import { DeckThemePreview } from "../browser/DeckThemePreview";
 

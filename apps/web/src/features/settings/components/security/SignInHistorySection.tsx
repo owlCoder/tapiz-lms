@@ -1,4 +1,4 @@
-import { Button, EmptyState, History, Laptop, RefreshCw, StatusBadge, WarningTriangle } from "@tapizlabs/ui";
+import { Button, EmptyState, History, Laptop, RefreshCw, StatusBadge, WarningTriangle } from "@stative/ui";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useSignIns } from "../../hooks/useSignIns";

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Input, Slider } from "@tapizlabs/ui";
+import { Input, Slider } from "@stative/ui";
 import type { DeckSaveStatus } from "../../../hooks";
 import type { ElementAlign } from "../../editor/useDeckEditorManager";
 import type { TextFormatting } from "../../editor/textElementFormat";

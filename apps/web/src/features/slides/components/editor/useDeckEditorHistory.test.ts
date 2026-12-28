@@ -1,6 +1,6 @@
 import { renderHook, act } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { EMPTY_DECK_CONTENT } from "@tapizlabs/sdk/contracts";
+import { EMPTY_DECK_CONTENT } from "@stative/sdk/contracts";
 import type { DeckDraft } from "../../hooks";
 import { useDeckHistory } from "./useDeckHistory";
 import { useDeckSelection } from "./useDeckSelection";

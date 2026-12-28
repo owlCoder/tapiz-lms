@@ -1,5 +1,5 @@
-import type { Team } from "@tapizlabs/sdk/teams";
-import { Avatar, Button, EmptyState, Panel, UserPlus, Users, X } from "@tapizlabs/ui";
+import type { Team } from "@stative/sdk/teams";
+import { Avatar, Button, EmptyState, Panel, UserPlus, Users, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { fullName, indexLabel } from "../../../utils/studentNames";
 

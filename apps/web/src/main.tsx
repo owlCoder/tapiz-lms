@@ -8,7 +8,7 @@ async function bootstrap(): Promise<void> {
     // Imported from JS, not via `@import` in index.css: Tailwind inlines CSS imports without
     // rebasing their relative url()s, so the Inter files resolved to /assets/files/*.woff2 and the
     // SPA rewrite answered with index.html. Through Vite's own CSS pipeline the fonts are emitted.
-    import("@tapizlabs/ui/fonts.css"),
+    import("@stative/ui/fonts.css"),
   ]);
 
   const [

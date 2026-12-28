@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { EmptyState, Panel } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { EmptyState, Panel } from "@stative/ui";
+import * as Icon from "@stative/ui";
 import { useMyTeam } from "../hooks/useTeams";
 import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";

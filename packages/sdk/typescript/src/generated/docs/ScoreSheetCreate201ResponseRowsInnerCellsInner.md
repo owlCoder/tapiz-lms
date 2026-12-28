@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ScoreSheetCreate201ResponseRowsInnerCellsInner } from '@tapizlabs/sdk-generated-ts';
+import { ScoreSheetCreate201ResponseRowsInnerCellsInner } from '@stative/sdk-generated-ts';
 
 const instance: ScoreSheetCreate201ResponseRowsInnerCellsInner = {
     id,

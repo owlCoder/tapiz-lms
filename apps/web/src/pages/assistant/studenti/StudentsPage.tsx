@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { BaseModal, Button, Clock, UserPlus } from "@tapizlabs/ui";
+import { BaseModal, Button, Clock, UserPlus } from "@stative/ui";
 import {
   PendingStudentsPanel,
   RegisteredStudentsPanel,

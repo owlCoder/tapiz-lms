@@ -1,4 +1,4 @@
-import { Button, ChevronRight, EmptyState, Eye, FileText } from "@tapizlabs/ui";
+import { Button, ChevronRight, EmptyState, Eye, FileText } from "@stative/ui";
 import { AttemptAnswerPanel } from "./AttemptAnswerPanel";
 import { formatAttemptDate, formatScorePercent } from "./utils";
 import type { StudentGroup } from "./types";

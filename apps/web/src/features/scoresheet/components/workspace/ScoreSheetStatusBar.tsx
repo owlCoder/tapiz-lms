@@ -1,4 +1,4 @@
-import { InfoBanner } from "@tapizlabs/ui";
+import { InfoBanner } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface ScoreSheetStatusBarProps {

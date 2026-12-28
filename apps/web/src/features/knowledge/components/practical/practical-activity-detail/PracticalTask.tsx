@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { practicalService } from "@tapizlabs/sdk/knowledge";
-import { Button, ConfirmDialog, Download, FileDropzone, FileText, Trash } from "@tapizlabs/ui";
+import { practicalService } from "@stative/sdk/knowledge";
+import { Button, ConfirmDialog, Download, FileDropzone, FileText, Trash } from "@stative/ui";
 import { useApiError } from "../../../../../shared/hooks/useApiError";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { qk } from "../../../../../shared/queryKeys";

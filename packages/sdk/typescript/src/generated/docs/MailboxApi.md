@@ -29,7 +29,7 @@ import {
     MailboxApi,
     Configuration,
     MailboxCreateAccountRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -83,7 +83,7 @@ const { status, data } = await apiInstance.mailboxCreateAccount(
 import {
     MailboxApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -137,7 +137,7 @@ void (empty response body)
 import {
     MailboxApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -201,7 +201,7 @@ void (empty response body)
 import {
     MailboxApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -265,7 +265,7 @@ const { status, data } = await apiInstance.mailboxGetAttachment(
 import {
     MailboxApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -326,7 +326,7 @@ const { status, data } = await apiInstance.mailboxGetMessageBody(
 import {
     MailboxApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -372,7 +372,7 @@ This endpoint does not have any parameters.
 import {
     MailboxApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -427,7 +427,7 @@ const { status, data } = await apiInstance.mailboxListFolders(
 import {
     MailboxApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -491,7 +491,7 @@ const { status, data } = await apiInstance.mailboxListMessages(
 import {
     MailboxApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -538,7 +538,7 @@ import {
     MailboxApi,
     Configuration,
     MailboxSendRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -595,7 +595,7 @@ import {
     MailboxApi,
     Configuration,
     MailboxSetFlagsRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -661,7 +661,7 @@ import {
     MailboxApi,
     Configuration,
     MailboxSyncRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);
@@ -718,7 +718,7 @@ import {
     MailboxApi,
     Configuration,
     MailboxTestConnectionRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new MailboxApi(configuration);

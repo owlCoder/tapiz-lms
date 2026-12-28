@@ -6,10 +6,10 @@ import {
   FieldLabel,
   SegmentedTabs,
   X,
-} from "@tapizlabs/ui";
-import type { ExamPaperDifficulty } from "@tapizlabs/sdk/exams";
+} from "@stative/ui";
+import type { ExamPaperDifficulty } from "@stative/sdk/exams";
 import { useState } from "react";
-import { ChevronsDown, ChevronsUp, HelpCircle, Minus } from "@tapizlabs/ui";
+import { ChevronsDown, ChevronsUp, HelpCircle, Minus } from "@stative/ui";
 
 export interface QuestionMetadata {
   outcome: string;

@@ -1,6 +1,6 @@
 # Tapiz LMS public pages
 
-Neutral greys, ink and steel blue from the app's theme (`@tapizlabs/ui`) and Geist for all text. Examples show
+Neutral greys, ink and steel blue from the app's theme (`@stative/ui`) and Geist for all text. Examples show
 dated days (`ExampleAgenda`), never a numbered week: a semester has no fixed length. Every button and link that acts carries an icon next to its
 text.
 

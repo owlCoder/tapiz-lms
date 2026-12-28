@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SisConnectorRun200Response } from '@tapizlabs/sdk-generated-ts';
+import { SisConnectorRun200Response } from '@stative/sdk-generated-ts';
 
 const instance: SisConnectorRun200Response = {
     run,

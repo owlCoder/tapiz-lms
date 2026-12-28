@@ -5,7 +5,7 @@ import { CommandPalette } from "../../../features/search";
 import { useCommandPalette } from "../../../features/search";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
-import { keepTokenFreshForUnload } from "@tapizlabs/sdk/auth";
+import { keepTokenFreshForUnload } from "@stative/sdk/auth";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { TopBar } from "./shell/TopBar";
 import { findActiveItem } from "./shell/activeNav";

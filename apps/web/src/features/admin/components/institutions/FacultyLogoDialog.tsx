@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { adminService } from "@tapizlabs/sdk/admin";
-import { BaseModal, Button, Check, FileUpload, FormError, Image, Trash, X } from "@tapizlabs/ui";
+import { adminService } from "@stative/sdk/admin";
+import { BaseModal, Button, Check, FileUpload, FormError, Image, Trash, X } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { LOGO_TYPES, MAX_LOGO_BYTES, readLogo } from "./logoFile";

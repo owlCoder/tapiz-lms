@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Play, UserPlus } from "@tapizlabs/ui";
+import { Play, UserPlus } from "@stative/ui";
 import {
   CtaBand,
   FaqSection,

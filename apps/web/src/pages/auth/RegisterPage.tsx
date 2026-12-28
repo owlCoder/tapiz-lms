@@ -3,13 +3,13 @@ import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { authService } from "@tapizlabs/sdk/auth";
+import { authService } from "@stative/sdk/auth";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
 import { AuthHeading, AuthLayout, PendingApprovalView, RegisterProgress, RegisterSidePanel, Step0StudyDetails, Step1, Step1Institution, Step2 } from "../../features/auth";
-import { Check, ArrowLeft, ArrowRight, Faculty, GraduationCap, Lock, Shield, User } from "@tapizlabs/ui";
+import { Check, ArrowLeft, ArrowRight, Faculty, GraduationCap, Lock, Shield, User } from "@stative/ui";
 import { BotCheck, useBotCheck } from "../../features/auth/bot-check";
-import { FormError } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { FormError } from "@stative/ui";
+import { Button } from "@stative/ui";
 import { useApiError } from "../../shared/hooks/useApiError";
 
 const STEP_ICONS = [Faculty, GraduationCap, User, Shield];

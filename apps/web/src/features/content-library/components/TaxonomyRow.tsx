@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { ContentLibraryTaxonomy } from "@tapizlabs/sdk/content-library";
-import { Button, Check, Edit, Folder, Tag, Trash, X } from "@tapizlabs/ui";
+import type { ContentLibraryTaxonomy } from "@stative/sdk/content-library";
+import { Button, Check, Edit, Folder, Tag, Trash, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface TaxonomyRowProps {

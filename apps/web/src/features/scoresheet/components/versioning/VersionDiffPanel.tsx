@@ -1,6 +1,6 @@
 // VersionDiffModal.tsx
 import { useEffect, useMemo, useState } from "react";
-import { BaseModal, Compare } from "@tapizlabs/ui";
+import { BaseModal, Compare } from "@stative/ui";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
 import { Pagination } from "../../../../shared/components/shared/Pagination";

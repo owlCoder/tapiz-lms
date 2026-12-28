@@ -1,4 +1,4 @@
-import { Input, Lock, Maximize, Minimize, SearchInput, Table } from "@tapizlabs/ui";
+import { Input, Lock, Maximize, Minimize, SearchInput, Table } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { ToolButton } from "../../../../shared/components/ui/ToolButton";
 import type { ScoreSheetToolbarProps } from "./scoreSheetToolbar.types";

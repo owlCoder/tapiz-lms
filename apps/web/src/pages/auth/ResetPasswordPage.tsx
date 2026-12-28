@@ -3,10 +3,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { authService } from "@tapizlabs/sdk/auth";
-import { Lock, ArrowLeft, ArrowRight, CheckCircle, Info } from "@tapizlabs/ui";
-import { FormError } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { authService } from "@stative/sdk/auth";
+import { Lock, ArrowLeft, ArrowRight, CheckCircle, Info } from "@stative/ui";
+import { FormError } from "@stative/ui";
+import { Button } from "@stative/ui";
 import { AuthHeading, AuthLayout, PasswordField, PasswordMatch, PasswordStrength, resetPasswordSchema, type ResetPasswordFields } from "../../features/auth";
 
 export default function ResetPasswordPage() {

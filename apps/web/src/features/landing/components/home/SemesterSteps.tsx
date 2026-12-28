@@ -1,4 +1,4 @@
-import { Calendar, ClipboardCheck, History, QrCode, Trophy } from "@tapizlabs/ui";
+import { Calendar, ClipboardCheck, History, QrCode, Trophy } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionTitle } from "../site/SectionTitle";
 

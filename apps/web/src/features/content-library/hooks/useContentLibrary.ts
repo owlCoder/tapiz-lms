@@ -7,7 +7,7 @@ import {
   type ContentReferenceInput,
   type ContentType,
   type TaxonomyKind,
-} from "@tapizlabs/sdk/content-library";
+} from "@stative/sdk/content-library";
 
 export interface ContentLibraryFilters {
   state?: CollectionState;

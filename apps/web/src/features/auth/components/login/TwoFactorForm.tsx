@@ -1,9 +1,9 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect, KeyboardEvent, ClipboardEvent } from "react";
 
-import { Check, ArrowLeft, Key, Shield } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
-import { FormError } from "@tapizlabs/ui";
+import { Check, ArrowLeft, Key, Shield } from "@stative/ui";
+import { Button } from "@stative/ui";
+import { FormError } from "@stative/ui";
 import { AuthField } from "../layout/AuthField";
 import { AuthHeading } from "../layout/AuthHeading";
 

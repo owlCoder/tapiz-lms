@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AcademicCalendarList200ResponseBlackoutsInner } from '@tapizlabs/sdk-generated-ts';
+import { AcademicCalendarList200ResponseBlackoutsInner } from '@stative/sdk-generated-ts';
 
 const instance: AcademicCalendarList200ResponseBlackoutsInner = {
     id,

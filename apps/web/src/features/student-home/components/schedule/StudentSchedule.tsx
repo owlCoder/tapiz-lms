@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Download, InfoBanner } from "@tapizlabs/ui";
+import { Button, Download, InfoBanner } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { ScreenTitle } from "../../../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { SyllabusWeek } from "@tapizlabs/sdk/syllabus";
-import { Book, Button, ConfirmDialog, EmptyState, Panel, Plus, Trash } from "@tapizlabs/ui";
+import type { SyllabusWeek } from "@stative/sdk/syllabus";
+import { Book, Button, ConfirmDialog, EmptyState, Panel, Plus, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";

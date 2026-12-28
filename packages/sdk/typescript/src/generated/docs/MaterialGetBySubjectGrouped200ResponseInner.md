@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MaterialGetBySubjectGrouped200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { MaterialGetBySubjectGrouped200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: MaterialGetBySubjectGrouped200ResponseInner = {
     id,

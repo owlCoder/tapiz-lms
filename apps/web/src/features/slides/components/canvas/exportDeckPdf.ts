@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas-pro";
-import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts";
+import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@stative/sdk/contracts";
 import { SlideCanvas } from "./SlideCanvas";
 import { DeckImageProvider } from "./DeckImageContext";
 import type { DeckPrintPageElement } from "./DeckPrintLayer";

@@ -2,7 +2,7 @@
 // grouping all edits within a 5-minute window into one version.
 import { useRef, useCallback, useEffect } from "react";
 import { SheetFull } from "../../../shared/models/SheetFull";
-import { sheetVersionService } from "@tapizlabs/sdk/score-sheets";
+import { sheetVersionService } from "@stative/sdk/score-sheets";
 
 const DEBOUNCE_MS = 5 * 60 * 1000; // 5 minutes
 

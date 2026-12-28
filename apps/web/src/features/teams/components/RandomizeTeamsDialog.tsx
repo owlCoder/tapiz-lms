@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BaseModal, Button, FormError, Input, Layers, Repeat, Users, X } from "@tapizlabs/ui";
+import { BaseModal, Button, FormError, Input, Layers, Repeat, Users, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 import { SettingRow } from "../../../shared/components/ui/SettingRow";

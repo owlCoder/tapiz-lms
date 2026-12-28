@@ -1,5 +1,5 @@
-import type { CourseDesignNode, CourseDesignWorkspace } from "@tapizlabs/sdk/course-design";
-import { Activity, Button, Check, CheckSquare, Edit, EmptyState, Panel, WarningTriangle } from "@tapizlabs/ui";
+import type { CourseDesignNode, CourseDesignWorkspace } from "@stative/sdk/course-design";
+import { Activity, Button, Check, CheckSquare, Edit, EmptyState, Panel, WarningTriangle } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { ChangeValue } from "./ChangeValue";
 

@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { Button, Clock, Download, FileText, Folder, WarningTriangle } from "@tapizlabs/ui";
+import { Button, Clock, Download, FileText, Folder, WarningTriangle } from "@stative/ui";
 import { PublicNotice } from "../../shared/components/ui/PublicNotice";
 import { PublicPageShell } from "../../shared/components/ui/PublicPageShell";
 import { useNamespace } from "../../i18n/useNamespace";

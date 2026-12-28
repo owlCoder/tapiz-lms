@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Check, Search } from "@tapizlabs/ui";
-import type { CoursePreviewViewer } from "@tapizlabs/sdk/course-preview";
+import { Check, Search } from "@stative/ui";
+import type { CoursePreviewViewer } from "@stative/sdk/course-preview";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { matchesQuery } from "../../../utils/search";
 

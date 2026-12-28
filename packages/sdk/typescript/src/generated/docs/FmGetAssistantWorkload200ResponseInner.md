@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FmGetAssistantWorkload200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { FmGetAssistantWorkload200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: FmGetAssistantWorkload200ResponseInner = {
     assistantId,

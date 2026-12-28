@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { StatusBadge } from "@tapizlabs/ui";
-import { quizService } from "@tapizlabs/sdk/knowledge";
+import { StatusBadge } from "@stative/ui";
+import { quizService } from "@stative/sdk/knowledge";
 import { qk } from "../../../../../shared/queryKeys";
 import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { InspectorSection } from "../../../../../shared/components/ui/InspectorSection";

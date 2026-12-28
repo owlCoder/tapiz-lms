@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentTemplateGet200ResponseFooterConfig } from '@tapizlabs/sdk-generated-ts';
+import { DocumentTemplateGet200ResponseFooterConfig } from '@stative/sdk-generated-ts';
 
 const instance: DocumentTemplateGet200ResponseFooterConfig = {
     customText,

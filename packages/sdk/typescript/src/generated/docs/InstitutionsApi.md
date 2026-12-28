@@ -37,7 +37,7 @@ import {
     InstitutionsApi,
     Configuration,
     FmActivateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -96,7 +96,7 @@ import {
     InstitutionsApi,
     Configuration,
     FmActivateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -155,7 +155,7 @@ import {
     InstitutionsApi,
     Configuration,
     AdminInstitutionCreateChairRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -210,7 +210,7 @@ import {
     InstitutionsApi,
     Configuration,
     AdminInstitutionCreateDepartmentRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -265,7 +265,7 @@ import {
     InstitutionsApi,
     Configuration,
     AdminInstitutionCreateFacultyRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -320,7 +320,7 @@ import {
     InstitutionsApi,
     Configuration,
     AdminInstitutionCreateUniversityRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -374,7 +374,7 @@ const { status, data } = await apiInstance.adminInstitutionCreateUniversity(
 import {
     InstitutionsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -429,7 +429,7 @@ const { status, data } = await apiInstance.adminInstitutionDeleteChair(
 import {
     InstitutionsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -484,7 +484,7 @@ const { status, data } = await apiInstance.adminInstitutionDeleteDepartment(
 import {
     InstitutionsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -540,7 +540,7 @@ const { status, data } = await apiInstance.adminInstitutionDeleteFaculty(
 import {
     InstitutionsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -596,7 +596,7 @@ const { status, data } = await apiInstance.adminInstitutionDeleteUniversity(
 import {
     InstitutionsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -650,7 +650,7 @@ const { status, data } = await apiInstance.adminInstitutionListChairsByDepartmen
 import {
     InstitutionsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -705,7 +705,7 @@ import {
     InstitutionsApi,
     Configuration,
     AdminInstitutionUpdateChairRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -764,7 +764,7 @@ import {
     InstitutionsApi,
     Configuration,
     AdminInstitutionUpdateDepartmentRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -823,7 +823,7 @@ import {
     InstitutionsApi,
     Configuration,
     AdminInstitutionUpdateFacultyRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -882,7 +882,7 @@ import {
     InstitutionsApi,
     Configuration,
     AdminInstitutionUpdateUniversityRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -940,7 +940,7 @@ const { status, data } = await apiInstance.adminInstitutionUpdateUniversity(
 import {
     InstitutionsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -992,7 +992,7 @@ const { status, data } = await apiInstance.institutionListChairsByDepartment(
 import {
     InstitutionsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -1044,7 +1044,7 @@ const { status, data } = await apiInstance.institutionListDepartmentsByFaculty(
 import {
     InstitutionsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -1095,7 +1095,7 @@ No authorization required
 import {
     InstitutionsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);
@@ -1147,7 +1147,7 @@ No authorization required
 import {
     InstitutionsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new InstitutionsApi(configuration);

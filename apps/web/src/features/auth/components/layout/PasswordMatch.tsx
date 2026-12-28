@@ -1,4 +1,4 @@
-import { CheckCircle, Info } from "@tapizlabs/ui";
+import { CheckCircle, Info } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 /** Says under the second password field whether the two agree. */

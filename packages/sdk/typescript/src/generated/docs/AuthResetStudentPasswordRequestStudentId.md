@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthResetStudentPasswordRequestStudentId } from '@tapizlabs/sdk-generated-ts';
+import { AuthResetStudentPasswordRequestStudentId } from '@stative/sdk-generated-ts';
 
 const instance: AuthResetStudentPasswordRequestStudentId = {
 };

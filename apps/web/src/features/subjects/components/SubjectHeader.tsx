@@ -1,4 +1,4 @@
-import { ArrowLeft, Button, CheckCircle, Edit, Package } from "@tapizlabs/ui";
+import { ArrowLeft, Button, CheckCircle, Edit, Package } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Subject } from "../../../shared/models/Subject";
 import { subjectFacts } from "../models/subjectFacts";

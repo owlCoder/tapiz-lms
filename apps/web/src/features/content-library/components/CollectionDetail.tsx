@@ -1,5 +1,5 @@
-import type { ContentCollection, ContentLibraryTaxonomy } from "@tapizlabs/sdk/content-library";
-import { Button, ChevronLeft, Edit, Send, StatusBadge, Trash } from "@tapizlabs/ui";
+import type { ContentCollection, ContentLibraryTaxonomy } from "@stative/sdk/content-library";
+import { Button, ChevronLeft, Edit, Send, StatusBadge, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { dateLocale } from "../../../utils/date";
 import { CollectionContents } from "./CollectionContents";

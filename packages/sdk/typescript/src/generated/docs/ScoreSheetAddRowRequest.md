@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ScoreSheetAddRowRequest } from '@tapizlabs/sdk-generated-ts';
+import { ScoreSheetAddRowRequest } from '@stative/sdk-generated-ts';
 
 const instance: ScoreSheetAddRowRequest = {
     studentId,

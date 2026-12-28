@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { courseDesignService, type CourseDesignPlan } from "@tapizlabs/sdk/course-design";
+import { courseDesignService, type CourseDesignPlan } from "@stative/sdk/course-design";
 
 const key = (subjectId: number | null) => ["course-design", subjectId] as const;
 

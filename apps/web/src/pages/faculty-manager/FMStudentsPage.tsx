@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { BaseModal, Button, Checkbox, Clock, ConfirmDialog, EmptyState, FileUpload, Trash, UserCheck, UserMinus } from "@tapizlabs/ui";
+import { BaseModal, Button, Checkbox, Clock, ConfirmDialog, EmptyState, FileUpload, Trash, UserCheck, UserMinus } from "@stative/ui";
 import { FMStudentAbsences, StudentImportDialog, facultyManagerService, useFacultyKpi, studentIndexLabel, type FMStudentRow, type StudyProgram } from "../../features/facultyManager";
 import { useToast } from "../../shared/hooks/useToast";
 import { useApiError } from "../../shared/hooks/useApiError";

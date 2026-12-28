@@ -1,4 +1,4 @@
-import { Avatar, Button, Checkbox, UserMinus } from "@tapizlabs/ui";
+import { Avatar, Button, Checkbox, UserMinus } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { dateLocale } from "../../../utils/date";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";

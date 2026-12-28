@@ -2,7 +2,7 @@ import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
-import { Bell, CheckCircle, WarningTriangle, X } from "@tapizlabs/ui";
+import { Bell, CheckCircle, WarningTriangle, X } from "@stative/ui";
 import { useNotifications } from "../../../../features/dashboard/hooks/useNotifications";
 import { dateLocale, timeAgo } from "../../../../utils/date";
 import { notificationTargetPath } from "../../../../models/notifications/notificationTarget";

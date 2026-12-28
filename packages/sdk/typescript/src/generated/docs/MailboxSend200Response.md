@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxSend200Response } from '@tapizlabs/sdk-generated-ts';
+import { MailboxSend200Response } from '@stative/sdk-generated-ts';
 
 const instance: MailboxSend200Response = {
     success,

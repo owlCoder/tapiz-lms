@@ -3,15 +3,15 @@ import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/P
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { qk } from "../../../../../shared/queryKeys";
-import { practicalService } from "@tapizlabs/sdk/knowledge";
+import { practicalService } from "@stative/sdk/knowledge";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../../shared/hooks/useApiError";
-import { Button, EmptyState } from "@tapizlabs/ui";
-import { ConfirmDialog } from "@tapizlabs/ui";
-import { FileDropzone } from "@tapizlabs/ui";
-import { InfoBanner } from "@tapizlabs/ui";
+import { Button, EmptyState } from "@stative/ui";
+import { ConfirmDialog } from "@stative/ui";
+import { FileDropzone } from "@stative/ui";
+import { InfoBanner } from "@stative/ui";
 import { PostEditor } from "../../../../posts/components/PostEditor";
-import * as Icon from "@tapizlabs/ui";
+import * as Icon from "@stative/ui";
 import { formatBytes, isJsonContent } from "./utils";
 
 interface ActivityDetailExpandedProps {

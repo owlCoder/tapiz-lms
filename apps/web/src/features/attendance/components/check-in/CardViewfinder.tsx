@@ -1,5 +1,5 @@
 import type { RefObject } from "react";
-import { Check, Scan, Volume2, VolumeX, X } from "@tapizlabs/ui";
+import { Check, Scan, Volume2, VolumeX, X } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { ScanFeedEntry } from "./useCardScanner";
 

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PublishedFlashcardSetCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { PublishedFlashcardSetCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: PublishedFlashcardSetCreateRequest = {
     name,

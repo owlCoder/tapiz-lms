@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthUpdateStudentEmailPreferencesRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthUpdateStudentEmailPreferencesRequest } from '@stative/sdk-generated-ts';
 
 const instance: AuthUpdateStudentEmailPreferencesRequest = {
     digestCadence,

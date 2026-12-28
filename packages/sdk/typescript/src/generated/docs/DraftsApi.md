@@ -19,7 +19,7 @@ All URIs are relative to */api*
 import {
     DraftsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DraftsApi(configuration);
@@ -76,7 +76,7 @@ const { status, data } = await apiInstance.draftDelete(
 import {
     DraftsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DraftsApi(configuration);
@@ -133,7 +133,7 @@ const { status, data } = await apiInstance.draftGet(
 import {
     DraftsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DraftsApi(configuration);
@@ -180,7 +180,7 @@ import {
     DraftsApi,
     Configuration,
     DraftSaveRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DraftsApi(configuration);

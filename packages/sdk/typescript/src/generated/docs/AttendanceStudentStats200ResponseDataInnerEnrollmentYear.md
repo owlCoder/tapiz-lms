@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AttendanceStudentStats200ResponseDataInnerEnrollmentYear } from '@tapizlabs/sdk-generated-ts';
+import { AttendanceStudentStats200ResponseDataInnerEnrollmentYear } from '@stative/sdk-generated-ts';
 
 const instance: AttendanceStudentStats200ResponseDataInnerEnrollmentYear = {
 };

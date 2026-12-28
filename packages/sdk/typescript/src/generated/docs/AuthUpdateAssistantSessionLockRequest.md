@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthUpdateAssistantSessionLockRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthUpdateAssistantSessionLockRequest } from '@stative/sdk-generated-ts';
 
 const instance: AuthUpdateAssistantSessionLockRequest = {
     idleLockMinutes,

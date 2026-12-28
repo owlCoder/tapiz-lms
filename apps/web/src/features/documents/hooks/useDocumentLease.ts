@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { env } from "../../../lib/env";
-import { documentService } from "@tapizlabs/sdk/documents";
+import { documentService } from "@stative/sdk/documents";
 import { sendKeepaliveRequest } from "../../../lib/keepaliveTransport";
 const REFRESH_INTERVAL_MS = 45 * 1000; // comfortably within the server's 2-min lease
 /*

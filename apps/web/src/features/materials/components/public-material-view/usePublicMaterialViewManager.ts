@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { materialService } from "@tapizlabs/sdk/materials";
+import { materialService } from "@stative/sdk/materials";
 import { env } from "../../../../lib/env";
 import type { AttachmentDownloadState, PublicMaterialDetail, PublicMaterialStatus } from "./types";
 

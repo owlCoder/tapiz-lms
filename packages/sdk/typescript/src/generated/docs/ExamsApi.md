@@ -33,7 +33,7 @@ All URIs are relative to */api*
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -89,7 +89,7 @@ import {
     ExamsApi,
     Configuration,
     ExamAssignSlotRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -150,7 +150,7 @@ const { status, data } = await apiInstance.examAssignSlot(
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -206,7 +206,7 @@ import {
     ExamsApi,
     Configuration,
     ExamEligibilitySetRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -264,7 +264,7 @@ const { status, data } = await apiInstance.examEligibilitySet(
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -311,7 +311,7 @@ import {
     ExamsApi,
     Configuration,
     ExamPaperPackageCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -369,7 +369,7 @@ const { status, data } = await apiInstance.examPaperPackageCreate(
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -424,7 +424,7 @@ const { status, data } = await apiInstance.examPaperPackageFinalize(
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -479,7 +479,7 @@ const { status, data } = await apiInstance.examPaperPackageGet(
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -534,7 +534,7 @@ import {
     ExamsApi,
     Configuration,
     ExamRegisterRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -593,7 +593,7 @@ const { status, data } = await apiInstance.examRegister(
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -648,7 +648,7 @@ const { status, data } = await apiInstance.examRegistrationList(
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -704,7 +704,7 @@ const { status, data } = await apiInstance.examSeatingGenerate(
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -760,7 +760,7 @@ import {
     ExamsApi,
     Configuration,
     ExamTermCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -817,7 +817,7 @@ const { status, data } = await apiInstance.examTermCreate(
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -872,7 +872,7 @@ const { status, data } = await apiInstance.examTermDelete(
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -927,7 +927,7 @@ import {
     ExamsApi,
     Configuration,
     ExamTermUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
@@ -985,7 +985,7 @@ const { status, data } = await apiInstance.examTermUpdate(
 import {
     ExamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);

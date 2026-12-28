@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
-import { ChevronDown } from "@tapizlabs/ui";
+import { ChevronDown } from "@stative/ui";
 import { useMediaQuery } from "../../../../shared/hooks/useMediaQuery";
 
 interface SettingsBlockProps {

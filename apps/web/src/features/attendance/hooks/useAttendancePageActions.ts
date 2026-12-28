@@ -1,8 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import type { ApiSuccessBody } from "@tapizlabs/sdk/contracts";
+import type { ApiSuccessBody } from "@stative/sdk/contracts";
 import { qk } from "../../../shared/queryKeys";
-import { attendanceService } from "@tapizlabs/sdk/attendance";
+import { attendanceService } from "@stative/sdk/attendance";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import type { Attendance } from "../../../shared/models/Attendance";
 

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, CheckSquare, ConfirmDialog, EmptyState, Plus, StatusBadge, Trash } from "@tapizlabs/ui";
+import { Button, CheckSquare, ConfirmDialog, EmptyState, Plus, StatusBadge, Trash } from "@stative/ui";
 import { Pagination } from "../../../../../shared/components/shared/Pagination";
 import { ListDetail } from "../../../../../shared/components/ui/ListDetail";
 import { ScreenTitle } from "../../../../../shared/components/ui/ScreenTitle";

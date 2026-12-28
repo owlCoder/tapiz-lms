@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog, Save } from "@tapizlabs/ui";
+import { ConfirmDialog, Save } from "@stative/ui";
 import type { Editor } from "@tiptap/react";
-import { documentService } from "@tapizlabs/sdk/documents";
-import type { InlineImageLibraryItemDto } from "@tapizlabs/sdk/contracts";
+import { documentService } from "@stative/sdk/documents";
+import type { InlineImageLibraryItemDto } from "@stative/sdk/contracts";
 import { InlineImageLibraryPanel } from "../../../shared/components/InlineImageLibraryPanel";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useInlineImages, INLINE_IMAGE_ACCEPT } from "../../../shared/hooks/useInlineImages";

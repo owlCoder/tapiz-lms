@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { WebhookEndpointCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { WebhookEndpointCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: WebhookEndpointCreateRequest = {
     name,

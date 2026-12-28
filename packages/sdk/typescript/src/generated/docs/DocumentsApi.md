@@ -42,7 +42,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentAcquireLeaseRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -101,7 +101,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -155,7 +155,7 @@ const { status, data } = await apiInstance.documentCreate(
 import {
     DocumentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -211,7 +211,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentDuplicateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -269,7 +269,7 @@ const { status, data } = await apiInstance.documentDuplicate(
 import {
     DocumentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -325,7 +325,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentExportArchiveBulkRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -381,7 +381,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentFolderCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -435,7 +435,7 @@ const { status, data } = await apiInstance.documentFolderCreate(
 import {
     DocumentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -491,7 +491,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentFolderMoveRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -550,7 +550,7 @@ import {
     DocumentsApi,
     Configuration,
     FormShareRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -608,7 +608,7 @@ const { status, data } = await apiInstance.documentFolderShare(
 import {
     DocumentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -667,7 +667,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentFolderUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -725,7 +725,7 @@ const { status, data } = await apiInstance.documentFolderUpdate(
 import {
     DocumentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -780,7 +780,7 @@ const { status, data } = await apiInstance.documentGetById(
 import {
     DocumentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -836,7 +836,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentMoveRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -895,7 +895,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentAcquireLeaseRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -954,7 +954,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentAcquireLeaseRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -1013,7 +1013,7 @@ import {
     DocumentsApi,
     Configuration,
     FormShareRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -1072,7 +1072,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentTemplateCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -1128,7 +1128,7 @@ const { status, data } = await apiInstance.documentTemplateCreate(
 import {
     DocumentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -1183,7 +1183,7 @@ const { status, data } = await apiInstance.documentTemplateDelete(
 import {
     DocumentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -1238,7 +1238,7 @@ const { status, data } = await apiInstance.documentTemplateGet(
 import {
     DocumentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -1286,7 +1286,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentTemplateUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -1345,7 +1345,7 @@ const { status, data } = await apiInstance.documentTemplateUpdate(
 import {
     DocumentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -1399,7 +1399,7 @@ const { status, data } = await apiInstance.documentTree(
 import {
     DocumentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);
@@ -1458,7 +1458,7 @@ import {
     DocumentsApi,
     Configuration,
     DocumentUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DocumentsApi(configuration);

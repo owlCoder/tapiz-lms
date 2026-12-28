@@ -22,7 +22,7 @@ const storageApiClient = axios.create({
 storageApiClient.interceptors.request.use(async (config) => {
   const { baseUrls } = getTapizSdkConfig();
   if (!baseUrls.storageApi) {
-    throw new Error("[tapiz-sdk] Missing required SDK base URL: baseUrls.storageApi. Call configureTapizSdk(...) with baseUrls.storageApi before using @tapizlabs/sdk/storage.");
+    throw new Error("[tapiz-sdk] Missing required SDK base URL: baseUrls.storageApi. Call configureTapizSdk(...) with baseUrls.storageApi before using @stative/sdk/storage.");
   }
   config.baseURL = config.baseURL ?? baseUrls.storageApi;
 

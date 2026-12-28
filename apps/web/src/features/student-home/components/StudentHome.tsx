@@ -1,4 +1,4 @@
-import { InfoBanner } from "@tapizlabs/ui";
+import { InfoBanner } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { AgendaPanel } from "../../../shared/components/ui/days/AgendaPanel";
 import { DayStrip } from "../../../shared/components/ui/days/DayStrip";

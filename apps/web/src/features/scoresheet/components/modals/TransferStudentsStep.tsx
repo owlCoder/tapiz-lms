@@ -1,4 +1,4 @@
-import { Badge } from "@tapizlabs/ui";
+import { Badge } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 export interface PreviewCell {

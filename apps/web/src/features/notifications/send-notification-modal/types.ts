@@ -1,6 +1,6 @@
 import type { Subject } from "../../../shared/models/Subject";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";
-import type { NotificationCategory } from "@tapizlabs/sdk/contracts";
+import type { NotificationCategory } from "@stative/sdk/contracts";
 
 export interface SendNotificationModalProps {
   subjectId?: number;

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { env } from "../../../lib/env";
-import { deckService } from "@tapizlabs/sdk/decks";
+import { deckService } from "@stative/sdk/decks";
 import { sendKeepaliveRequest } from "../../../lib/keepaliveTransport";
 
 // Well inside the server's 30-min lease. Kept short deliberately: a few missed

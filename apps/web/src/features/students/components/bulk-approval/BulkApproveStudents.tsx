@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog, UserCheck } from "@tapizlabs/ui";
+import { ConfirmDialog, UserCheck } from "@stative/ui";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 import { useApproveStudents } from "../../hooks/useStudentQueries";

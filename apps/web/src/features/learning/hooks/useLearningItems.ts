@@ -1,5 +1,5 @@
 import { useQueries } from "@tanstack/react-query";
-import { publishedFlashcardService } from "@tapizlabs/sdk/flashcards";
+import { publishedFlashcardService } from "@stative/sdk/flashcards";
 import { useContentLibrary } from "../../content-library";
 import { useFlashcardSets } from "../../flashcards";
 import { useEnrolledSubjects } from "../../subjects";

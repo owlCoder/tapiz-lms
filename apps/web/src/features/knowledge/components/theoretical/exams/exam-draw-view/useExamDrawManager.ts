@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../../shared/queryKeys";
-import { bankService } from "@tapizlabs/sdk/knowledge";
+import { bankService } from "@stative/sdk/knowledge";
 import type { QuestionDrawDto, QuestionTagDto } from "../../../../models/QuestionBank";
 
 interface UseExamDrawManagerParams {

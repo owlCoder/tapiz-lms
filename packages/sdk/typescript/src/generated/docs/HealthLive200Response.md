@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { HealthLive200Response } from '@tapizlabs/sdk-generated-ts';
+import { HealthLive200Response } from '@stative/sdk-generated-ts';
 
 const instance: HealthLive200Response = {
     status,

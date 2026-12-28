@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { EMPTY_DECK_CONTENT } from "@tapizlabs/sdk/contracts";
+import { EMPTY_DECK_CONTENT } from "@stative/sdk/contracts";
 import type { DeckContent, DeckConfig, DeckDto } from "../../models";
 import { useDeckAutosave, useDeckLease, type DeckDraft } from "../../hooks";
 import { useDeckElementOperations, useElementClipboard } from "./useDeckElementOperations";

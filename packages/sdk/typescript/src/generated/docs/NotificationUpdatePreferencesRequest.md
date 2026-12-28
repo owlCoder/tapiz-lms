@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NotificationUpdatePreferencesRequest } from '@tapizlabs/sdk-generated-ts';
+import { NotificationUpdatePreferencesRequest } from '@stative/sdk-generated-ts';
 
 const instance: NotificationUpdatePreferencesRequest = {
     preferences,

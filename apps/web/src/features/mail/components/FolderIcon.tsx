@@ -1,4 +1,4 @@
-import { ExternalLink, FileText, Folder, Mail, Trash, X } from "@tapizlabs/ui";
+import { ExternalLink, FileText, Folder, Mail, Trash, X } from "@stative/ui";
 
 /** The icon of a mail folder, told by its server path. */
 export function FolderIcon({ path, size = 15 }: { path: string; size?: number }) {

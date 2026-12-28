@@ -1,4 +1,4 @@
-import { Grid, Table } from "@tapizlabs/ui";
+import { Grid, Table } from "@stative/ui";
 import { Badge } from "./DiffBadge";
 
 interface VersionDiffToolbarProps {

@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { BaseModal, Button, Check, FormError, Input, Select, UserPlus, Users, X } from "@tapizlabs/ui";
-import { adminService } from "@tapizlabs/sdk/admin";
+import { BaseModal, Button, Check, FormError, Input, Select, UserPlus, Users, X } from "@stative/ui";
+import { adminService } from "@stative/sdk/admin";
 import { useFacultiesByUniversity, useUniversities } from "../../hooks";
 import { EMPTY_CREATE } from "./managerFormDefaults";
 import type { FacultyManager } from "./managerTypes";

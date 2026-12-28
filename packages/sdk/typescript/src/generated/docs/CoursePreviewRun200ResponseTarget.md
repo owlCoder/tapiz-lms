@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CoursePreviewRun200ResponseTarget } from '@tapizlabs/sdk-generated-ts';
+import { CoursePreviewRun200ResponseTarget } from '@stative/sdk-generated-ts';
 
 const instance: CoursePreviewRun200ResponseTarget = {
     type,

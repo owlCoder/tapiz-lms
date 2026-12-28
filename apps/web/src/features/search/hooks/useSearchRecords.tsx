@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { studentService } from "@tapizlabs/sdk/students";
-import { BookOpen, User } from "@tapizlabs/ui";
+import { studentService } from "@stative/sdk/students";
+import { BookOpen, User } from "@stative/ui";
 import { assistantRoutes } from "../../../app/routing/routeCatalog";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { qk } from "../../../shared/queryKeys";

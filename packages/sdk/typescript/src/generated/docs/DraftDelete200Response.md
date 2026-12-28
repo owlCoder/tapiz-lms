@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DraftDelete200Response } from '@tapizlabs/sdk-generated-ts';
+import { DraftDelete200Response } from '@stative/sdk-generated-ts';
 
 const instance: DraftDelete200Response = {
     message,

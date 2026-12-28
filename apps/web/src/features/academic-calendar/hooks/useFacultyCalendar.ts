@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { academicCalendarService } from "@tapizlabs/sdk/academic-calendar";
+import { academicCalendarService } from "@stative/sdk/academic-calendar";
 import { useAuth } from "../../auth";
 
 /** The calendar of the signed-in user's faculty: periods, breaks and categories. */

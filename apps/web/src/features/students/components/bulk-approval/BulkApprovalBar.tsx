@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, CheckSquare, UserCheck, X } from "@tapizlabs/ui";
+import { Button, CheckSquare, UserCheck, X } from "@stative/ui";
 import { SelectionBar } from "../../../../shared/components/ui/SelectionBar";
 
 interface Props {

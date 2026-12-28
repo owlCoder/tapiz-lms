@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { StorageSettingsEnableByosRequest } from '@tapizlabs/sdk-generated-ts';
+import { StorageSettingsEnableByosRequest } from '@stative/sdk-generated-ts';
 
 const instance: StorageSettingsEnableByosRequest = {
     endpoint,

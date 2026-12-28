@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { TeamMember } from "@tapizlabs/sdk/teams";
-import { Avatar, Check, RefreshCw } from "@tapizlabs/ui";
+import type { TeamMember } from "@stative/sdk/teams";
+import { Avatar, Check, RefreshCw } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { fullName, indexLabel } from "../../../utils/studentNames";
 

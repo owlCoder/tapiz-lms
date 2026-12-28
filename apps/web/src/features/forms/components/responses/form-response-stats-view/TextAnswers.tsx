@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, ChevronDown, ChevronUp } from "@tapizlabs/ui";
+import { Button, ChevronDown, ChevronUp } from "@stative/ui";
 import type { TextAnswersProps } from "./types";
 
 export function TextAnswers({ answers }: TextAnswersProps) {

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ScoreSheetCopyColumns200Response } from '@tapizlabs/sdk-generated-ts';
+import { ScoreSheetCopyColumns200Response } from '@stative/sdk-generated-ts';
 
 const instance: ScoreSheetCopyColumns200Response = {
     copied,

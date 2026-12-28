@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxSendRequestAttachmentsInner } from '@tapizlabs/sdk-generated-ts';
+import { MailboxSendRequestAttachmentsInner } from '@stative/sdk-generated-ts';
 
 const instance: MailboxSendRequestAttachmentsInner = {
     filename,

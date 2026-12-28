@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Check, Clock, Pencil, QrCode, ScanLine, Users } from "@tapizlabs/ui";
+import { Check, Clock, Pencil, QrCode, ScanLine, Users } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { NowCard } from "../../../shared/components/ui/days/NowCard";
 import { NOW_FACT, NOW_OUTLINE, NOW_PRIMARY } from "../../../shared/components/ui/days/nowCardStyles";

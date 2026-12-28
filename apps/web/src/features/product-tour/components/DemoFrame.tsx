@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Monitor } from "@tapizlabs/ui";
+import { Monitor } from "@stative/ui";
 
 export function DemoFrame({ title, children }: { title: string; children: ReactNode }) {
   return (

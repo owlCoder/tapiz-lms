@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Download, FileText, RefreshCw } from "@tapizlabs/ui";
-import { mailboxService, type MailboxMessageBodyDto } from "@tapizlabs/sdk/mailbox";
+import { Download, FileText, RefreshCw } from "@stative/ui";
+import { mailboxService, type MailboxMessageBodyDto } from "@stative/sdk/mailbox";
 
 interface MessageAttachmentsProps {
   accountId: number;

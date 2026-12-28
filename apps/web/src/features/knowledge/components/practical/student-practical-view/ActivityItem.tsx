@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, StatusBadge } from "@tapizlabs/ui";
+import { ChevronDown, ChevronUp, StatusBadge } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import type { PracticalActivitySummaryDto } from "../../../models/PracticalActivity";
 import { ActivityDetailExpanded } from "./ActivityDetailExpanded";

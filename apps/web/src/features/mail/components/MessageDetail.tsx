@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight, Avatar, Button, ConfirmDialog, EmptyState, Mail, Panel, RotateCcw, Trash } from "@tapizlabs/ui";
-import type { MailboxMessageBodyDto, MailboxMessageDto } from "@tapizlabs/sdk/mailbox";
+import { ArrowLeft, ArrowRight, Avatar, Button, ConfirmDialog, EmptyState, Mail, Panel, RotateCcw, Trash } from "@stative/ui";
+import type { MailboxMessageBodyDto, MailboxMessageDto } from "@stative/sdk/mailbox";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { dateLocale } from "../../../utils/date";
 import { useDeleteMailMessage, useMailMessageBody, useSetMailFlags } from "../hooks/useMailbox";

@@ -1,4 +1,4 @@
-import { Check } from "@tapizlabs/ui";
+import { Check } from "@stative/ui";
 
 export function RoleFeatureList({ items }: { items: string[] }) {
   return (

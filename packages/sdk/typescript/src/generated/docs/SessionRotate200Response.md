@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SessionRotate200Response } from '@tapizlabs/sdk-generated-ts';
+import { SessionRotate200Response } from '@stative/sdk-generated-ts';
 
 const instance: SessionRotate200Response = {
     sessionId,

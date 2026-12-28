@@ -1,6 +1,6 @@
 // Student page consolidating grades, attendance, and exam status across every enrolled subject.
 import { useTranslation } from "react-i18next";
-import { Button, Download, EmptyState, FileText } from "@tapizlabs/ui";
+import { Button, Download, EmptyState, FileText } from "@stative/ui";
 import { useAuth } from "../../../features/auth";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";

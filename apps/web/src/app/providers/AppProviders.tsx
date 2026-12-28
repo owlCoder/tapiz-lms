@@ -6,7 +6,7 @@ import { Provider as JotaiProvider } from "jotai";
 import { AuthProvider } from "../../contexts/AuthContext";
 import { ThemeProvider } from "../../contexts/ThemeContext";
 import { LanguageProvider } from "../../contexts/LanguageContext";
-import { ToastProvider } from "@tapizlabs/ui";
+import { ToastProvider } from "@stative/ui";
 import { UndoProvider } from "../../contexts/UndoContext";
 import { queryClient } from "./queryClient";
 

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import type { StudentExamTerm } from "@tapizlabs/sdk/exams";
-import { Button, Check, StatusBadge, X } from "@tapizlabs/ui";
+import type { StudentExamTerm } from "@stative/sdk/exams";
+import { Button, Check, StatusBadge, X } from "@stative/ui";
 import { formatDateTime } from "../../../utils/date";
 
 interface StudentExamRowProps {

@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExamTermCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { ExamTermCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: ExamTermCreateRequest = {
     name,

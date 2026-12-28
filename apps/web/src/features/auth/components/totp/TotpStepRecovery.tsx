@@ -1,9 +1,9 @@
 // Step 3: Show and copy one-time recovery codes.
 import { useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check, Copy } from "@tapizlabs/ui";
-import { InfoBanner } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Check, Copy } from "@stative/ui";
+import { InfoBanner } from "@stative/ui";
+import { Button } from "@stative/ui";
 
 interface Props {
   recoveryCodes: string[];

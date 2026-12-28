@@ -1,4 +1,4 @@
-import { FileText } from "@tapizlabs/ui";
+import { FileText } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import type { StorageFileTypePolicyDto } from "../models/storageAdminModels";

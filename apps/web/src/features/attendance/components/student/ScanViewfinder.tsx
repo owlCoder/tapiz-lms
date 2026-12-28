@@ -1,4 +1,4 @@
-import { Camera, Check, Scan, X } from "@tapizlabs/ui";
+import { Camera, Check, Scan, X } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { useQrScanner } from "./useQrScanner";
 

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthRegister201ResponseParamsValue } from '@tapizlabs/sdk-generated-ts';
+import { AuthRegister201ResponseParamsValue } from '@stative/sdk-generated-ts';
 
 const instance: AuthRegister201ResponseParamsValue = {
 };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { AgendaItemDto } from "@tapizlabs/sdk/contracts";
+import type { AgendaItemDto } from "@stative/sdk/contracts";
 import type { Subject } from "../../../shared/models/Subject";
 import { subjectAttendance } from "./attendanceStanding";
 import { nextEvent, openTasks, studentEvents, type ExamTermSource, type StudentSources } from "./events";

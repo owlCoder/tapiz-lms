@@ -1,4 +1,4 @@
-import { Palette } from "@tapizlabs/ui";
+import { Palette } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { AccentSwatches } from "../../ui/AccentSwatches";
 

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { BulkGradeImportCommitRequestRowsInner } from '@tapizlabs/sdk-generated-ts';
+import { BulkGradeImportCommitRequestRowsInner } from '@stative/sdk-generated-ts';
 
 const instance: BulkGradeImportCommitRequestRowsInner = {
     studentIdentifier,

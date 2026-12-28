@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { adminService } from "@tapizlabs/sdk/admin";
+import { adminService } from "@stative/sdk/admin";
 import type { InstitutionConfirm, InstitutionDialog, InstitutionForm } from "./institutionTypes";
 
 const EMPTY_FORM: InstitutionForm = { name: "", shortName: "", city: "" };

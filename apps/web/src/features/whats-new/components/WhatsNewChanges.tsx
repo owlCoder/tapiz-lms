@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CheckCircle, Wrench, Zap } from "@tapizlabs/ui";
+import { CheckCircle, Wrench, Zap } from "@stative/ui";
 import type { Release } from "../../../pages/public/changelog/types";
 
 const ICONS = { new: Zap, improved: CheckCircle, fix: Wrench };

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import {
   ActionMenu, Button, Copy, Download, Edit, Ellipsis, EmptyState, FileText, Folder, FolderPlus, Plus, Search, Star, Trash, Upload, Users,
   type ActionMenuItem,
-} from "@tapizlabs/ui";
+} from "@stative/ui";
 import { LibraryFrame } from "../../../../shared/components/ui/LibraryFrame";
 import { ListSearchInput } from "../../../../shared/components/ui/ListSearchInput";
 import { ScreenTitle } from "../../../../shared/components/ui/ScreenTitle";

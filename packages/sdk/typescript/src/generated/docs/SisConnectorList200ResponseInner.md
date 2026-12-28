@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SisConnectorList200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { SisConnectorList200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: SisConnectorList200ResponseInner = {
     id,

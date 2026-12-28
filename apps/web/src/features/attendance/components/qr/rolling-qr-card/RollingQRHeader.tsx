@@ -1,4 +1,4 @@
-import { Clock } from "@tapizlabs/ui";
+import { Clock } from "@stative/ui";
 
 type RollingQRHeaderProps = {
   sessionType?: string;

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { postService } from "@tapizlabs/sdk/posts";
-import { ActionMenu, Button, Edit, Ellipsis, Eye, EyeOff, Pin, PinOff, StatusBadge, Trash } from "@tapizlabs/ui";
+import { postService } from "@stative/sdk/posts";
+import { ActionMenu, Button, Edit, Ellipsis, Eye, EyeOff, Pin, PinOff, StatusBadge, Trash } from "@stative/ui";
 import { DetailPane } from "../../../../shared/components/ui/DetailPane";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 import { useToast } from "../../../../shared/hooks/useToast";

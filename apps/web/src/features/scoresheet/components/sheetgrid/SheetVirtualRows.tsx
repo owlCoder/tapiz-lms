@@ -5,7 +5,7 @@ import { Virtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
 import { SheetRow } from "../../../../shared/models/SheetRow";
 import { Cell, CellNavDirection } from "../sheet/SheetCell";
-import { X } from "@tapizlabs/ui";
+import { X } from "@stative/ui";
 
 interface InlineTextCellProps {
   value: string | null;

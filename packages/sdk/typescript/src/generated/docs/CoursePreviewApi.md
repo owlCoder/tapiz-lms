@@ -17,7 +17,7 @@ All URIs are relative to */api*
 import {
     CoursePreviewApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new CoursePreviewApi(configuration);
@@ -87,7 +87,7 @@ const { status, data } = await apiInstance.coursePreviewRun(
 import {
     CoursePreviewApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new CoursePreviewApi(configuration);

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { HardDrive, Input } from "@tapizlabs/ui";
+import { HardDrive, Input } from "@stative/ui";
 import { useDepartmentQuota } from "../../../admin";
 import { FormDialog } from "../../../../shared/components/ui/FormDialog";
 

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthRegisterRequestIndexNumber } from '@tapizlabs/sdk-generated-ts';
+import { AuthRegisterRequestIndexNumber } from '@stative/sdk-generated-ts';
 
 const instance: AuthRegisterRequestIndexNumber = {
 };

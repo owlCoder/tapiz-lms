@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
-import { Check, Clock, Link2, Send, WarningTriangle } from "@tapizlabs/ui";
+import { Check, Clock, Link2, Send, WarningTriangle } from "@stative/ui";
 import { PublicPageShell } from "../../../../shared/components/ui/PublicPageShell";
 import { PublicNotice } from "../../../../shared/components/ui/PublicNotice";
 import { formatPublicFormDateTime } from "./utils";

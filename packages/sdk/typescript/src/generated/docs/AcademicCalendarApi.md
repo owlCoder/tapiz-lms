@@ -31,7 +31,7 @@ import {
     AcademicCalendarApi,
     Configuration,
     AcademicBlackoutCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -86,7 +86,7 @@ const { status, data } = await apiInstance.academicBlackoutCreate(
 import {
     AcademicCalendarApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -141,7 +141,7 @@ import {
     AcademicCalendarApi,
     Configuration,
     AcademicBlackoutPatchRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -200,7 +200,7 @@ const { status, data } = await apiInstance.academicBlackoutPatch(
 import {
     AcademicCalendarApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -255,7 +255,7 @@ import {
     AcademicCalendarApi,
     Configuration,
     AcademicCalendarCategoryCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -309,7 +309,7 @@ const { status, data } = await apiInstance.academicCalendarCategoryCreate(
 import {
     AcademicCalendarApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -368,7 +368,7 @@ import {
     AcademicCalendarApi,
     Configuration,
     AcademicCalendarCategoryPatchRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -430,7 +430,7 @@ import {
     AcademicCalendarApi,
     Configuration,
     AcademicCalendarCopyRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -485,7 +485,7 @@ const { status, data } = await apiInstance.academicCalendarCopy(
 import {
     AcademicCalendarApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -547,7 +547,7 @@ import {
     AcademicCalendarApi,
     Configuration,
     AcademicCalendarCsvImportRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -602,7 +602,7 @@ const { status, data } = await apiInstance.academicCalendarCsvImport(
 import {
     AcademicCalendarApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -668,7 +668,7 @@ const { status, data } = await apiInstance.academicCalendarList(
 import {
     AcademicCalendarApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -729,7 +729,7 @@ import {
     AcademicCalendarApi,
     Configuration,
     AcademicPeriodCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -784,7 +784,7 @@ const { status, data } = await apiInstance.academicPeriodCreate(
 import {
     AcademicCalendarApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);
@@ -839,7 +839,7 @@ import {
     AcademicCalendarApi,
     Configuration,
     AcademicPeriodPatchRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AcademicCalendarApi(configuration);

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CheckCircle, EmptyState, FormError, InfoBanner, Panel, Server } from "@tapizlabs/ui";
+import { CheckCircle, EmptyState, FormError, InfoBanner, Panel, Server } from "@stative/ui";
 import { useIntegrationCatalog } from "../../features/integrationCatalog";
 import { IntegrationRow } from "../../features/integrationCatalog/components/IntegrationRow";
 import { useNamespace } from "../../i18n/useNamespace";

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MaterialScheduleRequest } from '@tapizlabs/sdk-generated-ts';
+import { MaterialScheduleRequest } from '@stative/sdk-generated-ts';
 
 const instance: MaterialScheduleRequest = {
     publishAt,

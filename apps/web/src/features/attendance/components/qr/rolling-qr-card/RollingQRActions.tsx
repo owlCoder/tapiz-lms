@@ -1,6 +1,6 @@
-import { ArrowRight, Ban } from "@tapizlabs/ui";
-import { FormError } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { ArrowRight, Ban } from "@stative/ui";
+import { FormError } from "@stative/ui";
+import { Button } from "@stative/ui";
 
 type RollingQRActionsProps = {
   error: string | null;

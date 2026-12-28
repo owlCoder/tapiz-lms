@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NotificationSendRequest } from '@tapizlabs/sdk-generated-ts';
+import { NotificationSendRequest } from '@stative/sdk-generated-ts';
 
 const instance: NotificationSendRequest = {
     subjectId,

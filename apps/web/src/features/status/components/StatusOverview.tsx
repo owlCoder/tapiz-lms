@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { RefreshCw } from "@tapizlabs/ui";
+import { RefreshCw } from "@stative/ui";
 import type { StatusView } from "../hooks/useStatusView";
 import { useLanguage } from "../../../shared/hooks/useLanguage";
 import { statusLocale } from "../models/statusLocale";

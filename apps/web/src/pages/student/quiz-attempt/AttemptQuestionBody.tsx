@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { AttemptQuestionDto } from "../../../features/knowledge";
 import { MathText } from "../../../features/knowledge";
-import * as Icon from "@tapizlabs/ui";
+import * as Icon from "@stative/ui";
 
 interface AttemptQuestionBodyProps {
   question: AttemptQuestionDto;

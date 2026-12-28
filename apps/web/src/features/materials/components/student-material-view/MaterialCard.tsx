@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
-import { materialService } from "@tapizlabs/sdk/materials";
+import { materialService } from "@stative/sdk/materials";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 import type { MaterialSummaryDto } from "../../models/MaterialSummaryDto";

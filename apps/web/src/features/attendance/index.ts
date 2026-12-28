@@ -5,4 +5,4 @@ export {
 } from "./components";
 export type { AttendanceExportScope } from "./components/attendance/ExportAttendancePdfDialog";
 export { useAttendanceStats, useAttendanceMatrix, useAttendanceHeatmap, useMyAttendance, useMyAllAttendance, useSessions, useStudentSessions, useDeleteSession, useActiveSessions, useAttendancePageActions } from "./hooks";
-export { attendanceService, sessionService } from "@tapizlabs/sdk/attendance";
+export { attendanceService, sessionService } from "@stative/sdk/attendance";

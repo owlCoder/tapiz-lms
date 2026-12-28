@@ -1,5 +1,5 @@
-import { Progress } from "@tapizlabs/ui";
-import type { CourseHealthSignalStatus } from "@tapizlabs/sdk/course-health";
+import { Progress } from "@stative/ui";
+import type { CourseHealthSignalStatus } from "@stative/sdk/course-health";
 import { SignalBadge } from "./SignalBadge";
 
 interface QuizMetricProps {

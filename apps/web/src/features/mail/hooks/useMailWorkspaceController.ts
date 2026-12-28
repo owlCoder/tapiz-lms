@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { MailboxMessageBodyDto, MailboxMessageDto } from "@tapizlabs/sdk/mailbox";
+import type { MailboxMessageBodyDto, MailboxMessageDto } from "@stative/sdk/mailbox";
 import { dateLocale } from "../../../utils/date";
 import { quotePlainText, stripHtml } from "../utils/quoteText";
 import { useDeleteMailMessages, useMailAccounts, useMailFolders, useMailMessages, useSyncMailFolder } from "./useMailbox";

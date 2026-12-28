@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Search } from "@tapizlabs/ui";
+import { Search } from "@stative/ui";
 import { matchesQuery } from "../../../utils/search";
 import { ListSearchInput } from "./ListSearchInput";
 import { PageLoadingState } from "./skeleton/PageLoadingState";

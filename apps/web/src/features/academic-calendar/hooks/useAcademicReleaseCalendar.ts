@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { academicCalendarService } from "@tapizlabs/sdk/academic-calendar";
-import { releaseCalendarService } from "@tapizlabs/sdk/release-calendar";
-import type { AcademicCalendarScope } from "@tapizlabs/sdk/academic-calendar";
+import { academicCalendarService } from "@stative/sdk/academic-calendar";
+import { releaseCalendarService } from "@stative/sdk/release-calendar";
+import type { AcademicCalendarScope } from "@stative/sdk/academic-calendar";
 
 function toOffsetDate(
   value: string | undefined,

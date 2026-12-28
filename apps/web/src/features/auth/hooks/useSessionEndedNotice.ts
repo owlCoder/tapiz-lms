@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { SessionEndReason } from "@tapizlabs/sdk/auth";
+import type { SessionEndReason } from "@stative/sdk/auth";
 
 /**
  * Storage key for a pending "you were signed out" notice.

@@ -1,4 +1,4 @@
-import { Panel, Server, StatusBadge } from "@tapizlabs/ui";
+import { Panel, Server, StatusBadge } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useHealthReadyQuery } from "../hooks/useHealthReadyQuery";
 

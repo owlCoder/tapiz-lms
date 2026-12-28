@@ -1,6 +1,6 @@
 import type { Editor } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
-import { X } from "@tapizlabs/ui";
+import { X } from "@stative/ui";
 import { ToolButton } from "../../../../shared/components/ui/ToolButton";
 import type { FooterConfig, HeaderConfig, PageConfig } from "../../models/DocumentConfig";
 import { FooterSection } from "./FooterSection";

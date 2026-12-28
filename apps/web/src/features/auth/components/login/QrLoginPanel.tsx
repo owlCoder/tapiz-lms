@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { authService } from "@tapizlabs/sdk/auth";
+import { authService } from "@stative/sdk/auth";
 import { useAuth } from "../../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { useNamespace } from "../../../../i18n/useNamespace";

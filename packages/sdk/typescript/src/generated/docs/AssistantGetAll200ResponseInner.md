@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AssistantGetAll200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { AssistantGetAll200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: AssistantGetAll200ResponseInner = {
     id,

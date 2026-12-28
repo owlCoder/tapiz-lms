@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ChevronRight, FileText, Globe, Mail, Shield } from "@tapizlabs/ui";
+import { ChevronRight, FileText, Globe, Mail, Shield } from "@stative/ui";
 import { BRAND } from "../../../../config/brand";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { LmsMark } from "../../ui/LmsMark";

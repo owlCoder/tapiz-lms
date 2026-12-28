@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { practicalService } from "@tapizlabs/sdk/knowledge";
-import { EmptyState, InfoBanner, Users } from "@tapizlabs/ui";
+import { practicalService } from "@stative/sdk/knowledge";
+import { EmptyState, InfoBanner, Users } from "@stative/ui";
 import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useApiError } from "../../../../../shared/hooks/useApiError";
 import { useToast } from "../../../../../shared/hooks/useToast";

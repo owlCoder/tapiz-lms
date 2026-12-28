@@ -1,4 +1,4 @@
-import { Avatar, Button, Checkbox, Trash, UserCheck } from "@tapizlabs/ui";
+import { Avatar, Button, Checkbox, Trash, UserCheck } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 export interface PendingStudent {

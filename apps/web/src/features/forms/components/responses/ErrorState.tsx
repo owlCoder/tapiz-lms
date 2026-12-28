@@ -1,5 +1,5 @@
 // Shown when responses fail to load.
-import { EmptyState, Info } from "@tapizlabs/ui";
+import { EmptyState, Info } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function ErrorState() {

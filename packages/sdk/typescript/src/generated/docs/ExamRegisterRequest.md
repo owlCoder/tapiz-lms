@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExamRegisterRequest } from '@tapizlabs/sdk-generated-ts';
+import { ExamRegisterRequest } from '@stative/sdk-generated-ts';
 
 const instance: ExamRegisterRequest = {
     confirmConflict,

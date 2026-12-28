@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BookOpen, Button, Panel, UserPlus, EmptyState } from "@tapizlabs/ui";
+import { BookOpen, Button, Panel, UserPlus, EmptyState } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SelfEnrollmentDialog } from "../../subjects";
 import { SubjectRow, type SubjectRowProps } from "./SubjectRow";

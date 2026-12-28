@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { StatusBadge } from "@tapizlabs/ui";
+import { StatusBadge } from "@stative/ui";
 import { DISCRIMINATION_LABEL_KEYS, DISCRIMINATION_VARIANTS } from "./constants";
 import type { DiscriminationBadgeProps } from "./types";
 

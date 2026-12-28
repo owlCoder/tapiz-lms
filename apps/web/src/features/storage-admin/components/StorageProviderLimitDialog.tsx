@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Input, Server } from "@tapizlabs/ui";
+import { Input, Server } from "@stative/ui";
 import { useTranslation } from "react-i18next";
-import type { SetStorageProviderLimitPayload } from "@tapizlabs/sdk/contracts";
+import type { SetStorageProviderLimitPayload } from "@stative/sdk/contracts";
 import { FormDialog } from "../../../shared/components/ui/FormDialog";
 import { bytesToGb, gbToBytes, type StorageProviderUsageDto } from "../models/storageAdminModels";
 

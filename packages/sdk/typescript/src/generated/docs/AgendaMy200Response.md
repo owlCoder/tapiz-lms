@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AgendaMy200Response } from '@tapizlabs/sdk-generated-ts';
+import { AgendaMy200Response } from '@stative/sdk-generated-ts';
 
 const instance: AgendaMy200Response = {
     start,

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NotificationUnreadCount200Response } from '@tapizlabs/sdk-generated-ts';
+import { NotificationUnreadCount200Response } from '@stative/sdk-generated-ts';
 
 const instance: NotificationUnreadCount200Response = {
     count,

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AcademicCalendarList200ResponseScope } from '@tapizlabs/sdk-generated-ts';
+import { AcademicCalendarList200ResponseScope } from '@stative/sdk-generated-ts';
 
 const instance: AcademicCalendarList200ResponseScope = {
     type,

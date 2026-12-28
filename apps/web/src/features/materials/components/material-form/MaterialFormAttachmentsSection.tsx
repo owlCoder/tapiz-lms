@@ -1,4 +1,4 @@
-import { FileDropzone } from "@tapizlabs/ui";
+import { FileDropzone } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { MaterialAttachmentDto } from "../../models/MaterialAttachmentDto";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";

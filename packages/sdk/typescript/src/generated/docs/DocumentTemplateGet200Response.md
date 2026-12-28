@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentTemplateGet200Response } from '@tapizlabs/sdk-generated-ts';
+import { DocumentTemplateGet200Response } from '@stative/sdk-generated-ts';
 
 const instance: DocumentTemplateGet200Response = {
     id,

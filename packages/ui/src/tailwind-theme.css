@@ -6,7 +6,7 @@
 
   Usage:
     @import "tailwindcss";
-    @import "@tapizlabs/ui/tailwind-theme.css";
+    @import "@stative/ui/tailwind-theme.css";
 */
 @theme {
   /* 2.0 "Ink & Ember" — near-black purple ink, purple accent, ember orange

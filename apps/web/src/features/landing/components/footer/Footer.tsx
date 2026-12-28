@@ -1,4 +1,4 @@
-import { Activity, FileText, History, Key, Layers, Lock, Mail, Play, Shield, UserPlus } from "@tapizlabs/ui";
+import { Activity, FileText, History, Key, Layers, Lock, Mail, Play, Shield, UserPlus } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { BRAND } from "../../../../config/brand";
 import { MakerLine } from "../../../../shared/components/ui/MakerLine";

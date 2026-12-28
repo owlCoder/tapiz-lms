@@ -1,5 +1,5 @@
 // Tapiz icon set — generic glyphs come from lucide-react, re-exported here so
-// consumers keep a single import surface (`@tapizlabs/ui`). Domain-semantic
+// consumers keep a single import surface (`@stative/ui`). Domain-semantic
 // names (University, OfficeHours, Report, ...) are curated aliases of lucide
 // glyphs. Brand/domain composites that lucide cannot cover live in
 // BrandIcons.tsx / LogoIcons.tsx.

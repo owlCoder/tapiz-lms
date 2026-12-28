@@ -1,4 +1,4 @@
-import { Check, EmptyState } from "@tapizlabs/ui";
+import { Check, EmptyState } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SessionTypePanel } from "./SessionTypePanel";
 import type { PerTypeData } from "./types";

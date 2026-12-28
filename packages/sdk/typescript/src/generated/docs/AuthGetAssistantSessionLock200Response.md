@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthGetAssistantSessionLock200Response } from '@tapizlabs/sdk-generated-ts';
+import { AuthGetAssistantSessionLock200Response } from '@stative/sdk-generated-ts';
 
 const instance: AuthGetAssistantSessionLock200Response = {
     idleLockMinutes,

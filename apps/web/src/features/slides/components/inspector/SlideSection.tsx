@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, Layers, Palette } from "@tapizlabs/ui";
+import { Button, Layers, Palette } from "@stative/ui";
 import { DECK_TEMPLATES } from "../../templates/deckTemplates";
 import { TapizColorPicker } from "../toolbar/TapizColorPicker";
 import { ThemePreview } from "../toolbar/slide-toolbar/ToolbarPrimitives";

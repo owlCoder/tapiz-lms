@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ChevronsDown, ChevronsUp, Copy, Trash } from "@tapizlabs/ui";
+import { ChevronsDown, ChevronsUp, Copy, Trash } from "@stative/ui";
 import type { SlideElement } from "../../models";
 import type { ElementAlign } from "../editor/useDeckEditorManager";
 import { ToolButton } from "../../../../shared/components/ui/ToolButton";

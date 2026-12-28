@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeQuizAvailabilityList200ResponseOverridesInner } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeQuizAvailabilityList200ResponseOverridesInner } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeQuizAvailabilityList200ResponseOverridesInner = {
     teamId,

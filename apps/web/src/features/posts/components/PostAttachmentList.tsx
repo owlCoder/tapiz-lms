@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, Download, FileText, Trash } from "@tapizlabs/ui";
+import { Button, Download, FileText, Trash } from "@stative/ui";
 import type { PostAttachmentDto } from "../models/PostAttachmentDto";
 
 function formatSize(bytes: number): string {

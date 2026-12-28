@@ -1,5 +1,5 @@
 {
-  "name": "@tapizlabs/sdk",
+  "name": "@stative/sdk",
   "version": "0.1.27",
   "type": "module",
   "private": false,

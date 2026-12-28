@@ -1,4 +1,4 @@
-import { Button, Edit, StatusBadge } from "@tapizlabs/ui";
+import { Button, Edit, StatusBadge } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { dateLocale } from "../../../utils/date";
 import type { CalendarEntry } from "../models/calendarEntries";

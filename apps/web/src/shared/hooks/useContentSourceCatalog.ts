@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { deckService } from "@tapizlabs/sdk/decks";
-import { documentService } from "@tapizlabs/sdk/documents";
-import { formService } from "@tapizlabs/sdk/forms";
-import { practicalService, quizService } from "@tapizlabs/sdk/knowledge";
-import { materialService } from "@tapizlabs/sdk/materials";
-import { postService } from "@tapizlabs/sdk/posts";
-import { subjectService } from "@tapizlabs/sdk/subjects";
+import { deckService } from "@stative/sdk/decks";
+import { documentService } from "@stative/sdk/documents";
+import { formService } from "@stative/sdk/forms";
+import { practicalService, quizService } from "@stative/sdk/knowledge";
+import { materialService } from "@stative/sdk/materials";
+import { postService } from "@stative/sdk/posts";
+import { subjectService } from "@stative/sdk/subjects";
 
 type ContentSourceKind =
   | "document"

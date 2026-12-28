@@ -1,4 +1,4 @@
-import type { ApiErrorBody } from "@tapizlabs/sdk/contracts";
+import type { ApiErrorBody } from "@stative/sdk/contracts";
 
 interface ApiErrorLike { code?: string; message?: string; details?: unknown; response?: { status?: number; data?: ApiErrorBody }; }
 export function getApiErrorStatus(error: unknown): number | undefined {

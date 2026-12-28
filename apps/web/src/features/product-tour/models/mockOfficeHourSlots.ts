@@ -1,4 +1,4 @@
-import type { SlotDto } from "@tapizlabs/sdk/office-hours";
+import type { SlotDto } from "@stative/sdk/office-hours";
 import type { DemoTranslator } from "./demoTranslator";
 
 const SLOTS: { daysAhead: number; startHour: number; durationHours: number; locationKey: string; notesKey: string; maxBookings: number; bookingCount: number }[] = [

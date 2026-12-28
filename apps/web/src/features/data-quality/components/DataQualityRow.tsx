@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, Check, RefreshCw, StatusBadge } from "@tapizlabs/ui";
+import { Button, Check, RefreshCw, StatusBadge } from "@stative/ui";
 import type { useDataQuality } from "../hooks/useDataQuality";
 import { formatDateTime } from "../../../utils/date";
 

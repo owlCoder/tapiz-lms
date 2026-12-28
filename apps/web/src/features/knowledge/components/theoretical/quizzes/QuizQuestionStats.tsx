@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { quizService } from "@tapizlabs/sdk/knowledge";
-import { BarChart, EmptyState, InfoBanner } from "@tapizlabs/ui";
+import { quizService } from "@stative/sdk/knowledge";
+import { BarChart, EmptyState, InfoBanner } from "@stative/ui";
 import { qk } from "../../../../../shared/queryKeys";
 import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { QuestionStatsTable } from "./quiz-question-stats";

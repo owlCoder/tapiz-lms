@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAtom, useSetAtom } from "jotai";
-import { Search, X, useModalLifecycle, EmptyState } from "@tapizlabs/ui";
+import { Search, X, useModalLifecycle, EmptyState } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { addRecentSearchAtom, clearRecentSearchesAtom, recentSearchesAtom } from "../../../store/command-palette";
 import type { NavEntry } from "../../../types/NavItem";

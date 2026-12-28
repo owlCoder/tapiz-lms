@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { adminService } from "@tapizlabs/sdk/admin";
-import type { UpsertDepartmentQuotaPayload } from "@tapizlabs/sdk/contracts";
+import { adminService } from "@stative/sdk/admin";
+import type { UpsertDepartmentQuotaPayload } from "@stative/sdk/contracts";
 
 export function useDepartmentQuota(departmentId: number | null) {
   const queryEnabled = departmentId != null;

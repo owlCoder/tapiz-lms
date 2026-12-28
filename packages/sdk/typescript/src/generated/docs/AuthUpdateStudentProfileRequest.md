@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthUpdateStudentProfileRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthUpdateStudentProfileRequest } from '@stative/sdk-generated-ts';
 
 const instance: AuthUpdateStudentProfileRequest = {
     firstName,

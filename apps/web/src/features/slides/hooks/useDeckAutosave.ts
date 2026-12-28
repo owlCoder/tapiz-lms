@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { env } from "../../../lib/env";
-import { deckService } from "@tapizlabs/sdk/decks";
-import { keepTokenFreshForUnload } from "@tapizlabs/sdk/auth";
+import { deckService } from "@stative/sdk/decks";
+import { keepTokenFreshForUnload } from "@stative/sdk/auth";
 import { sendKeepaliveRequest } from "../../../lib/keepaliveTransport";
 import type { DeckContent, DeckConfig } from "../models";
 

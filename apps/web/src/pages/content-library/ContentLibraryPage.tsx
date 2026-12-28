@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
-import type { ContentCollection } from "@tapizlabs/sdk/content-library";
-import { Button, ConfirmDialog, EmptyState, Folder, FolderPlus, RefreshCw, Tag, Trash } from "@tapizlabs/ui";
+import type { ContentCollection } from "@stative/sdk/content-library";
+import { Button, ConfirmDialog, EmptyState, Folder, FolderPlus, RefreshCw, Tag, Trash } from "@stative/ui";
 import { useAuth } from "../../features/auth";
 import {
   CollectionDetail,

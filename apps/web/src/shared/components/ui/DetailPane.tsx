@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button, ChevronLeft } from "@tapizlabs/ui";
+import { Button, ChevronLeft } from "@stative/ui";
 
 interface DetailPaneProps {
   title: string;

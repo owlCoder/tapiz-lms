@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ColorSwatchPicker, Input, Popover } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { ColorSwatchPicker, Input, Popover } from "@stative/ui";
+import * as Icon from "@stative/ui";
 
 const TAPIZ_COLORS = [
   { value: "#17162f", label: "Ink", color: "#17162f" },

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, ExternalLink, FormError, Input, Check, X, Trash } from "@tapizlabs/ui";
+import { BaseModal, Button, ExternalLink, FormError, Input, Check, X, Trash } from "@stative/ui";
 
 /**
  * Schemes the editor may produce, mirroring the server sanitizer's `ALLOWED_LINK_SCHEMES`.

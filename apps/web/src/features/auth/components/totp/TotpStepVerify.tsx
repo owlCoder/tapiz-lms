@@ -1,8 +1,8 @@
 import { useRef, useEffect } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { ArrowLeft, Check } from "@tapizlabs/ui";
-import { FormError } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { ArrowLeft, Check } from "@stative/ui";
+import { FormError } from "@stative/ui";
+import { Button } from "@stative/ui";
 
 interface Props {
   digits: string[];

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-import { Book, EmptyState } from "@tapizlabs/ui";
+import { Book, EmptyState } from "@stative/ui";
 import { useSyllabusWeeks } from "../hooks/useSyllabus";
 import { SyllabusWeekList } from "./SyllabusWeekList";
 

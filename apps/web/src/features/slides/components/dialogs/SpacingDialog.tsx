@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Input } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { BaseModal, Button, Input } from "@stative/ui";
+import * as Icon from "@stative/ui";
 
 interface SpacingDialogProps {
   lineHeight: number;

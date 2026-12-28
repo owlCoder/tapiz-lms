@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowUpDown, ChevronDown, ChevronUp } from "@tapizlabs/ui";
+import { ArrowUpDown, ChevronDown, ChevronUp } from "@stative/ui";
 
 interface SortHeaderProps<K extends string> {
   column: K;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ConfirmDialog, Trash } from "@tapizlabs/ui";
+import { ConfirmDialog, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { MaterialAttachmentDto } from "../models/MaterialAttachmentDto";
 import { MaterialFileRow } from "./MaterialFileRow";

@@ -1,4 +1,4 @@
-import { History } from "@tapizlabs/ui";
+import { History } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { formatDateTime } from "../../../utils/date";
 import type { StorageAuditLogEntry } from "../models/storageAdminModels";

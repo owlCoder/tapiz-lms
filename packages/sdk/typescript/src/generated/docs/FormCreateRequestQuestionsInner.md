@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormCreateRequestQuestionsInner } from '@tapizlabs/sdk-generated-ts';
+import { FormCreateRequestQuestionsInner } from '@stative/sdk-generated-ts';
 
 const instance: FormCreateRequestQuestionsInner = {
     id,

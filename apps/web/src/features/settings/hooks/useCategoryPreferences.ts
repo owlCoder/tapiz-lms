@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { notificationService } from "@tapizlabs/sdk/notifications";
-import type { NotificationCategory, NotificationChannel, NotificationPreference } from "@tapizlabs/sdk/contracts";
+import { notificationService } from "@stative/sdk/notifications";
+import type { NotificationCategory, NotificationChannel, NotificationPreference } from "@stative/sdk/contracts";
 
 /** What a student is told about, in the app and by email. */
 export function useCategoryPreferences(role: string | undefined) {

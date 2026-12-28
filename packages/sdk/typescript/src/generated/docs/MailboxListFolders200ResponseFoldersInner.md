@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxListFolders200ResponseFoldersInner } from '@tapizlabs/sdk-generated-ts';
+import { MailboxListFolders200ResponseFoldersInner } from '@stative/sdk-generated-ts';
 
 const instance: MailboxListFolders200ResponseFoldersInner = {
     id,

@@ -1,4 +1,4 @@
-import { Check } from "@tapizlabs/ui";
+import { Check } from "@stative/ui";
 import { useLanguage } from "../../../hooks/useLanguage";
 import { AccountRow } from "./AccountRow";
 import { LanguageFlag } from "./LanguageFlag";

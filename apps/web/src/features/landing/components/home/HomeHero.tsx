@@ -1,4 +1,4 @@
-import { Download, Globe, GraduationCap, Lock, Play, Shield, Smartphone } from "@tapizlabs/ui";
+import { Download, Globe, GraduationCap, Lock, Play, Shield, Smartphone } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SiteButton } from "../site/SiteButton";
 import { HomePreview } from "./HomePreview";

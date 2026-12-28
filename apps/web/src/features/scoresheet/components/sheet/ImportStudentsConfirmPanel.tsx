@@ -1,4 +1,4 @@
-import { BaseModal, Button, Check, InfoBanner, UserPlus, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, InfoBanner, UserPlus, X } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface ImportStudentsConfirmPanelProps {

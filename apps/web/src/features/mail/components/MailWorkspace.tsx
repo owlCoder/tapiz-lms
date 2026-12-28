@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, ConfirmDialog, EmptyState, InfoBanner, Mail, PenLine, Plus, Trash } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, InfoBanner, Mail, PenLine, Plus, Trash } from "@stative/ui";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useMailWorkspaceController, MAIL_PAGE_SIZE } from "../hooks/useMailWorkspaceController";

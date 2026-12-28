@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentUpdateRequestHeaderConfig } from '@tapizlabs/sdk-generated-ts';
+import { DocumentUpdateRequestHeaderConfig } from '@stative/sdk-generated-ts';
 
 const instance: DocumentUpdateRequestHeaderConfig = {
     universityName,

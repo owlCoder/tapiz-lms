@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { authService } from "@tapizlabs/sdk/auth";
-import { BaseModal, Button, Check, QrCode, RefreshCw, X } from "@tapizlabs/ui";
+import { authService } from "@stative/sdk/auth";
+import { BaseModal, Button, Check, QrCode, RefreshCw, X } from "@stative/ui";
 import { readQRFrame } from "../../../../utils/readQRFrame";
 
 interface Props {

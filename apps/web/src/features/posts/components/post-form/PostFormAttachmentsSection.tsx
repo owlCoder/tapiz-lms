@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FileDropzone } from "@tapizlabs/ui";
+import { FileDropzone } from "@stative/ui";
 import type { PostAttachmentDto } from "../../models/PostAttachmentDto";
 import { PostAttachmentList } from "../PostAttachmentList";
 import { ALLOWED_ACCEPT, POST_LABEL_CLASSNAME } from "./constants";

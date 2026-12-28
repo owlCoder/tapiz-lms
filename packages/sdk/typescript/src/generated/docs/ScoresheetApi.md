@@ -43,7 +43,7 @@ import {
     ScoresheetApi,
     Configuration,
     BulkGradeImportCommitRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -99,7 +99,7 @@ const { status, data } = await apiInstance.bulkGradeImportCommit(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -151,7 +151,7 @@ import {
     ScoresheetApi,
     Configuration,
     ScoreSheetAddColumnRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -211,7 +211,7 @@ import {
     ScoresheetApi,
     Configuration,
     ScoreSheetAddRowRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -270,7 +270,7 @@ const { status, data } = await apiInstance.scoreSheetAddRow(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -329,7 +329,7 @@ import {
     ScoresheetApi,
     Configuration,
     ScoreSheetCopyColumnsRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -389,7 +389,7 @@ import {
     ScoresheetApi,
     Configuration,
     ScoreSheetCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -444,7 +444,7 @@ const { status, data } = await apiInstance.scoreSheetCreate(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -499,7 +499,7 @@ const { status, data } = await apiInstance.scoreSheetDelete(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -555,7 +555,7 @@ const { status, data } = await apiInstance.scoreSheetDeleteColumn(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -611,7 +611,7 @@ const { status, data } = await apiInstance.scoreSheetDeleteRow(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -669,7 +669,7 @@ const { status, data } = await apiInstance.scoreSheetDistribution(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -724,7 +724,7 @@ const { status, data } = await apiInstance.scoreSheetGet(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -779,7 +779,7 @@ const { status, data } = await apiInstance.scoreSheetImportStudents(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -834,7 +834,7 @@ const { status, data } = await apiInstance.scoreSheetList(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -890,7 +890,7 @@ import {
     ScoresheetApi,
     Configuration,
     ScoreSheetRenameRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -949,7 +949,7 @@ import {
     ScoresheetApi,
     Configuration,
     ScoreSheetReorderColumnsRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -1009,7 +1009,7 @@ import {
     ScoresheetApi,
     Configuration,
     ScoreSheetSetCellRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -1065,7 +1065,7 @@ const { status, data } = await apiInstance.scoreSheetSetCell(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -1120,7 +1120,7 @@ const { status, data } = await apiInstance.scoreSheetStudentSheet(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -1167,7 +1167,7 @@ import {
     ScoresheetApi,
     Configuration,
     ScoreSheetTransferRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -1222,7 +1222,7 @@ const { status, data } = await apiInstance.scoreSheetTransfer(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -1278,7 +1278,7 @@ import {
     ScoresheetApi,
     Configuration,
     ScoreSheetUpdateColumnRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -1338,7 +1338,7 @@ import {
     ScoresheetApi,
     Configuration,
     ScoreSheetUpdateRowRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -1398,7 +1398,7 @@ import {
     ScoresheetApi,
     Configuration,
     ScoresheetVersionCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -1453,7 +1453,7 @@ const { status, data } = await apiInstance.scoresheetVersionCreate(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);
@@ -1508,7 +1508,7 @@ const { status, data } = await apiInstance.scoresheetVersionGet(
 import {
     ScoresheetApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ScoresheetApi(configuration);

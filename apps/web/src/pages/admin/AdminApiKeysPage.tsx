@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Ban, Button, ConfirmDialog, EmptyState, FileText, Key, Panel, Plus } from "@tapizlabs/ui";
+import { Ban, Button, ConfirmDialog, EmptyState, FileText, Key, Panel, Plus } from "@stative/ui";
 import { ApiKeyFormDialog, ApiKeyRow, ApiKeyUsageDialog, CreatedApiKeyDialog, useApiKeys, type ApiKey } from "../../features/integrations";
 import { useAuth } from "../../features/auth";
 import { ScreenTitle } from "../../shared/components/ui/ScreenTitle";

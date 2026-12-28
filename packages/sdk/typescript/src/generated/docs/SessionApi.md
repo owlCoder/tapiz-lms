@@ -22,7 +22,7 @@ All URIs are relative to */api*
 import {
     SessionApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SessionApi(configuration);
@@ -77,7 +77,7 @@ const { status, data } = await apiInstance.sessionActive(
 import {
     SessionApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SessionApi(configuration);
@@ -133,7 +133,7 @@ import {
     SessionApi,
     Configuration,
     SessionGenerateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SessionApi(configuration);
@@ -189,7 +189,7 @@ import {
     SessionApi,
     Configuration,
     SessionInvalidateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SessionApi(configuration);
@@ -244,7 +244,7 @@ const { status, data } = await apiInstance.sessionInvalidate(
 import {
     SessionApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SessionApi(configuration);
@@ -299,7 +299,7 @@ const { status, data } = await apiInstance.sessionList(
 import {
     SessionApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SessionApi(configuration);
@@ -354,7 +354,7 @@ const { status, data } = await apiInstance.sessionRotate(
 import {
     SessionApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SessionApi(configuration);

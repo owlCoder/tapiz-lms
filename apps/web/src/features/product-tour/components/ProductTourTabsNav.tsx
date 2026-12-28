@@ -1,4 +1,4 @@
-import { GraduationCap, Shield, UserCog, Users } from "@tapizlabs/ui";
+import { GraduationCap, Shield, UserCog, Users } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { PRODUCT_TOUR_ROLE_IDS, type ProductTourRoleId } from "../models/productTourRoles";
 

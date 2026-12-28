@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CheckCircle } from "@tapizlabs/ui";
+import { CheckCircle } from "@stative/ui";
 
 interface CtaBandProps {
   title: string;

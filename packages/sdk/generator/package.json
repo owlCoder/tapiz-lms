@@ -1,5 +1,5 @@
 {
-  "name": "@tapizlabs/sdk-generator",
+  "name": "@stative/sdk-generator",
   "version": "0.0.0",
   "private": true,
   "description": "Generates the TypeScript and Android SDK clients from apps/api/openapi/openapi.json.",

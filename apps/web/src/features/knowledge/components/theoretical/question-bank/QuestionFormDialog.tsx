@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, Edit, Plus, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, Edit, Plus, X } from "@stative/ui";
 import { QuestionInlineForm, type useQuestionBankDetailManager } from "./question-bank-detail";
 
 interface Props {

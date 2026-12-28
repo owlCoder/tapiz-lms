@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { deckService } from "@tapizlabs/sdk/decks";
+import { deckService } from "@stative/sdk/decks";
 import { useToast } from "../../../shared/hooks/useToast";
 import { DeckExportBlockedError, exportDeckPdf } from "../components/canvas/exportDeckPdf";
 

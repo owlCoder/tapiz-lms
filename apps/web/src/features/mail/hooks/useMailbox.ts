@@ -5,7 +5,7 @@ import {
   type MailboxSendPayload,
   type MailboxSetFlagsPayload,
   type MailboxTestConnectionPayload,
-} from "@tapizlabs/sdk/mailbox";
+} from "@stative/sdk/mailbox";
 
 const mailKeys = {
   presets: () => ["mail", "presets"] as const,

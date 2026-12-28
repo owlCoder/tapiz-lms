@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { FormCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: FormCreateRequest = {
     title,

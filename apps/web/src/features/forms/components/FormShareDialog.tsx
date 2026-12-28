@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Avatar, BaseModal, Button, Check, EmptyState, Info, Select, ToggleGroup, Users, X } from "@tapizlabs/ui";
+import { Avatar, BaseModal, Button, Check, EmptyState, Info, Select, ToggleGroup, Users, X } from "@stative/ui";
 import { useSubjectAssistants } from "../../subjects";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useFormShares, useShareForm, useUnshareForm } from "../hooks/useFormQueries";

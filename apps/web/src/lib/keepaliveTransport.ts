@@ -1,4 +1,4 @@
-import { unloadAuthHeaders } from "@tapizlabs/sdk/auth";
+import { unloadAuthHeaders } from "@stative/sdk/auth";
 
 /**
  * The only direct-fetch boundary used by feature hooks. Keepalive requests must be issued

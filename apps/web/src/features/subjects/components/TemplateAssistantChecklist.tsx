@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-import { Avatar, Checkbox } from "@tapizlabs/ui";
+import { Avatar, Checkbox } from "@stative/ui";
 import { useSubjectAssistants } from "../hooks/useSubjectQueries";
 
 interface TemplateAssistantChecklistProps {

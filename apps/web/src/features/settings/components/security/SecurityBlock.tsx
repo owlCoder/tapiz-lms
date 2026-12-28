@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BaseModal, Button, History, Laptop, Lock, QrCode, Shield, Ban } from "@tapizlabs/ui";
+import { BaseModal, Button, History, Laptop, Lock, QrCode, Shield, Ban } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useAccountSummary } from "../../hooks/useAccountSummary";
 import { ActiveSessionsSection } from "../ActiveSessionsSection";

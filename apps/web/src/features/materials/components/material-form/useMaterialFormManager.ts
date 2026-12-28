@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { materialService } from "@tapizlabs/sdk/materials";
-import { draftService } from "@tapizlabs/sdk/drafts";
+import { materialService } from "@stative/sdk/materials";
+import { draftService } from "@stative/sdk/drafts";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { useDraftAutosave } from "../../../drafts/useDraftAutosave";
 import { ALLOWED_MIME_TYPES } from "./constants";

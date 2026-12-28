@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormGetMyResponse200Response } from '@tapizlabs/sdk-generated-ts';
+import { FormGetMyResponse200Response } from '@stative/sdk-generated-ts';
 
 const instance: FormGetMyResponse200Response = {
     id,

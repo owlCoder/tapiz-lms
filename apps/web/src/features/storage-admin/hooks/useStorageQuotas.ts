@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { storageService } from "@tapizlabs/sdk/storage";
-import type { SetStorageQuotaPayload } from "@tapizlabs/sdk/contracts";
+import { storageService } from "@stative/sdk/storage";
+import type { SetStorageQuotaPayload } from "@stative/sdk/contracts";
 import { useToast } from "../../../shared/hooks/useToast";
 
 const QUERY_KEY = (scopePrefix: string) => ["storage-admin", "quotas", scopePrefix] as const;

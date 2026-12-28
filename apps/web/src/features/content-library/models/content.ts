@@ -1,4 +1,4 @@
-import type { ContentType } from "@tapizlabs/sdk/content-library";
+import type { ContentType } from "@stative/sdk/content-library";
 
 export const CONTENT_TYPES: ContentType[] = ["document", "deck", "form", "material", "quiz", "practical_activity"];
 

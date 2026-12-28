@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeBankDetail200ResponseQuestionsInnerTagsInner } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeBankDetail200ResponseQuestionsInnerTagsInner } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeBankDetail200ResponseQuestionsInnerTagsInner = {
     id,

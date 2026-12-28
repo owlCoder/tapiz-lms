@@ -1,4 +1,4 @@
-import { Book, Button, Check, Checkbox, EmptyState, Input, RefreshCw, Select, Switch, X } from "@tapizlabs/ui";
+import { Book, Button, Check, Checkbox, EmptyState, Input, RefreshCw, Select, Switch, X } from "@stative/ui";
 import type { QuizQuestionSelectionActions, QuizQuestionSelectionData } from "./types";
 
 interface QuizFixedPoolPickerProps {

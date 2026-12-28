@@ -11,7 +11,7 @@
  *
  * Availability is stated per entry rather than assumed:
  *  - `bundled`  the app already self-hosts the file, so it renders identically
- *               everywhere (Inter Variable, loaded by `@tapizlabs/ui/fonts`,
+ *               everywhere (Inter Variable, loaded by `@stative/ui/fonts`,
  *               including its U+0400-045F Cyrillic subset).
  *  - `system`   preinstalled on Windows and macOS, with a metric-compatible or
  *               near-equivalent open substitute on Linux, reached through the

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DeckSetLockRequest } from '@tapizlabs/sdk-generated-ts';
+import { DeckSetLockRequest } from '@stative/sdk-generated-ts';
 
 const instance: DeckSetLockRequest = {
     locked,

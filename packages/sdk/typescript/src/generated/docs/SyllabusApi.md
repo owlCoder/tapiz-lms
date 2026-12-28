@@ -20,7 +20,7 @@ import {
     SyllabusApi,
     Configuration,
     SyllabusCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SyllabusApi(configuration);
@@ -78,7 +78,7 @@ const { status, data } = await apiInstance.syllabusCreate(
 import {
     SyllabusApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SyllabusApi(configuration);
@@ -133,7 +133,7 @@ const { status, data } = await apiInstance.syllabusDelete(
 import {
     SyllabusApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SyllabusApi(configuration);
@@ -188,7 +188,7 @@ import {
     SyllabusApi,
     Configuration,
     SyllabusUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SyllabusApi(configuration);

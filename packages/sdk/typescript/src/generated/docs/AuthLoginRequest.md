@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthLoginRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthLoginRequest } from '@stative/sdk-generated-ts';
 
 const instance: AuthLoginRequest = {
     email,

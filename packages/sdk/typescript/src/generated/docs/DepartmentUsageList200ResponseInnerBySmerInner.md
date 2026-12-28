@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DepartmentUsageList200ResponseInnerBySmerInner } from '@tapizlabs/sdk-generated-ts';
+import { DepartmentUsageList200ResponseInnerBySmerInner } from '@stative/sdk-generated-ts';
 
 const instance: DepartmentUsageList200ResponseInnerBySmerInner = {
     smer,

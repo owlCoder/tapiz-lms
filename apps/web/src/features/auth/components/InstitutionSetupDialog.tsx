@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { authService } from "@tapizlabs/sdk/auth";
+import { authService } from "@stative/sdk/auth";
 import { useAuth } from "../hooks/useAuth";
-import { BaseModal, Button, Check, FormError, Layers, Select } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, FormError, Layers, Select } from "@stative/ui";
 
 const INSTITUTION_SETUP_KEY = "tapiz_institution_set";
 

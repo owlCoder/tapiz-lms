@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ExportDropdown } from "./ExportDropdown";
 
 const getStatus = vi.hoisted(() => vi.fn());
-vi.mock("@tapizlabs/sdk/system", () => ({ systemService: { getHealthStatus: getStatus } }));
+vi.mock("@stative/sdk/system", () => ({ systemService: { getHealthStatus: getStatus } }));
 vi.mock("../../../../i18n/useNamespace", () => ({ useNamespace: () => ({ t: (key: string) => key }) }));
 
 let client: QueryClient;

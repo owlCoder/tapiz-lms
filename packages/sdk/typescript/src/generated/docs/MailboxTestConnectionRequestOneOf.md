@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxTestConnectionRequestOneOf } from '@tapizlabs/sdk-generated-ts';
+import { MailboxTestConnectionRequestOneOf } from '@stative/sdk-generated-ts';
 
 const instance: MailboxTestConnectionRequestOneOf = {
     imapHost,

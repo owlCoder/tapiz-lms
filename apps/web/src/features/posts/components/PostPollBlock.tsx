@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Check } from "@tapizlabs/ui";
-import { postService } from "@tapizlabs/sdk/posts";
+import { Check } from "@stative/ui";
+import { postService } from "@stative/sdk/posts";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import type { PollDto } from "../models/PollDto";

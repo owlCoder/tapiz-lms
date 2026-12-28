@@ -2,7 +2,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { Button, EmptyState, Plus, QrCode, Scan, Select } from "@tapizlabs/ui";
+import { Button, EmptyState, Plus, QrCode, Scan, Select } from "@stative/ui";
 import {
   ArrivalsList, CardScanDialog, NewSessionDialog, RollingQRCard,
   useActiveSessions, useSessions, type RecordedScan,

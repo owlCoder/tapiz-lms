@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormGetPublicResults200ResponseDataResponsesInnerAnswersValue } from '@tapizlabs/sdk-generated-ts';
+import { FormGetPublicResults200ResponseDataResponsesInnerAnswersValue } from '@stative/sdk-generated-ts';
 
 const instance: FormGetPublicResults200ResponseDataResponsesInnerAnswersValue = {
 };

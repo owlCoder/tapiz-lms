@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowRight } from "@tapizlabs/ui";
+import { ArrowRight } from "@stative/ui";
 import type { SearchItem } from "../models/search";
 
 interface Props {

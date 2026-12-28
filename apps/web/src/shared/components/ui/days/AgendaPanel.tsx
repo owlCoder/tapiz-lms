@@ -1,6 +1,6 @@
 import { Fragment, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Book, Calendar, Hourglass, Panel, Rows3, SegmentedTabs, EmptyState } from "@tapizlabs/ui";
+import { ArrowRight, Book, Calendar, Hourglass, Panel, Rows3, SegmentedTabs, EmptyState } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { dateLocale } from "../../../../utils/date";
 import { agendaDays, type AgendaFilter, type DayEvent } from "../../../models/dayEvents";

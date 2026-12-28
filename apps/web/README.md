@@ -2,7 +2,7 @@
 
 Frontend za **Tapiz LMS** — React/TypeScript klijent za praćenje nastave,
 prisustva i akademsko upravljanje. Konzumira `apps/api` iz istog monorepo-a
-preko `@tapizlabs/sdk`.
+preko `@stative/sdk`.
 
 🔗 [tapizlms.vercel.app](https://tapizlms.vercel.app)
 
@@ -10,8 +10,8 @@ preko `@tapizlabs/sdk`.
 
 - **React + TypeScript** (Vite), feature-based arhitektura
 - **React Query** za server state
-- **`@tapizlabs/sdk`** — svi API pozivi idu kroz SDK (nikad raw `axios`/`fetch`)
-- **`@tapizlabs/ui`** design system za sve UI primitive
+- **`@stative/sdk`** — svi API pozivi idu kroz SDK (nikad raw `axios`/`fetch`)
+- **`@stative/ui`** design system za sve UI primitive
 - **Tailwind**, i18n
 
 ## Lokalni razvoj
@@ -33,9 +33,9 @@ src/shared/                    deljeni UI, hooks, tipovi, layout
 src/lib/tapizSdk.ts            jedina SDK instanca (export `tapiz`)
 ```
 
-- Svi API pozivi → `@tapizlabs/sdk` subpath servisi (`auth`, `attendance`, `grades`, …).
+- Svi API pozivi → `@stative/sdk` subpath servisi (`auth`, `attendance`, `grades`, …).
 - Prezentacione komponente primaju props; hooks/container koriste query/router/toast.
-- UI primitive isključivo iz `@tapizlabs/ui` (`FormError`, `InfoBanner`, `BaseModal`, …).
+- UI primitive isključivo iz `@stative/ui` (`FormError`, `InfoBanner`, `BaseModal`, …).
 
 Detaljna pravila su u [`CLAUDE.md`](CLAUDE.md).
 Kanonski popis implementiranih funkcija je u
@@ -54,7 +54,7 @@ npm run lint && npm run typecheck && npm run audit:cycles && npm run audit:local
 ## Feature integration boundaries
 
 Feature barrels are the app-facing surface for feature UI, hooks, models, and service facades. The
-SDK subpath imports (`@tapizlabs/sdk/<domain>`) are an intentional implementation dependency for
+SDK subpath imports (`@stative/sdk/<domain>`) are an intentional implementation dependency for
 feature hooks and composition roots; they are not a second UI boundary. When a page or another
 feature needs a service, it should import the facade from the owning feature barrel (for example,
 `features/subjects`), while SDK subpaths remain inside that feature's hooks/components or are

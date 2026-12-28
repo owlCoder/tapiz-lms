@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Download, FieldLabel, Pdf, Switch, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Download, FieldLabel, Pdf, Switch, X } from "@stative/ui";
 import { CheckMark } from "../../../../../../shared/components/ui/CheckMark";
 import type { QuestionDetailDto } from "../../../../models/QuestionBank";
 

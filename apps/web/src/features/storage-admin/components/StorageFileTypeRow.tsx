@@ -1,4 +1,4 @@
-import { ActionMenu, Edit, Ellipsis, Trash } from "@tapizlabs/ui";
+import { ActionMenu, Edit, Ellipsis, Trash } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import type { StorageFileTypePolicyDto } from "../models/storageAdminModels";
 

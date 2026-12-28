@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { CourseDesignNode, CourseDesignPlan } from "@tapizlabs/sdk/course-design";
-import { BaseModal, Button, Calendar, Check, FormError, Input, Switch, X } from "@tapizlabs/ui";
+import type { CourseDesignNode, CourseDesignPlan } from "@stative/sdk/course-design";
+import { BaseModal, Button, Calendar, Check, FormError, Input, Switch, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { DateTimeField } from "../../../shared/components/ui/date/DateTimeField";
 

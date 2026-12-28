@@ -7,6 +7,6 @@
   "useSingleRequestParameter": false,
   "modelPropertyNaming": "camelCase",
   "enumPropertyNaming": "original",
-  "npmName": "@tapizlabs/sdk-generated-ts",
+  "npmName": "@stative/sdk-generated-ts",
   "npmVersion": "0.0.0"
 }

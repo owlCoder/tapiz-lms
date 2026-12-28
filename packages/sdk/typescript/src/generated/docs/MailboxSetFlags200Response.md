@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MailboxSetFlags200Response } from '@tapizlabs/sdk-generated-ts';
+import { MailboxSetFlags200Response } from '@stative/sdk-generated-ts';
 
 const instance: MailboxSetFlags200Response = {
     success,

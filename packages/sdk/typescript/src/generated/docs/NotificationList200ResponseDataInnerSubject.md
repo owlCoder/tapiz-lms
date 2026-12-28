@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NotificationList200ResponseDataInnerSubject } from '@tapizlabs/sdk-generated-ts';
+import { NotificationList200ResponseDataInnerSubject } from '@stative/sdk-generated-ts';
 
 const instance: NotificationList200ResponseDataInnerSubject = {
     id,

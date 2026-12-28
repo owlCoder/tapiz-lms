@@ -1,4 +1,4 @@
-import { Layers } from "@tapizlabs/ui";
+import { Layers } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { FilterChip } from "../../../../shared/components/ui/FilterChip";
 

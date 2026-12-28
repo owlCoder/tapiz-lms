@@ -24,7 +24,7 @@ All URIs are relative to */api*
 import {
     NotificationsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NotificationsApi(configuration);
@@ -70,7 +70,7 @@ This endpoint does not have any parameters.
 import {
     NotificationsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NotificationsApi(configuration);
@@ -116,7 +116,7 @@ This endpoint does not have any parameters.
 import {
     NotificationsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NotificationsApi(configuration);
@@ -173,7 +173,7 @@ const { status, data } = await apiInstance.notificationList(
 import {
     NotificationsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NotificationsApi(configuration);
@@ -219,7 +219,7 @@ This endpoint does not have any parameters.
 import {
     NotificationsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NotificationsApi(configuration);
@@ -274,7 +274,7 @@ import {
     NotificationsApi,
     Configuration,
     NotificationSendRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NotificationsApi(configuration);
@@ -329,7 +329,7 @@ import {
     NotificationsApi,
     Configuration,
     NotificationSetSnoozeRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NotificationsApi(configuration);
@@ -383,7 +383,7 @@ const { status, data } = await apiInstance.notificationSetSnooze(
 import {
     NotificationsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NotificationsApi(configuration);
@@ -430,7 +430,7 @@ import {
     NotificationsApi,
     Configuration,
     NotificationUpdatePreferencesRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NotificationsApi(configuration);

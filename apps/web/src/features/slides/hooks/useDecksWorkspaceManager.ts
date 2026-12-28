@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueries, useQueryClient } from "@tanstack/react-query";
-import { deckService, deckFolderService } from "@tapizlabs/sdk/decks";
+import { deckService, deckFolderService } from "@stative/sdk/decks";
 import type { Subject } from "../../../shared/models/Subject";
 import { useToast } from "../../../shared/hooks/useToast";
 import { createConcurrencyLimiter } from "../../../utils/concurrency";

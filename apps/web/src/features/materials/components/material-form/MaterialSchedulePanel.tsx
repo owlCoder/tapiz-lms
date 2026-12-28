@@ -1,4 +1,4 @@
-import { Button, Switch, X } from "@tapizlabs/ui";
+import { Button, Switch, X } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { DateTimeField } from "../../../../shared/components/ui/date/DateTimeField";
 

@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import {
   ActionMenu, Button, ChevronLeft, Download, Ellipsis, Lock, Maximize, Minimize, Pdf, Play, Presentation, Redo, Save, Search, Undo, Unlock, Users,
   type ActionMenuItem,
-} from "@tapizlabs/ui";
+} from "@stative/ui";
 import { ToolButton } from "../../../../shared/components/ui/ToolButton";
 import type { DeckSaveStatus } from "../../hooks";
 import { SaveIndicator } from "../toolbar/slide-toolbar/ToolbarPrimitives";

@@ -1,4 +1,4 @@
-import type { ApiKeyScope } from "@tapizlabs/sdk/api-keys";
+import type { ApiKeyScope } from "@stative/sdk/api-keys";
 
 export const ALL_SCOPES: ApiKeyScope[] = ["grades:read", "students:read", "attendance:read"];
 

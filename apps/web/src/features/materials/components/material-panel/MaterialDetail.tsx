@@ -1,5 +1,5 @@
-import { materialService } from "@tapizlabs/sdk/materials";
-import { ActionMenu, Button, ChevronDown, ChevronLeft, ChevronUp, Edit, Ellipsis, ExternalLink, FileText, StatusBadge, Trash } from "@tapizlabs/ui";
+import { materialService } from "@stative/sdk/materials";
+import { ActionMenu, Button, ChevronDown, ChevronLeft, ChevronUp, Edit, Ellipsis, ExternalLink, FileText, StatusBadge, Trash } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 import { useToast } from "../../../../shared/hooks/useToast";

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SessionGenerateRequest } from '@tapizlabs/sdk-generated-ts';
+import { SessionGenerateRequest } from '@stative/sdk-generated-ts';
 
 const instance: SessionGenerateRequest = {
     subjectId,

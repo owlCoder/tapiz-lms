@@ -1,4 +1,4 @@
-import { ActionMenu, Edit, Ellipsis, HardDrive, Trash } from "@tapizlabs/ui";
+import { ActionMenu, Edit, Ellipsis, HardDrive, Trash } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import { formatBytes, type StorageQuotaDto } from "../models/storageAdminModels";

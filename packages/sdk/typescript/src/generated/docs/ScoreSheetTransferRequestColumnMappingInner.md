@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ScoreSheetTransferRequestColumnMappingInner } from '@tapizlabs/sdk-generated-ts';
+import { ScoreSheetTransferRequestColumnMappingInner } from '@stative/sdk-generated-ts';
 
 const instance: ScoreSheetTransferRequestColumnMappingInner = {
     sourceColId,

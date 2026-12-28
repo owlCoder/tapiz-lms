@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Progress } from "@tapizlabs/ui";
+import { Progress } from "@stative/ui";
 
 interface UsageRowProps {
   title: string;

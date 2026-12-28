@@ -19,7 +19,7 @@ All URIs are relative to */api*
 import {
     IntegrationApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new IntegrationApi(configuration);
@@ -63,7 +63,7 @@ No authorization required
 import {
     IntegrationApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new IntegrationApi(configuration);
@@ -120,7 +120,7 @@ const { status, data } = await apiInstance.integrationGrades(
 import {
     IntegrationApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new IntegrationApi(configuration);
@@ -177,7 +177,7 @@ const { status, data } = await apiInstance.integrationGradesExport(
 import {
     IntegrationApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new IntegrationApi(configuration);

@@ -1,6 +1,6 @@
 import type { Editor } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
-import { ActionMenu, Ellipsis, Select, type ActionMenuItem } from "@tapizlabs/ui";
+import { ActionMenu, Ellipsis, Select, type ActionMenuItem } from "@stative/ui";
 import { RibbonGroup } from "../../../../shared/components/ui/ribbon/RibbonGroup";
 import { ToolButton } from "../../../../shared/components/ui/ToolButton";
 import { EDITOR_FONT_FAMILIES } from "../../../../shared/constants/editorFonts";

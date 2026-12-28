@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { TeamRenameRequest } from '@tapizlabs/sdk-generated-ts';
+import { TeamRenameRequest } from '@stative/sdk-generated-ts';
 
 const instance: TeamRenameRequest = {
     name,

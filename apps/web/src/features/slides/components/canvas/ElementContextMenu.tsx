@@ -1,6 +1,6 @@
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapizlabs/ui";
+import * as Icon from "@stative/ui";
 import { MenuItem } from "../contextMenu";
 import {
   clampMenuPosition,

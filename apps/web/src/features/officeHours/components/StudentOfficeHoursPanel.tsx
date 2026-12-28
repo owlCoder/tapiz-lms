@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Check, EmptyState, OfficeHours, X } from "@tapizlabs/ui";
+import { Button, Check, EmptyState, OfficeHours, X } from "@stative/ui";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useBookSlot, useCancelBooking, useMyBookings, useSubjectSlots } from "../hooks/useOfficeHours";
 import { SlotRow } from "./SlotRow";

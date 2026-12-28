@@ -1,4 +1,4 @@
-import { Button, CalendarMonth, ChevronLeft, ChevronRight, Edit, Panel, Plus } from "@tapizlabs/ui";
+import { Button, CalendarMonth, ChevronLeft, ChevronRight, Edit, Panel, Plus } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { dateLocale } from "../../../utils/date";
 import { entriesOnDay, entryColor, type CalendarEntry, type CalendarMonthRef } from "../models/calendarEntries";

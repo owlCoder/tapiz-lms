@@ -1,4 +1,4 @@
-import { ExternalLink } from "@tapizlabs/ui";
+import { ExternalLink } from "@stative/ui";
 import type { Question } from "./types";
 import { isUrl } from "./utils";
 

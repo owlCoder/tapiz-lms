@@ -1,4 +1,4 @@
-export type { ApiKey, ApiKeyScope, CreateApiKeyPayload } from "@tapizlabs/sdk/api-keys";
+export type { ApiKey, ApiKeyScope, CreateApiKeyPayload } from "@stative/sdk/api-keys";
 export { useApiKeys } from "./hooks";
 export { ApiKeyRow } from "./components/ApiKeyRow";
 export { ApiKeyFormDialog } from "./components/ApiKeyFormDialog";

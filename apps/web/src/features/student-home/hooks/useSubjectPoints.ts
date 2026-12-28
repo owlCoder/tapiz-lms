@@ -1,5 +1,5 @@
 import { useQueries } from "@tanstack/react-query";
-import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
+import { scoreSheetService } from "@stative/sdk/score-sheets";
 import { summarizeSheet } from "../../grades";
 import { useStudentScoreSubjects } from "../../scoresheet";
 import { studentScoreQk } from "../../../shared/queryKeys";

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog, FormError } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { ConfirmDialog, FormError } from "@stative/ui";
+import * as Icon from "@stative/ui";
 import type { QuizAttemptInProgressProps } from "./types";
 import { AttemptTopBar } from "./AttemptTopBar";
 import { AttemptQuestionNav } from "./AttemptQuestionNav";

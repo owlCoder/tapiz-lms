@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { ScreenTitle } from "../../shared/components/ui/ScreenTitle";
 import { Pagination } from "../../shared/components/shared/Pagination";
-import { Select } from "@tapizlabs/ui";
+import { Select } from "@stative/ui";
 import { AuditActionFilter, AuditLogList, auditService } from "../../features/audit";
 import type { AuditPageResult } from "../../features/audit";
 import { useUniversities, useFacultiesByUniversity } from "../../features/admin";

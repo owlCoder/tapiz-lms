@@ -11,10 +11,10 @@ const update = {
   mockReset() { impl = async () => {}; calls.length = 0; },
   mockImplementation(next: typeof impl) { impl = next; return update; },
 };
-vi.mock("@tapizlabs/sdk/decks", () => ({
+vi.mock("@stative/sdk/decks", () => ({
   deckService: { update: (...args: unknown[]) => { calls.push(args); return impl(...args); } },
 }));
-vi.mock("@tapizlabs/sdk/auth", () => ({ keepTokenFreshForUnload: () => () => {} }));
+vi.mock("@stative/sdk/auth", () => ({ keepTokenFreshForUnload: () => () => {} }));
 
 const draftWith = (text: string) => ({ slides: { slides: [{ id: text }] }, deckConfig: {} }) as unknown as DeckDraft;
 

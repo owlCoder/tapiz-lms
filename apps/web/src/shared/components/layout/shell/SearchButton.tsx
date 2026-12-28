@@ -1,5 +1,5 @@
 import { useSetAtom } from "jotai";
-import { Search } from "@tapizlabs/ui";
+import { Search } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { commandPaletteOpenAtom } from "../../../../store/command-palette";
 

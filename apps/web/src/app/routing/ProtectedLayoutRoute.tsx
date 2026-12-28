@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { ErrorBoundary } from "@tapizlabs/ui";
+import { ErrorBoundary } from "@stative/ui";
 import { useAuth } from "../../features/auth/hooks/useAuth";
 import type { UserRole } from "../../types/UserRole";
 import Layout from "../../shared/components/layout/UILayout";

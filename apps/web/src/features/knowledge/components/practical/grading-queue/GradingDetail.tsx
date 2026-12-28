@@ -1,8 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { practicalService } from "@tapizlabs/sdk/knowledge";
-import { Button, ExternalLink, StatusBadge } from "@tapizlabs/ui";
+import { practicalService } from "@stative/sdk/knowledge";
+import { Button, ExternalLink, StatusBadge } from "@stative/ui";
 import { assistantRoutes } from "../../../../../app/routing/routeCatalog";
 import { DetailPane } from "../../../../../shared/components/ui/DetailPane";
 import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";

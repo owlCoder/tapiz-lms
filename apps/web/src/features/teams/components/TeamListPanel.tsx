@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { Team } from "@tapizlabs/sdk/teams";
-import { EmptyState, Panel, Search, UserPlus, Users } from "@tapizlabs/ui";
+import type { Team } from "@stative/sdk/teams";
+import { EmptyState, Panel, Search, UserPlus, Users } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { matchesQuery } from "../../../utils/search";

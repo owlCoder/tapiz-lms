@@ -1,4 +1,4 @@
-import { Minus, Plus } from "@tapizlabs/ui";
+import { Minus, Plus } from "@stative/ui";
 
 interface StepperProps {
   /** Names the field for screen readers. */

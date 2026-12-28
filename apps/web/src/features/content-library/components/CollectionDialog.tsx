@@ -1,5 +1,5 @@
-import type { ContentCollection, ContentLibraryTaxonomy, ContentReference, CollectionScope } from "@tapizlabs/sdk/content-library";
-import { BaseModal, Button, Check, Folder, FolderPlus, FormError, Select, Send, X } from "@tapizlabs/ui";
+import type { ContentCollection, ContentLibraryTaxonomy, ContentReference, CollectionScope } from "@stative/sdk/content-library";
+import { BaseModal, Button, Check, Folder, FolderPlus, FormError, Select, Send, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useCollectionDraft } from "../hooks/useCollectionDraft";
 import type { SaveCollectionDraftInput } from "../hooks/useContentLibrary";

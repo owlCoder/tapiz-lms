@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthLogin200ResponseOneOf2 } from '@tapizlabs/sdk-generated-ts';
+import { AuthLogin200ResponseOneOf2 } from '@stative/sdk-generated-ts';
 
 const instance: AuthLogin200ResponseOneOf2 = {
     requiresTotpSetup,

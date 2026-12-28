@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ActionMenu, Button, Copy, Edit, Ellipsis, StatusBadge, Trash } from "@tapizlabs/ui";
+import { ActionMenu, Button, Copy, Edit, Ellipsis, StatusBadge, Trash } from "@stative/ui";
 import { DetailPane } from "../../../../../shared/components/ui/DetailPane";
 import { dateLocale } from "../../../../../utils/date";
 import type { QuizSummaryDto } from "../../../models/Quiz";

@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthGetAdminProfile200Response } from '@tapizlabs/sdk-generated-ts';
+import { AuthGetAdminProfile200Response } from '@stative/sdk-generated-ts';
 
 const instance: AuthGetAdminProfile200Response = {
     id,

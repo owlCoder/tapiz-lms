@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DataQualityExceptionPatchRequest } from '@tapizlabs/sdk-generated-ts';
+import { DataQualityExceptionPatchRequest } from '@stative/sdk-generated-ts';
 
 const instance: DataQualityExceptionPatchRequest = {
     status,

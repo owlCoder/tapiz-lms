@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { AuditLogList } from "../../../audit/components/AuditLogList";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockAuditEntries } from "../../models/mockAuditEntries";
-import { Briefcase, GraduationCap, Rows3, Shield } from "@tapizlabs/ui";
+import { Briefcase, GraduationCap, Rows3, Shield } from "@stative/ui";
 
 const ROLE_FILTERS = ["all", "superAdmin", "facultyManager", "assistant"] as const;
 const ROLE_ICONS = {

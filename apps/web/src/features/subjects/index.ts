@@ -2,6 +2,6 @@
 export {      SelfEnrollmentDialog,   SubjectDetailPanel, SubjectForm, SubjectListPanel, SubjectStorageUsageBar,  } from "./components";
 export { NoSubjectsState, TeachingSubjectPage } from "./components";
 export {  useInitialSubject, useSubjectsPageController, useMySubjects, useInactiveSubjects, useEnrolledSubjects, useSubjectStudents,   useSubjectAssistants,             } from "./hooks";
-export { subjectService } from "@tapizlabs/sdk/subjects";
+export { subjectService } from "@stative/sdk/subjects";
 ;
 ;

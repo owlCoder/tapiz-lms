@@ -1,5 +1,5 @@
 import type { FormEvent } from "react";
-import { BaseModal, Button, Eye, EyeOff, FormError, Input, UserPlus, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Eye, EyeOff, FormError, Input, UserPlus, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { StudentFormFields } from "./StudentFormFields";
 import { useAddStudentModalManager, type AddStudentPayload } from "./add-student-modal";

@@ -1,4 +1,4 @@
-import { Button, ConfirmDialog, EmptyState, Megaphone, Pin, Plus, StatusBadge, Trash } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, Megaphone, Pin, Plus, StatusBadge, Trash } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { ListDetail } from "../../../shared/components/ui/ListDetail";

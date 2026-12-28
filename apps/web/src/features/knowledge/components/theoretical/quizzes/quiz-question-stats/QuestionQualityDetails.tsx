@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CheckCircle, Database, WarningTriangle } from "@tapizlabs/ui";
+import { CheckCircle, Database, WarningTriangle } from "@stative/ui";
 import type { QuestionStatEntry } from "../../../../models/Quiz";
 
 interface QuestionQualityDetailsProps {

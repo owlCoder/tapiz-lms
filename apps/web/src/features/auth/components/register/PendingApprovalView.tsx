@@ -1,4 +1,4 @@
-import { Clock, ArrowLeft } from "@tapizlabs/ui";
+import { Clock, ArrowLeft } from "@stative/ui";
 import { Link } from "react-router-dom";
 import { AuthLayout } from "../layout/AuthLayout";
 

@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { InstitutionListFacultiesByUniversity200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { InstitutionListFacultiesByUniversity200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: InstitutionListFacultiesByUniversity200ResponseInner = {
     id,
