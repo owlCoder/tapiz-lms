@@ -74,7 +74,8 @@ export class MaterialService implements IMaterialService {
     // cascade (material_attachments.material_id → materials.id) removes the
     // attachment rows the moment the material row is deleted, so there would
     // be nothing left telling us which R2/MinIO files to clean up.
-    await this.attachment.deleteAllForMaterial(id);
+    const cleared = await this.attachment.deleteAllForMaterial(id);
+    if (!cleared.ok) return cleared;
     const result = await this.base.delete(assistantId, id);
     if (result.ok) {
       const subjectId = existing.value.subject_id;

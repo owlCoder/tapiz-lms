@@ -57,7 +57,8 @@ export class PostService implements IPostService {
     // cascade (post_attachments.post_id → posts.id) removes the attachment
     // rows the moment the post row is deleted, so there would be nothing
     // left telling us which R2/MinIO files to clean up.
-    await this.attachment.deleteAllForPost(id);
+    const cleared = await this.attachment.deleteAllForPost(id);
+    if (!cleared.ok) return cleared;
     const result = await this.base.delete(assistantId, id);
     if (result.ok) {
       const subjectId = existing.ok ? existing.value.subject_id : undefined;

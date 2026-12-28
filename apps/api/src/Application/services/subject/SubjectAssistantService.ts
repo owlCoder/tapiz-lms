@@ -62,6 +62,7 @@ export class SubjectAssistantService implements ISubjectAssistantService {
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
 
+    if (this.storageUsageClient.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
     const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
     try {
       const usage = await this.storageUsageClient.getUsage(scope);

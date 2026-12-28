@@ -6,6 +6,7 @@
   "tree": {},
   "emptyState": {},
   "loading": "Betöltés...",
+  "contentUnavailableHint": "A dokumentum tartalma a fájlszolgáltatásban van, ezért most nem nyitható meg és nem módosítható.",
   "notFound": "A dokumentum nem található.",
   "workspace": {},
   "ribbon": {

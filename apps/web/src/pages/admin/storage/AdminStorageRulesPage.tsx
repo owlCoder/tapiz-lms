@@ -12,6 +12,7 @@ import {
 } from "../../../features/storage-admin";
 import type { StorageFileTypePolicyDto, StorageQuotaDto } from "../../../features/storage-admin";
 import { ListSearchInput } from "../../../shared/components/ui/ListSearchInput";
+import { FileStorageNotice } from "../../../shared/components/shared/FileStorageNotice";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 
 export default function AdminStorageRulesPage() {
@@ -43,6 +44,7 @@ export default function AdminStorageRulesPage() {
         <Button variant="secondary" icon={<History size={14} />} onClick={() => setHistoryOpen(true)}>{t("rules.history")}</Button>
         <Button icon={<Plus size={14} />} onClick={() => setEditing({ scope: "" })}>{t("quotas.actions.add")}</Button>
       </ScreenTitle>
+      <FileStorageNotice />
       <div className="grid items-start gap-3 lg:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-3">
           <div data-help="search">

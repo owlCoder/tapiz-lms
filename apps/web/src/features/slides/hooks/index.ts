@@ -7,4 +7,4 @@ export { useDeckLease } from "./useDeckLease";
 export { useDeckPdfExport } from "./useDeckPdfExport";
 export { useDeckAutosave } from "./useDeckAutosave";
 export type { DeckSaveStatus, DeckDraft } from "./useDeckAutosave";
-export { useDeckImages, useDeckImageResolver,  } from "./useDeckImages";
+export { collectDeckImageFileIds, useDeckImages, useDeckImageResolver } from "./useDeckImages";

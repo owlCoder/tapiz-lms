@@ -4,6 +4,7 @@ import {
   ActionMenu, Button, Copy, Download, Edit, Ellipsis, EmptyState, FileText, Folder, FolderPlus, Plus, Search, Star, Trash, Upload, Users,
   type ActionMenuItem,
 } from "@stative/ui";
+import { FileStorageNotice } from "../../../../shared/components/shared/FileStorageNotice";
 import { LibraryFrame } from "../../../../shared/components/ui/LibraryFrame";
 import { ListSearchInput } from "../../../../shared/components/ui/ListSearchInput";
 import { ScreenTitle } from "../../../../shared/components/ui/ScreenTitle";
@@ -84,6 +85,8 @@ export function DocumentGallery({ subject, wm, folderId, importing, onFolder, on
           <Button variant="primary" icon={<Plus size={16} />} onClick={create}>{t("actions.newDocument")}</Button>
         </div>
       </ScreenTitle>
+
+      <FileStorageNotice />
 
       <NewDocumentStrip
         busy={wm.dialogBusy}

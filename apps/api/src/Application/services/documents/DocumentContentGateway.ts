@@ -2,7 +2,7 @@ import type { Document } from "../../../Domain/models/documents/Document";
 import type { TiptapDoc } from "../../../Domain/dto/documents/TiptapContent";
 import type { IDocumentContentStore, StoredDocumentContent } from "../../../Domain/ports/IDocumentContentStore";
 import type { ILogger } from "../../../Domain/ports/ILogger";
-import { Ok, ErrCode, type Result } from "../../../shared/result";
+import { Ok, ErrCode, isErr, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 
 const EMPTY_DOCUMENT: TiptapDoc = { type: "doc", content: [] };
@@ -26,12 +26,23 @@ export class DocumentContentGateway {
 
   async read(doc: Document): Promise<Result<TiptapDoc>> {
     if (!doc.content_file_id || !doc.content_scope) return Ok(doc.content);
+    if (!this.store.enabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
     try {
       return Ok(await this.store.get(doc.content_scope, doc.content_file_id));
     } catch (e) {
       this.logger.error("[DocumentContentGateway.read] storage error", { documentId: doc.id, fileId: doc.content_file_id, error: e });
       return ErrCode(MessageCode.DOCUMENT_CONTENT_UNAVAILABLE);
     }
+  }
+
+  /**
+   * Whether the row may be changed at all: body, title, place or deletion. A body kept in storage
+   * has no other copy, so while it cannot be read the row stays exactly as it is.
+   */
+  async assertChangeable(doc: Document): Promise<Result<void>> {
+    if (!currentPointer(doc)) return Ok(undefined);
+    const body = await this.read(doc);
+    return isErr(body) ? (body as Result<void>) : Ok(undefined);
   }
 
   /**

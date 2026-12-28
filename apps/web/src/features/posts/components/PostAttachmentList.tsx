@@ -13,10 +13,11 @@ interface PostAttachmentListProps {
   onDownload: (attachmentId: number) => void;
   onDelete?: (attachmentId: number) => void;
   deletingId?: number | null;
+  disabled?: boolean;
 }
 
 /** The files of a post, one per line; pressing a line downloads the file. */
-export function PostAttachmentList({ attachments, onDownload, onDelete, deletingId }: PostAttachmentListProps) {
+export function PostAttachmentList({ attachments, onDownload, onDelete, deletingId, disabled }: PostAttachmentListProps) {
   const { t } = useTranslation("common");
   if (attachments.length === 0) return null;
 
@@ -26,9 +27,10 @@ export function PostAttachmentList({ attachments, onDownload, onDelete, deleting
         <li key={attachment.id} className="flex items-center border-t border-border first:border-t-0">
           <button
             type="button"
+            disabled={disabled}
             onClick={() => onDownload(attachment.id)}
             title={t("common.download")}
-            className="flex min-h-11 min-w-0 flex-1 items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-ink-300/60"
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-ink-300/60 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <FileText size={15} className="shrink-0 text-txt-3" />
             <span className="min-w-0 flex-1 truncate text-txt-1">{attachment.fileName}</span>
@@ -44,6 +46,7 @@ export function PostAttachmentList({ attachments, onDownload, onDelete, deleting
               title={t("common.delete")}
               aria-label={`${t("common.delete")}: ${attachment.fileName}`}
               loading={deletingId === attachment.id}
+              disabled={disabled}
               onClick={() => onDelete(attachment.id)}
             />
           )}

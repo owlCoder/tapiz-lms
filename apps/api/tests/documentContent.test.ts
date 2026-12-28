@@ -134,8 +134,10 @@ test("a lost lease discards the object uploaded for the rejected save", async ()
   assert.equal(objects.size, 0);
 });
 
-test("when storage is down the save is kept inline instead of failing", async () => {
-  const { store } = fakeStore({ failPut: true });
+test("when storage cannot take a write the save is kept inline instead of failing", async () => {
+  // The current body is still readable; one that is not stays untouched (fileStorageSwitch.test.ts).
+  const { store, objects } = fakeStore({ failPut: true });
+  objects.set("old", { body: body("staro"), createdAt: new Date() });
   const row = makeRow({ content_file_id: "old", content_scope: "lms/faculty:1/subject:5" });
   const svc = service(row, store);
 

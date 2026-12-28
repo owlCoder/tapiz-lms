@@ -6,6 +6,7 @@
   "tree": {},
   "emptyState": {},
   "loading": "Loading...",
+  "contentUnavailableHint": "The content of this document is kept in the file service, so it cannot be opened or changed now.",
   "notFound": "Document not found.",
   "workspace": {},
   "ribbon": {

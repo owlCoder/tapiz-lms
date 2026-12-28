@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog, Save } from "@stative/ui";
+import { Button, ConfirmDialog, EmptyState, FileText, Save } from "@stative/ui";
 import type { Editor } from "@tiptap/react";
 import { documentService } from "@stative/sdk/documents";
 import type { InlineImageLibraryItemDto } from "@stative/sdk/contracts";
 import { InlineImageLibraryPanel } from "../../../shared/components/InlineImageLibraryPanel";
+import { FileStorageNotice } from "../../../shared/components/shared/FileStorageNotice";
+import { getApiErrorCode, useApiError } from "../../../shared/hooks/useApiError";
+import { isStorageRefusal, useFileStorageOff } from "../../../shared/hooks/useFileStorageOff";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useInlineImages, INLINE_IMAGE_ACCEPT } from "../../../shared/hooks/useInlineImages";
 import { useTapizFullscreen } from "../../../shared/hooks/useTapizFullscreen";
@@ -38,7 +41,9 @@ interface Props {
 export function DocumentEditor({ documentId, onBack }: Props) {
   const { t } = useTranslation(["documents", "common"]);
   const { showToast } = useToast();
-  const { data: doc, isLoading } = useDocument(documentId);
+  const { data: doc, isLoading, error: loadError } = useDocument(documentId);
+  const { resolveApiError } = useApiError();
+  const storageOff = useFileStorageOff();
 
   const canEditPermission =
     doc?.permission === "owner" || doc?.permission === "edit" || doc?.permission === "subject";
@@ -307,12 +312,12 @@ export function DocumentEditor({ documentId, onBack }: Props) {
       if (!(await flush())) throw new Error("unsaved");
       await documentService.downloadArchive(doc.id, doc.title);
       showToast(t("export.archiveSuccess"), true);
-    } catch {
-      showToast(t("export.archiveError"), false);
+    } catch (error) {
+      showToast(storageOff && isStorageRefusal(error) ? t("common:fileStorage.unavailable") : t("export.archiveError"), false);
     } finally {
       setExportingArchive(false);
     }
-  }, [doc, flush, showToast, t]);
+  }, [doc, flush, showToast, t, storageOff]);
 
 /*
    * Client-side raster export, not a server round-trip and not `window.print()`. The print-dialog
@@ -396,7 +401,19 @@ export function DocumentEditor({ documentId, onBack }: Props) {
   })();
 
   if (isLoading) return <PageLoadingState />;
-  if (!doc) return <p className="p-8 text-center text-sm text-txt-3">{t("notFound")}</p>;
+  if (!doc) {
+    const code = getApiErrorCode(loadError);
+    // The body is kept in file storage and cannot be read right now, so no editor is opened on it.
+    return code === "FILE_STORAGE_UNAVAILABLE" || code === "DOCUMENT_CONTENT_UNAVAILABLE" ? (
+      <EmptyState
+        size="large"
+        icon={<FileText />}
+        title={resolveApiError(loadError)}
+        description={t("contentUnavailableHint")}
+        action={<Button variant="secondary" onClick={onBack}>{t("actions.back")}</Button>}
+      />
+    ) : <p className="p-8 text-center text-sm text-txt-3">{t("notFound")}</p>;
+  }
 
   const title = titleEditing ? (
     <input
@@ -442,6 +459,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
         exportingPdf={exportingPdf}
         exportingArchive={exportingArchive}
         pdfDisabled={imagesLoading}
+        archiveDisabled={storageOff && collectImageFileIds(doc.content ?? EMPTY_DOC).length > 0}
         onBack={onBackClick}
         onFind={() => setFindOpen((open) => !open)}
         onSave={onManualSave}
@@ -449,6 +467,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
         onExportArchive={() => { void onDownloadArchive(); }}
         onToggleFullscreen={toggleEditorFullscreen}
       />
+      <FileStorageNotice className="m-2" />
       {editorEditable && editorInstance && (
         <DocumentRibbon
           editor={editorInstance}

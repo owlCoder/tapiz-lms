@@ -5,6 +5,7 @@ import { practicalService } from "@stative/sdk/knowledge";
 import { EmptyState, InfoBanner, Users } from "@stative/ui";
 import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useApiError } from "../../../../../shared/hooks/useApiError";
+import { FileStorageNotice } from "../../../../../shared/components/shared/FileStorageNotice";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { qk } from "../../../../../shared/queryKeys";
 import { SubmissionRow } from "./SubmissionRow";
@@ -41,6 +42,7 @@ export function PracticalSubmissions({ activityId }: { activityId: number }) {
 
   return (
     <div className="space-y-3">
+      <FileStorageNotice />
       <InfoBanner text={t("practical.antiCheatBanner")} variant="info" />
       <ul className="space-y-3">
         {submissions.map((submission) => (

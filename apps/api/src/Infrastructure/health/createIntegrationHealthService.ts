@@ -12,12 +12,14 @@ import {
   PDF_SERVICE_URL,
   STORAGE_SERVICE_URL,
 } from "../../shared/config";
+import { isFileStorageEnabled } from "../../shared/fileStorage";
 
 export function createIntegrationHealthService(db: Db): IntegrationHealthService {
   return new IntegrationHealthService({
     probe: new HttpIntegrationHealthProbe({
       emailUrl: MAIL_SERVICE_URL,
-      storageUrl: STORAGE_SERVICE_URL,
+      // Switched off reads as "not configured", which is also what the web app looks at.
+      storageUrl: isFileStorageEnabled() ? STORAGE_SERVICE_URL : "",
       pdfUrl: PDF_SERVICE_URL,
       excelUrl: EXCEL_SERVICE_URL,
       timeoutMs: INTEGRATION_HEALTH_TIMEOUT_MS,

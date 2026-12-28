@@ -236,6 +236,9 @@
     "validationError": "Please select a university and faculty.",
     "saveError": "Error saving. Please try again."
   },
+  "fileStorage": {
+    "unavailable": "The file service (R2) is currently unavailable."
+  },
   "errors": {
     "ACCESS_DENIED": "You do not have access.",
     "ACCESS_CHECK_FAILED": "We could not verify your access rights. Please try again.",
@@ -342,6 +345,7 @@
     "LEASE_EXPIRED": "Edit lease expired or taken over.",
     "DOCUMENT_CONTENT_CONFLICT": "The document was changed elsewhere. Reload it to continue editing.",
     "DOCUMENT_CONTENT_UNAVAILABLE": "The document content is temporarily unavailable. Try again shortly.",
+    "FILE_STORAGE_UNAVAILABLE": "The file service (R2) is currently unavailable.",
     "QUIZ_NOT_AVAILABLE": "Quiz is not currently available.",
     "QUIZ_CLOSED": "Quiz is closed.",
     "ATTEMPT_TIME_EXPIRED": "Time has expired for this attempt.",

@@ -15,6 +15,7 @@ import { HttpStorageAdminClient } from "../../storage/HttpStorageAdminClient";
 import type { Db } from "../../db/index";
 import { createIntegrationHealthService } from "../../health/createIntegrationHealthService";
 import type { IntegrationHealthService } from "../../../Application/services/system/IntegrationHealthService";
+import { isFileStorageEnabled } from "../../../shared/fileStorage";
 
 export interface InfraServices {
   storageSettingsService: IStorageSettingsService;
@@ -36,7 +37,10 @@ export function buildInfraServices(
   emailService: IEmailService,
   db: Db,
 ): InfraServices {
-  const storageAdminClient = new HttpStorageAdminClient({ baseUrl: process.env.STORAGE_SERVICE_URL ?? "" });
+  const storageAdminClient = new HttpStorageAdminClient({
+    baseUrl: process.env.STORAGE_SERVICE_URL ?? "",
+    disabled: !isFileStorageEnabled(),
+  });
   const storageSettingsService = new StorageSettingsService(r.facultyRepo, r.universityRepo, storageAdminClient, logger);
   const retentionService = new RetentionService(r.retentionRepo, logger);
 

@@ -100,6 +100,14 @@ export function createDeckRouter(
         // silently omitting a deck the caller asked for.
         if (!loaded.ok) return sendError(c, loaded.error, loaded.statusCode);
 
+        const imageFileIds = [
+          ...collectFileIds(loaded.value.content),
+          ...collectFileIds(loaded.value.deckConfig),
+        ];
+        if (transferService.blockedByStorage(imageFileIds)) {
+          return sendError(c, structuredError(MessageCode.FILE_STORAGE_UNAVAILABLE), 503);
+        }
+
         try {
           const archive = await transferService.export({
             kind: "deck",
@@ -109,10 +117,7 @@ export function createDeckRouter(
               content: loaded.value.content,
               deckConfig: loaded.value.deckConfig,
             },
-            imageFileIds: [
-              ...collectFileIds(loaded.value.content),
-              ...collectFileIds(loaded.value.deckConfig),
-            ],
+            imageFileIds,
           });
           entries.push({ fileName: archiveFileName(loaded.value.title, "deck"), archive });
         } catch {
@@ -134,6 +139,15 @@ export function createDeckRouter(
       const loaded = await deckService.loadForArchive(params.id, c.get("user").sub);
       if (!loaded.ok) return sendError(c, loaded.error, loaded.statusCode);
 
+      // Both the slides and the deck-level config can carry images (a default background).
+      const imageFileIds = [
+        ...collectFileIds(loaded.value.content),
+        ...collectFileIds(loaded.value.deckConfig),
+      ];
+      if (transferService.blockedByStorage(imageFileIds)) {
+        return sendError(c, structuredError(MessageCode.FILE_STORAGE_UNAVAILABLE), 503);
+      }
+
       try {
         const archive = await transferService.export({
           kind: "deck",
@@ -143,11 +157,7 @@ export function createDeckRouter(
             content: loaded.value.content,
             deckConfig: loaded.value.deckConfig,
           },
-          // Both the slides and the deck-level config can carry images (a default background).
-          imageFileIds: [
-            ...collectFileIds(loaded.value.content),
-            ...collectFileIds(loaded.value.deckConfig),
-          ],
+          imageFileIds,
         });
         c.header("Content-Disposition", `attachment; filename="prezentacija-${params.id}.tapizdeck"`);
         c.header("Cache-Control", "private, no-store");

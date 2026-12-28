@@ -2,6 +2,7 @@ import type { AppRepositories } from "./repositories";
 import type { Db } from "../db/index";
 import { HttpEmailService }              from "../email/HttpEmailService";
 import { HttpFileStorageService }        from "../storage/HttpFileStorageService";
+import { isFileStorageEnabled } from "../../shared/fileStorage";
 import { SubjectScopeResolver }          from "../storage/SubjectScopeResolver";
 import { getAppLogger }                  from "../logging/appLogger";
 import type { ILogger }                  from "../../Domain/ports/ILogger";
@@ -163,6 +164,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const storageService = new HttpFileStorageService({
     baseUrl: process.env.STORAGE_SERVICE_URL    ?? "",
     secret:  process.env.STORAGE_SERVICE_SECRET ?? "",
+    disabled: !isFileStorageEnabled(),
   });
   const auth = buildAuthServices(r, logger, emailService);
   const scopeResolver = new SubjectScopeResolver(db);

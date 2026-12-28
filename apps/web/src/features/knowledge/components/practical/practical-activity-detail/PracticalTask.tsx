@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { practicalService } from "@stative/sdk/knowledge";
 import { Button, ConfirmDialog, Download, FileDropzone, FileText, Trash } from "@stative/ui";
 import { useApiError } from "../../../../../shared/hooks/useApiError";
+import { useFileStorageOff } from "../../../../../shared/hooks/useFileStorageOff";
+import { FileStorageNotice } from "../../../../../shared/components/shared/FileStorageNotice";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { qk } from "../../../../../shared/queryKeys";
 import { PostEditor } from "../../../../posts/components/PostEditor";
@@ -21,6 +23,7 @@ export function PracticalTask({ activity, subjectId }: PracticalTaskProps) {
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
+  const storageOff = useFileStorageOff();
   const [confirmDeleteAttId, setConfirmDeleteAttId] = useState<number | null>(null);
 
   const refresh = () => {
@@ -57,6 +60,7 @@ export function PracticalTask({ activity, subjectId }: PracticalTaskProps) {
           <p className="text-sm whitespace-pre-wrap text-txt-2">{activity.description}</p>
         ))}
 
+      <FileStorageNotice />
       <p className="text-xs font-semibold text-txt-3">{t("practical.taskFiles", { count: activity.attachments.length })}</p>
       {activity.attachments.length > 0 && (
         <ul className="overflow-hidden rounded-xl border border-border">
@@ -72,6 +76,7 @@ export function PracticalTask({ activity, subjectId }: PracticalTaskProps) {
                 variant="ghost"
                 icon={<Download size={15} />}
                 loading={downloadMutation.isPending}
+                disabled={storageOff}
                 onClick={() => downloadMutation.mutate(attachment.id)}
                 title={t("practical.downloadTitle")}
                 aria-label={`${t("practical.downloadTitle")}: ${attachment.fileName}`}
@@ -80,6 +85,7 @@ export function PracticalTask({ activity, subjectId }: PracticalTaskProps) {
                 size="sm"
                 variant="ghost"
                 icon={<Trash size={15} />}
+                disabled={storageOff}
                 onClick={() => setConfirmDeleteAttId(attachment.id)}
                 title={t("practical.deleteFileTitle")}
                 aria-label={`${t("practical.deleteFileTitle")}: ${attachment.fileName}`}
@@ -94,7 +100,7 @@ export function PracticalTask({ activity, subjectId }: PracticalTaskProps) {
         dragActiveTitle={t("practical.dropzoneDragActive")}
         description={t("practical.dropzoneDescription")}
         actionLabel={t("practical.addFile")}
-        disabled={uploadMutation.isPending}
+        disabled={uploadMutation.isPending || storageOff}
         onFilesSelected={(files) => {
           const file = files[0];
           if (file) uploadMutation.mutate(file);

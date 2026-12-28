@@ -188,6 +188,8 @@ export class DocumentService implements IDocumentService {
     if (found.value.permission !== "owner" && found.value.permission !== "edit") {
       return ErrCode(MessageCode.ACCESS_DENIED);
     }
+    const changeable = await this.content.assertChangeable(found.value.document);
+    if (isErr(changeable)) return changeable as Result<DocumentDto>;
 
     const fields = {
       title: dto.title,
@@ -232,6 +234,8 @@ export class DocumentService implements IDocumentService {
   async delete(id: number, assistantId: number): Promise<Result<void>> {
     const owned = await this.accessPolicy.loadOwned(id, assistantId);
     if (isErr(owned)) return owned;
+    const changeable = await this.content.assertChangeable(owned.value);
+    if (isErr(changeable)) return changeable;
     const deleted = await this.repo.delete(id);
     if (isErr(deleted)) return deleted;
     await this.content.discard(currentPointer(owned.value));
@@ -266,6 +270,8 @@ export class DocumentService implements IDocumentService {
     if (isErr(owned)) return owned;
     const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId);
     if (isErr(access)) return access;
+    const changeable = await this.content.assertChangeable(owned.value);
+    if (isErr(changeable)) return changeable as Result<DocumentDto>;
 
     const folderId = dto.folderId ?? null;
     const folderOk = await this.accessPolicy.validateTargetFolder(folderId, dto.subjectId, assistantId);

@@ -236,6 +236,9 @@
     "validationError": "Kérjük, válasszon egyetemet és kart.",
     "saveError": "Hiba a mentés során. Kérjük, próbálja újra."
   },
+  "fileStorage": {
+    "unavailable": "A fájlszolgáltatás (R2) jelenleg nem érhető el."
+  },
   "errors": {
     "ACCESS_DENIED": "Nincs hozzáférése.",
     "ACCESS_CHECK_FAILED": "Nem sikerült ellenőrizni a hozzáférési jogosultságait. Próbálja újra.",
@@ -342,6 +345,7 @@
     "LEASE_EXPIRED": "A szerkesztési jog lejárt vagy átkerült.",
     "DOCUMENT_CONTENT_CONFLICT": "A dokumentum időközben máshol módosult. Töltse újra a folytatáshoz.",
     "DOCUMENT_CONTENT_UNAVAILABLE": "A dokumentum tartalma átmenetileg nem érhető el. Próbálja újra hamarosan.",
+    "FILE_STORAGE_UNAVAILABLE": "A fájlszolgáltatás (R2) jelenleg nem érhető el.",
     "QUIZ_NOT_AVAILABLE": "A kvíz jelenleg nem elérhető.",
     "QUIZ_CLOSED": "A kvíz lezárva.",
     "ATTEMPT_TIME_EXPIRED": "A kísérlet ideje lejárt.",

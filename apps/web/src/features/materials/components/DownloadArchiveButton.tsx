@@ -4,6 +4,7 @@ import { materialService } from "@stative/sdk/materials";
 import { Button } from "@stative/ui";
 import * as Icon from "@stative/ui";
 import { useToast } from "../../../shared/hooks/useToast";
+import { useFileStorageOff } from "../../../shared/hooks/useFileStorageOff";
 
 interface DownloadArchiveButtonProps {
   subjectId: number;
@@ -14,6 +15,7 @@ export function DownloadArchiveButton({ subjectId }: DownloadArchiveButtonProps)
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
   const [downloading, setDownloading] = useState(false);
+  const storageOff = useFileStorageOff();
 
   const handleDownload = async () => {
     setDownloading(true);
@@ -42,6 +44,7 @@ export function DownloadArchiveButton({ subjectId }: DownloadArchiveButtonProps)
       size="md"
       icon={<Icon.Download size={14} />}
       loading={downloading}
+      disabled={storageOff}
       onClick={handleDownload}
     >
       {t("materials.downloadArchive")}

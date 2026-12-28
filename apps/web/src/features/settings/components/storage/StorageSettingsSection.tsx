@@ -11,6 +11,8 @@ import { SInput } from "../shared/SInput";
 import { Button, Check, FormError, InfoBanner, Gear, ConfirmDialog, RefreshCw, Switch, WarningTriangle, X } from "@stative/ui";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useToast } from "../../../../shared/hooks/useToast";
+import { useFileStorageOff } from "../../../../shared/hooks/useFileStorageOff";
+import { FileStorageNotice } from "../../../../shared/components/shared/FileStorageNotice";
 
 const STORAGE_SETTINGS_QUERY_KEY = ["storageSettings", "current"];
 
@@ -18,6 +20,7 @@ function StorageSettingsContent() {
   const { t } = useNamespace("settings");
   const queryClient = useQueryClient();
   const { showToast } = useToast();
+  const storageOff = useFileStorageOff();
   const [showForm, setShowForm] = useState(false);
   const [showDisableConfirm, setShowDisableConfirm] = useState(false);
   const [form, setForm] = useState({ endpoint: "", region: "", bucket: "", accessKeyId: "", secretAccessKey: "" });
@@ -79,6 +82,7 @@ function StorageSettingsContent() {
 
   return (
     <div className="py-3">
+      <FileStorageNotice className="mb-3" />
       <div className="tapiz-card overflow-hidden">
         <div className="flex min-h-21 items-center gap-3.5 px-4 py-4">
           <span className="tapiz-icon-tile grid size-10 shrink-0 place-items-center rounded-xl"><Gear size={18} /></span>
@@ -86,7 +90,7 @@ function StorageSettingsContent() {
             <div className="text-sm font-semibold text-txt-1">{t("storage.byosLabel")}</div>
             <div className="mt-1 text-xs-plus leading-relaxed text-txt-2">{enabled ? t("storage.byosDescEnabled") : t("storage.byosDescDisabled")}</div>
           </div>
-          <Switch checked={enabled} onChange={() => (enabled ? setShowDisableConfirm(true) : setShowForm(true))} />
+          <Switch checked={enabled} disabled={storageOff} onChange={() => (enabled ? setShowDisableConfirm(true) : setShowForm(true))} />
         </div>
       </div>
 
@@ -132,7 +136,7 @@ function StorageSettingsContent() {
               size="sm"
               icon={<Check size={13} />}
               onClick={() => enableMutation.mutate()}
-              disabled={!formValid || enableMutation.isPending}
+              disabled={storageOff || !formValid || enableMutation.isPending}
             >
               {t("storage.connect")}
             </Button>

@@ -11,6 +11,7 @@ import {
   useStorageStatistics,
 } from "../../../features/storage-admin";
 import { env } from "../../../lib/env";
+import { FileStorageNotice } from "../../../shared/components/shared/FileStorageNotice";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { StatTiles } from "../../../shared/components/ui/StatTiles";
 
@@ -44,6 +45,7 @@ export default function AdminStorageUsagePage() {
       <ScreenTitle title={t("provider.title")} subtitle={data?.period ? t("provider.subtitle", { period: data.period }) : undefined}>
         <Button icon={<Edit size={14} />} disabled={!data} onClick={() => setEditing(true)}>{t("provider.actions.editLimits")}</Button>
       </ScreenTitle>
+      <FileStorageNotice />
 
       {usage.isError && statistics.isError ? (
         <div data-help="usage">

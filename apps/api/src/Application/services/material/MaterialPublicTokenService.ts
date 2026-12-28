@@ -73,6 +73,7 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
   }
 
   async downloadPublicAttachment(token: string, attachmentId: number, ifNoneMatch?: string) {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
     const materialCtx = await this.resolvePublicMaterialContext(token);
     if (!materialCtx.ok) return materialCtx;
 
@@ -84,10 +85,8 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
     try {
       return Ok(await this.storage.download(attachment.fileId, scope, ifNoneMatch));
     } catch (e) {
-      if (e instanceof StorageFileNotFoundError) {
-        await this.attachmentRepo.delete(attachmentId, materialCtx.value.material.id);
-        return ErrCode(MessageCode.FILE_NOT_FOUND);
-      }
+      // The record stays: a missing object may come back (restored bucket, new key), a row cannot.
+      if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[MaterialPublicTokenService.downloadPublicAttachment] storage error", {
         attachmentId,
         fileId: attachment.fileId,

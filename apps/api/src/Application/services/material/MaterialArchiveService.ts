@@ -54,6 +54,8 @@ export class MaterialArchiveService implements IMaterialArchiveService {
   }
 
   async buildSubjectArchive(subjectId: number, requester: ArchiveRequester): Promise<Result<SubjectArchive>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const accessResult = await this.assertSubjectAccess(subjectId, requester);
     if (!accessResult.ok) return accessResult;
 

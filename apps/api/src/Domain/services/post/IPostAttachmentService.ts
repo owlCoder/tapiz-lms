@@ -6,5 +6,5 @@ export interface IPostAttachmentService {
   delete(assistantId: number, postId: number, attachmentId: number): Promise<Result<void>>;
   getDownloadUrl(attachmentId: number): Promise<Result<string>>;
   /** Best-effort storage cleanup for every attachment of a post — call before deleting the post row (DB cascade removes attachment rows, so storage files must be cleaned up first). */
-  deleteAllForPost(postId: number): Promise<void>;
+  deleteAllForPost(postId: number): Promise<Result<void>>;
 }

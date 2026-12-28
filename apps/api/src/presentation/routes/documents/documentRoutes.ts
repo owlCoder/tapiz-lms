@@ -54,6 +54,11 @@ export function createDocumentRouter(
       const loaded = await documentService.loadForExport(params.id, c.get("user").sub);
       if (!loaded.ok) return sendError(c, loaded.error, loaded.statusCode);
 
+      const imageFileIds = collectFileIds(loaded.value.content);
+      if (transferService.blockedByStorage(imageFileIds)) {
+        return sendError(c, structuredError(MessageCode.FILE_STORAGE_UNAVAILABLE), 503);
+      }
+
       try {
         const archive = await transferService.export({
           kind: "document",
@@ -65,7 +70,7 @@ export function createDocumentRouter(
             footerConfig: loaded.value.footerConfig,
             pageConfig: loaded.value.pageConfig,
           },
-          imageFileIds: collectFileIds(loaded.value.content),
+          imageFileIds,
         });
         c.header("Content-Disposition", `attachment; filename="dokument-${params.id}.tapizdoc"`);
         c.header("Cache-Control", "private, no-store");
@@ -91,6 +96,11 @@ export function createDocumentRouter(
         // than were asked for: a short ZIP looks like success and hides the missing document.
         if (!loaded.ok) return sendError(c, loaded.error, loaded.statusCode);
 
+        const imageFileIds = collectFileIds(loaded.value.content);
+        if (transferService.blockedByStorage(imageFileIds)) {
+          return sendError(c, structuredError(MessageCode.FILE_STORAGE_UNAVAILABLE), 503);
+        }
+
         try {
           const archive = await transferService.export({
             kind: "document",
@@ -102,7 +112,7 @@ export function createDocumentRouter(
               footerConfig: loaded.value.footerConfig,
               pageConfig: loaded.value.pageConfig,
             },
-            imageFileIds: collectFileIds(loaded.value.content),
+            imageFileIds,
           });
           entries.push({ fileName: archiveFileName(loaded.value.title, "document"), archive });
         } catch {

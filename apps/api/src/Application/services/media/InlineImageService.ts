@@ -52,6 +52,10 @@ export class InlineImageService {
     private readonly logger: ILogger,
   ) {}
 
+  get disabled(): boolean {
+    return this.storage.disabled === true;
+  }
+
   /**
    * `folderPath` segregates media per container (`decks/12`, `documents/7`) so an orphaned file is
    * identifiable later. `isPublic` is false: these are course materials behind a signed URL.
@@ -64,6 +68,8 @@ export class InlineImageService {
     mimeType: string;
     buffer: Buffer;
   }): Promise<Result<InlineImageUploadResult>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     if (params.buffer.byteLength > MAX_INLINE_IMAGE_SIZE) {
       return ErrCode(MessageCode.FILE_TOO_LARGE, { maxMb: 5 });
     }
@@ -125,6 +131,8 @@ export class InlineImageService {
    * removing another assistant's personal reusable assets in a shared course.
    */
   async listLibrary(subjectId: number, actorId?: number): Promise<Result<InlineImageLibraryItem[]>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
     const found: StoredFileListItem[] = [];
     const expectedActor = actorId == null ? null : `assistant:${actorId}`;
@@ -163,6 +171,8 @@ export class InlineImageService {
    * assistants' subject files, so a guessed UUID must never let this endpoint mutate those.
    */
   async deleteLibraryImage(subjectId: number, actorId: number, fileId: string): Promise<Result<void>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const library = await this.listLibrary(subjectId, actorId);
     if (!library.ok) return Err(library.error, library.statusCode);
     if (!library.value.some((item) => item.fileId === fileId)) return ErrCode(MessageCode.FILE_NOT_FOUND);
@@ -191,6 +201,7 @@ export class InlineImageService {
     subjectId: number,
     fileId: string,
   ): Promise<{ buffer: Buffer; mimeType: string } | null> {
+    if (this.disabled) return null;
     const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
     try {
       const result = await this.storage.download(fileId, scope);
@@ -213,6 +224,8 @@ export class InlineImageService {
    * rather than persisting a URL alongside the `fileId`.
    */
   async resolveUrl(subjectId: number, fileId: string): Promise<Result<{ url: string }>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
     try {
       return Ok({ url: await this.storage.getDownloadUrl(fileId, scope) });

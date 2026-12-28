@@ -39,6 +39,8 @@ export class StorageSettingsService implements IStorageSettingsService {
   }
 
   async enableByosStorage(boundType: InstitutionBoundType, boundId: number, input: EnableByosStorageDto): Promise<Result<StorageSettingsStatusDto>> {
+    if (this.storageAdminClient.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const found = await this.findBinding(boundType, boundId);
     if (!found.ok) return found as Result<StorageSettingsStatusDto>;
     if (!found.value) return ErrCode(boundType === "faculty" ? MessageCode.FACULTY_NOT_FOUND : MessageCode.UNIVERSITY_NOT_FOUND);
@@ -71,6 +73,8 @@ export class StorageSettingsService implements IStorageSettingsService {
   }
 
   async disableByosStorage(boundType: InstitutionBoundType, boundId: number): Promise<Result<StorageSettingsStatusDto>> {
+    if (this.storageAdminClient.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const found = await this.findBinding(boundType, boundId);
     if (!found.ok) return found as Result<StorageSettingsStatusDto>;
     if (!found.value) return ErrCode(boundType === "faculty" ? MessageCode.FACULTY_NOT_FOUND : MessageCode.UNIVERSITY_NOT_FOUND);

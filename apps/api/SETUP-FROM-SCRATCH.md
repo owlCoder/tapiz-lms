@@ -142,6 +142,7 @@ npm run dev
 
 U LMS `.env` (`apps/api/.env`), popuni:
 ```
+FILE_STORAGE_ENABLED=true                    # bez ovoga je rad sa fajlovima isključen (503)
 STORAGE_SERVICE_URL=http://localhost:3005   # ili gde god storage servis sluša
 STORAGE_SERVICE_SECRET=<isti string kao STORAGE_SERVICE_SECRET u storage/.env>
 ```

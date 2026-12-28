@@ -2,6 +2,7 @@ import { materialService } from "@stative/sdk/materials";
 import { ActionMenu, Button, ChevronDown, ChevronLeft, ChevronUp, Edit, Ellipsis, ExternalLink, FileText, StatusBadge, Trash } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useApiError } from "../../../../shared/hooks/useApiError";
+import { useFileStorageOff } from "../../../../shared/hooks/useFileStorageOff";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { dateLocale, timeAgo } from "../../../../utils/date";
 import type { MaterialSummaryDto } from "../../models/MaterialSummaryDto";
@@ -28,6 +29,7 @@ export function MaterialDetail({ material, opening, onBack, onEdit, onShare, onD
   const { t } = useNamespace("subjects");
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
+  const storageOff = useFileStorageOff();
   const status = materialStatus(material);
 
   const download = async (attachmentId: number) => {
@@ -79,7 +81,7 @@ export function MaterialDetail({ material, opening, onBack, onEdit, onShare, onD
         <section className="space-y-2">
           <h3 className="text-xs font-semibold text-txt-3">{t("materials.labelFiles")}</h3>
           {material.attachments.length > 0 ? (
-            <MaterialAttachmentList attachments={material.attachments} onDownload={(id) => void download(id)} />
+            <MaterialAttachmentList attachments={material.attachments} onDownload={(id) => void download(id)} disabled={storageOff} />
           ) : (
             <p className="flex items-center gap-2 text-sm text-txt-4"><FileText size={15} aria-hidden />{t("materials.noFiles")}</p>
           )}

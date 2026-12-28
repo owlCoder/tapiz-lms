@@ -1,5 +1,6 @@
 import { BaseModal, Button, Check, FormError, Layers, X } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import { useFileStorageOff } from "../../../../shared/hooks/useFileStorageOff";
 import { MaterialFormAttachmentsSection } from "./MaterialFormAttachmentsSection";
 import { MaterialFormFields } from "./MaterialFormFields";
 import { MaterialSchedulePanel } from "./MaterialSchedulePanel";
@@ -9,6 +10,7 @@ import { useMaterialFormManager } from "./useMaterialFormManager";
 export function MaterialFormDialog({ subjectId, material, onDone, onCancel, invalidateKey, folderSuggestions = [] }: MaterialFormProps) {
   const { t } = useNamespace("subjects");
   const manager = useMaterialFormManager({ subjectId, material, onDone, invalidateKey });
+  const storageOff = useFileStorageOff();
 
   return (
     <BaseModal
@@ -49,6 +51,7 @@ export function MaterialFormDialog({ subjectId, material, onDone, onCancel, inva
             pendingFiles={manager.pendingFiles}
             uploadingFile={manager.uploadingFile}
             deletingId={manager.deletingId}
+            storageOff={storageOff}
             onAddFiles={manager.addFiles}
             onDeleteAttachment={manager.handleDeleteAttachment}
             onDownloadAttachment={manager.handleDownload}

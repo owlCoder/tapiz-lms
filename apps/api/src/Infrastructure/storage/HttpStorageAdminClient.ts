@@ -3,6 +3,7 @@ import { JWT_SECRET } from "../../shared/config";
 
 export interface StorageAdminClientConfig {
   baseUrl: string;
+  disabled?: boolean;
 }
 
 export interface StorageQuotaRow {
@@ -31,7 +32,12 @@ export interface StorageQuotaRow {
 export class HttpStorageAdminClient {
   constructor(private readonly config: StorageAdminClientConfig) {}
 
+  get disabled(): boolean {
+    return this.config.disabled === true;
+  }
+
   private serviceToken(): string {
+    if (this.disabled) throw new Error("File storage is switched off");
     return jwt.sign({ sub: "lms-api", role: "super_admin" }, JWT_SECRET, { expiresIn: "1m" });
   }
 

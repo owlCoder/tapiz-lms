@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Button, Check, Download, Edit, FieldLabel, StatusBadge, X } from "@stative/ui";
 import { practicalService } from "@stative/sdk/knowledge";
 import type { SubmissionDto } from "../../../models/PracticalActivity";
+import { useFileStorageOff } from "../../../../../shared/hooks/useFileStorageOff";
 
 interface SubmissionRowProps {
   submission: SubmissionDto;
@@ -26,6 +27,7 @@ export function SubmissionRow({
   onDownloadFile,
 }: SubmissionRowProps) {
   const { t } = useTranslation("knowledge");
+  const storageOff = useFileStorageOff();
   const [score, setScore] = useState(submission.score?.toString() ?? "");
   const [comment, setComment] = useState(submission.comment ?? "");
 
@@ -78,7 +80,7 @@ export function SubmissionRow({
             {submission.files.map((file) => (
               <li key={file.id} className="flex items-center gap-2 rounded-lg border border-(--tapiz-card-border) py-1 pr-1 pl-3">
                 <span className="min-w-0 flex-1 truncate text-sm text-txt-2">{file.fileName}</span>
-                <Button size="sm" variant="ghost" icon={<Download size={15} />} onClick={() => onDownloadFile(file.id)} title={t("practical.downloadTitle")} aria-label={`${t("practical.downloadTitle")}: ${file.fileName}`} />
+                <Button size="sm" variant="ghost" icon={<Download size={15} />} disabled={storageOff} onClick={() => onDownloadFile(file.id)} title={t("practical.downloadTitle")} aria-label={`${t("practical.downloadTitle")}: ${file.fileName}`} />
               </li>
             ))}
           </ul>

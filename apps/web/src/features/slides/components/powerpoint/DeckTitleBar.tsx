@@ -18,6 +18,7 @@ interface DeckTitleBarProps {
   fullscreen: boolean;
   exportingPdf: boolean;
   exportingArchive: boolean;
+  archiveDisabled: boolean;
   lockPending: boolean;
   onBack: () => void;
   onUndo: () => void;
@@ -40,7 +41,7 @@ export function DeckTitleBar(props: DeckTitleBarProps) {
 
   const more: ActionMenuItem[] = [
     { key: "pdf", label: t("toolbar.exportPdf"), icon: <Pdf size={15} />, loading: props.exportingPdf, onSelect: props.onExportPdf },
-    { key: "archive", label: t("actions.exportArchive"), icon: <Download size={15} />, loading: props.exportingArchive, onSelect: props.onExportArchive },
+    { key: "archive", label: t("actions.exportArchive"), icon: <Download size={15} />, loading: props.exportingArchive, disabled: props.archiveDisabled, onSelect: props.onExportArchive },
     { key: "save", label: `${t("toolbar.save")} (Ctrl+S)`, icon: <Save size={15} />, disabled: !editable, onSelect: props.onSave },
     ...(onToggleLock ? [{ key: "lock", label: t(locked ? "lock.unlockAction" : "lock.lockAction"), icon: locked ? <Unlock size={15} /> : <Lock size={15} />, loading: props.lockPending, onSelect: onToggleLock }] : []),
   ];

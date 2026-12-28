@@ -9,9 +9,10 @@ interface MaterialAttachmentListProps {
   onDownload: (attachmentId: number) => void;
   onDelete?: (attachmentId: number) => void;
   deletingId?: number | null;
+  disabled?: boolean;
 }
 
-export function MaterialAttachmentList({ attachments, onDownload, onDelete, deletingId }: MaterialAttachmentListProps) {
+export function MaterialAttachmentList({ attachments, onDownload, onDelete, deletingId, disabled }: MaterialAttachmentListProps) {
   const { t } = useNamespace(["common", "subjects"]);
   // In edit mode this deletes the stored file immediately, so cancelling the material form
   // afterwards does not bring it back. The button also sits right next to Download.
@@ -27,6 +28,7 @@ export function MaterialAttachmentList({ attachments, onDownload, onDelete, dele
             name={att.fileName}
             size={att.size}
             removing={deletingId === att.id}
+            disabled={disabled}
             onDownload={() => onDownload(att.id)}
             onRemove={onDelete ? () => setConfirmId(att.id) : undefined}
           />

@@ -49,7 +49,11 @@ const handle = await open(join(directory, "storage.env"), "wx", 0o600).catch((er
 await handle.writeFile(contents, "utf8");
 await handle.close();
 // Replace the empty placeholders init-api-env.mjs wrote (append when an older api.env has none).
-const storageLines = { STORAGE_SERVICE_URL: "http://127.0.0.1:3005", STORAGE_SERVICE_SECRET: serviceSecret };
+const storageLines = {
+  FILE_STORAGE_ENABLED: "true",
+  STORAGE_SERVICE_URL: "http://127.0.0.1:3005",
+  STORAGE_SERVICE_SECRET: serviceSecret,
+};
 let updated = apiText;
 for (const [name, value] of Object.entries(storageLines)) {
   const line = new RegExp(`^${name}=.*$`, "m");

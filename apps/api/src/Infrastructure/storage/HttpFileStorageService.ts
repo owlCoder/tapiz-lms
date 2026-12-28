@@ -8,15 +8,20 @@ import type {
 export interface FileStorageConfig {
   baseUrl: string;
   secret: string;
+  disabled?: boolean;
+}
+
+/** A storage call that got past the checks in the services while storage is switched off. */
+export class FileStorageDisabledError extends Error {
+  constructor() {
+    super("File storage is switched off");
+    this.name = "FileStorageDisabledError";
+  }
 }
 
 /**
- * Thrown when Tapiz Storage v2 returns 404 for a file LMS still has an
- * attachment row for — the file was permanently deleted there (user delete,
- * which is immediate and irreversible, or the 365-day retention purge) but
- * LMS's own row was never told. Callers catch this specifically to return
- * `MessageCode.FILE_NOT_FOUND` (not a generic 500) and clean up the orphan
- * row, instead of leaving a permanently-broken attachment visible forever.
+ * Thrown when Tapiz Storage v2 returns 404 for a file the LMS still has a record for. Callers turn
+ * it into `MessageCode.FILE_NOT_FOUND` and keep the record.
  */
 export class StorageFileNotFoundError extends Error {
   constructor(fileId: string) {
@@ -55,7 +60,13 @@ interface V2ListResponse {
 export class HttpFileStorageService implements IFileStorageProvider {
   constructor(private readonly config: FileStorageConfig) {}
 
+  get disabled(): boolean {
+    return this.config.disabled === true;
+  }
+
+  /** Every request goes through these headers, so nothing reaches the service while it is off. */
   private get headers(): Record<string, string> {
+    if (this.disabled) throw new FileStorageDisabledError();
     return { "x-api-secret": this.config.secret };
   }
 

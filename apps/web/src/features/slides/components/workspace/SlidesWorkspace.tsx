@@ -2,8 +2,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ConfirmDialog } from "@stative/ui";
 import * as Icon from "@stative/ui";
-import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDecksWorkspaceManager } from "../../hooks";
+import { collectDeckImageFileIds, useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDecksWorkspaceManager } from "../../hooks";
 import { InlineImageLibraryPanel } from "../../../../shared/components/InlineImageLibraryPanel";
+import { FileStorageNotice } from "../../../../shared/components/shared/FileStorageNotice";
+import { useApiError } from "../../../../shared/hooks/useApiError";
+import { useFileStorageOff } from "../../../../shared/hooks/useFileStorageOff";
 import type { Subject } from "../../../../shared/models/Subject";
 import { DeckImageProvider } from "../canvas/DeckImageContext";
 import { INLINE_IMAGE_ACCEPT } from "../../../../shared/hooks/useInlineImages";
@@ -152,6 +155,8 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
   const editor = useDeckEditorManager(deck ?? null);
 
   const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
+  const storageOff = useFileStorageOff();
   const qcDecks = useQueryClient();
   const importSubjectIdRef = useRef<number | null>(null);
 
@@ -173,9 +178,9 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
       setDeckId(created.id);
       showToast(t("actions.importSucceeded"), true);
     },
-    onError: () => {
+    onError: (error) => {
       importSubjectIdRef.current = null;
-      showToast(t("actions.importFailed"), false);
+      showToast(resolveApiError(error, t("actions.importFailed")), false);
     },
   });
 
@@ -439,6 +444,7 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
             fullscreen={editorFullscreen}
             exportingPdf={isExportingPdf}
             exportingArchive={isExportingArchive}
+            archiveDisabled={storageOff && collectDeckImageFileIds(deck.slides).length > 0}
             lockPending={lockPending}
             onBack={() => {
               if (leavingEditor) return;
@@ -475,6 +481,8 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
               : undefined}
             onShare={isOwner ? () => wm.setShareTarget({ id: deck.id, title: deck.title, subjectId: deck.subjectId, ownerAssistantId: deck.ownerAssistantId }) : undefined}
           />
+
+          <FileStorageNotice className="m-2" />
 
           <DeckRibbon
             editor={editor}

@@ -16,8 +16,9 @@ export function buildDocumentServices(
   storageService: HttpFileStorageService,
   scopeResolver: SubjectScopeResolver,
 ): Pick<AppServices, "documentService" | "documentFolderService" | "documentTemplateService" | "documentContentGcService"> {
-  // Without a storage service (local runs, tests) bodies stay inline in `documents.content`.
-  const store = new StorageDocumentContentStore(storageService, scopeResolver, !!process.env.STORAGE_SERVICE_URL);
+  // Without a storage service (local runs, tests) or with storage switched off, new bodies stay
+  // inline in `documents.content`; bodies already in storage are unavailable and read-only.
+  const store = new StorageDocumentContentStore(storageService, scopeResolver, !!process.env.STORAGE_SERVICE_URL && !storageService.disabled);
   const content = new DocumentContentGateway(store, logger);
   return {
     documentService: new DocumentService(r.documentRepo, r.documentFolderRepo, r.subjectAssistantRepo, content),

@@ -46,6 +46,8 @@ export type ConditionalDownloadResult = DownloadResult | { notModified: true; et
  * string for audit logging (e.g. `assistant:517`, `student:9001`).
  */
 export interface IFileStorageProvider {
+  /** True while file storage is switched off; every method below then throws. */
+  readonly disabled?: boolean;
   upload(fileName: string, mimeType: string, buffer: Buffer, scope: string, actor: string, folderPath?: string, isPublic?: boolean): Promise<UploadResult>;
   /** `descendants` also lists every scope below `scope`. */
   list(scope: string, options?: { folderPath?: string; cursor?: string; limit?: number; descendants?: boolean }): Promise<StoredFileListResult>;

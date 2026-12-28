@@ -1,4 +1,5 @@
 import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
+import { FileStorageNotice } from "../../../shared/components/shared/FileStorageNotice";
 import {
   FolderSection,
   StudentMaterialsEmptyState,
@@ -19,6 +20,7 @@ export function StudentMaterialView({ subjectId }: StudentMaterialViewProps) {
         manager.isLoading ? "opacity-60" : "opacity-100"
       }`}
     >
+      <FileStorageNotice />
       <div className="flex justify-end">
         <DownloadArchiveButton subjectId={subjectId} />
       </div>

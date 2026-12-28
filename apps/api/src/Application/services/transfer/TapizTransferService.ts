@@ -40,6 +40,11 @@ export class TapizTransferService {
     private readonly logger: ILogger,
   ) {}
 
+  /** An archive that silently lost its pictures would look complete, so it is not built at all. */
+  blockedByStorage(imageFileIds: string[]): boolean {
+    return imageFileIds.length > 0 && this.images.disabled;
+  }
+
   /**
    * Packs content plus its images into an archive.
    *
@@ -166,6 +171,10 @@ export class TapizTransferService {
      * corrupt/oversized entry, so it swallowed this too). Sniffing here, before the upload call, is
      * what lets the filename carry the extension the gate needs.
      */
+    if (this.images.disabled && Object.keys(entries).some((name) => fileIdFromEntry(name))) {
+      return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+    }
+
     const idMap = new Map<string, string>();
     let mediaCount = 0;
     for (const [entryName, bytes] of Object.entries(entries)) {

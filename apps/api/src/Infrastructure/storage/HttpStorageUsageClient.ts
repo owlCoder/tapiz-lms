@@ -3,6 +3,7 @@ import type { SubjectStorageUsageDto } from "../../Domain/dto/subject/SubjectSto
 export interface StorageUsageClientConfig {
   baseUrl: string;
   secret: string;
+  disabled?: boolean;
 }
 
 /**
@@ -14,7 +15,12 @@ export interface StorageUsageClientConfig {
 export class HttpStorageUsageClient {
   constructor(private readonly config: StorageUsageClientConfig) {}
 
+  get disabled(): boolean {
+    return this.config.disabled === true;
+  }
+
   async getUsage(scope: string): Promise<SubjectStorageUsageDto> {
+    if (this.disabled) throw new Error("File storage is switched off");
     const res = await fetch(`${this.config.baseUrl}/api/v2/usage?scope=${encodeURIComponent(scope)}`, {
       headers: { "x-api-secret": this.config.secret },
     });

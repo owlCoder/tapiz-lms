@@ -13,5 +13,5 @@ export interface IMaterialAttachmentService {
    */
   getDownloadUrl(attachmentId: number, caller: MaterialCaller): Promise<Result<string>>;
   /** Best-effort storage cleanup for every attachment of a material — call before deleting the material row (DB cascade removes attachment rows, so storage files must be cleaned up first). */
-  deleteAllForMaterial(materialId: number): Promise<void>;
+  deleteAllForMaterial(materialId: number): Promise<Result<void>>;
 }

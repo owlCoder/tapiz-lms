@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { deckService } from "@stative/sdk/decks";
 import { useToast } from "../../../shared/hooks/useToast";
+import { isStorageRefusal } from "../../../shared/hooks/useFileStorageOff";
 import { DeckExportBlockedError, exportDeckPdf } from "../components/canvas/exportDeckPdf";
 
 interface UseDeckPdfExportResult {
@@ -52,8 +53,8 @@ export function useDeckPdfExport(deckId: number | null, title: string): UseDeckP
     try {
       await deckService.downloadArchive(deckId, title);
       showToast(t("export.archiveSuccess"), true);
-    } catch {
-      showToast(t("export.archiveError"), false);
+    } catch (error) {
+      showToast(isStorageRefusal(error) ? t("common:fileStorage.unavailable") : t("export.archiveError"), false);
     } finally {
       setIsExportingArchive(false);
     }

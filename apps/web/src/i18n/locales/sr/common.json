@@ -236,6 +236,9 @@
     "validationError": "Izaberite univerzitet i fakultet.",
     "saveError": "Greška pri čuvanju. Pokušajte ponovo."
   },
+  "fileStorage": {
+    "unavailable": "Servis za fajlove (R2) trenutno nije dostupan."
+  },
   "errors": {
     "ACCESS_DENIED": "Nemate pristup.",
     "ACCESS_CHECK_FAILED": "Nije moguće proveriti vaša prava pristupa. Pokušajte ponovo.",
@@ -342,6 +345,7 @@
     "LEASE_EXPIRED": "Pravo uređivanja je isteklo ili preuzeto.",
     "DOCUMENT_CONTENT_CONFLICT": "Dokument je u međuvremenu izmenjen na drugom mestu. Učitajte ga ponovo da biste nastavili.",
     "DOCUMENT_CONTENT_UNAVAILABLE": "Sadržaj dokumenta trenutno nije dostupan. Pokušajte ponovo za nekoliko trenutaka.",
+    "FILE_STORAGE_UNAVAILABLE": "Servis za fajlove (R2) trenutno nije dostupan.",
     "QUIZ_NOT_AVAILABLE": "Kviz nije trenutno dostupan.",
     "QUIZ_CLOSED": "Kviz je zatvoren.",
     "ATTEMPT_TIME_EXPIRED": "Vreme za ovaj pokušaj je isteklo.",

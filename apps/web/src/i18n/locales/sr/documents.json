@@ -6,6 +6,7 @@
   "tree": {},
   "emptyState": {},
   "loading": "Učitavanje...",
+  "contentUnavailableHint": "Sadržaj ovog dokumenta nalazi se u servisu za fajlove, pa se sada ne može otvoriti ni menjati.",
   "notFound": "Dokument nije pronađen.",
   "workspace": {},
   "ribbon": {

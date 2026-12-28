@@ -28,7 +28,7 @@ export class StorageQuotaAlertService {
   ) {}
 
   async checkAndSendAlerts(): Promise<Result<number>> {
-    if (!this.mailClient?.isEnabled()) return Ok(0);
+    if (!this.mailClient?.isEnabled() || this.storageAdminClient.disabled) return Ok(0);
 
     let quotas: StorageQuotaRow[];
     try {

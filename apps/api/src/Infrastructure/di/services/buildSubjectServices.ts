@@ -9,6 +9,7 @@ import type { SubjectScopeResolver } from "../../storage/SubjectScopeResolver";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { AppRepositories } from "../repositories";
 import type { AppServices } from "../services";
+import { isFileStorageEnabled } from "../../../shared/fileStorage";
 
 export function buildSubjectServices(
   r: AppRepositories,
@@ -24,6 +25,7 @@ export function buildSubjectServices(
   const storageUsageClient = new HttpStorageUsageClient({
     baseUrl: process.env.STORAGE_SERVICE_URL    ?? "",
     secret:  process.env.STORAGE_SERVICE_SECRET ?? "",
+    disabled: !isFileStorageEnabled(),
   });
   const subjectAssistantSvc = new SubjectAssistantService(r.subjectAssistantRepo, r.subjectBaseRepo, storageUsageClient, scopeResolver, logger);
   const subjectEnrollmentSvc = new SubjectEnrollmentService(

@@ -6,6 +6,8 @@ import { qk } from "../../../../../shared/queryKeys";
 import { practicalService } from "@stative/sdk/knowledge";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../../shared/hooks/useApiError";
+import { useFileStorageOff } from "../../../../../shared/hooks/useFileStorageOff";
+import { FileStorageNotice } from "../../../../../shared/components/shared/FileStorageNotice";
 import { Button, EmptyState } from "@stative/ui";
 import { ConfirmDialog } from "@stative/ui";
 import { FileDropzone } from "@stative/ui";
@@ -24,6 +26,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
+  const storageOff = useFileStorageOff();
   const [confirmDeleteFileId, setConfirmDeleteFileId] = useState<number | null>(null);
 
   const { data: activity, isLoading: activityLoading } = useQuery({
@@ -70,6 +73,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
 
   return (
     <div className="divide-y divide-(--tapiz-card-border) border-t border-(--tapiz-card-border) px-4">
+      <FileStorageNotice className="my-3" />
       {activity.description && (
         <div className="py-4">
           <p className="mb-1 text-xs font-semibold text-txt-3">{t("practical.taskDescription")}</p>
@@ -102,6 +106,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
                   variant="ghost"
                   icon={<Icon.Download size={12} />}
                   loading={downloadAttachmentMutation.isPending}
+                  disabled={storageOff}
                   onClick={() => downloadAttachmentMutation.mutate(attachment.id)}
                   title={t("practical.downloadTitle")}
                 />
@@ -123,7 +128,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
               dragActiveTitle={t("practical.dropzoneDragActive")}
               description={t("practical.dropzoneDescription")}
               actionLabel={t("practical.addFile")}
-              disabled={uploadMutation.isPending}
+              disabled={uploadMutation.isPending || storageOff}
               onFilesSelected={(files) => {
                 const file = files[0];
                 if (file) uploadMutation.mutate(file);
@@ -159,6 +164,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
                     variant="ghost"
                     icon={<Icon.Download size={12} />}
                     loading={downloadFileMutation.isPending}
+                    disabled={storageOff}
                     onClick={() => downloadFileMutation.mutate(file.id)}
                     title={t("practical.downloadTitle")}
                   />
@@ -167,6 +173,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
                       size="xs"
                       variant="outline-danger"
                       icon={<Icon.Trash size={12} />}
+                      disabled={storageOff}
                       onClick={() => setConfirmDeleteFileId(file.id)}
                       title={t("practical.deleteFileTitle")}
                     />

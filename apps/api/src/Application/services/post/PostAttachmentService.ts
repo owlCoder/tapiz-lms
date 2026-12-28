@@ -26,6 +26,8 @@ export class PostAttachmentService implements IPostAttachmentService {
     mimeType: string,
     buffer: Buffer,
   ): Promise<Result<PostAttachment>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     if (buffer.byteLength > MAX_ATTACHMENT_SIZE) {
       return ErrCode(MessageCode.FILE_TOO_LARGE, { maxMb: 10 });
     }
@@ -55,16 +57,24 @@ export class PostAttachmentService implements IPostAttachmentService {
     return this.attachmentRepo.create(postId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
   }
 
-  async deleteAllForPost(postId: number): Promise<void> {
+  async deleteAllForPost(postId: number): Promise<Result<void>> {
     const result = await this.attachmentRepo.findByPost(postId);
-    if (!result.ok) return;
+    if (this.storage.disabled) {
+      // Deleting the post would take the attachment records with it.
+      if (!result.ok) return result;
+      return result.value.length > 0 ? ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE) : Ok(undefined);
+    }
+    if (!result.ok) return Ok(undefined);
     const postResult = await this.postRepo.findById(postId, null);
-    if (!postResult.ok || !postResult.value) return;
+    if (!postResult.ok || !postResult.value) return Ok(undefined);
     const scope = await this.scopeResolver.resolveSubjectScope(postResult.value.subject_id);
     await Promise.allSettled(result.value.map((a) => this.storage.delete(a.fileId, scope)));
+    return Ok(undefined);
   }
 
   async delete(assistantId: number, postId: number, attachmentId: number): Promise<Result<void>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const ownerResult = await this.postRepo.isOwner(postId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
@@ -91,6 +101,8 @@ export class PostAttachmentService implements IPostAttachmentService {
   }
 
   async getDownloadUrl(attachmentId: number): Promise<Result<string>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const attachResult = await this.attachmentRepo.findById(attachmentId);
     if (!attachResult.ok) return attachResult;
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
@@ -104,10 +116,8 @@ export class PostAttachmentService implements IPostAttachmentService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
-      if (e instanceof StorageFileNotFoundError) {
-        await this.attachmentRepo.delete(attachmentId, attachResult.value.post_id);
-        return ErrCode(MessageCode.FILE_NOT_FOUND);
-      }
+      // The record stays: a missing object may come back (restored bucket, new key), a row cannot.
+      if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[PostAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }

@@ -16,6 +16,7 @@ import type { DocumentTreeActions } from "./tree/documentTreeTypes";
 import type { DocumentConfirmDialogState, DocumentNameDialogState } from "./DocumentActionDialogs";
 import { facultyTemplateIdFrom, getDocumentTemplate } from "../templates/documentTemplates";
 import { documentTemplatesKey, fetchDocumentTemplate } from "../hooks/useDocumentTemplates";
+import { isStorageRefusal } from "../../../shared/hooks/useFileStorageOff";
 
 /** Share dialog target: a document or a folder, both sharable by the owner. */
 export interface ShareTarget {
@@ -358,8 +359,14 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
    * The archive is built server-side rather than zipping per-document downloads in the browser: the
    * images each document references live in storage the browser has no direct access to.
    */
-  const downloadAllHere = (ids: number[]) =>
-    run(() => documentService.downloadArchiveBulk(ids), t("toasts.bulkDownloaded"));
+  const downloadAllHere = async (ids: number[]) => {
+    try {
+      await documentService.downloadArchiveBulk(ids);
+      showToast(t("toasts.bulkDownloaded"), true);
+    } catch (error) {
+      showToast(isStorageRefusal(error) ? t("common:fileStorage.unavailable") : t("errors.generic"), false);
+    }
+  };
 
   return {
     selectedId: visibleSelectedId, setSelectedId,

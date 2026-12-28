@@ -1,6 +1,7 @@
 import { EmptyState, Megaphone } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
+import { FileStorageNotice } from "../../../../shared/components/shared/FileStorageNotice";
 import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/page-skeletons";
 import { PAGE_SIZE } from "./constants";
 import { StudentPostCard } from "./StudentPostCard";
@@ -19,6 +20,7 @@ export function PostList({ subjectId }: { subjectId: number }) {
 
   return (
     <div className={`flex flex-col gap-3 transition-opacity duration-150 ${manager.isLoading ? "opacity-60" : "opacity-100"}`}>
+      <FileStorageNotice />
       {manager.posts.map((post) => (
         <StudentPostCard key={post.id} summary={post} />
       ))}
