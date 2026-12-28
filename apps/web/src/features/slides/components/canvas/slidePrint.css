@@ -1,9 +1,0 @@
-/*
- * PDF export descriptors only — no slide DOM is kept mounted here anymore.
- * `DeckPrintLayer` stores the slide object + image resolver on each descriptor and `exportDeckPdf`
- * renders one real slide at a time into its own temporary isolated root. `display: none` guarantees
- * this registry contributes no layout, paint or accessibility work while the editor is open.
- */
-.tapiz-deck-print-layer {
-  display: none;
-}

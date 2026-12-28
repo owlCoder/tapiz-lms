@@ -1,7 +1,0 @@
-export { RollingQRCard } from "./RollingQRCard";
-;
-;
-;
-;
-;
-;

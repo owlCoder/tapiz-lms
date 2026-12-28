@@ -1,5 +1,0 @@
-export { DocumentsWorkspace } from "./components";
-;
-;
-;
-;

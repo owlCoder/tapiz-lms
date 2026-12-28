@@ -1,7 +1,0 @@
-{
-  "detectiveOptions": {
-    "ts": { "skipTypeImports": false },
-    "tsx": { "skipTypeImports": false }
-  },
-  "tsConfig": "tsconfig.json"
-}

@@ -1,7 +1,0 @@
-// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export {   SubjectSection,   } from "./components";
-;
-;
-;
-;
-export { summarizeSheet } from "./models/summarizeSheet";

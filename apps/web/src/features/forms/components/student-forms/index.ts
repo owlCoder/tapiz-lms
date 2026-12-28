@@ -1,3 +1,0 @@
-export { StudentFormsView } from "./StudentFormsView";
-;
-;

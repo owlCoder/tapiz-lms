@@ -1,2 +1,0 @@
-export { usePublicMaterialViewManager } from "./usePublicMaterialViewManager";
-;
