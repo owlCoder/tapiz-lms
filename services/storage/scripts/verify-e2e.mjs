@@ -1,7 +1,7 @@
 /**
  * End-to-end proof-of-work script for the Docker Compose local stack.
  * Exercises the supported v2 flows for the Docker Compose local stack. Run AFTER:
- *   1. docker compose up -d   (from tapiz-services/ root)
+ *   1. docker compose up -d   (from services/storage/)
  *   2. npm run db:push -w tapiz-storage-service   (applies schema)
  *   3. node storage/scripts/seed-local.mjs
  *   4. npm run dev -w tapiz-storage-service        (service on :3005)

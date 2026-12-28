@@ -7,7 +7,7 @@ Uputstvo za podizanje kompletnog sistema (LMS API + baza + storage servis) na po
 - Node.js 20+ i npm
 - MySQL 8.4 instanca (Aiven/lokalni Docker) — prazna baza, samo `CREATE DATABASE` urađen sa `utf8mb4` / `utf8mb4_0900_bin` (razlikuje velika/mala slova i akcente, kao nekadašnji PostgreSQL)
 - Redis/Valkey instanca (može i lokalni Docker) — opciono, API radi i bez cache-a ali sporije
-- (Opciono, samo ako uključuješ storage servis) druga (PostgreSQL) baza za `tapiz-services/storage` — **odvojena baza od LMS-a**, storage servis ima svoju šemu
+- (Opciono, samo ako uključuješ storage servis) druga (PostgreSQL) baza za `services/storage` — **odvojena baza od LMS-a**, storage servis ima svoju šemu
 
 ## 2. LMS API — baza od nule
 
@@ -97,7 +97,7 @@ API treba da startuje na `PORT` iz `.env` bez grešaka o konekciji na bazu. Prij
 
 ## 3. Storage servis od nule (opciono — samo ako ti treba file upload)
 
-Sve u `tapiz-services/storage/`. **Ovo je potpuno odvojena baza od LMS-a.**
+Sve u `services/storage/`. **Ovo je potpuno odvojena baza od LMS-a.**
 
 ### 3.1 Env fajl
 
@@ -105,7 +105,7 @@ Sve u `tapiz-services/storage/`. **Ovo je potpuno odvojena baza od LMS-a.**
 cp .env.example .env
 ```
 
-Za lokalni razvoj najlakše je Docker Compose (već postoji `docker-compose.yml` u `tapiz-services/` sa lokalnim Postgres + Redis + MinIO) — tada `DATABASE_URL`/`REDIS_URL`/`MINIO_LOCAL_*` default vrednosti iz `.env.example` rade bez izmene.
+Za lokalni razvoj najlakše je Docker Compose (već postoji `docker-compose.yml` u `services/storage/` sa lokalnim Postgres + Redis + MinIO) — tada `DATABASE_URL`/`REDIS_URL`/`MINIO_LOCAL_*` default vrednosti iz `.env.example` rade bez izmene.
 
 Za pravu (Neon/Aiven) bazu, popuni `DATABASE_URL` sa tvojom konekcijom.
 

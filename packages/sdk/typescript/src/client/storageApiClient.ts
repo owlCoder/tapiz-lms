@@ -5,7 +5,7 @@ import { ensureFreshToken } from "./apiClient";
 
 /**
  * Dedicated axios instance for the standalone Tapiz Storage v2 service
- * (`tapiz-services/storage`), Admin plane (`/api/admin/*`).
+ * (`services/storage`), Admin plane (`/api/admin/*`).
  *
  * Storage is a separate Hono app with its own base URL (`baseUrls.storageApi`),
  * not part of `apps/api`'s OpenAPI generation pipeline — so this client is

@@ -114,16 +114,16 @@ argument.
 ## Local Tapiz Storage
 
 Document bodies and editor images go through the real Storage service
-(`tapiz-services/storage`), run locally against `tapiz_storage_local` and MinIO:
+(`services/storage`), run locally against `tapiz_storage_local` and MinIO:
 
 ```sh
 node ops/local-mysql/init-storage-env.mjs   # once; writes storage.env, points api.env at http://127.0.0.1:3005
 docker compose --env-file ops/local-mysql/.env -f ops/local-mysql/compose.yaml exec -T storage-postgres \
   sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "CREATE EXTENSION IF NOT EXISTS pg_trgm"'
-cd ../tapiz-services/storage
-set -a; . ../../tapiz-lms/ops/local-mysql/storage.env; set +a
+cd services/storage
+set -a; . ../../ops/local-mysql/storage.env; set +a
 npx drizzle-kit push --force && node scripts/seed-local.mjs
-../../tapiz-lms/node_modules/.bin/tsx --env-file=../../tapiz-lms/ops/local-mysql/storage.env src/index.ts
+../../node_modules/.bin/tsx --env-file=../../ops/local-mysql/storage.env src/index.ts
 ```
 
 `storage.env` and the API's `STORAGE_SERVICE_SECRET` share one fresh random

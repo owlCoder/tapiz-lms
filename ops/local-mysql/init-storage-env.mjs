@@ -3,7 +3,7 @@ import { open, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-// Writes ops/local-mysql/storage.env for running tapiz-services/storage against the isolated local
+// Writes ops/local-mysql/storage.env for running services/storage against the isolated local
 // stack (its own PostgreSQL + MinIO), and points ops/local-mysql/api.env at it with the same
 // shared secret. Fresh secrets; no production value is ever read or copied.
 const directory = dirname(fileURLToPath(import.meta.url));

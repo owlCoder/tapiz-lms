@@ -20,7 +20,7 @@ import type {
 } from "../../contracts/storage/models/storageModels";
 
 /**
- * Admin-plane client for Tapiz Storage v2 (`tapiz-services/storage`, standalone Hono app).
+ * Admin-plane client for Tapiz Storage v2 (`services/storage`, standalone Hono app).
  *
  * Per `planstorage.md` section 8, only `/api/admin/*` (LMS OAuth Bearer JWT, browser-callable,
  * requires `role=super_admin`) is exposed here. `/api/v2/*` — including `GET /api/v2/quota`,

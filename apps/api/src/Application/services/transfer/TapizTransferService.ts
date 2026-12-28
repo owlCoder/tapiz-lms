@@ -164,7 +164,7 @@ export class TapizTransferService {
      *
      * The re-upload filename needs a real extension, not the bare `media/<uuid>` entry name: the
      * storage service's file-type gate (`extensionOf`/`checkDeclaredType` in
-     * `tapiz-services/storage`) decides allow/reject from the FILENAME's extension, not the
+     * `services/storage`) decides allow/reject from the FILENAME's extension, not the
      * multipart part's declared Content-Type — an extension-less filename was silently rejected
      * (415 FILE_TYPE_NOT_ALLOWED) on every archive import, dropping every image without surfacing an
      * error to the user (the "skipped media entry" path below is designed to tolerate a genuinely

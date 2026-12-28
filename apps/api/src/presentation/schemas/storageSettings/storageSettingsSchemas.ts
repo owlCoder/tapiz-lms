@@ -6,6 +6,6 @@ export const enableByosStorageSchema = z.object({
   bucket: z.string().trim().min(1).max(255),
   accessKeyId: z.string().trim().min(1).max(500),
   secretAccessKey: z.string().trim().min(1).max(500),
-  /** If true, also enqueues a Phase 3 migration of existing files to the new bucket (see providerMigrationService.ts in tapiz-services/storage). */
+  /** If true, also enqueues a Phase 3 migration of existing files to the new bucket (see providerMigrationService.ts in services/storage). */
   migrateExisting: z.boolean().optional().default(false),
 });

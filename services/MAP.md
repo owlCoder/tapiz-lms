@@ -8,6 +8,7 @@
 - **mail/ routes** (13): `readyRoute`, `send2faRoute`, `sendAlertRoute`, `sendNewSignInRoute`, `sendResetPasswordRoute`, `sendResourceBookingNoticeRoute`, `sendSessionSummaryRoute`, `sendStaffDigestBatchRoute`, `sendStorageQuotaAlertRoute`, `sendStudentCredentialsBatchRoute`, `sendStudentDigestBatchRoute`, `sendTimetableChangeNoticeRoute`, `sendWeeklyDigestRoute`
 - **pdf/ routes** (13): `academicCalendarRoute`, `attendancesRoute`, `formsRoute`, `questionBankRoute`, `quizScoresRoute`, `roomOccupancyRoute`, `rosterRoute`, `scoresheetRoute`, `sessionsRoute`, `statsRoute`, `teamsRoute`, `timetableRoute`, `transcriptRoute`
 - **storage/ routes** (2): `opsRoute`, `publicRoute`
+- **`../packages/service-kit`** (`@stative/service-kit`): brand, print palette, error handler, LMS sign-in check
 
 ## Where to look (manual — keep terse)
 

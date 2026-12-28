@@ -54,7 +54,7 @@ export interface StudentCredentialsRecipient {
    * sets their own password through this link.
    *
    * The field name is deliberately NOT renamed to `setPasswordLink`. The mail service is a
-   * separately deployed repo (`tapiz-services/mail`) that validates this exact key as required and
+   * separately deployed service (`services/mail`) that validates this exact key as required and
    * would reject every recipient in the batch the moment this side renamed it — a hard 400 on the
    * whole import's mail leg, which is strictly worse than an inaccurate field name. Renaming is
    * safe only as a follow-up, after the mail service accepts both keys. Until then this name is a

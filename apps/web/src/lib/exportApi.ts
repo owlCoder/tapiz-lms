@@ -1,5 +1,5 @@
 // Shared "POST payload -> blob -> trigger browser download" helper for the standalone
-// pdf/excel export microservices (tapiz-services/pdf, tapiz-services/excel) — these are
+// pdf/excel export microservices (services/pdf, services/excel) — these are
 // separate HTTP services from apps/api, so they are intentionally not behind @stative/sdk.
 import { ensureFreshToken } from "@stative/sdk/client";
 

@@ -264,7 +264,7 @@
 }
 
 .tapiz-doc-flow .ProseMirror blockquote {
-  /* Matches the PDF export's blockquote accent (tapiz-services/pdf C.primary, light ocean). */
+  /* Matches the PDF export's blockquote accent (services/pdf C.primary, light ocean). */
   border-left: 3px solid #1e4271;
   padding-left: 1em;
   color: #475569;

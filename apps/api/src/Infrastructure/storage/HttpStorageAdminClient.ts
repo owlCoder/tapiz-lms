@@ -87,7 +87,7 @@ export class HttpStorageAdminClient {
    * Opt-in BYOS (Bring Your Own Storage): registers an institution's own S3-
    * compatible bucket as a storage provider. Credentials are sent once, over
    * TLS, and encrypted at rest by the storage service (see
-   * `tapiz-services/storage/src/providers/credentialCrypto.ts`) — LMS never
+   * `services/storage/src/providers/credentialCrypto.ts`) — LMS never
    * stores or re-reads them.
    */
   async createByosProvider(input: {

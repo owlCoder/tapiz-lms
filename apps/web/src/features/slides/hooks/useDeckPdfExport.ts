@@ -17,7 +17,7 @@ interface UseDeckPdfExportResult {
  * Client-side raster export, not a server round-trip and not `window.print()` (same rationale as
  * Tapiz Docs — see `DocumentEditor.tsx`'s `onDownloadPdf`): the print dialog cannot produce a
  * one-click download or suppress the browser's own header/footer/margin chrome. The old
- * `deckService.downloadPdf` path went through `tapiz-services/pdf`'s jsPDF generator, which drew a
+ * `deckService.downloadPdf` path went through `services/pdf`'s jsPDF generator, which drew a
  * placeholder box for every image instead of the real image (`drawImagePlaceholder` in
  * `deck.generator.ts`) and is now retired for this feature.
  *
