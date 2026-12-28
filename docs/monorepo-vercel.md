@@ -54,6 +54,9 @@ Pošto se preview buildovi preskaču, push grane ne pravi preview deploy.
 2. Necommitovane izmene iz `~/Desktop/tapiz-services` (mejlovi) prenete su u
    `services/mail` i **nisu commitovane**. Ako treba da uđu, commituj ih pre
    koraka 4 za `tapiz-mail-service`, inače se mail servis gradi bez njih.
+   Te izmene koriste logo sa `https://tapizlms.stative.nl/email-logo.png`, a taj
+   fajl još nije dodat u git u `~/Desktop/tapiz-lms` (`apps/web/public/email-logo.png`):
+   web sa njim mora biti pušten pre mail servisa.
 3. Imaj na umu šta donosi ovo izdanje:
    - rad sa fajlovima je isključen (odeljak 5),
    - univerzitetska pošta je uklonjena iz web-a i API-ja,
