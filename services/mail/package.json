@@ -3,28 +3,34 @@
   "version": "2.0.0",
   "description": "Tapiz mail service — Hono + TypeScript",
   "scripts": {
-    "dev":       "nodemon --exec ts-node --project tsconfig.json src/index.ts",
-    "start":     "node dist/src/index.js",
-    "build":     "tsc",
+    "predev": "npm run build --workspace=@stative/service-kit",
+    "dev": "nodemon --exec ts-node --project tsconfig.json src/index.ts",
+    "start": "node dist/src/index.js",
+    "prebuild": "npm run build --workspace=@stative/service-kit",
+    "build": "tsc",
+    "pretypecheck": "npm run build --workspace=@stative/service-kit",
     "typecheck": "tsc --noEmit -p tsconfig.test.json",
-    "test":      "node --test --import tsx --experimental-test-module-mocks \"src/**/*.test.ts\"",
-    "gallery":   "tsx src/tools/generateGallery.ts"
+    "pretest": "npm run build --workspace=@stative/service-kit",
+    "test": "node --test --import tsx --experimental-test-module-mocks \"src/**/*.test.ts\"",
+    "pregallery": "npm run build --workspace=@stative/service-kit",
+    "gallery": "tsx src/tools/generateGallery.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.0.2",
-    "dotenv":            "^17.4.2",
-    "hono":              "^4.12.18",
+    "@stative/service-kit": "*",
+    "dotenv": "^17.4.2",
+    "hono": "^4.12.18",
     "hono-rate-limiter": "^0.5.3",
-    "ioredis":           "^5.10.1",
-    "nodemailer":        "^8.0.7"
+    "ioredis": "^5.10.1",
+    "nodemailer": "^8.0.7"
   },
   "devDependencies": {
-    "@types/node":       "^25.8.0",
+    "@types/node": "^25.8.0",
     "@types/nodemailer": "^8.0.0",
-    "nodemon":           "^3.1.14",
-    "ts-node":           "^10.9.2",
-    "tsx":               "^4.23.0",
-    "typescript":        "^6.0.3"
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.0",
+    "typescript": "^6.0.3"
   },
   "engines": {
     "node": ">=18"

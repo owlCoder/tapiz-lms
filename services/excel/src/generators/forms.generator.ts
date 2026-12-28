@@ -2,7 +2,7 @@ import ExcelJS from "exceljs";
 import type { QuestionDef, ResponseDef } from "../schemas/forms.schema";
 import { buildResponsesSheet } from "./forms/responsesSheet";
 import { buildSummarySheet } from "./forms/summarySheet";
-import { BRAND } from "../core/brand";
+import { BRAND } from "@stative/service-kit/brand";
 import { addPrintFooter } from "../core/printFooter";
 
 export async function generateFormsExcel(

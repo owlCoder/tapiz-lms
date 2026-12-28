@@ -1,5 +1,5 @@
 import { jsPDF } from "jspdf";
-import type { RGB } from "../../core/colors";
+import type { RGB } from "@stative/service-kit/palette";
 
 export function fillRect(
   doc: jsPDF,

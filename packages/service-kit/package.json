@@ -1,0 +1,30 @@
+{
+  "name": "@stative/service-kit",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "What the services under services/ share: brand, print palette, error handler and LMS sign-in check.",
+  "exports": {
+    "./brand": { "types": "./dist/brand.d.ts", "default": "./dist/brand.js" },
+    "./errorHandler": { "types": "./dist/errorHandler.d.ts", "default": "./dist/errorHandler.js" },
+    "./lmsAuth": { "types": "./dist/lmsAuth.d.ts", "default": "./dist/lmsAuth.js" },
+    "./palette": { "types": "./dist/palette.d.ts", "default": "./dist/palette.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "jsonwebtoken": "^9.0.3"
+  },
+  "peerDependencies": {
+    "hono": "^4.12.23"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^25.9.1",
+    "typescript": "~6.0.3"
+  }
+}

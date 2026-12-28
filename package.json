@@ -10,6 +10,7 @@
     "packages/ui",
     "packages/sdk/typescript",
     "packages/sdk/generator",
+    "packages/service-kit",
     "services/*"
   ],
   "scripts": {

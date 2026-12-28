@@ -1,6 +1,7 @@
 // ──────────────────────────────────────────────────────────────────
 //  Color Palette — Tapiz LMS: ink, lime, paper
-//  Print-safe: light backgrounds only, ink for accents
+//  Print-safe: light backgrounds only, ink for accents.
+//  Shared by the PDF and Excel exports.
 // ──────────────────────────────────────────────────────────────────
 export type RGB = [number, number, number];
 export const C: Record<string, RGB> = {

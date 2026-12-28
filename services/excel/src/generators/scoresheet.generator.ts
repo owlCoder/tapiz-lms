@@ -4,7 +4,7 @@ import type { ColStats } from "../services/scoresheet.service";
 import { buildDashboardSheet } from "./scoresheet/dashboardSheet";
 import { buildMainSheet } from "./scoresheet/mainSheet";
 import { buildStatisticsSheet } from "./scoresheet/statisticsSheet";
-import { BRAND } from "../core/brand";
+import { BRAND } from "@stative/service-kit/brand";
 import { addPrintFooter } from "../core/printFooter";
 
 export async function generateScoresheetExcel(

@@ -1,4 +1,4 @@
-import { C } from "../../core/colors";
+import { C } from "@stative/service-kit/palette";
 import { FONT } from "./fonts";
 
 export const tableHeadStyles = {

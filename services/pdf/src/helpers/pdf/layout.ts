@@ -1,6 +1,6 @@
 import { jsPDF } from "jspdf";
-import { BRAND } from "../../core/brand";
-import { C, type RGB } from "../../core/colors";
+import { BRAND } from "@stative/service-kit/brand";
+import { C, type RGB } from "@stative/service-kit/palette";
 import { formatDateTime } from "../text";
 import { FONT } from "./fonts";
 import { fillRect, strokeRect } from "./primitives";

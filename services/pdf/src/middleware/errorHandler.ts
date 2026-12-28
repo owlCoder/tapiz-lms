@@ -1,7 +1,3 @@
-import type { Context } from "hono";
-import { getAppLogger } from "../core/appLogger";
+import { createErrorHandler } from "@stative/service-kit/errorHandler";
 
-export function errorHandler(err: unknown, c: Context) {
-  getAppLogger().error("Unhandled error", err);
-  return c.json({ error: "Interna greška servera" }, 500);
-}
+export const errorHandler = createErrorHandler("pdf");

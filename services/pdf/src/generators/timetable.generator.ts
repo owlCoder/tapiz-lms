@@ -1,7 +1,7 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { drawPageHeader, drawFooter, tableHeadStyles, tableBodyStyles, tableAltRowStyles, registerFonts, FONT } from "../helpers/pdf";
-import { C } from "../core/colors";
+import { C } from "@stative/service-kit/palette";
 import type { TimetableBody, TimetableRow, TimetableNote } from "../schemas/timetable.schema";
 import { timetableLabels, ALL_GROUPS_MARKER } from "./timetableLabels";
 

@@ -1,15 +1,8 @@
 {
+  "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "target":           "ES2022",
-    "module":           "NodeNext",
-    "moduleResolution": "NodeNext",
-    "lib":              ["ES2022"],
-    "outDir":           "./dist",
-    "rootDir":          ".",
-    "strict":           true,
-    "esModuleInterop":  true,
-    "skipLibCheck":     true,
-    "resolveJsonModule": true
+    "outDir": "./dist",
+    "rootDir": "."
   },
   "include": ["src/**/*", "api/**/*"],
   // Tests and dev tooling are typechecked by `npm run typecheck` (which uses tsconfig.test.json)

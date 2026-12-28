@@ -1,5 +1,5 @@
 import { jsPDF } from "jspdf";
-import { C, type RGB } from "../core/colors";
+import { C, type RGB } from "@stative/service-kit/palette";
 import { FONT, drawPageHeader, fillRect, strokeRect } from "../helpers/pdf";
 import type { ScoresheetBody } from "../schemas/scoresheet.schema";
 import type { ColStats } from "../services/scoresheet.service";

@@ -1,6 +1,6 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
-import { C } from "../core/colors";
+import { C } from "@stative/service-kit/palette";
 import { formatDate } from "../helpers/text";
 import {
   drawPageHeader, drawFooter, sectionTitle,

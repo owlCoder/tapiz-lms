@@ -1,7 +1,7 @@
 import ExcelJS from "exceljs";
 import { C, argb } from "../core/colors";
 import type { RegistrationRow } from "../schemas/examRegistrations.schema";
-import { BRAND } from "../core/brand";
+import { BRAND } from "@stative/service-kit/brand";
 import { addPrintFooter } from "../core/printFooter";
 
 function formatDateTime(iso: string | null | undefined): string {
