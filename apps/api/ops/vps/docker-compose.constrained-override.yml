@@ -17,7 +17,7 @@
 #
 # Allocation approach, iteration 2 (iteration 1 measured, then corrected — see below):
 # distribute a 2 vCPU / 4096 MB budget with priority weighted toward the two login lanes,
-# since password hashing is the actual measured CPU-heavy path (GENERAL-API-AUDIT.md), not
+# since password hashing is the actual measured CPU-heavy path, not
 # toward scan-api/general-api/worker, which iteration 1 showed running at near-zero CPU
 # throughout a 50-login burst. The database is the managed database and takes no
 # budget on this host (the postgres and pgbouncer services this history mentions were removed).
@@ -29,7 +29,7 @@
 # a sustained ~40% CPU (exactly their 0.4 cap) for the full 30s while the database and its pool
 # stayed idle — i.e. the DB connection pool was never the bottleneck; this was pure CPU
 # starvation on the login lanes. This run predated the
-# bcryptjs -> native bcrypt migration (see GENERAL-API-AUDIT.md); 0.4 vCPU was not enough
+# bcryptjs -> native bcrypt migration; 0.4 vCPU was not enough
 # to run bcryptjs at any real login rate, and password hashing remains the CPU-heavy path
 # under native bcrypt too, so the same budget-shifting rationale still applies.
 #

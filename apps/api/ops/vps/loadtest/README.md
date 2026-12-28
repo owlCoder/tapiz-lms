@@ -125,8 +125,7 @@ if those specific numbers are needed for a future report.
 `bcryptjs` was replaced with native `bcrypt` (event-loop-blocking pure-JS implementation → a
 libuv-threadpool-backed C++/N-API addon), motivated directly by Run 2/3's finding above. The
 same 500-login + 50-scan burst was re-run against the isolated-lane topology from Run 3, with a
-fresh disposable seed. Full writeup with all numbers: `../GENERAL-API-AUDIT.md`'s "Third pass —
-bcryptjs → native bcrypt migration, re-measured" section. Summary:
+fresh disposable seed. Summary:
 
 - **The Run 2 shared-fate outage (health-checker eviction, total 503s) did not recur.** Zero
   Caddy health-check failures, zero `no upstreams available` 503s, across every run in this

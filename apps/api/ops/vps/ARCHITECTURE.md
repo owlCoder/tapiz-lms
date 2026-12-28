@@ -52,8 +52,7 @@ Valkey/MySQL containers exist only in test and load-test Compose files
      `auth-api-1`/`auth-api-2`, QR scan -> `scan-api`, everything else ->
      `general-api`; same image): 550/550 checks passed, 0 Caddy evictions, scan
      median ~2.7 ms. Login latency itself did not improve (password hashing is
-     CPU-bound; native `bcrypt` has since replaced `bcryptjs`, see
-     `GENERAL-API-AUDIT.md`). This is the topology `docker-compose.yml` defines.
+     CPU-bound; native `bcrypt` has since replaced `bcryptjs`). This is the topology `docker-compose.yml` defines.
 - **2 vCPU / 4 GB constrained profile** (`docker-compose.constrained-override.yml`,
   local simulation): a 50-login burst passed once CPU was shifted to the login
   lanes (0.7 vCPU each); a 100-login burst failed (every request hit k6's 30 s
@@ -64,7 +63,7 @@ Valkey/MySQL containers exist only in test and load-test Compose files
   Desktop. Directional only; see `loadtest/README.md` for labeling.
 - **Out of scope so far:** `general-api` still carries every other route
   (bulk imports, PDF/Excel reports, password reset, ...) undifferentiated. Profile
-  and load-test those before splitting it further; see `GENERAL-API-AUDIT.md`.
+  and load-test those before splitting it further.
 
 ## Runtime boundary
 
@@ -104,7 +103,7 @@ security locks and is not a throwaway cache (`VALKEY-CONFIG.md`).
 | Mode | API | DB path | Use for |
 |---|---|---|---|
 | Initial | 1 API process (`api` service, not present when running burst mode), `DB_POOL_MAX=10` | direct to TiDB | normal traffic and a 150-scan burst |
-| Burst (traffic-isolated) | `auth-api-1` + `auth-api-2` (login only), `scan-api` (QR/manual scan only), `general-api` (everything else), one `worker` | direct to TiDB, per-lane `*_DB_POOL_MAX` (default 5 each) | what `docker-compose.yml` defines today; isolation measured passing 500 logins + 50 scans on 2026-09-06 (see Status); the native-bcrypt CPU ceiling at 500 simultaneous fresh logins is a separate, open capacity question (`GENERAL-API-AUDIT.md`) |
+| Burst (traffic-isolated) | `auth-api-1` + `auth-api-2` (login only), `scan-api` (QR/manual scan only), `general-api` (everything else), one `worker` | direct to TiDB, per-lane `*_DB_POOL_MAX` (default 5 each) | what `docker-compose.yml` defines today; isolation measured passing 500 logins + 50 scans on 2026-09-06 (see Status); the native-bcrypt CPU ceiling at 500 simultaneous fresh logins is a separate, open capacity question |
 
 Burst mode needs at least 4 vCPU / 8 GB RAM when co-hosting Tapiz and Aura
 Beats, explicit container limits (set per service) and exactly one worker. Every
@@ -138,7 +137,7 @@ before multiple replicas, per `apps/api/CLAUDE.md`).
   exercised in any test so far).
 - Previously measured: at high login concurrency the true bottleneck was
   `auth-api-*` CPU (native bcrypt, pinned at the container limit), not
-  connections (`GENERAL-API-AUDIT.md`, "Third pass"). Re-check that on MySQL.
+  connections. Re-check that on MySQL.
 
 **Monitor on the real host** (no alerting is wired yet): connection count versus
 the plan limit (provider metrics, or `SHOW STATUS LIKE 'Threads_connected'`), slow
@@ -200,6 +199,5 @@ Writing these down is not authorization to run them.
 See [README.md](README.md) for the short overview,
 [BACKUP-RESTORE-RUNBOOK.md](BACKUP-RESTORE-RUNBOOK.md) for backup and restore
 verification, and [SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md)
-for the switching procedure. Workload classification for the general lane lives
-in [GENERAL-API-AUDIT.md](GENERAL-API-AUDIT.md); the scan isolation result is
+for the switching procedure. The scan isolation result is
 not proof that bulk imports, solvers, archives or reports are safe there.
