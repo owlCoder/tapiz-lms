@@ -1,34 +1,40 @@
 import { PageLoadingState } from "@/shared/components/ui/skeleton/PageLoadingState";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useNamespace } from "../../i18n/useNamespace";
 import { PoweredBy } from "../../shared/components/ui/PoweredBy";
+import { getApiErrorCode } from "../../shared/hooks/useApiError";
+import { QrSignInQuestion } from "../../shared/components/ui/QrSignInQuestion";
 
 export default function QrConfirmPage() {
   const { t } = useNamespace("auth");
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const token = params.get("token") ?? "";
-  const [status, setStatus] = useState<"confirming" | "success" | "error">(() => token ? "confirming" : "error");
+  const [status, setStatus] = useState<"ask" | "confirming" | "success" | "error">(() => token ? "ask" : "error");
   const [message, setMessage] = useState(() => token ? "" : t("login.qr.confirmError"));
 
-  useEffect(() => {
-    if (!token) return;
+  // Only ever from the button: opening the link must not sign anybody in.
+  const confirm = () => {
+    setStatus("confirming");
     authService.qrConfirm(token)
       .then(() => { setStatus("success"); setMessage(t("login.qr.confirmSuccess")); })
       .catch((err) => {
-        const msg = err?.response?.data?.error;
+        const code = getApiErrorCode(err);
         setStatus("error");
-        if (msg === "QR kod je već iskorišćen") setMessage(t("login.qr.confirmUsed"));
-        else if (msg === "QR kod je istekao ili ne postoji") setMessage(t("login.qr.confirmExpired"));
+        if (code === "QR_CODE_ALREADY_USED") setMessage(t("login.qr.confirmUsed"));
+        else if (code === "QR_CODE_NOT_FOUND") setMessage(t("login.qr.confirmExpired"));
         else setMessage(t("login.qr.confirmError"));
       });
-  }, [token, t]);
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "var(--color-ink-100)" }}>
       <div className="w-full max-w-sm bg-ink-100 rounded-2xl shadow-lg border border-border p-8 flex flex-col items-center gap-5 text-center">
+        {status === "ask" && (
+          <QrSignInQuestion onConfirm={confirm} onCancel={() => navigate("/", { replace: true })} />
+        )}
         {status === "confirming" && (
           <>
             <PageLoadingState size="compact" />

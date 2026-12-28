@@ -3,12 +3,14 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { authService } from "@tapizlabs/sdk/auth";
 import { BaseModal, Button, Check, QrCode, RefreshCw, X } from "@tapizlabs/ui";
 import { readQRFrame } from "../../../../utils/readQRFrame";
+import { getApiErrorCode } from "../../../../shared/hooks/useApiError";
+import { QrSignInQuestion } from "../../../../shared/components/ui/QrSignInQuestion";
 
 interface Props {
   onClose: () => void;
 }
 
-type ScanStatus = "scanning" | "success" | "error" | "camera-denied";
+type ScanStatus = "scanning" | "ask" | "success" | "error" | "camera-denied";
 
 const SCAN_INTERVAL = 300; // ms između frame-ova
 
@@ -20,6 +22,7 @@ export function QrScannerModal({ onClose }: Props) {
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [status, setStatus] = useState<ScanStatus>("scanning");
   const [message, setMessage] = useState("");
+  const [scanned, setScanned] = useState("");
   // Bumped by "try again": restarts the camera effect instead of reloading the whole app.
   const [attempt, setAttempt] = useState(0);
 
@@ -31,19 +34,27 @@ export function QrScannerModal({ onClose }: Props) {
 
   const handleClose = () => { stopAll(); onClose(); };
 
-  const handleToken = async (token: string) => {
+  const askAbout = (token: string) => {
     stopAll();
+    setScanned(token);
+    setStatus("ask");
+  };
+
+  const confirm = async () => {
+    const token = scanned;
+    // Cleared first, so a second click cannot send the same code twice.
+    if (!token) return;
+    setScanned("");
     try {
       await authService.qrConfirm(token);
       setStatus("success");
       setMessage(t("account.qrScanSuccess"));
       setTimeout(handleClose, 2000);
     } catch (err: unknown) {
-      const ax = err as import("axios").AxiosError<{ error?: string }>;
-      const msg = ax?.response?.data?.error ?? "";
+      const code = getApiErrorCode(err);
       setStatus("error");
-      if (msg.includes("iskorišćen") || msg.includes("used")) setMessage(t("account.qrScanUsed"));
-      else if (msg.includes("istekao") || msg.includes("expired")) setMessage(t("account.qrScanExpired"));
+      if (code === "QR_CODE_ALREADY_USED") setMessage(t("account.qrScanUsed"));
+      else if (code === "QR_CODE_NOT_FOUND") setMessage(t("account.qrScanExpired"));
       else setMessage(t("account.qrScanFail"));
     }
   };
@@ -60,7 +71,7 @@ export function QrScannerModal({ onClose }: Props) {
     if (!match) return;
     clearInterval(intervalRef.current);
     intervalRef.current = null;
-    void handleToken(match[1]);
+    askAbout(match[1]);
   };
 
   useEffect(() => {
@@ -121,6 +132,8 @@ export function QrScannerModal({ onClose }: Props) {
               <canvas ref={canvasRef} className="hidden" />
             </>
           )}
+
+          {status === "ask" && <QrSignInQuestion onConfirm={() => { void confirm(); }} onCancel={handleClose} />}
 
           {status === "camera-denied" && (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
