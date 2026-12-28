@@ -84,7 +84,7 @@ const ENTRIES: GalleryEntry[] = [
           signedInAt: "2026-07-30T09:14:00.000Z",
           device: "Chrome 141 · Windows 11",
           location: "Novi Sad, Srbija",
-          method: "Passkey",
+          method: "Lozinka",
         },
         APP,
         l,

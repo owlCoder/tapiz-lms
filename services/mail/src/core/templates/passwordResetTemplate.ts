@@ -10,6 +10,7 @@ import {
   emailHeader,
   emailInstruction,
   emailLinkFallback,
+  emailMuted,
   emailWarning,
 } from "../emailLayout";
 import { messagesFor, type EmailLocale } from "../i18n";
@@ -28,25 +29,12 @@ export function passwordResetTemplate(
 
   return (
     emailDocumentOpen(t.passwordReset.documentTitle(appName)) +
-    emailHeader(
-      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.passwordReset.headerTitle}`,
-      t.passwordReset.badge,
-      undefined,
-      undefined,
-      undefined,
-      logoUrl,
-    ) +
+    emailHeader(t.passwordReset.headerTitle, t.passwordReset.badge) +
     emailContentOpen() +
     emailGreeting(t.common.greetingUser) +
     emailInstruction(t.passwordReset.instruction) +
     emailButton(link, t.passwordReset.button) +
-    /* html */ `
-      <div style="text-align:left;margin-bottom:20px;">
-        <div style="display:inline-block;background:${LIGHT.primarySoft};border:1px solid ${LIGHT.primarySoftBorder};border-radius:999px;padding:7px 16px;font-size:12px;color:${LIGHT.textSecondary};">
-          ${t.passwordReset.expiryNote(LINK_TTL_MINUTES, `color:${LIGHT.textPrimary};`)}
-        </div>
-      </div>
-    ` +
+    emailMuted(t.passwordReset.expiryNote(LINK_TTL_MINUTES, `color:${LIGHT.textPrimary};`)) +
     emailLinkFallback(link, t.common.linkFallback) +
     emailWarning(t.passwordReset.warning) +
     emailContentClose() +

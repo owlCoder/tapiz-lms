@@ -7,6 +7,9 @@ import {
   emailFooter,
   emailGreeting,
   emailHeader,
+  emailInstruction,
+  emailList,
+  escapeHtml,
 } from "../emailLayout";
 import { formatDayMonthTime, messagesFor, type EmailLocale, type EmailMessages } from "../i18n";
 import type {
@@ -42,50 +45,34 @@ function deadlineSection(
   t: EmailMessages,
 ): string {
   if (deadlines.length === 0) return "";
-  const row = (d: StudentDigestDeadlineRow) => /* html */ `
-    <tr>
-      <td style="padding:10px 0;border-bottom:1px solid ${LIGHT.border};">
-        <div style="font-size:14px;font-weight:700;color:${LIGHT.textPrimary};">${d.title}</div>
-        <div style="font-size:11px;color:${LIGHT.textMuted};margin-top:2px;">${d.subjectName}</div>
-      </td>
-      <td style="padding:10px 0;border-bottom:1px solid ${LIGHT.border};text-align:right;white-space:nowrap;">
-        <span style="font-size:12px;font-weight:600;color:${LIGHT.warning};">${formatDeadline(d.closesAt, locale, t)}</span>
-      </td>
-    </tr>`;
-  return /* html */ `
-    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:${LIGHT.textMuted};margin:4px 0 8px;">
-      ${t.studentDigest.deadlinesHeading}
-    </div>
-    <table style="width:100%;border-collapse:collapse;margin-bottom:24px;">
-      ${deadlines.map(row).join("")}
-    </table>`;
+  return emailList(
+    t.studentDigest.deadlinesHeading,
+    deadlines.map((d) => ({
+      title: d.title,
+      subtitle: d.subjectName,
+      value: formatDeadline(d.closesAt, locale, t),
+      valueColor: LIGHT.warning,
+    })),
+  );
 }
 
 function gradeSection(grades: StudentDigestGradeRow[], t: EmailMessages): string {
   if (grades.length === 0) return "";
-  const row = (g: StudentDigestGradeRow) => /* html */ `
-    <tr>
-      <td style="padding:10px 0;border-bottom:1px solid ${LIGHT.border};">
-        <div style="font-size:14px;font-weight:700;color:${LIGHT.textPrimary};">${g.columnName}</div>
-        <div style="font-size:11px;color:${LIGHT.textMuted};margin-top:2px;">${g.subjectName}</div>
-      </td>
-      <td style="padding:10px 0;border-bottom:1px solid ${LIGHT.border};text-align:right;white-space:nowrap;">
-        <span style="font-size:16px;font-weight:700;color:${LIGHT.primary};">${g.points}${g.maxPoints !== null ? `<span style="font-size:12px;font-weight:600;color:${LIGHT.textMuted};">/${g.maxPoints}</span>` : ""}</span>
-      </td>
-    </tr>`;
-  return /* html */ `
-    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:${LIGHT.textMuted};margin:4px 0 8px;">
-      ${t.studentDigest.gradesHeading}
-    </div>
-    <table style="width:100%;border-collapse:collapse;">
-      ${grades.map(row).join("")}
-    </table>`;
+  return emailList(
+    t.studentDigest.gradesHeading,
+    grades.map((g) => ({
+      title: g.columnName,
+      subtitle: g.subjectName,
+      value: g.maxPoints !== null ? `${g.points}/${g.maxPoints}` : String(g.points),
+      valueColor: LIGHT.primary,
+    })),
+  );
 }
 
 function digestPreferencesNote(preferencesUrl: string | null | undefined, note: string): string {
   if (!preferencesUrl) return "";
   return /* html */ `
-    <div style="margin-top:24px;padding-top:16px;border-top:1px solid ${LIGHT.border};font-size:11px;color:${LIGHT.textMuted};">
+    <div style="margin-bottom:16px;font-size:12px;line-height:19px;color:${LIGHT.textMuted};">
       ${note}
     </div>`;
 }
@@ -103,17 +90,13 @@ export function studentDigestTemplate(
   const copy = t.studentDigest[cadence];
   return (
     emailDocumentOpen(`${copy.heading} · ${appName}`) +
-    emailHeader(`<span style="color:${LIGHT.primary};">${appName}</span> · ${copy.heading}`, copy.badge) +
+    emailHeader(copy.heading, copy.badge) +
     emailContentOpen() +
     emailGreeting(t.common.greetingCasual(firstName)) +
-    /* html */ `
-      <div style="font-size:13px;color:${LIGHT.textMuted};margin-bottom:20px;">
-        ${t.studentDigest.intro}
-      </div>
-      ${deadlineSection(deadlines, locale, t)}
-      ${gradeSection(grades, t)}
-      ${digestPreferencesNote(preferencesUrl, t.studentDigest.preferencesNote(preferencesUrl ?? "", `color:${LIGHT.primary};`))}
-    ` +
+    emailInstruction(t.studentDigest.intro) +
+    deadlineSection(deadlines, locale, t) +
+    gradeSection(grades, t) +
+    digestPreferencesNote(preferencesUrl, t.studentDigest.preferencesNote(escapeHtml(preferencesUrl ?? ""), `color:${LIGHT.primary};`)) +
     emailContentClose() +
     emailFooter(appName, t.footer) +
     emailDocumentClose()

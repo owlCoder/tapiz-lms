@@ -5,16 +5,23 @@ let _transporter: Transporter | null = null;
 
 export function getTransporter(): Transporter {
   if (!_transporter) {
+    const host = process.env.SMTP_HOST ?? "smtp.uns.ac.rs";
+    const port = parseInt(process.env.SMTP_PORT ?? "587", 10);
+    // Infomaniak has a certificate that validates, so it is always checked there. Other servers
+    // opt in with SMTP_TLS_VERIFY=true.
+    const strict = /(^|\.)infomaniak\.(com|ch)$/i.test(host) || process.env.SMTP_TLS_VERIFY === "true";
+
     _transporter = nodemailer.createTransport({
-      host:   process.env.SMTP_HOST ?? "smtp.uns.ac.rs",
-      port:   parseInt(process.env.SMTP_PORT ?? "587", 10),
-      secure: false, // true for 465, false for other ports
+      host,
+      port,
+      secure: port === 465, // 465 speaks TLS from the start; 587 upgrades with STARTTLS
+      requireTLS: strict,   // never send the password if the upgrade is not offered
       auth: {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
       },
       tls: {
-        rejectUnauthorized: false,
+        rejectUnauthorized: strict,
       },
     });
   }

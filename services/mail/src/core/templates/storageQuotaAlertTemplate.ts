@@ -9,6 +9,7 @@ import {
   emailHeader,
   emailInstruction,
   emailWarning,
+  escapeHtml,
 } from "../emailLayout";
 import { messagesFor, type EmailLocale } from "../i18n";
 import { BRAND } from "../brand";
@@ -24,22 +25,15 @@ export function storageQuotaAlertTemplate(
   const exceeded = state === "exceeded";
   const badge = exceeded ? t.storageQuota.badgeExceeded : t.storageQuota.badgeWarning;
   const accent = exceeded ? LIGHT.danger : LIGHT.warning;
-  const accentSoft = exceeded ? LIGHT.dangerSoft : LIGHT.warningSoft;
   const pct = Math.round(usedPct);
 
   return (
     emailDocumentOpen(`${badge} · ${appName}`) +
-    emailHeader(
-      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.storageQuota.headerTitle}`,
-      badge,
-      accent,
-      accentSoft,
-      accent,
-    ) +
+    emailHeader(t.storageQuota.headerTitle, badge, accent) +
     emailContentOpen() +
     emailGreeting(t.common.greetingUser) +
     // The sentence is the same for both states — only the accent colour and the warning below differ.
-    emailInstruction(t.storageQuota.instruction(scopeLabel, pct, `color:${accent};`), accent) +
+    emailInstruction(t.storageQuota.instruction(escapeHtml(scopeLabel), pct, `color:${accent};`), accent) +
     emailWarning(exceeded ? t.storageQuota.warningExceeded : t.storageQuota.warningApproaching) +
     emailContentClose() +
     emailFooter(appName, t.footer) +

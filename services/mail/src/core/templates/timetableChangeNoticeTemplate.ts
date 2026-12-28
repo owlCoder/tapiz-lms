@@ -8,6 +8,7 @@ import {
   emailGreeting,
   emailHeader,
   emailInstruction,
+  escapeHtml,
 } from "../emailLayout";
 import { messagesFor, type EmailLocale, type EmailMessages } from "../i18n";
 import type { TimetableChangeNoticeKind } from "../../models/SendTimetableChangeNoticeBody";
@@ -35,25 +36,21 @@ export function timetableChangeNoticeTemplate(
   const t = messagesFor(locale);
   const { badge, lead } = t.timetableChange[kind];
   const accent = kind === "approved" ? LIGHT.success : LIGHT.danger;
-  const accentSoft = kind === "approved" ? LIGHT.successSoft : LIGHT.dangerSoft;
   const typeLabel = changeTypeLabel(changeType, t);
 
   return (
     emailDocumentOpen(t.timetableChange.documentTitle(badge, appName)) +
-    emailHeader(
-      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.timetableChange.headerTitle}`,
-      badge,
-      accent,
-      accentSoft,
-      accent,
-    ) +
+    emailHeader(t.timetableChange.headerTitle, badge, accent) +
     emailContentOpen() +
     emailGreeting(t.common.greetingFormal) +
-    emailInstruction(
-      `${lead}<br /><br /><strong>${subjectName}</strong> — ${typeLabel}` +
-        (decisionNote ? `<br /><br />${decisionNote}` : ""),
-      accent,
-    ) +
+    emailInstruction(lead) +
+    /* html */ `
+      <div style="margin:0 0 20px;padding:14px 16px;border:1px solid ${LIGHT.border};border-radius:14px;">
+        <div style="font-size:15px;line-height:22px;font-weight:600;color:${LIGHT.textPrimary};">${escapeHtml(subjectName)}</div>
+        <div style="font-size:13px;line-height:20px;color:${LIGHT.textMuted};">${escapeHtml(typeLabel)}</div>
+        ${decisionNote ? `<div style="margin-top:10px;padding-top:10px;border-top:1px solid ${LIGHT.border};font-size:14px;line-height:22px;color:${LIGHT.textSecondary};white-space:pre-line;">${escapeHtml(decisionNote)}</div>` : ""}
+      </div>
+    ` +
     emailContentClose() +
     emailFooter(appName, t.footer) +
     emailDocumentClose()

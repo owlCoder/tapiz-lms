@@ -23,24 +23,58 @@ export function resolveEmailLocale(value: unknown): EmailLocale {
 //  Gmail (and many other clients) strip <style> blocks that use CSS
 //  custom properties / `*` selectors, so every visual property here
 //  is applied inline, element by element — the rendering path
-//  that survives Gmail's sanitizer.
+//  that survives Gmail's sanitizer. The <style> block only narrows
+//  the paddings on phones.
+//
+//  Anything a person typed (names, subjects, notes) goes through
+//  `escapeHtml` before it reaches the markup. The block helpers below
+//  take plain text and escape it themselves.
 // ──────────────────────────────────────────────────────────────────
+
+const FONT = "'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const MONO = "'SF Mono','JetBrains Mono',Consolas,'Courier New',monospace";
+
+export function escapeHtml(value: unknown): string {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/** A URL inside an attribute: nothing in it may close the attribute, `&` stays as it is. */
+function attributeUrl(href: string): string {
+  return href.replace(/"/g, "%22").replace(/</g, "%3C").replace(/>/g, "%3E");
+}
 
 export function emailDocumentOpen(title: string): string {
   return /* html */ `<!DOCTYPE html>
-<html>
+<html style="color-scheme:only light;">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light only" />
   <meta name="supported-color-schemes" content="light" />
-  <title>${title}</title>
+  <title>${escapeHtml(title)}</title>
+  <style>
+    @media (max-width: 480px) {
+      .tz-inset { padding-left: 20px !important; padding-right: 20px !important; }
+      .tz-title { font-size: 26px !important; line-height: 32px !important; }
+      .tz-mosaic { display: none !important; }
+      .tz-digit { width: 36px !important; line-height: 48px !important; margin: 0 2px !important; font-size: 24px !important; }
+      .tz-digit-group { margin-left: 10px !important; }
+      .tz-button { width: 100% !important; }
+      .tz-button a { display: block !important; padding-left: 12px !important; padding-right: 12px !important; }
+    }
+  </style>
 </head>
-<body style="margin:0;padding:0;background:${LIGHT.bgPage};font-family:'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:${LIGHT.textPrimary};-webkit-text-size-adjust:100%;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;background:${LIGHT.bgPage};">
+<body bgcolor="${LIGHT.bgSurface}" style="margin:0;padding:0;background:${LIGHT.bgSurface};font-family:${FONT};line-height:1.55;color:${LIGHT.textPrimary};-webkit-text-size-adjust:100%;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="${LIGHT.bgSurface}" style="width:100%;border-collapse:collapse;background:${LIGHT.bgSurface};">
     <tr>
-      <td align="center" style="padding:40px 16px;">
-        <table role="presentation" width="560" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:560px;border-collapse:separate;background:#ffffff;border:1px solid ${LIGHT.border};border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(16,17,18,0.05);">
+      <td align="center">
+        <!--[if mso]><table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;border-collapse:collapse;text-align:left;">
           <tr>
             <td>`;
 }
@@ -50,6 +84,7 @@ export function emailDocumentClose(): string {
             </td>
           </tr>
         </table>
+        <!--[if mso]></td></tr></table><![endif]-->
       </td>
     </tr>
   </table>
@@ -57,47 +92,64 @@ export function emailDocumentClose(): string {
 </html>`;
 }
 
-export function emailHeader(titleHtml: string, badgeLabel: string, accent: string = LIGHT.primary, _accentSoft: string = LIGHT.primarySoft, _accentSoftBorder: string = LIGHT.primarySoftBorder, _logoUrl?: string | null): string {
+/** A few tiles of the mark's squares, the only ornament. Hidden on phones. */
+function mosaic(): string {
+  const rows = [
+    [null, LIGHT.accentLight, LIGHT.primarySoft, LIGHT.accent, LIGHT.accentLight, LIGHT.textPrimary],
+    [LIGHT.primarySoft, null, LIGHT.accent, LIGHT.primarySoftBorder, LIGHT.textPrimary, LIGHT.accentLight],
+    [null, LIGHT.primarySoft, null, LIGHT.accentLight, LIGHT.primarySoft, LIGHT.accent],
+  ];
+  const body = rows
+    .map((fills) => `<tr>${fills
+      .map((fill) => `<td width="10" height="10" style="width:10px;height:10px;padding:0;font-size:1px;line-height:10px;border-radius:3px;${fill ? `background:${fill};` : ""}">&nbsp;</td>`)
+      .join("")}</tr>`)
+    .join("");
+  return `<table aria-hidden="true" role="presentation" cellspacing="3" cellpadding="0" border="0" align="right" style="border-collapse:separate;border-spacing:3px;">${body}</table>`;
+}
+
+export function emailHeader(titleHtml: string, badgeLabel: string, accent: string = LIGHT.primary, accentSoft: string = LIGHT.primarySoft, _accentSoftBorder: string = LIGHT.primarySoftBorder, _logoUrl?: string | null): string {
   const titleParts = titleHtml.split(" · ");
   const messageTitle = titleParts.length > 1 ? titleParts.slice(1).join(" · ") : titleHtml;
   return /* html */ `
-    <div style="padding:24px 32px 22px;background:#ffffff;border-bottom:1px solid ${LIGHT.border};">
-      <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
+    <div class="tz-inset" style="padding:28px 32px 0;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;">
         <tr>
-          <td style="width:52px;vertical-align:middle;">${emailLogo(BRAND.product)}</td>
-          <td style="vertical-align:middle;">
-            <div style="font-size:16px;line-height:1.2;font-weight:750;letter-spacing:-0.015em;color:${LIGHT.textPrimary};">${BRAND.product}</div>
-          </td>
+          <td style="width:52px;vertical-align:middle;">${emailLogo()}</td>
+          <td style="vertical-align:middle;font-size:18px;line-height:24px;font-weight:700;letter-spacing:-0.02em;color:${LIGHT.textPrimary};">${BRAND.product}</td>
+          <td class="tz-mosaic" align="right" style="vertical-align:middle;">${mosaic()}</td>
         </tr>
       </table>
     </div>
-    <div style="padding:34px 32px 8px;text-align:left;background:#ffffff;">
-      <div style="font-size:10px;line-height:1.3;font-weight:750;letter-spacing:0.1em;text-transform:uppercase;color:${accent};margin-bottom:12px;">${badgeLabel}</div>
-      <h2 style="margin:0;max-width:480px;font-size:25px;line-height:1.24;font-weight:750;letter-spacing:-0.035em;color:${LIGHT.textPrimary};">${messageTitle}</h2>
+    <div class="tz-inset" style="padding:36px 32px 0;">
+      <p style="margin:0 0 14px;"><span style="display:inline-block;padding:4px 12px;border-radius:999px;background:${accentSoft};font-size:11px;line-height:17px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:${accent};">${badgeLabel}</span></p>
+      <h1 class="tz-title" style="margin:0;font-size:34px;line-height:40px;font-weight:700;letter-spacing:-0.03em;color:${LIGHT.textPrimary};">${messageTitle}</h1>
     </div>`;
 }
 
 export function emailContentOpen(): string {
-  return /* html */ `<div style="padding:24px 32px 34px;">`;
+  return /* html */ `<div class="tz-inset" style="padding:22px 32px 8px;overflow-wrap:anywhere;">`;
 }
 
 export function emailContentClose(): string {
   return `</div>`;
 }
 
+/** `text` is plain text: it usually carries the reader's name. */
 export function emailGreeting(text: string): string {
-  return /* html */ `<div style="font-size:15px;line-height:1.5;font-weight:700;color:${LIGHT.textPrimary};margin-bottom:8px;">${text}</div>`;
+  return /* html */ `<p style="margin:0 0 8px;font-size:16px;line-height:25px;font-weight:600;color:${LIGHT.textPrimary};">${escapeHtml(text)}</p>`;
 }
 
 export function emailInstruction(html: string, _accent: string = LIGHT.primary): string {
-  return /* html */ `<div style="max-width:480px;color:${LIGHT.textSecondary};font-size:14px;line-height:1.7;margin-bottom:26px;">${html}</div>`;
+  return /* html */ `<p style="margin:0 0 22px;font-size:16px;line-height:26px;color:${LIGHT.textSecondary};">${html}</p>`;
 }
 
-export function emailButton(href: string, label: string, bg: string = LIGHT.accent, color: string = LIGHT.textPrimary): string {
+export function emailButton(href: string, label: string, bg: string = LIGHT.accent, color: string = LIGHT.onPrimary): string {
   return /* html */ `
-    <div style="text-align:left;margin:24px 0;">
-      <a href="${href}" style="display:inline-block;background:${bg};color:${color};text-decoration:none;font-size:13px;line-height:1.2;font-weight:700;padding:13px 19px;border:1px solid ${bg};border-radius:6px;">${label}</a>
-    </div>`;
+    <table class="tz-button" role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px;border-collapse:separate;">
+      <tr><td align="center" bgcolor="${bg}" style="border-radius:12px;background:${bg};mso-padding-alt:15px 30px;">
+        <a href="${attributeUrl(href)}" style="display:inline-block;padding:15px 30px;font-size:15px;line-height:20px;font-weight:700;color:${color};text-decoration:none;border-radius:12px;">${label}<span aria-hidden="true" style="padding-left:12px;">&#8594;&#65038;</span></a>
+      </td></tr>
+    </table>`;
 }
 
 /**
@@ -109,14 +161,106 @@ export function emailButton(href: string, label: string, bg: string = LIGHT.acce
  */
 export function emailLinkFallback(href: string, label: string): string {
   return /* html */ `
-    <div style="background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:8px;padding:13px 15px;margin:18px 0;font-size:11px;line-height:1.6;color:${LIGHT.textMuted};word-break:break-all;">
+    <p style="margin:0 0 20px;font-size:13px;line-height:20px;color:${LIGHT.textMuted};word-break:break-all;">
       ${label}<br />
-      <a href="${href}" style="color:${LIGHT.primary};font-weight:600;">${href}</a>
-    </div>`;
+      <a href="${attributeUrl(href)}" style="color:${LIGHT.primary};">${escapeHtml(href)}</a>
+    </p>`;
 }
 
+/** A tinted note with a round "!" mark. */
 export function emailWarning(html: string): string {
-  return /* html */ `<div style="background:${LIGHT.warningSoft};border:1px solid #f3e5c9;border-radius:8px;padding:14px 15px;margin:20px 0 14px;font-size:12px;line-height:1.65;color:${LIGHT.textSecondary};">${html}</div>`;
+  return /* html */ `
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border-collapse:separate;margin:4px 0 20px;background:${LIGHT.warningSoft};border:1px solid ${LIGHT.warningBorder};border-radius:16px;">
+      <tr>
+        <td width="18" valign="top" aria-hidden="true" style="width:18px;padding:15px 0 14px 14px;"><span style="display:block;width:16px;line-height:16px;border:1px solid ${LIGHT.warning};border-radius:50%;font-size:11px;font-weight:700;color:${LIGHT.warning};text-align:center;">!</span></td>
+        <td style="padding:13px 14px 13px 10px;font-size:13px;line-height:21px;color:${LIGHT.textSecondary};">${html}</td>
+      </tr>
+    </table>`;
+}
+
+/** Quiet supporting line. */
+export function emailMuted(html: string): string {
+  return /* html */ `<p style="margin:0 0 16px;font-size:13px;line-height:20px;color:${LIGHT.textMuted};">${html}</p>`;
+}
+
+/**
+ * A one-time code, one tile per digit in two groups. The tiles are inline with nothing between
+ * them, so a copied code still pastes as one number.
+ */
+export function emailCode(code: string, caption: string): string {
+  const tiles = [...code]
+    .map((digit, index) => {
+      const second = index === Math.ceil(code.length / 2);
+      return `<span class="tz-digit${second ? " tz-digit-group" : ""}" style="display:inline-block;width:46px;line-height:60px;margin:0 3px 0 ${second ? 16 : 3}px;background:${LIGHT.bgSurface};border:1px solid ${LIGHT.primarySoftBorder};border-bottom:3px solid ${LIGHT.accent};border-radius:12px;font-family:${MONO};font-size:30px;font-weight:700;color:${LIGHT.textPrimary};text-align:center;">${escapeHtml(digit)}</span>`;
+    })
+    .join("");
+  return /* html */ `
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border-collapse:separate;margin:4px 0 16px;">
+      <tr><td align="center" style="padding:6px 0 8px;">
+        <div dir="ltr" style="white-space:nowrap;">${tiles}</div>
+        <div style="margin-top:12px;font-size:11px;line-height:16px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:${LIGHT.primary};">${caption}</div>
+      </td></tr>
+    </table>`;
+}
+
+/** Label and value pairs, one per row. */
+export function emailDetails(rows: ReadonlyArray<{ label: string; value: string }>): string {
+  const body = rows
+    .map(({ label, value }, i) => {
+      const line = i === 0 ? "" : `border-top:1px solid ${LIGHT.border};`;
+      return /* html */ `
+      <tr>
+        <td style="${line}padding:13px 18px;width:36%;vertical-align:top;font-size:13px;line-height:20px;color:${LIGHT.textMuted};">${escapeHtml(label)}</td>
+        <td style="${line}padding:13px 18px 13px 6px;vertical-align:top;font-size:14px;line-height:20px;font-weight:600;color:${LIGHT.textPrimary};overflow-wrap:anywhere;">${escapeHtml(value)}</td>
+      </tr>`;
+    })
+    .join("");
+  return /* html */ `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="${LIGHT.bgSurfaceMuted}" style="width:100%;border-collapse:separate;border-spacing:0;margin:4px 0 22px;background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:16px;">${body}</table>`;
+}
+
+/** Large figures side by side. */
+export function emailStats(stats: ReadonlyArray<{ label: string; value: string; color?: string }>): string {
+  const width = Math.floor(100 / stats.length);
+  const cells = stats
+    .map(({ label, value, color }, i) => /* html */ `
+      <td width="${width}%" align="center" style="${i === 0 ? "" : `border-left:1px solid ${LIGHT.primarySoftBorder};`}padding:18px 6px;vertical-align:top;">
+        <div style="font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.02em;color:${color ?? LIGHT.accent};">${escapeHtml(value)}</div>
+        <div style="margin-top:4px;font-size:11px;line-height:16px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:${LIGHT.textMuted};">${escapeHtml(label)}</div>
+      </td>`)
+    .join("");
+  return /* html */ `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="${LIGHT.primarySoft}" style="width:100%;border-collapse:separate;border-spacing:0;margin:4px 0 22px;background:${LIGHT.primarySoft};border-radius:16px;"><tr>${cells}</tr></table>`;
+}
+
+export interface EmailListRow {
+  title: string;
+  subtitle: string;
+  /** Right-hand value. */
+  value: string;
+  valueColor?: string;
+  /** Short highlighted addition to the subtitle. */
+  flag?: string;
+}
+
+/** A titled list of records in one bordered block, the way the app shows them. */
+export function emailList(heading: string, rows: ReadonlyArray<EmailListRow>): string {
+  const body = rows
+    .map(({ title, subtitle, value, valueColor, flag }, i) => {
+      const line = i === 0 ? "" : `border-top:1px solid ${LIGHT.border};`;
+      const flagged = flag ? ` &nbsp;·&nbsp; <span style="font-weight:600;color:${LIGHT.danger};">${escapeHtml(flag)}</span>` : "";
+      return /* html */ `
+      <tr>
+        <td style="${line}padding:13px 18px;vertical-align:middle;overflow-wrap:anywhere;">
+          <div style="font-size:14px;line-height:20px;font-weight:700;color:${LIGHT.textPrimary};">${escapeHtml(title)}</div>
+          <div style="font-size:12px;line-height:18px;color:${LIGHT.textMuted};">${escapeHtml(subtitle)}${flagged}</div>
+        </td>
+        <td align="right" style="${line}padding:13px 14px 13px 6px;vertical-align:middle;white-space:nowrap;"><span style="display:inline-block;padding:5px 11px;border-radius:999px;background:${LIGHT.bgSurfaceMuted};font-size:14px;line-height:18px;font-weight:700;color:${valueColor ?? LIGHT.textPrimary};">${escapeHtml(value)}</span></td>
+      </tr>`;
+    })
+    .join("");
+  const title = heading
+    ? `<p style="margin:6px 0 10px;font-size:11px;line-height:16px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:${LIGHT.textMuted};">${escapeHtml(heading)}</p>`
+    : "";
+  return /* html */ `${title}<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border-collapse:separate;border-spacing:0;margin:0 0 22px;border:1px solid ${LIGHT.border};border-radius:16px;">${body}</table>`;
 }
 
 /**
@@ -127,16 +271,34 @@ export function emailWarning(html: string): string {
  */
 export interface EmailFooterCopy {
   notice: string;
+  misdirected: string;
+  contact: string;
+  visit: string;
+  privacy: string;
+  terms: string;
   copyright: (year: number) => string;
 }
 
+/** Who to write to, then a tinted block with the fine print. Always the last block of a template. */
 export function emailFooter(_appName: string, copy: EmailFooterCopy): string {
-  const link = `color:${LIGHT.textMuted};text-decoration:underline;`;
+  const link = (href: string, text: string, style = "") =>
+    `<a href="${href}" style="font-weight:700;color:${LIGHT.textPrimary};text-decoration:underline;${style}">${text}</a>`;
+  const fine = `margin:0 0 6px;font-size:12px;line-height:19px;color:${LIGHT.textSecondary};`;
   return /* html */ `
-    <div style="text-align:left;padding:20px 32px 24px;font-size:11px;line-height:1.65;color:${LIGHT.textMuted};border-top:1px solid ${LIGHT.border};background:${LIGHT.bgSurface};">
-      <p style="margin:2px 0;">${copy.notice}</p>
-      <p style="margin:10px 0 2px;font-weight:700;color:${LIGHT.textPrimary};">${BRAND.poweredBy}</p>
-      <p style="margin:2px 0;"><a href="${BRAND.websiteUrl}" style="${link}">${BRAND.websiteLabel}</a> &nbsp;·&nbsp; <a href="mailto:${BRAND.supportEmail}" style="${link}">${BRAND.supportEmail}</a></p>
-      <p style="margin:8px 0 2px;color:${LIGHT.textDisabled};">${copy.copyright(new Date().getFullYear())}</p>
+    <div class="tz-inset" style="padding:4px 32px 0;">
+      <div style="border-top:1px solid ${LIGHT.border};padding:22px 0 20px;">
+        <p style="margin:0 0 4px;font-size:12px;line-height:18px;color:${LIGHT.textMuted};"><strong style="color:${LIGHT.textPrimary};">${BRAND.product}</strong> · ${BRAND.poweredBy}</p>
+        <p style="margin:0;font-size:14px;line-height:22px;color:${LIGHT.textPrimary};">${copy.contact} ${link(`mailto:${BRAND.supportEmail}`, BRAND.supportEmail)} ${copy.visit} ${link(BRAND.websiteUrl, BRAND.websiteLabel, "white-space:nowrap;")}.</p>
+      </div>
+    </div>
+    <div class="tz-inset" style="padding:0 32px 28px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="${LIGHT.primarySoft}" style="width:100%;border-collapse:separate;background:${LIGHT.primarySoft};border-radius:20px;">
+        <tr><td style="padding:20px 22px 18px;">
+          <p style="${fine}">${copy.notice}</p>
+          <p style="${fine}">${copy.misdirected}</p>
+          <p style="margin:12px 0 10px;font-size:12px;line-height:19px;">${link(BRAND.privacyUrl, copy.privacy, "display:inline-block;margin:0 18px 4px 0;")}${link(BRAND.termsUrl, copy.terms, "display:inline-block;margin:0 0 4px;")}</p>
+          <p style="margin:0;font-size:11px;line-height:17px;color:${LIGHT.textMuted};">${copy.copyright(new Date().getFullYear())}</p>
+        </td></tr>
+      </table>
     </div>`;
 }

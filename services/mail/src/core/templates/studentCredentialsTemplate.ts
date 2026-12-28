@@ -3,6 +3,7 @@ import {
   emailButton,
   emailContentClose,
   emailContentOpen,
+  emailDetails,
   emailDocumentClose,
   emailDocumentOpen,
   emailFooter,
@@ -11,6 +12,7 @@ import {
   emailInstruction,
   emailLinkFallback,
   emailWarning,
+  escapeHtml,
 } from "../emailLayout";
 import { messagesFor, type EmailLocale } from "../i18n";
 import { BRAND } from "../brand";
@@ -43,32 +45,20 @@ export function studentCredentialsTemplate(
   const t = messagesFor(locale);
   // `facultyName` is an institution name — placed as sent, never translated.
   const openedBy = facultyName
-    ? t.studentCredentials.openedByFaculty(facultyName)
+    ? t.studentCredentials.openedByFaculty(escapeHtml(facultyName))
     : t.studentCredentials.openedByInstitution;
 
   return (
     emailDocumentOpen(t.studentCredentials.documentTitle(appName)) +
-    emailHeader(
-      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.studentCredentials.headerTitle}`,
-      t.studentCredentials.badge,
-      undefined,
-      undefined,
-      undefined,
-      logoUrl,
-    ) +
+    emailHeader(t.studentCredentials.headerTitle, t.studentCredentials.badge) +
     emailContentOpen() +
     emailGreeting(t.common.greetingNamed(credentials.firstName)) +
     emailInstruction(`${openedBy} ${t.studentCredentials.instructionTail}`) +
-    /* html */ `
-      <div style="background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:12px;padding:18px 20px;margin:20px 0 24px;">
-        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:${LIGHT.textSecondary};margin-bottom:4px;">${t.studentCredentials.usernameLabel}</div>
-        <div style="font-size:15px;color:${LIGHT.textPrimary};word-break:break-all;">${credentials.email}</div>
-      </div>
-    ` +
+    emailDetails([{ label: t.studentCredentials.usernameLabel, value: credentials.email }]) +
     emailButton(credentials.setPasswordLink, t.studentCredentials.button) +
     emailLinkFallback(credentials.setPasswordLink, t.common.linkFallback) +
     emailWarning(
-      t.studentCredentials.warning(LINK_TTL_DAYS, loginUrl, `color:${LIGHT.primary};`),
+      t.studentCredentials.warning(LINK_TTL_DAYS, escapeHtml(loginUrl), `color:${LIGHT.primary};`),
     ) +
     emailContentClose() +
     emailFooter(appName, t.footer) +

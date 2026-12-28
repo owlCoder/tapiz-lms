@@ -24,7 +24,12 @@ export const messagesSrCyrl: EmailMessages = {
 
   footer: {
     notice: "Ова аутоматска порука односи се на Ваш налог или активност.",
-    copyright: (year: number) => `© ${year} Данијел Јовановић (Stative Software Solutions). Сва права задржана.`,
+    misdirected: "Ако сте ову поруку добили грешком, обришите је и јавите нам.",
+    contact: "Питања? Пишите нам на",
+    visit: "или посетите",
+    privacy: "Политика приватности",
+    terms: "Услови коришћења",
+    copyright: (year: number) => `© ${year} Stative Software Solutions. Сва права задржана.`,
   },
 
   twoFactor: {

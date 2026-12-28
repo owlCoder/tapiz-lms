@@ -1,13 +1,15 @@
-import { LIGHT } from "../colors";
 import {
   emailButton,
   emailContentClose,
   emailContentOpen,
+  emailDetails,
   emailDocumentClose,
   emailDocumentOpen,
   emailFooter,
   emailHeader,
   emailInstruction,
+  emailMuted,
+  escapeHtml,
 } from "../emailLayout";
 import { messagesFor, type EmailLocale } from "../i18n";
 
@@ -28,18 +30,11 @@ export function alertTemplate(params: {
   const t = messagesFor(locale);
   return (
     emailDocumentOpen(t.alert.documentTitle(trigger, projectName, appName)) +
-    emailHeader(
-      `<span style="color:${LIGHT.primary};">${projectName}</span> · ${trigger}`,
-      t.alert.badge,
-    ) +
+    emailHeader(escapeHtml(trigger), t.alert.badge) +
     emailContentOpen() +
-    emailInstruction(t.alert.instruction(appName, projectName)) +
-    /* html */ `
-      <div style="font-size:15px;font-weight:600;color:${LIGHT.textPrimary};background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:8px;padding:14px 16px;margin-bottom:20px;word-break:break-word;">
-        ${issueTitle}
-        ${timesSeen ? `<br /><span style="color:${LIGHT.textMuted};font-weight:400;font-size:12px;">${t.alert.timesSeen(timesSeen)}</span>` : ""}
-      </div>
-    ` +
+    emailInstruction(t.alert.instruction(escapeHtml(appName), escapeHtml(projectName))) +
+    emailDetails([{ label: projectName, value: issueTitle }]) +
+    (timesSeen ? emailMuted(t.alert.timesSeen(timesSeen)) : "") +
     emailButton(issueUrl, t.alert.button) +
     emailContentClose() +
     emailFooter(appName, t.footer) +

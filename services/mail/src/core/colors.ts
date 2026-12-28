@@ -1,33 +1,35 @@
 // ──────────────────────────────────────────────────────────────────
-//  Color Palette — Tapiz LMS: ink, lime, paper
-//  Lime is only ever a fill behind ink text (`accent`, `primarySoft`),
-//  never a text colour on white or paper.
+//  Color Palette — Tapiz LMS "Čelik": steel blue on cool greys.
+//  Mirrors docs/design-guide.md in the LMS repo. Mail is light only.
 // ──────────────────────────────────────────────────────────────────
 
 export const LIGHT = {
-  bgPage: "#f1f1ec",
+  bgPage: "#f5f6f7",
   bgSurface: "#ffffff",
-  bgSurfaceMuted: "#f1f1ec",
-  border: "#dcdcd3",
-  borderHi: "#c6c6bb",
+  bgSurfaceMuted: "#f5f6f7",
+  bgSunk: "#eaecee",
+  border: "#e0e3e7",
+  borderHi: "#c9ced6",
   textPrimary: "#101112",
-  textSecondary: "#33352f",
-  textMuted: "#53564f",
-  textDisabled: "#666961",
+  textSecondary: "#343945",
+  textMuted: "#525866",
+  textDisabled: "#6b7280",
 
-  accent: "#c6ff3d",
+  accent: "#3d5a80",
+  accentLight: "#b4cae6",
 
-  primary: "#101112",
-  primaryHover: "#2b2d2a",
+  primary: "#3d5a80",
+  primaryHover: "#324a69",
   primaryDark: "#101112",
-  primarySoft: "#c6ff3d",
-  primarySoftBorder: "#c6ff3d",
+  primarySoft: "#eef2f8",
+  primarySoftBorder: "#d3deed",
   onPrimary: "#ffffff",
 
-  success: "#327338",
+  success: "#2f6f36",
   successSoft: "#eaf5eb",
-  warning: "#b45309",
-  warningSoft: "#fef3e0",
-  danger: "#cb3446",
-  dangerSoft: "#fdeced",
+  warning: "#963a09",
+  warningSoft: "#fdf1e8",
+  warningBorder: "#f2d5c0",
+  danger: "#b42318",
+  dangerSoft: "#fdeceb",
 } as const;

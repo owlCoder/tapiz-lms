@@ -1,7 +1,7 @@
-import { LIGHT } from "../colors";
 import {
   emailContentClose,
   emailContentOpen,
+  emailDetails,
   emailDocumentClose,
   emailDocumentOpen,
   emailFooter,
@@ -39,18 +39,7 @@ function detailRows(details: NewSignInDetails, locale: EmailLocale): string {
     [t.newSignIn.rowMethod, details.method || unknown],
   ];
 
-  return /* html */ `
-    <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:8px;margin:16px 0;">
-      ${rows
-        .map(
-          ([label, value], i) => /* html */ `
-        <tr${i > 0 ? ` style="border-top:1px solid ${LIGHT.border};"` : ""}>
-          <td style="padding:10px 16px;font-size:12px;color:${LIGHT.textMuted};white-space:nowrap;">${label}</td>
-          <td style="padding:10px 16px;font-size:13px;color:${LIGHT.textPrimary};font-weight:600;text-align:right;">${value}</td>
-        </tr>`,
-        )
-        .join("")}
-    </table>`;
+  return emailDetails(rows.map(([label, value]) => ({ label, value })));
 }
 
 /**
@@ -69,13 +58,7 @@ export function newSignInTemplate(
 
   return (
     emailDocumentOpen(t.newSignIn.documentTitle(appName)) +
-    emailHeader(
-      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.newSignIn.headerTitle}`,
-      t.newSignIn.badge,
-      LIGHT.primary,
-      LIGHT.primarySoft,
-      LIGHT.primarySoftBorder,
-    ) +
+    emailHeader(t.newSignIn.headerTitle, t.newSignIn.badge) +
     emailContentOpen() +
     emailGreeting(t.common.greetingFormal) +
     emailInstruction(t.newSignIn.instruction) +

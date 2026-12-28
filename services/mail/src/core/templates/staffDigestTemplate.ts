@@ -6,6 +6,10 @@ import {
   emailDocumentOpen,
   emailFooter,
   emailHeader,
+  emailInstruction,
+  emailList,
+  escapeHtml,
+  type EmailListRow,
 } from "../emailLayout";
 import { messagesFor, pluralize, type EmailLocale } from "../i18n";
 import type { DigestCadence, StaffDigestSubjectRow } from "../../models/SendDigestBatchBody";
@@ -26,7 +30,7 @@ function digestPreferencesNote(preferencesUrl: string | null | undefined, note: 
   // a visible way out on every send. Cheaper for us than being marked as spam, and it is what
   // CAN-SPAM/GDPR-era recipients expect of any recurring mail.
   return /* html */ `
-    <div style="margin-top:24px;padding-top:16px;border-top:1px solid ${LIGHT.border};font-size:11px;color:${LIGHT.textMuted};">
+    <div style="margin-bottom:16px;font-size:12px;line-height:19px;color:${LIGHT.textMuted};">
       ${note}
     </div>`;
 }
@@ -41,38 +45,21 @@ export function staffDigestTemplate(
   const t = messagesFor(locale);
   const copy = t.staffDigest[cadence];
 
-  const subjectRow = (s: StaffDigestSubjectRow) => {
-    const rateColor = s.avgAttendancePct >= 70 ? LIGHT.success : s.avgAttendancePct >= 50 ? LIGHT.warning : LIGHT.danger;
-    // Real plural rules, replacing the old `termin(a)` / `student(a)` hedge — that form has no
-    // equivalent in English, Hungarian or French, and reads as unfinished even in Serbian.
-    const sessions = pluralize(s.totalSessions, copy.sessions, locale);
-    const atRisk = pluralize(s.studentsAtRiskCount, t.staffDigest.atRisk, locale);
-    return /* html */ `
-      <tr>
-        <td style="padding:10px 0;border-bottom:1px solid ${LIGHT.border};">
-          <div style="font-size:14px;font-weight:700;color:${LIGHT.textPrimary};">${s.subjectName}</div>
-          <div style="font-size:11px;color:${LIGHT.textMuted};margin-top:2px;">
-            ${sessions}
-            ${s.studentsAtRiskCount > 0 ? ` &nbsp;·&nbsp; <span style="color:${LIGHT.danger};">${atRisk}</span>` : ""}
-          </div>
-        </td>
-        <td style="padding:10px 0;border-bottom:1px solid ${LIGHT.border};text-align:right;white-space:nowrap;">
-          <span style="font-size:16px;font-weight:700;color:${rateColor};">${s.avgAttendancePct}%</span>
-        </td>
-      </tr>`;
-  };
+  const rows = subjects.map((s): EmailListRow => ({
+    title: s.subjectName,
+    subtitle: pluralize(s.totalSessions, copy.sessions, locale),
+    flag: s.studentsAtRiskCount > 0 ? pluralize(s.studentsAtRiskCount, t.staffDigest.atRisk, locale) : undefined,
+    value: `${s.avgAttendancePct}%`,
+    valueColor: s.avgAttendancePct >= 70 ? LIGHT.success : s.avgAttendancePct >= 50 ? LIGHT.warning : LIGHT.danger,
+  }));
 
   return (
     emailDocumentOpen(`${copy.heading} · ${appName}`) +
-    emailHeader(`<span style="color:${LIGHT.primary};">${appName}</span> · ${copy.heading}`, copy.badge) +
+    emailHeader(copy.heading, copy.badge) +
     emailContentOpen() +
-    /* html */ `
-      <div style="font-size:13px;color:${LIGHT.textMuted};margin-bottom:16px;">${copy.intro}</div>
-      <table style="width:100%;border-collapse:collapse;">
-        ${subjects.map(subjectRow).join("")}
-      </table>
-      ${digestPreferencesNote(preferencesUrl, t.staffDigest.preferencesNote(preferencesUrl ?? "", `color:${LIGHT.primary};`))}
-    ` +
+    emailInstruction(copy.intro) +
+    emailList("", rows) +
+    digestPreferencesNote(preferencesUrl, t.staffDigest.preferencesNote(escapeHtml(preferencesUrl ?? ""), `color:${LIGHT.primary};`)) +
     emailContentClose() +
     emailFooter(appName, t.footer) +
     emailDocumentClose()

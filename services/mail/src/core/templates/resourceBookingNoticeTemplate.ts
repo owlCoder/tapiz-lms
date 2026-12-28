@@ -8,6 +8,7 @@ import {
   emailGreeting,
   emailHeader,
   emailInstruction,
+  escapeHtml,
 } from "../emailLayout";
 import { formatShortDate, formatTime, messagesFor, type EmailLocale } from "../i18n";
 import type { ResourceBookingNoticeKind } from "../../models/SendResourceBookingNoticeBody";
@@ -34,21 +35,20 @@ export function resourceBookingNoticeTemplate(
   const t = messagesFor(locale);
   const { badge, lead } = t.resourceBooking[kind];
   const accent = kind === "approved" ? LIGHT.success : kind === "rejected" ? LIGHT.danger : LIGHT.warning;
-  const accentSoft = kind === "approved" ? LIGHT.successSoft : kind === "rejected" ? LIGHT.dangerSoft : LIGHT.warningSoft;
   const range = formatRange(startTime, endTime, locale);
 
   return (
     emailDocumentOpen(t.resourceBooking.documentTitle(badge, appName)) +
-    emailHeader(
-      `<span style="color:${LIGHT.primary};">${appName}</span> · ${t.resourceBooking.headerTitle}`,
-      badge,
-      accent,
-      accentSoft,
-      accent,
-    ) +
+    emailHeader(t.resourceBooking.headerTitle, badge, accent) +
     emailContentOpen() +
     emailGreeting(t.common.greetingFormal) +
-    emailInstruction(`${lead}<br /><br /><strong>${resourceName}</strong><br />${range}`, accent) +
+    emailInstruction(lead) +
+    /* html */ `
+      <div style="margin:0 0 20px;padding:14px 16px;border:1px solid ${LIGHT.border};border-radius:14px;">
+        <div style="font-size:15px;line-height:22px;font-weight:600;color:${LIGHT.textPrimary};">${escapeHtml(resourceName)}</div>
+        <div style="font-size:13px;line-height:20px;color:${LIGHT.textMuted};">${escapeHtml(range)}</div>
+      </div>
+    ` +
     emailContentClose() +
     emailFooter(appName, t.footer) +
     emailDocumentClose()

@@ -27,7 +27,12 @@ export const messagesHu: EmailMessages = {
 
   footer: {
     notice: "Ez az automatikus üzenet a fiókjával vagy tevékenységével kapcsolatos.",
-    copyright: (year: number) => `© ${year} Danijel Jovanović (Stative Software Solutions). Minden jog fenntartva.`,
+    misdirected: "Ha tévedésből kapta ezt az üzenetet, törölje, és jelezze nekünk.",
+    contact: "Kérdése van? Írjon nekünk:",
+    visit: "vagy látogasson el ide:",
+    privacy: "Adatvédelmi szabályzat",
+    terms: "Felhasználási feltételek",
+    copyright: (year: number) => `© ${year} Stative Software Solutions. Minden jog fenntartva.`,
   },
 
   twoFactor: {

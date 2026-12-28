@@ -25,7 +25,12 @@ export const messagesFr: EmailMessages = {
 
   footer: {
     notice: "Ce message automatique concerne votre compte ou votre activité.",
-    copyright: (year: number) => `© ${year} Danijel Jovanović (Stative Software Solutions). Tous droits réservés.`,
+    misdirected: "Si vous avez reçu ce message par erreur, supprimez-le et prévenez-nous.",
+    contact: "Une question ? Écrivez-nous à",
+    visit: "ou consultez",
+    privacy: "Politique de confidentialité",
+    terms: "Conditions d’utilisation",
+    copyright: (year: number) => `© ${year} Stative Software Solutions. Tous droits réservés.`,
   },
 
   twoFactor: {

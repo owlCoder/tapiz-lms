@@ -1,4 +1,9 @@
 import { test, describe } from "node:test";
+import {
+  timetableChangeNoticeTemplate,
+  resourceBookingNoticeTemplate,
+  storageQuotaAlertTemplate,
+} from "../emailTemplates";
 import assert from "node:assert/strict";
 import { EMAIL_LOCALES, messagesFor, resolveEmailLocale, type EmailLocale } from "./index.js";
 import { pluralize } from "./format.js";
@@ -84,7 +89,8 @@ describe("security templates — all locales", () => {
       assertRenders(html, locale, "twoFactorTemplate");
 
       // The code and the app name are data — identical in every locale.
-      assert.ok(html.includes(CODE), `${locale}: the code itself must appear`);
+      // One tile per digit; with the tags gone the digits must still touch, so a copy pastes whole.
+      assert.ok(html.replace(/<[^>]+>/g, "").includes(CODE), `${locale}: the code itself must appear`);
       assert.ok(html.includes("Tapiz LMS"), `${locale}: appName must appear`);
 
       const t = messagesFor(locale);
@@ -261,25 +267,23 @@ describe("digest templates — all locales", () => {
 
 describe("shared shell — all locales", () => {
   test("every mail keeps the Tapiz LMS mark and the minimal shell", () => {
-    // The design must not vary by language: same logo, same single-card layout.
+    // The design must not vary by language: same logo, same single-column layout.
     for (const locale of LOCALES) {
       const html = twoFactorTemplate("123456", "Tapiz LMS", locale);
-      assert.ok(html.includes('role="img" aria-label="Tapiz LMS"'), `${locale}: logo mark missing`);
-      // Mail clients drop inline SVG and block remote images, so the mark is table cells.
-      assert.doesNotMatch(html, /<svg|<img/, `${locale}: mark must not depend on SVG or images`);
-      assert.ok(html.includes("background:#c6ff3d"), `${locale}: lime pill missing`);
-      assert.doesNotMatch(html, /(?<![-\w])color:#c6ff3d/, `${locale}: lime is a fill, never a text colour`);
-      assert.ok(html.includes(">Tapiz LMS</div>"), `${locale}: wordmark missing`);
+      // Mail clients drop inline SVG, so the mark is one hosted PNG and nothing else is remote.
+      assert.doesNotMatch(html, /<svg/, `${locale}: mark must not depend on SVG`);
+      assert.deepEqual(html.match(/<img [^>]*src="[^"]*"/g), ['<img src="https://tapizlms.stative.nl/email-logo.png"'], `${locale}: logo image missing`);
+      assert.ok(html.includes(">Tapiz LMS</td>"), `${locale}: wordmark missing`);
     }
   });
 
-  test("every footer names the owner and links to the website and support", () => {
+  test("every footer names the company and links to the website and support", () => {
     for (const locale of LOCALES) {
       const html = twoFactorTemplate("123456", "Tapiz LMS", locale);
       assert.ok(html.includes("Powered by Stative Software Solutions"), `${locale}: powered-by line`);
       assert.ok(html.includes('href="https://stative.nl"'), `${locale}: website link`);
       assert.ok(html.includes('href="mailto:support@stative.nl"'), `${locale}: support link`);
-      assert.match(html, /© \d{4} (Danijel Jovanović|Данијел Јовановић) \(Stative Software Solutions\)/, locale);
+      assert.match(html, /© \d{4} Stative Software Solutions\./, locale);
       assert.doesNotMatch(html, /Tapiz Labs/, `${locale}: old brand`);
     }
   });
@@ -294,5 +298,20 @@ describe("shared shell — all locales", () => {
     for (const locale of LOCALES) {
       assert.ok(twoFactorTemplate("123456", "Tapiz", locale).includes(year));
     }
+  });
+});
+
+describe("text a person typed", () => {
+  const PAYLOAD = `<a href="https://evil.example">klik</a>`;
+
+  test("cannot add markup to a mail", () => {
+    const html = [
+      timetableChangeNoticeTemplate("approved", PAYLOAD, "change_room", PAYLOAD),
+      resourceBookingNoticeTemplate("approved", PAYLOAD, "2026-03-02T10:00:00Z", "2026-03-02T11:00:00Z"),
+      storageQuotaAlertTemplate(PAYLOAD, 91, "warning"),
+      studentDigestTemplate("daily", PAYLOAD, [{ title: PAYLOAD, subjectName: PAYLOAD, closesAt: "2026-03-02T10:00:00Z" }], []),
+    ].join("");
+    assert.doesNotMatch(html, /href="https:\/\/evil\.example"/);
+    assert.ok(html.includes("&lt;a href="), "the text itself still shows");
   });
 });

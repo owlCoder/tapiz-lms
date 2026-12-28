@@ -33,7 +33,12 @@ export const messagesSr = {
 
   footer: {
     notice: "Ova automatska poruka odnosi se na Vaš nalog ili aktivnost.",
-    copyright: (year: number) => `© ${year} Danijel Jovanović (Stative Software Solutions). Sva prava zadržana.`,
+    misdirected: "Ako ste ovu poruku dobili greškom, obrišite je i javite nam.",
+    contact: "Pitanja? Pišite nam na",
+    visit: "ili posetite",
+    privacy: "Politika privatnosti",
+    terms: "Uslovi korišćenja",
+    copyright: (year: number) => `© ${year} Stative Software Solutions. Sva prava zadržana.`,
   },
 
   // ── Two-factor authentication ─────────────────────────────────────
