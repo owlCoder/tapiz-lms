@@ -9,7 +9,8 @@
     "apps/web",
     "packages/ui",
     "packages/sdk/typescript",
-    "packages/sdk/generator"
+    "packages/sdk/generator",
+    "services/*"
   ],
   "scripts": {
     "generate:openapi": "npm run generate:openapi --workspace=apps/api",
@@ -19,7 +20,15 @@
     "generate:contracts": "npm run generate:openapi && npm run generate:sdk",
     "generate:contracts:check": "npm run generate:contracts && node scripts/checkContractsDrift.mjs",
     "generate:contracts:ts": "npm run generate:openapi && npm run generate:sdk:ts",
-    "generate:contracts:ts:check": "npm run generate:contracts:ts && node scripts/checkContractsDrift.mjs --typescript-only"
+    "generate:contracts:ts:check": "npm run generate:contracts:ts && node scripts/checkContractsDrift.mjs --typescript-only",
+    "services:typecheck": "npm run typecheck --workspace=services",
+    "services:build": "npm run build --workspace=services",
+    "services:test": "npm test --workspace=services --if-present",
+    "dev:pdf": "npm run dev --workspace=services/pdf",
+    "dev:excel": "npm run dev --workspace=services/excel",
+    "dev:mail": "npm run dev --workspace=services/mail",
+    "dev:storage": "npm run dev --workspace=services/storage",
+    "dev:mailbox": "npm run dev --workspace=services/mailbox"
   },
   "overrides": {
     "@tiptap/core": "3.35.3",

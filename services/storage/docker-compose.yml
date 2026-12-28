@@ -1,15 +1,15 @@
-﻿# Local dev/testing stack for tapiz-storage-service (Tapiz Storage v2).
+# Local dev/testing stack for tapiz-storage-service (Tapiz Storage v2).
 #
 # Stands in for the real production dependencies:
 #   postgres -> Neon Postgres (same wire protocol; prod uses the actual Neon
 #               serverless HTTP driver via @neondatabase/serverless, see
-#               storage/src/db/client.ts for the local/Neon connection switch)
+#               src/db/client.ts for the local/Neon connection switch)
 #   valkey   -> Valkey/Redis cache (hot-path usage counter, JWKS, file-type
 #               policy, dedup sha256 lookup — narrow scope per spec section 10)
 #   minio    -> Cloudflare R2 (S3-compatible; spec section 5 documents MinIO
 #               as a drop-in StorageProvider row for self-hosted installs)
 #
-# Usage: `docker compose up -d` from tapiz-services/ root.
+# Usage, from the repository root: docker compose -f services/storage/docker-compose.yml up -d
 services:
   postgres:
     image: postgres:16-alpine
