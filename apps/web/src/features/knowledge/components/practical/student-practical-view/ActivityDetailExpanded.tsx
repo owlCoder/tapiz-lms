@@ -7,6 +7,7 @@ import { practicalService } from "@stative/sdk/knowledge";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../../shared/hooks/useApiError";
 import { useFileStorageOff } from "../../../../../shared/hooks/useFileStorageOff";
+import { useStorageErrorText } from "../../../../../shared/hooks/useStorageErrorText";
 import { FileStorageNotice } from "../../../../../shared/components/shared/FileStorageNotice";
 import { Button, EmptyState } from "@stative/ui";
 import { ConfirmDialog } from "@stative/ui";
@@ -27,6 +28,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
   const storageOff = useFileStorageOff();
+  const storageErrorText = useStorageErrorText();
   const [confirmDeleteFileId, setConfirmDeleteFileId] = useState<number | null>(null);
 
   const { data: activity, isLoading: activityLoading } = useQuery({
@@ -42,6 +44,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
   const uploadMutation = useMutation({
     mutationFn: (file: File) => practicalService.uploadFile(activityId, file),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: qk.mySubmission(activityId) }),
+    onError: async (e) => showToast(await storageErrorText(e, t("practical.uploadError")), false),
   });
 
   const deleteMutation = useMutation({

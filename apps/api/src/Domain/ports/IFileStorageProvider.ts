@@ -37,13 +37,9 @@ export interface DownloadResult {
 export type ConditionalDownloadResult = DownloadResult | { notModified: true; etag: string | null };
 
 /**
- * `scope` is Tapiz Storage v2's opaque hierarchical tenant path (e.g.
- * `lms/faculty:42/subject:301`, see planstorage.md section 0). It is required
- * on every method — v2 rejects file-scoped operations unless the caller's
- * claimed scope matches (or is an ancestor of) the file's own scope, since
- * the data plane authenticates with one secret shared across all tenants and
- * has no other per-request tenant boundary. `actor` is an opaque identity
- * string for audit logging (e.g. `assistant:517`, `student:9001`).
+ * `scope` is a hierarchical tenant path (e.g. `lms/faculty:42/subject:301`). It is required on
+ * every method: a file is reached only with its own scope or one above it. `actor` is an opaque
+ * identity string for audit logging (e.g. `assistant:517`, `student:9001`).
  */
 export interface IFileStorageProvider {
   /** True while file storage is switched off; every method below then throws. */

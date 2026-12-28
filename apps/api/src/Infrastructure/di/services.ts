@@ -1,8 +1,7 @@
 import type { AppRepositories } from "./repositories";
 import type { Db } from "../db/index";
 import { HttpEmailService }              from "../email/HttpEmailService";
-import { HttpFileStorageService }        from "../storage/HttpFileStorageService";
-import { isFileStorageEnabled } from "../../shared/fileStorage";
+import { buildStorageServices }          from "./services/buildStorageServices";
 import { SubjectScopeResolver }          from "../storage/SubjectScopeResolver";
 import { getAppLogger }                  from "../logging/appLogger";
 import type { ILogger }                  from "../../Domain/ports/ILogger";
@@ -161,22 +160,18 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     baseUrl: process.env.MAIL_SERVICE_URL    ?? "",
     secret:  process.env.MAIL_SERVICE_SECRET ?? "",
   });
-  const storageService = new HttpFileStorageService({
-    baseUrl: process.env.STORAGE_SERVICE_URL    ?? "",
-    secret:  process.env.STORAGE_SERVICE_SECRET ?? "",
-    disabled: !isFileStorageEnabled(),
-  });
+  const { fileStorage, objectStore, storageAdminService } = buildStorageServices(r, logger);
   const auth = buildAuthServices(r, logger, emailService);
   const scopeResolver = new SubjectScopeResolver(db);
-  const subject = buildSubjectServices(r, scopeResolver, logger);
+  const subject = buildSubjectServices(r, scopeResolver, fileStorage, storageAdminService);
   const academic = buildAcademicServices(r, logger, emailService);
-  const content = buildContentServices(r, logger, storageService, scopeResolver);
+  const content = buildContentServices(r, logger, fileStorage, scopeResolver);
   const { subjectTemplateService } = buildSubjectTemplateServices(subject.subjectService, r.subjectTemplateRepo);
-  const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService, scopeResolver);
+  const knowledge = buildKnowledgeServices(r, logger, fileStorage, content.activityLogService, scopeResolver);
   const admin = buildAdminServices(r, logger, emailService);
-  const documents = buildDocumentServices(r, logger, storageService, scopeResolver);
-  const decks = buildDeckServices(r, logger, storageService, scopeResolver);
-  const infra = buildInfraServices(r, logger, admin.reportService, emailService, db);
+  const documents = buildDocumentServices(r, logger, fileStorage, scopeResolver);
+  const decks = buildDeckServices(r, logger, fileStorage, scopeResolver);
+  const infra = buildInfraServices(r, logger, admin.reportService, emailService, db, { fileStorage, objectStore, storageAdminService });
   const apiUsageCounters = new ApiUsageCounterStore();
   const studentApprovalService = new StudentApprovalService(r.studentRepo, content.auditService);
 

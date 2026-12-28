@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import type { IDeckService } from "../../../Domain/services/decks/IDeckService";
 import type { InlineImageService } from "../../../Application/services/media/InlineImageService";
 import { sendError } from "../../middleware/errorHandler";
+import { sendArchiveError } from "../shared/sendArchiveError";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
@@ -120,8 +121,8 @@ export function createDeckRouter(
             imageFileIds,
           });
           entries.push({ fileName: archiveFileName(loaded.value.title, "deck"), archive });
-        } catch {
-          return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+        } catch (e) {
+          return sendArchiveError(c, e);
         }
       }
 
@@ -130,8 +131,8 @@ export function createDeckRouter(
         c.header("Content-Disposition", `attachment; filename="prezentacije-${entries.length}.zip"`);
         c.header("Cache-Control", "private, no-store");
         return respond(c, deckExportArchiveBulkContract, 200, bundle as unknown as BodyInit);
-      } catch {
-        return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+      } catch (e) {
+        return sendArchiveError(c, e);
       }
     },
 
@@ -162,8 +163,8 @@ export function createDeckRouter(
         c.header("Content-Disposition", `attachment; filename="prezentacija-${params.id}.tapizdeck"`);
         c.header("Cache-Control", "private, no-store");
         return respond(c, deckExportArchiveContract, 200, archive as unknown as BodyInit);
-      } catch {
-        return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+      } catch (e) {
+        return sendArchiveError(c, e);
       }
     },
 

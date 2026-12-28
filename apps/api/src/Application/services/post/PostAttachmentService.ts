@@ -8,7 +8,8 @@ import type { IFileStorageProvider } from "../../../Domain/ports/IFileStoragePro
 import type { IPostAttachmentService } from "../../../Domain/services/post/IPostAttachmentService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
-import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
+import { StorageFileNotFoundError } from "../../../Domain/ports/fileStorageErrors";
+import { refusalCode } from "../storage/storageRefusal";
 
 export class PostAttachmentService implements IPostAttachmentService {
   constructor(
@@ -50,6 +51,8 @@ export class PostAttachmentService implements IPostAttachmentService {
     try {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `assistant:${assistantId}`, `posts/${postId}`, true);
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       this.logger.error("[PostAttachmentService.upload] storage error", { postId, fileName, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }
@@ -116,6 +119,8 @@ export class PostAttachmentService implements IPostAttachmentService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       // The record stays: a missing object may come back (restored bucket, new key), a row cannot.
       if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[PostAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });

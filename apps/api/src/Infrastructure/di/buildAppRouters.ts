@@ -44,7 +44,7 @@ import { createDocumentRouter } from "../../presentation/routes/documents/docume
 import { createDocumentFolderRouter } from "../../presentation/routes/documents/documentFolderRoutes";
 import { createDeckRouter } from "../../presentation/routes/decks/deckRoutes";
 import { createDeckFolderRouter } from "../../presentation/routes/decks/deckFolderRoutes";
-import { createStorageSettingsRouter } from "../../presentation/routes/storageSettings/storageSettingsRoutes";
+import { createStorageAdminRouter } from "../../presentation/routes/storageAdmin/storageAdminRoutes";
 import { createExamRouter } from "../../presentation/routes/exam/examRoutes";
 import { createTeamRouter } from "../../presentation/routes/team/teamRoutes";
 import { createSyllabusRouter } from "../../presentation/routes/syllabus/syllabusRoutes";
@@ -189,9 +189,7 @@ export function buildAppRouters(
     mediaLibrary: createMediaLibraryRouter(
       new MediaLibraryService(services.subjectService, services.inlineImageService),
     ),
-    storageSettings: createStorageSettingsRouter(
-      services.storageSettingsService,
-    ),
+    storageAdmin: createStorageAdminRouter(services.storageAdminService),
     exams: createExamRouter(services.examService),
     teams: createTeamRouter(services.teamService),
     syllabus: createSyllabusRouter(services.syllabusService),

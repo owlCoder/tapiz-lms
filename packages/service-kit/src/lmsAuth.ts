@@ -1,7 +1,7 @@
 /**
  * LMS sign-in check for the routes that generate documents. The browser sends the signed-in user's
  * LMS access token, verified locally with the shared HS256 secret; a service may also accept
- * apps/api with `x-api-secret`. Same trust model as services/storage/src/middleware/adminAuth.ts.
+ * apps/api with `x-api-secret`.
  */
 import { timingSafeEqual } from "node:crypto";
 import type { Context, MiddlewareHandler } from "hono";

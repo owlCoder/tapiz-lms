@@ -3,9 +3,8 @@ import type { Db } from "../db/index";
 import { subjects, assistants } from "../db/schema";
 
 /**
- * Maps LMS entities to Tapiz Storage v2 scope paths (planstorage.md section 0
- * — storage understands hierarchy, never LMS entity semantics; LMS owns this
- * mapping). `subjects` has no `faculty_id` column of its own — faculty is
+ * Maps LMS entities to file storage scope paths: storage understands the
+ * hierarchy, not what the parts mean. `subjects` has no `faculty_id` column of its own — faculty is
  * reached through the owning assistant's denormalized `facultyId` — so this
  * resolver does one join and caches the result in-process (a subject's owning
  * faculty essentially never changes; a short TTL bounds staleness after a

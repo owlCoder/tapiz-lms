@@ -67,7 +67,6 @@
     "setBy": "Défini par {{name}}"
   },
   "statistics": {
-    "purgeNote": "Tous les fichiers sont automatiquement et définitivement purgés au plus tard 12 mois après leur envoi.",
     "topScopesSection": "Scopes les plus utilisés",
     "trendSection": "Tendance quotidienne",
     "empty": "Aucune donnée disponible.",
@@ -84,7 +83,7 @@
   },
   "audit": {
     "title": "Journal d'audit du stockage",
-    "retentionNote": "L'historique d'audit est conservé pendant 30 jours, après quoi les entrées sont supprimées.",
+    "retentionNote": "L'historique d'audit est conservé pendant 12 mois, après quoi les entrées sont supprimées.",
     "empty": "Aucune modification enregistrée",
     "columns": {},
     "filter": {
@@ -104,7 +103,6 @@
     "overviewSection": "Aperçu",
     "breakdownSection": "Utilisation par faculté",
     "breakdownEmpty": "Aucune utilisation enregistrée pour le moment.",
-    "noLimit": "sans limite",
     "thresholdNote": "Les nouveaux envois/téléchargements sont bloqués dès qu'une métrique atteint {{pct}}% de sa limite.",
     "actions": {
       "editLimits": "Modifier les limites"
@@ -124,10 +122,17 @@
       "classBOpsLimit": "Limite Classe B (lectures/mois)",
       "classBOpsLimitPlaceholder": "ex. 10000000",
       "softThreshold": "Seuil de blocage (%)",
-      "softThresholdHint": "90% par défaut - les nouvelles opérations renvoient 503 dès que l'utilisation atteint cette part de l'une des limites."
+      "softThresholdHint": "Au plus {{pct}} %. Les nouveaux envois ou téléchargements s'arrêtent lorsque la consommation atteint cette part d'une limite.",
+      "outOfRange": "Les limites peuvent seulement être abaissées : au plus {{storage}} Go, {{classA}} et {{classB}} opérations et un seuil de {{pct}} %."
     },
     "toastSaved": "Limites du fournisseur enregistrées.",
-    "toastSaveError": "Échec de l'enregistrement des limites du fournisseur."
+    "toastSaveError": "Échec de l'enregistrement des limites du fournisseur.",
+    "counts": "Cloudflare : {{account}} · application : {{own}}",
+    "source": {
+      "cloudflare": "Chiffres de Cloudflare pour tout le compte (tous les buckets), relevés à {{time}}. Ils sont en retard, le plus grand des deux nombres compte donc.",
+      "unreachable": "Cloudflare ne répond pas : le décompte de l'application est affiché.",
+      "own": "Décompte de l'application, pour son seul bucket. Les statistiques Cloudflare ne sont pas configurées."
+    }
   },
   "rules": {
     "title": "Règles de stockage",

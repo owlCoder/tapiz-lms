@@ -4,6 +4,7 @@ export interface RetentionCandidateCounts {
   notifications: number;
   activityLogs: number;
   auditLogs: number;
+  storageAuditLogs: number;
   expiredDrafts: number;
   expiredOfficeHoursSlots: number;
   practiceQuizAttemptsToDelete: number;
@@ -47,6 +48,8 @@ export interface IRetentionRepository {
   deleteNotificationsBatch(defaultMonths: number, limit: number): Promise<number>;
   deleteActivityLogsBatch(defaultMonths: number, limit: number): Promise<number>;
   deleteAuditLogsBatch(defaultMonths: number, limit: number): Promise<number>;
+  /** File upload/delete records. They carry no faculty, so a single global window applies. */
+  deleteStorageAuditLogsBatch(defaultMonths: number, limit: number): Promise<number>;
   deleteExpiredDraftsBatch(limit: number): Promise<number>;
   /** Deletes office_hours_slots whose startsAt is before the per-university cutoff; bookings cascade. */
   deleteExpiredOfficeHoursSlotsBatch(defaultMonths: number, limit: number): Promise<number>;

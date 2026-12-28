@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { DocumentService } from "../src/Application/services/documents/DocumentService";
 import { DocumentContentGateway } from "../src/Application/services/documents/DocumentContentGateway";
 import { MaterialAttachmentService } from "../src/Application/services/material/MaterialAttachmentService";
-import { HttpFileStorageService, FileStorageDisabledError, StorageFileNotFoundError } from "../src/Infrastructure/storage/HttpFileStorageService";
+import { FileStorageDisabledError, StorageFileNotFoundError } from "../src/Domain/ports/fileStorageErrors";
 import { isFileStorageEnabled } from "../src/shared/fileStorage";
 import { MessageCode } from "../src/shared/errorCode";
 import { Ok } from "../src/shared/result";
@@ -16,6 +16,9 @@ const OWNER = 7;
 const SESSION = "6f1c2a3e-1111-4c2b-9d3e-000000000001";
 const EMPTY: TiptapDoc = { type: "doc", content: [] };
 const silent = { info() {}, warn() {}, error() {} };
+
+// The storage service reaches the cache, whose config refuses to load without a secret.
+process.env.JWT_SECRET ??= "test-secret";
 
 test("file storage is on only when FILE_STORAGE_ENABLED is exactly true", () => {
   const before = process.env.FILE_STORAGE_ENABLED;
@@ -33,13 +36,16 @@ test("file storage is on only when FILE_STORAGE_ENABLED is exactly true", () => 
   }
 });
 
-test("a switched-off client never sends a request", async (t) => {
-  const fetchMock = t.mock.method(globalThis, "fetch", async () => new Response("{}"));
-  const storage = new HttpFileStorageService({ baseUrl: "http://storage.invalid", secret: "s", disabled: true });
+test("switched off, the file storage touches neither the database nor the bucket", async () => {
+  const { FileStorageService } = await import("../src/Application/services/storage/FileStorageService");
+  const untouched = new Proxy({}, { get: (_target, name) => () => assert.fail(`called ${String(name)}`) });
+  const storage = new FileStorageService(untouched as never, untouched as never, untouched as never, null, silent);
+  assert.equal(storage.disabled, true);
   await assert.rejects(storage.upload("a.txt", "text/plain", Buffer.from("a"), "lms", "test"), FileStorageDisabledError);
   await assert.rejects(storage.delete("f1", "lms"), FileStorageDisabledError);
   await assert.rejects(storage.download("f1", "lms"), FileStorageDisabledError);
-  assert.equal(fetchMock.mock.callCount(), 0);
+  await assert.rejects(storage.getDownloadUrl("f1", "lms"), FileStorageDisabledError);
+  await assert.rejects(storage.list("lms"), FileStorageDisabledError);
 });
 
 /** A document whose body lives only in storage, and a repository that records every change. */

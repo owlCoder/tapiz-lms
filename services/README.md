@@ -10,7 +10,8 @@ zaseban Vercel projekat.
 | [`pdf/`](pdf/) | `tapiz-pdf-service` | Generisanje PDF-a | `tapiz-pdf-api` |
 | [`excel/`](excel/) | `tapiz-excel-service` | Excel izvoz | `tapiz-excel-api` |
 | [`mail/`](mail/) | `tapiz-mail-service` | Transakcioni email | `tapiz-mail-service` |
-| [`storage/`](storage/) | `tapiz-storage-service` | Skladištenje fajlova | `tapiz-storage-service` |
+
+Skladištenje fajlova nije poseban servis: deo je `apps/api`.
 
 ## Lokalni razvoj
 
@@ -18,7 +19,7 @@ Sve komande se pokreću iz korena repoa.
 
 ```bash
 npm install               # instalira sve workspace-ove i gradi @stative/service-kit
-npm run dev:pdf           # ili dev:excel / dev:mail / dev:storage
+npm run dev:pdf           # ili dev:excel / dev:mail
 ```
 
 Svaki servis: kopiraj `.env.example` u `.env` u njegovom folderu.

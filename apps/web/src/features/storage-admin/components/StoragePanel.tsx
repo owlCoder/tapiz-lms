@@ -8,7 +8,7 @@ interface StoragePanelProps {
   icon: ReactNode;
   count?: number;
   loading: boolean;
-  /** The storage service did not answer. */
+  /** The storage data did not load. */
   failed: boolean;
   empty: boolean;
   emptyTitle: string;
@@ -20,7 +20,7 @@ interface StoragePanelProps {
   children: ReactNode;
 }
 
-/** A list from the storage service, with its loading, empty and unreachable states. */
+/** A list of storage data, with its loading, empty and unreachable states. */
 export function StoragePanel({ title, icon, count, loading, failed, empty, emptyTitle, emptyHint, action, help = "table", children }: StoragePanelProps) {
   const { t } = useTranslation("storageAdmin");
 

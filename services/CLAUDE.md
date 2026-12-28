@@ -1,6 +1,7 @@
 # Servisi (`services/`) — Claude Code Rules
 
-Serverless mikroservisi (npm workspaces monorepa): `pdf/`, `excel/`, `mail/`, `storage/`.
+Serverless mikroservisi (npm workspaces monorepa): `pdf/`, `excel/`, `mail/`.
+Skladištenje fajlova nije ovde: deo je `apps/api` (`Application/services/storage`).
 Zajednički kod (brend, palete za štampu, obrada grešaka, provera LMS tokena) je u
 `packages/service-kit` (`@stative/service-kit`).
 
@@ -20,8 +21,8 @@ Nijedna ruta koja generiše dokument ne sme biti bez auth.
   `EXCEL_LMS_JWT_SECRET` = `JWT_SECRET` iz `apps/api`) i proveravaju rolu.
   `pdf` server-to-server rute (transcript, timetable, room-occupancy,
   academic-calendar) traže `x-api-secret` (`PDF_SERVICE_SECRET`).
-* `mail`, `storage` (`/api/v2/*`) imaju servis-wide `apiKeyAuth` middleware —
-  pozivani su isključivo server-to-server iz `apps/api`.
+* `mail` ima servis-wide `apiKeyAuth` middleware — pozivan je isključivo
+  server-to-server iz `apps/api`.
 * Pre dodavanja rute proveri KO je poziva (browser vs `apps/api`). Tajna nikad
   ne ide u browser kod.
 

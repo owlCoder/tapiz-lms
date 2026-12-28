@@ -3,6 +3,7 @@ import type { IDocumentService } from "../../../Domain/services/documents/IDocum
 import type { IDocumentTemplateService } from "../../../Domain/services/documents/IDocumentTemplateService";
 import type { InlineImageService } from "../../../Application/services/media/InlineImageService";
 import { sendError } from "../../middleware/errorHandler";
+import { sendArchiveError } from "../shared/sendArchiveError";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
@@ -75,8 +76,8 @@ export function createDocumentRouter(
         c.header("Content-Disposition", `attachment; filename="dokument-${params.id}.tapizdoc"`);
         c.header("Cache-Control", "private, no-store");
         return respond(c, documentExportArchiveContract, 200, archive as unknown as BodyInit);
-      } catch {
-        return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+      } catch (e) {
+        return sendArchiveError(c, e);
       }
     },
 
@@ -115,8 +116,8 @@ export function createDocumentRouter(
             imageFileIds,
           });
           entries.push({ fileName: archiveFileName(loaded.value.title, "document"), archive });
-        } catch {
-          return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+        } catch (e) {
+          return sendArchiveError(c, e);
         }
       }
 
@@ -125,8 +126,8 @@ export function createDocumentRouter(
         c.header("Content-Disposition", `attachment; filename="dokumenti-${entries.length}.zip"`);
         c.header("Cache-Control", "private, no-store");
         return respond(c, documentExportArchiveBulkContract, 200, bundle as unknown as BodyInit);
-      } catch {
-        return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+      } catch (e) {
+        return sendArchiveError(c, e);
       }
     },
 

@@ -67,7 +67,6 @@
     "setBy": "Beállította: {{name}}"
   },
   "statistics": {
-    "purgeNote": "Minden fájl automatikusan és véglegesen törlődik legkésőbb a feltöltéstől számított 12 hónapon belül.",
     "topScopesSection": "Legnagyobb kihasználtságú scope-ok",
     "trendSection": "Napi trend",
     "empty": "Nincs elérhető adat.",
@@ -84,7 +83,7 @@
   },
   "audit": {
     "title": "Tárhely audit napló",
-    "retentionNote": "Az audit előzmények 30 napig érhetők el, utána a bejegyzések törlődnek.",
+    "retentionNote": "Az audit előzmények 12 hónapig érhetők el, utána a bejegyzések törlődnek.",
     "empty": "Nincs rögzített változás",
     "columns": {},
     "filter": {
@@ -104,7 +103,6 @@
     "overviewSection": "Áttekintés",
     "breakdownSection": "Kihasználtság karonként",
     "breakdownEmpty": "Még nincs rögzített kihasználtság.",
-    "noLimit": "nincs korlát",
     "thresholdNote": "Az új feltöltések/letöltések letiltásra kerülnek, amint bármelyik metrika eléri a korlát {{pct}}%-át.",
     "actions": {
       "editLimits": "Korlátok szerkesztése"
@@ -124,10 +122,17 @@
       "classBOpsLimit": "B osztályú műveletek korlátja (olvasás/hó)",
       "classBOpsLimitPlaceholder": "pl. 10000000",
       "softThreshold": "Blokkolási küszöb (%)",
-      "softThresholdHint": "Alapértelmezett 90% - az új műveletek 503-at adnak vissza, amint a használat eléri bármelyik korlát ekkora hányadát."
+      "softThresholdHint": "Legfeljebb {{pct}}%. Ha a felhasználás eléri egy korlát ekkora részét, az új feltöltések vagy letöltések leállnak.",
+      "outOfRange": "A korlátok csak csökkenthetők: legfeljebb {{storage}} GB, {{classA}} és {{classB}} művelet, {{pct}}% küszöb."
     },
     "toastSaved": "Szolgáltató korlátai mentve.",
-    "toastSaveError": "A szolgáltató korlátainak mentése sikertelen."
+    "toastSaveError": "A szolgáltató korlátainak mentése sikertelen.",
+    "counts": "Cloudflare: {{account}} · alkalmazás: {{own}}",
+    "source": {
+      "cloudflare": "A Cloudflare adatai a teljes fiókra (minden bucket), lekérve: {{time}}. Késnek, ezért a két szám közül a nagyobb számít.",
+      "unreachable": "A Cloudflare nem válaszol, ezért az alkalmazás saját számlálása látható.",
+      "own": "Az alkalmazás saját számlálása, csak a saját bucketjére. A Cloudflare statisztika nincs beállítva."
+    }
   },
   "rules": {
     "title": "Tárhelyszabályok",

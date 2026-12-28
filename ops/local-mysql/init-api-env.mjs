@@ -4,15 +4,14 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 // Writes ops/local-mysql/api.env for running apps/api against the isolated local stack.
-// Fresh secrets every time; production values are never copied. Mail, storage and PDF/Excel
-// targets are written EMPTY rather than left out: `src/index.ts` imports
-// `dotenv/config`, which fills every missing key from apps/api/.env, and that file may hold real
-// service URLs. An explicit empty value is never overwritten. (init-storage-env.mjs later points
-// STORAGE_SERVICE_URL at the local storage service.)
+// Fresh secrets every time; production values are never copied. File storage points at the local
+// MinIO bucket. Mail and PDF/Excel targets are written EMPTY rather than left out: `src/index.ts`
+// imports `dotenv/config`, which fills every missing key from apps/api/.env, and that file may
+// hold real service URLs or bucket keys. An explicit empty value is never overwritten.
 const directory = dirname(fileURLToPath(import.meta.url));
 const infra = Object.fromEntries((await readFile(join(directory, ".env"), "utf8"))
   .split("\n").map((line) => /^([A-Z_]+)=(.*)$/.exec(line)).filter(Boolean).map((m) => [m[1], m[2]]));
-if (!infra.MYSQL_USER || !infra.MYSQL_PASSWORD) throw new Error("Run init-env.mjs first.");
+if (!infra.MYSQL_USER || !infra.MYSQL_PASSWORD || !infra.MINIO_ROOT_PASSWORD) throw new Error("Run init-env.mjs first.");
 const secret = () => randomBytes(32).toString("hex");
 const contents = [
   "NODE_ENV=development",
@@ -36,9 +35,16 @@ const contents = [
   `SIS_SYNC_ENCRYPTION_KEY=${secret()}`,
   "CLIENT_URL=http://localhost:5173",
   "LOG_LEVEL=info",
+  "FILE_STORAGE_ENABLED=true",
+  "STORAGE_S3_ENDPOINT=http://127.0.0.1:19000",
+  `STORAGE_S3_BUCKET=${infra.MINIO_BUCKET ?? "tapiz-local"}`,
+  "STORAGE_S3_REGION=us-east-1",
+  `STORAGE_S3_ACCESS_KEY_ID=${infra.MINIO_ROOT_USER ?? "tapizlocal"}`,
+  `STORAGE_S3_SECRET_ACCESS_KEY=${infra.MINIO_ROOT_PASSWORD}`,
   ...["MAIL_SERVICE_URL", "MAIL_SERVICE_SECRET", 
     "PDF_SERVICE_URL", "PDF_SERVICE_SECRET", "EXCEL_SERVICE_URL",
-    "ABLY_API_KEY", "DATABASE_URL", "STORAGE_SERVICE_URL", "STORAGE_SERVICE_SECRET"].map((name) => `${name}=`),
+    "ABLY_API_KEY", "DATABASE_URL",
+    "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_ANALYTICS_TOKEN"].map((name) => `${name}=`),
   "",
 ].join("\n");
 

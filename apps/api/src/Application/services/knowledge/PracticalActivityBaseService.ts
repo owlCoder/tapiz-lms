@@ -14,7 +14,8 @@ import type {
 import type { IPracticalActivityService } from "../../../Domain/services/knowledge/IPracticalActivityService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
-import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
+import { StorageFileNotFoundError } from "../../../Domain/ports/fileStorageErrors";
+import { refusalCode } from "../storage/storageRefusal";
 
 export class PracticalActivityBaseService implements IPracticalActivityService {
   constructor(
@@ -103,6 +104,8 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     try {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `assistant:${assistantId}`, `practical-activities/${activityId}`, true);
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       this.logger.error("[PracticalActivityBaseService.uploadAttachment] storage error", { activityId, fileName, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }
@@ -150,6 +153,8 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       // The record stays: a missing object may come back (restored bucket, new key), a row cannot.
       if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[PracticalActivityBaseService.getAttachmentDownloadUrl] storage error", { attachmentId, error: e });

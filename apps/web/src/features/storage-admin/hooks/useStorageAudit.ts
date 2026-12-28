@@ -14,8 +14,8 @@ export interface StorageAuditFilters {
 const PAGE_SIZE = 50;
 
 /**
- * Cursor-paginated audit log (per `planstorage.md` section 8: `GET /api/admin/audit` returns
- * `nextCursor`, not a total page count) - accumulates pages client-side as "load more" rather
+ * Cursor-paginated audit log (`GET /storage-admin/audit` returns `nextCursor`, not a total page
+ * count) - accumulates pages client-side as "load more" rather
  * than faking page numbers against the shared `Pagination` component (which is page-count based).
  */
 export function useStorageAudit(filters: StorageAuditFilters) {

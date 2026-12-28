@@ -5,6 +5,7 @@ import { practicalService } from "@stative/sdk/knowledge";
 import { Button, ConfirmDialog, Download, FileDropzone, FileText, Trash } from "@stative/ui";
 import { useApiError } from "../../../../../shared/hooks/useApiError";
 import { useFileStorageOff } from "../../../../../shared/hooks/useFileStorageOff";
+import { useStorageErrorText } from "../../../../../shared/hooks/useStorageErrorText";
 import { FileStorageNotice } from "../../../../../shared/components/shared/FileStorageNotice";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { qk } from "../../../../../shared/queryKeys";
@@ -24,6 +25,7 @@ export function PracticalTask({ activity, subjectId }: PracticalTaskProps) {
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
   const storageOff = useFileStorageOff();
+  const storageErrorText = useStorageErrorText();
   const [confirmDeleteAttId, setConfirmDeleteAttId] = useState<number | null>(null);
 
   const refresh = () => {
@@ -34,6 +36,7 @@ export function PracticalTask({ activity, subjectId }: PracticalTaskProps) {
   const uploadMutation = useMutation({
     mutationFn: (file: File) => practicalService.uploadAttachment(activity.id, file),
     onSuccess: refresh,
+    onError: async (e) => showToast(await storageErrorText(e, t("practical.uploadError")), false),
   });
 
   const deleteMutation = useMutation({

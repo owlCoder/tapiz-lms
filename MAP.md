@@ -15,7 +15,7 @@ workspace map before exploring its source tree.
 | `packages/sdk/typescript` | [`packages/sdk/typescript/MAP.md`](packages/sdk/typescript/MAP.md) | Hand-written SDK facade and generated client |
 | `packages/sdk/android` | [`packages/sdk/android/MAP.md`](packages/sdk/android/MAP.md) | Generated Kotlin `:sdk-android` library |
 | `packages/sdk/generator` | [`packages/sdk/generator/MAP.md`](packages/sdk/generator/MAP.md) | OpenAPI and SDK generation scripts |
-| `services/*` | [`services/MAP.md`](services/MAP.md) | PDF, Excel, mail and storage services, one deployment each |
+| `services/*` | [`services/MAP.md`](services/MAP.md) | PDF, Excel and mail services, one deployment each |
 | `packages/service-kit` | [`services/MAP.md`](services/MAP.md) | What the services share: brand, print palette, error handler, LMS sign-in check |
 
 ## Contract boundary

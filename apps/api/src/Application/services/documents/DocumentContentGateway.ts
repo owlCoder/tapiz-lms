@@ -4,6 +4,7 @@ import type { IDocumentContentStore, StoredDocumentContent } from "../../../Doma
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { Ok, ErrCode, isErr, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
+import { refusalCode } from "../storage/storageRefusal";
 
 const EMPTY_DOCUMENT: TiptapDoc = { type: "doc", content: [] };
 
@@ -15,7 +16,7 @@ export interface PreparedDocumentContent {
 
 /**
  * The one place that knows whether a document body is inline (`documents.content`) or an object in
- * Tapiz Storage. Everything that reads a body (editor, export, templates, duplicate) goes through
+ * file storage. Everything that reads a body (editor, export, templates, duplicate) goes through
  * `read`; everything that writes one goes through `prepare` and then commits the pointer swap.
  */
 export class DocumentContentGateway {
@@ -30,6 +31,8 @@ export class DocumentContentGateway {
     try {
       return Ok(await this.store.get(doc.content_scope, doc.content_file_id));
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       this.logger.error("[DocumentContentGateway.read] storage error", { documentId: doc.id, fileId: doc.content_file_id, error: e });
       return ErrCode(MessageCode.DOCUMENT_CONTENT_UNAVAILABLE);
     }

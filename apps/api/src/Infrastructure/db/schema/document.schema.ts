@@ -27,9 +27,9 @@ export const documents = mysqlTable("documents", {
   folder_id:               int("folder_id").references(() => documentFolders.id, { onDelete: "set null" }),
   owner_assistant_id:      int("owner_assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
   /*
-   * Inline body. Holds the real content only while `content_file_id` is NULL (no storage service
-   * configured, or the last storage write failed); otherwise it is the empty document and the body
-   * lives in Tapiz Storage as one JSON object per saved version.
+   * Inline body. Holds the real content only while `content_file_id` is NULL (file storage off,
+   * or the last storage write failed); otherwise it is the empty document and the body lives in
+   * file storage as one JSON object per saved version.
    */
   content:                 json("content").notNull().default(EMPTY_TIPTAP_DOC).$defaultFn(() => EMPTY_TIPTAP_DOC),
   content_file_id:         varchar("content_file_id", { length: 64 }),

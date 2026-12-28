@@ -532,9 +532,16 @@ Class | Method | HTTP request | Description
 *SisSyncApi* | [**sisMappingUpsert**](docs/SisSyncApi.md#sismappingupsert) | **PUT** /sis-sync/connectors/{id}/mappings |
 *SisSyncApi* | [**sisRunGet**](docs/SisSyncApi.md#sisrunget) | **GET** /sis-sync/connectors/{id}/runs/{runId} |
 *SisSyncApi* | [**sisRunList**](docs/SisSyncApi.md#sisrunlist) | **GET** /sis-sync/connectors/{id}/runs |
-*StorageSettingsApi* | [**storageSettingsCurrent**](docs/StorageSettingsApi.md#storagesettingscurrent) | **GET** /storage-settings/current |
-*StorageSettingsApi* | [**storageSettingsDisableByos**](docs/StorageSettingsApi.md#storagesettingsdisablebyos) | **DELETE** /storage-settings/byos |
-*StorageSettingsApi* | [**storageSettingsEnableByos**](docs/StorageSettingsApi.md#storagesettingsenablebyos) | **PUT** /storage-settings/byos |
+*StorageAdminApi* | [**storageAdminAudit**](docs/StorageAdminApi.md#storageadminaudit) | **GET** /storage-admin/audit |
+*StorageAdminApi* | [**storageAdminDeleteFileTypes**](docs/StorageAdminApi.md#storageadmindeletefiletypes) | **DELETE** /storage-admin/file-types |
+*StorageAdminApi* | [**storageAdminDeleteQuota**](docs/StorageAdminApi.md#storageadmindeletequota) | **DELETE** /storage-admin/quotas |
+*StorageAdminApi* | [**storageAdminListFileTypes**](docs/StorageAdminApi.md#storageadminlistfiletypes) | **GET** /storage-admin/file-types |
+*StorageAdminApi* | [**storageAdminListQuotas**](docs/StorageAdminApi.md#storageadminlistquotas) | **GET** /storage-admin/quotas |
+*StorageAdminApi* | [**storageAdminSetFileTypes**](docs/StorageAdminApi.md#storageadminsetfiletypes) | **PUT** /storage-admin/file-types |
+*StorageAdminApi* | [**storageAdminSetLimits**](docs/StorageAdminApi.md#storageadminsetlimits) | **PUT** /storage-admin/limits |
+*StorageAdminApi* | [**storageAdminSetQuota**](docs/StorageAdminApi.md#storageadminsetquota) | **PUT** /storage-admin/quotas |
+*StorageAdminApi* | [**storageAdminStatistics**](docs/StorageAdminApi.md#storageadminstatistics) | **GET** /storage-admin/statistics |
+*StorageAdminApi* | [**storageAdminUsage**](docs/StorageAdminApi.md#storageadminusage) | **GET** /storage-admin/usage |
 *StudentsApi* | [**studentDelete**](docs/StudentsApi.md#studentdelete) | **DELETE** /students/{id} |
 *StudentsApi* | [**studentFilterOptions**](docs/StudentsApi.md#studentfilteroptions) | **GET** /students/filter-options |
 *StudentsApi* | [**studentImportCommit**](docs/StudentsApi.md#studentimportcommit) | **POST** /admin/students/import/commit |
@@ -1127,8 +1134,25 @@ Class | Method | HTTP request | Description
  - [SisConnectorTestRequest](docs/SisConnectorTestRequest.md)
  - [SisMappingList200ResponseInner](docs/SisMappingList200ResponseInner.md)
  - [SisMappingUpsertRequest](docs/SisMappingUpsertRequest.md)
- - [StorageSettingsCurrent200Response](docs/StorageSettingsCurrent200Response.md)
- - [StorageSettingsEnableByosRequest](docs/StorageSettingsEnableByosRequest.md)
+ - [StorageAdminAudit200Response](docs/StorageAdminAudit200Response.md)
+ - [StorageAdminAudit200ResponseDataInner](docs/StorageAdminAudit200ResponseDataInner.md)
+ - [StorageAdminDeleteQuota200Response](docs/StorageAdminDeleteQuota200Response.md)
+ - [StorageAdminListFileTypes200ResponseInner](docs/StorageAdminListFileTypes200ResponseInner.md)
+ - [StorageAdminListQuotas200ResponseInner](docs/StorageAdminListQuotas200ResponseInner.md)
+ - [StorageAdminListQuotas200ResponseInnerUsage](docs/StorageAdminListQuotas200ResponseInnerUsage.md)
+ - [StorageAdminSetFileTypesRequest](docs/StorageAdminSetFileTypesRequest.md)
+ - [StorageAdminSetLimits200Response](docs/StorageAdminSetLimits200Response.md)
+ - [StorageAdminSetLimitsRequest](docs/StorageAdminSetLimitsRequest.md)
+ - [StorageAdminSetQuota200Response](docs/StorageAdminSetQuota200Response.md)
+ - [StorageAdminSetQuotaRequest](docs/StorageAdminSetQuotaRequest.md)
+ - [StorageAdminStatistics200Response](docs/StorageAdminStatistics200Response.md)
+ - [StorageAdminStatistics200ResponseTopScopesInner](docs/StorageAdminStatistics200ResponseTopScopesInner.md)
+ - [StorageAdminStatistics200ResponseTrendInner](docs/StorageAdminStatistics200ResponseTrendInner.md)
+ - [StorageAdminUsage200Response](docs/StorageAdminUsage200Response.md)
+ - [StorageAdminUsage200ResponseAccount](docs/StorageAdminUsage200ResponseAccount.md)
+ - [StorageAdminUsage200ResponseBreakdownInner](docs/StorageAdminUsage200ResponseBreakdownInner.md)
+ - [StorageAdminUsage200ResponseMaximums](docs/StorageAdminUsage200ResponseMaximums.md)
+ - [StorageAdminUsage200ResponseStorage](docs/StorageAdminUsage200ResponseStorage.md)
  - [StudentFilterOptions200Response](docs/StudentFilterOptions200Response.md)
  - [StudentImportCommit200Response](docs/StudentImportCommit200Response.md)
  - [StudentImportPreview200Response](docs/StudentImportPreview200Response.md)

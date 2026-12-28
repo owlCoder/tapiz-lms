@@ -15,12 +15,8 @@ export const universities = mysqlTable("universities", {
   licenseUpdatedAt: datetime("license_updated_at", { mode: "date", fsp: 6 }),
   isActive:         boolean("is_active").default(true),
   createdAt:        datetime("created_at", { mode: "date", fsp: 6 }).default(sql`CURRENT_TIMESTAMP(6)`),
-  // Opt-in BYOS (Bring Your Own Storage, institution plan only). Purely a status
-  // mirror of the storage service's `provider_scope_bindings` row for this
-  // institution's scope — the storage service is the source of truth for which
-  // provider new uploads actually go to; these columns exist so the LMS admin
-  // UI can show current status without an extra cross-service round trip on
-  // every page load.
+  // Unused since file storage moved into the API (one bucket for everyone); the columns stay
+  // so that no destructive migration is needed.
   byosStorageEnabled:  boolean("byos_storage_enabled").default(false),
   byosStorageProviderId: longtext("byos_storage_provider_id"),
   // Per-university retention overrides (months). NULL = use the global default constant

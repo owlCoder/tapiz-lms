@@ -9,7 +9,8 @@ import type { IMaterialAttachmentService } from "../../../Domain/services/materi
 import type { IMaterialSubjectAccess, MaterialCaller } from "../../../Domain/services/material/IMaterialBaseService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
-import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
+import { StorageFileNotFoundError } from "../../../Domain/ports/fileStorageErrors";
+import { refusalCode } from "../storage/storageRefusal";
 
 export class MaterialAttachmentService implements IMaterialAttachmentService {
   constructor(
@@ -52,6 +53,8 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     try {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `assistant:${assistantId}`, `materials/${materialId}`, true);
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       this.logger.error("[MaterialAttachmentService.upload] storage error", { materialId, fileName, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }
@@ -125,6 +128,8 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       // The record stays: a missing object may come back (restored bucket, new key), a row cannot.
       if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[MaterialAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });

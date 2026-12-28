@@ -7,7 +7,8 @@ import type { IFileStorageProvider } from "../../../Domain/ports/IFileStoragePro
 import type { IMaterialPublicTokenService, PublicTokenDto, PublicMaterialDto } from "../../../Domain/services/material/IMaterialPublicTokenService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
-import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
+import { StorageFileNotFoundError } from "../../../Domain/ports/fileStorageErrors";
+import { refusalCode } from "../storage/storageRefusal";
 
 export class MaterialPublicTokenService implements IMaterialPublicTokenService {
   constructor(
@@ -85,6 +86,8 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
     try {
       return Ok(await this.storage.download(attachment.fileId, scope, ifNoneMatch));
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       // The record stays: a missing object may come back (restored bucket, new key), a row cannot.
       if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[MaterialPublicTokenService.downloadPublicAttachment] storage error", {

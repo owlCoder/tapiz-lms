@@ -3,38 +3,39 @@ import { useTranslation } from "react-i18next";
 import { BarChart, Button, Database, Edit, EmptyState, Server } from "@stative/ui";
 import {
   StoragePanel,
-  StorageProviderLimitDialog,
+  StorageLimitsDialog,
   StorageTrendChart,
   UsageRow,
   formatBytes,
-  useStorageProviderUsage,
   useStorageStatistics,
+  useStorageUsage,
 } from "../../../features/storage-admin";
-import { env } from "../../../lib/env";
 import { FileStorageNotice } from "../../../shared/components/shared/FileStorageNotice";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { StatTiles } from "../../../shared/components/ui/StatTiles";
 
 export default function AdminStorageUsagePage() {
   const { t } = useTranslation("storageAdmin");
-  const providerId = env.storageDefaultProviderId;
-  const { usage, setLimit } = useStorageProviderUsage(providerId);
+  const { usage, setLimits } = useStorageUsage();
   const [editing, setEditing] = useState(false);
 
   const data = usage.data;
   const warnAt = data?.softThresholdPct ?? 90;
-  const count = (value: number | null | undefined) => (value != null ? value.toLocaleString() : t("provider.noLimit"));
+  const count = (value: number) => value.toLocaleString();
   const meters = data
-    ? [
-        {
-          key: "storage",
-          value: `${formatBytes(data.storage.usedBytes)} / ${data.storage.limitBytes != null ? formatBytes(data.storage.limitBytes) : t("provider.noLimit")}`,
-          percent: data.storage.usedPct,
-        },
-        { key: "classAOps", value: `${count(data.classAOps.used)} / ${count(data.classAOps.limit)}`, percent: data.classAOps.usedPct },
-        { key: "classBOps", value: `${count(data.classBOps.used)} / ${count(data.classBOps.limit)}`, percent: data.classBOps.usedPct },
-      ]
+    ? ([["storage", formatBytes], ["classAOps", count], ["classBOps", count]] as const).map(([key, format]) => {
+        const { used, limit, usedPct, own, account } = data[key];
+        return {
+          key,
+          value: `${format(used)} / ${format(limit)}`,
+          percent: usedPct,
+          detail: account === null ? undefined : t("provider.counts", { account: format(account), own: format(own) }),
+        };
+      })
     : [];
+  const sourceNote = data?.account.readAt
+    ? t("provider.source.cloudflare", { time: new Date(data.account.readAt).toLocaleTimeString() })
+    : t(data?.account.configured ? "provider.source.unreachable" : "provider.source.own");
   const breakdown = data?.breakdown ?? [];
   const statistics = useStorageStatistics();
   const topScopes = statistics.data?.topScopes ?? [];
@@ -68,10 +69,11 @@ export default function AdminStorageUsagePage() {
             <div className="flex min-w-0 flex-col gap-3">
               <StoragePanel help="usage" title={t("provider.overviewSection")} icon={<Server size={16} />} loading={usage.isLoading} failed={usage.isError} empty={!data} emptyTitle={t("provider.breakdownEmpty")}>
                 {meters.map((meter) => (
-                  <UsageRow key={meter.key} title={t(`provider.metrics.${meter.key}`)} value={meter.value} percent={meter.percent ?? 0} warnAt={warnAt} />
+                  <UsageRow key={meter.key} title={t(`provider.metrics.${meter.key}`)} value={meter.value} percent={meter.percent} warnAt={warnAt} detail={meter.detail} />
                 ))}
               </StoragePanel>
-              <p className="px-1 text-xs text-txt-3">{t("provider.thresholdNote", { pct: warnAt })} {t("statistics.purgeNote")}</p>
+              {data && <p className="px-1 text-xs text-txt-3">{sourceNote}</p>}
+              <p className="px-1 text-xs text-txt-3">{t("provider.thresholdNote", { pct: warnAt })}</p>
             </div>
 
             <div className="flex min-w-0 flex-col gap-3">
@@ -95,13 +97,12 @@ export default function AdminStorageUsagePage() {
       )}
 
       {editing && data && (
-        <StorageProviderLimitDialog
-          providerId={providerId}
+        <StorageLimitsDialog
           usage={data}
-          saving={setLimit.isPending}
-          failed={setLimit.isError}
+          saving={setLimits.isPending}
+          failed={setLimits.isError}
           onClose={() => setEditing(false)}
-          onSave={(payload) => setLimit.mutate(payload, { onSuccess: () => setEditing(false) })}
+          onSave={(payload) => setLimits.mutate(payload, { onSuccess: () => setEditing(false) })}
         />
       )}
     </div>

@@ -129,28 +129,6 @@
     "editData": "Izmena podataka",
     "deactivate": "Deaktiviranje naloga"
   },
-  "storage": {
-    "title": "Skladište",
-    "byosLabel": "Sopstveno skladište fajlova",
-    "byosDescEnabled": "Fajlovi se čuvaju na vašem sopstvenom bucket-u.",
-    "byosDescDisabled": "Fajlovi se čuvaju na deljenom Tapiz skladištu.",
-    "disableCta": "Prekini vezu",
-    "formTitle": "Povežite sopstveno S3-kompatibilno skladište",
-    "formDesc": "Unesite podatke za povezivanje sa vašim bucket-om. Kredencijali se enkriptuju i nikada se ponovo ne prikazuju.",
-    "endpoint": "Endpoint URL",
-    "region": "Region",
-    "bucket": "Naziv bucket-a",
-    "accessKeyId": "Access key ID",
-    "secretAccessKey": "Secret access key",
-    "migrateExisting": "Premesti postojeće fajlove na ovaj bucket",
-    "migrateExistingDesc": "Postojeći fajlovi ostaju dostupni u oba slučaja - ovo ih kopira na novi bucket u pozadini.",
-    "connect": "Poveži",
-    "cancel": "Odustani",
-    "disableConfirm": "Novi upload-i će ponovo ići na deljeno Tapiz skladište. Postojeći fajlovi koji su već na vašem bucket-u ostaju tamo. Nastaviti?",
-    "errGeneric": "Nešto nije u redu. Pokušajte ponovo.",
-    "successEnabled": "Vaše skladište je povezano.",
-    "successDisabled": "Vraćeno na deljeno Tapiz skladište."
-  },
   "profile": {
     "descAssistant": "Ažurirajte ime, prezime ili email adresu Vašeg naloga.",
     "descStudent": "Ažurirajte ime, prezime ili broj grupe Vašeg studentskog naloga.",

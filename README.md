@@ -114,7 +114,7 @@ stack, including file storage: [ops/local-mysql/README.md](ops/local-mysql/READM
 | `apps/android`, `apps/android-admin` | Android clients in Kotlin and Compose. |
 | `packages/ui` | Design system. |
 | `packages/sdk` | API client generated from the OpenAPI contract, and its generator. |
-| `services/pdf`, `services/excel`, `services/mail`, `services/storage` | Companion services, one deployment each. |
+| `services/pdf`, `services/excel`, `services/mail` | Companion services, one deployment each. File storage is part of `apps/api`. |
 | `packages/service-kit` | Code the companion services share. |
 
 The web app calls the API only through the SDK. API contracts are the source of

@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { deckService } from "@stative/sdk/decks";
 import { useToast } from "../../../shared/hooks/useToast";
-import { isStorageRefusal } from "../../../shared/hooks/useFileStorageOff";
+import { useStorageErrorText } from "../../../shared/hooks/useStorageErrorText";
 import { DeckExportBlockedError, exportDeckPdf } from "../components/canvas/exportDeckPdf";
 
 interface UseDeckPdfExportResult {
@@ -28,6 +28,7 @@ interface UseDeckPdfExportResult {
 export function useDeckPdfExport(deckId: number | null, title: string): UseDeckPdfExportResult {
   const { t } = useTranslation("slides");
   const { showToast } = useToast();
+  const storageErrorText = useStorageErrorText();
   const [isExporting, setIsExporting] = useState(false);
   const [isExportingArchive, setIsExportingArchive] = useState(false);
 
@@ -54,11 +55,11 @@ export function useDeckPdfExport(deckId: number | null, title: string): UseDeckP
       await deckService.downloadArchive(deckId, title);
       showToast(t("export.archiveSuccess"), true);
     } catch (error) {
-      showToast(isStorageRefusal(error) ? t("common:fileStorage.unavailable") : t("export.archiveError"), false);
+      showToast(await storageErrorText(error, t("export.archiveError")), false);
     } finally {
       setIsExportingArchive(false);
     }
-  }, [deckId, isExportingArchive, showToast, t, title]);
+  }, [deckId, isExportingArchive, showToast, t, title, storageErrorText]);
 
   return { exportPdf, isExporting, exportArchive, isExportingArchive };
 }

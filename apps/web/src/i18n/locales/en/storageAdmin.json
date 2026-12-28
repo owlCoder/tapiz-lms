@@ -67,7 +67,6 @@
     "setBy": "Set by {{name}}"
   },
   "statistics": {
-    "purgeNote": "All files are automatically and permanently purged no later than 12 months after upload.",
     "topScopesSection": "Top scopes by usage",
     "trendSection": "Daily trend",
     "empty": "No data available.",
@@ -84,7 +83,7 @@
   },
   "audit": {
     "title": "Storage Audit Log",
-    "retentionNote": "Audit history is kept for 30 days, after which entries are deleted.",
+    "retentionNote": "Audit history is kept for 12 months, after which entries are deleted.",
     "empty": "No changes recorded",
     "columns": {},
     "filter": {
@@ -104,7 +103,6 @@
     "overviewSection": "Overview",
     "breakdownSection": "Usage by faculty",
     "breakdownEmpty": "No usage recorded yet.",
-    "noLimit": "no limit",
     "thresholdNote": "New uploads/downloads are blocked once any metric reaches {{pct}}% of its limit.",
     "actions": {
       "editLimits": "Edit limits"
@@ -124,10 +122,17 @@
       "classBOpsLimit": "Class B ops limit (reads/mo)",
       "classBOpsLimitPlaceholder": "e.g. 10000000",
       "softThreshold": "Block threshold (%)",
-      "softThresholdHint": "Default 90% - new operations return 503 once usage reaches this share of any limit."
+      "softThresholdHint": "At most {{pct}}%. New uploads or downloads stop once usage reaches this share of a limit.",
+      "outOfRange": "Limits can only be lowered: at most {{storage}} GB, {{classA}} and {{classB}} operations and a {{pct}}% threshold."
     },
     "toastSaved": "Provider limits saved.",
-    "toastSaveError": "Failed to save provider limits."
+    "toastSaveError": "Failed to save provider limits.",
+    "counts": "Cloudflare: {{account}} · application: {{own}}",
+    "source": {
+      "cloudflare": "Cloudflare's figures for the whole account (all buckets), read at {{time}}. They lag behind, so the larger of the two numbers counts.",
+      "unreachable": "Cloudflare is not answering, so the application's own count is shown.",
+      "own": "The application's own count, for its bucket only. Cloudflare analytics is not set up."
+    }
   },
   "rules": {
     "title": "Storage rules",

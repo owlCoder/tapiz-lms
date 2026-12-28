@@ -360,6 +360,7 @@
     "noSubmissionsHint": "Rezultati se pojavljuju kada studenti predaju kviz."
   },
   "practical": {
+    "uploadError": "Fajl nije otpremljen. Pokušajte ponovo.",
     "downloadError": "Greška pri preuzimanju fajla",
     "allActivities": "Sve aktivnosti",
     "title": "Aktivnosti ({{count}})",

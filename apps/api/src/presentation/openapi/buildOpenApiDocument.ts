@@ -46,7 +46,7 @@ import { quizContractManifest } from "../contracts/knowledge/quizContracts";
 import { practicalContractManifest } from "../contracts/knowledge/practicalContracts";
 import { submissionContractManifest } from "../contracts/knowledge/submissionContracts";
 import { tagContractManifest } from "../contracts/knowledge/tagContracts";
-import { storageSettingsContractManifest } from "../contracts/storageSettings/storageSettingsContracts";
+import { storageAdminContractManifest } from "../contracts/storageAdmin/storageAdminContracts";
 import { examContractManifest } from "../contracts/exam/examContracts";
 import { teamContractManifest } from "../contracts/team/teamContracts";
 import { syllabusContractManifest } from "../contracts/syllabus/syllabusContracts";
@@ -122,7 +122,7 @@ export const MANIFESTS: readonly ContractManifest[] = [
   practicalContractManifest,
   submissionContractManifest,
   tagContractManifest,
-  storageSettingsContractManifest,
+  storageAdminContractManifest,
   examContractManifest,
   teamContractManifest,
   syllabusContractManifest,

@@ -1,6 +1,6 @@
 import type { TiptapDoc } from "../dto/documents/TiptapContent";
 
-/** Where one saved version of a document body lives in Tapiz Storage. */
+/** Where one saved version of a document body lives in file storage. */
 export interface StoredDocumentContent {
   fileId: string;
   scope: string;
@@ -17,7 +17,7 @@ export interface StoredDocumentContentItem {
  * is the commit point and an interrupted save never leaves a half-written body behind.
  */
 export interface IDocumentContentStore {
-  /** False when no storage service is configured; bodies then stay inline in the documents row. */
+  /** False when file storage is off; bodies then stay inline in the documents row. */
   readonly enabled: boolean;
   put(params: { subjectId: number; documentId: number; version: number; content: TiptapDoc; actor: string }): Promise<StoredDocumentContent>;
   get(scope: string, fileId: string): Promise<TiptapDoc>;

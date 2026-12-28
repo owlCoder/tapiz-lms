@@ -5,6 +5,7 @@ import { Button } from "@stative/ui";
 import * as Icon from "@stative/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useFileStorageOff } from "../../../shared/hooks/useFileStorageOff";
+import { useStorageErrorText } from "../../../shared/hooks/useStorageErrorText";
 
 interface DownloadArchiveButtonProps {
   subjectId: number;
@@ -16,6 +17,7 @@ export function DownloadArchiveButton({ subjectId }: DownloadArchiveButtonProps)
   const { showToast } = useToast();
   const [downloading, setDownloading] = useState(false);
   const storageOff = useFileStorageOff();
+  const storageErrorText = useStorageErrorText();
 
   const handleDownload = async () => {
     setDownloading(true);
@@ -30,9 +32,9 @@ export function DownloadArchiveButton({ subjectId }: DownloadArchiveButtonProps)
       a.remove();
       URL.revokeObjectURL(url);
     } catch (err) {
-      // Error body arrives as a Blob (responseType: "blob"), so no structured code - 404 means "no attachments".
-      const status = (err as { response?: { status?: number } }).response?.status;
-      showToast(status === 404 ? t("materials.archiveEmpty") : t("materials.archiveError"), false);
+      // 404 means the subject has no attachments.
+      const { status } = err as { status?: number };
+      showToast(status === 404 ? t("materials.archiveEmpty") : await storageErrorText(err, t("materials.archiveError")), false);
     } finally {
       setDownloading(false);
     }

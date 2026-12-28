@@ -1,23 +1,6 @@
 name: tapiz-mysql-local
 
 services:
-  storage-postgres:
-    image: postgres@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
-    environment:
-      POSTGRES_DB: tapiz_storage_local
-      POSTGRES_USER: tapiz_storage_local
-      POSTGRES_PASSWORD: ${STORAGE_DB_PASSWORD:?run init-env.mjs first}
-    volumes:
-      - storage_pg_data:/var/lib/postgresql/data
-    networks: [local-internal]
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
-      interval: 5s
-      timeout: 5s
-      retries: 20
-      start_period: 10s
-    restart: unless-stopped
-
   mysql:
     image: mysql@sha256:c36050afdca850f23cef85703f84c7531a5ae155a11b5ee1c60acb09937c4084
     command:
@@ -107,11 +90,8 @@ services:
         condition: service_healthy
       minio:
         condition: service_started
-      storage-postgres:
-        condition: service_healthy
     ports:
       - "127.0.0.1:13306:13306"
-      - "127.0.0.1:15432:15432"
       - "127.0.0.1:16379:16379"
       - "127.0.0.1:19000:19000"
       - "127.0.0.1:19001:19001"
@@ -128,8 +108,6 @@ networks:
     name: tapiz-mysql-local_gateway-access
 
 volumes:
-  storage_pg_data:
-    name: tapiz-mysql-local_storage_pg_data
   mysql_data:
     name: tapiz-mysql-local_mysql_data
   valkey_data:

@@ -25,7 +25,7 @@ export const deckFolders = mysqlTable("deck_folders", {
  * A slide deck. `slides` holds the whole deck structure as json (positions, text,
  * shapes) — small and rewritten on every autosave, so it stays transactional with the
  * lease columns below. Image bytes never live here: an image element carries a
- * `storageKey` reference into the storage service (R2), validated by DeckContent.ts.
+ * `storageKey` reference into file storage (R2), validated by DeckContent.ts.
  */
 export const decks = mysqlTable("decks", {
   id:                      int("id").autoincrement().primaryKey(),

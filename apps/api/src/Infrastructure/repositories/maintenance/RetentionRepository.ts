@@ -32,7 +32,7 @@ export class RetentionRepository implements IRetentionRepository {
   }
 
   async countPurgeCandidates(years: string[], defaults: RetentionPolicyDefaults): Promise<RetentionCandidateCounts> {
-    const [attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, practiceQuizAttemptsToDelete, quizAttemptPayloadsToStrip, loginEvents, refreshTokens] = await Promise.all([
+    const [attendances, notifications, activityLogs, auditLogs, storageAuditLogs, expiredDrafts, expiredOfficeHoursSlots, practiceQuizAttemptsToDelete, quizAttemptPayloadsToStrip, loginEvents, refreshTokens] = await Promise.all([
       years.length === 0
         ? Promise.resolve(0)
         : this.count(sql`
@@ -58,6 +58,10 @@ export class RetentionRepository implements IRetentionRepository {
         LEFT JOIN faculties fd ON fd.id = adl.faculty_id
         LEFT JOIN universities ud ON ud.id = fd.university_id
         WHERE adl.created_at < DATE_SUB(NOW(), INTERVAL COALESCE(ud.audit_log_retention_months, ${defaults.auditLogs}) MONTH)
+      `),
+      this.count(sql`
+        SELECT COUNT(*) AS n FROM storage_audit_log
+        WHERE created_at < DATE_SUB(NOW(), INTERVAL ${defaults.auditLogs} MONTH)
       `),
       this.count(sql`SELECT COUNT(*) AS n FROM content_drafts WHERE expires_at < NOW()`),
       this.count(sql`
@@ -98,7 +102,7 @@ export class RetentionRepository implements IRetentionRepository {
         SELECT COUNT(*) AS n FROM refresh_tokens WHERE expires_at < NOW()
       `),
     ]);
-    return { attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, practiceQuizAttemptsToDelete, quizAttemptPayloadsToStrip, loginEvents, refreshTokens };
+    return { attendances, notifications, activityLogs, auditLogs, storageAuditLogs, expiredDrafts, expiredOfficeHoursSlots, practiceQuizAttemptsToDelete, quizAttemptPayloadsToStrip, loginEvents, refreshTokens };
   }
 
   async upsertAttendanceSummaries(years: string[]): Promise<number> {
@@ -203,6 +207,18 @@ export class RetentionRepository implements IRetentionRepository {
         LEFT JOIN faculties fd ON fd.id = adl.faculty_id
         LEFT JOIN universities ud ON ud.id = fd.university_id
         WHERE adl.created_at < DATE_SUB(NOW(), INTERVAL COALESCE(ud.audit_log_retention_months, ${defaultMonths}) MONTH)
+        LIMIT ${limit}) AS doomed
+      )
+    `);
+    return mysqlAffectedRows(result);
+  }
+
+  async deleteStorageAuditLogsBatch(defaultMonths: number, limit: number): Promise<number> {
+    const result = await this.db.execute(sql`
+      DELETE FROM storage_audit_log WHERE id IN (
+        SELECT doomed.id FROM (
+        SELECT id FROM storage_audit_log
+        WHERE created_at < DATE_SUB(NOW(), INTERVAL ${defaultMonths} MONTH)
         LIMIT ${limit}) AS doomed
       )
     `);

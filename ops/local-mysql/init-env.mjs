@@ -12,8 +12,6 @@ const contents = [
   "MYSQL_USER=tapiz_local",
   "MYSQL_PASSWORD=" + password(),
   "",
-  "STORAGE_DB_PASSWORD=" + password(),
-  "",
   "MINIO_ROOT_USER=tapizlocal",
   "MINIO_ROOT_PASSWORD=" + password(),
   "MINIO_BUCKET=tapiz-local",

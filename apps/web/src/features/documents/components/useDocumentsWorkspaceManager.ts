@@ -16,7 +16,7 @@ import type { DocumentTreeActions } from "./tree/documentTreeTypes";
 import type { DocumentConfirmDialogState, DocumentNameDialogState } from "./DocumentActionDialogs";
 import { facultyTemplateIdFrom, getDocumentTemplate } from "../templates/documentTemplates";
 import { documentTemplatesKey, fetchDocumentTemplate } from "../hooks/useDocumentTemplates";
-import { isStorageRefusal } from "../../../shared/hooks/useFileStorageOff";
+import { useStorageErrorText } from "../../../shared/hooks/useStorageErrorText";
 
 /** Share dialog target: a document or a folder, both sharable by the owner. */
 export interface ShareTarget {
@@ -44,6 +44,7 @@ function restoredDocumentId(): number | null {
 export function useDocumentsWorkspaceManager(subjects: Subject[]) {
   const { t } = useTranslation("documents");
   const { showToast } = useToast();
+  const storageErrorText = useStorageErrorText();
   const { runUndoable } = useUndoableAction();
   const qc = useQueryClient();
   const treeQueries = useQueries({
@@ -364,7 +365,7 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
       await documentService.downloadArchiveBulk(ids);
       showToast(t("toasts.bulkDownloaded"), true);
     } catch (error) {
-      showToast(isStorageRefusal(error) ? t("common:fileStorage.unavailable") : t("errors.generic"), false);
+      showToast(await storageErrorText(error, t("errors.generic")), false);
     }
   };
 

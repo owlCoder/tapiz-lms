@@ -146,6 +146,9 @@ export const MessageCode = {
   DOCUMENT_CONTENT_CONFLICT: "DOCUMENT_CONTENT_CONFLICT",
   DOCUMENT_CONTENT_UNAVAILABLE: "DOCUMENT_CONTENT_UNAVAILABLE",
   FILE_STORAGE_UNAVAILABLE: "FILE_STORAGE_UNAVAILABLE",
+  STORAGE_LIMIT_REACHED: "STORAGE_LIMIT_REACHED",
+  STORAGE_DOWNLOAD_LIMIT_REACHED: "STORAGE_DOWNLOAD_LIMIT_REACHED",
+  STORAGE_QUOTA_EXCEEDED: "STORAGE_QUOTA_EXCEEDED",
 
   // — Quiz / attempt —————————————————————————————————————————————————————
   QUIZ_NOT_AVAILABLE: "QUIZ_NOT_AVAILABLE",
@@ -481,6 +484,9 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   DOCUMENT_CONTENT_CONFLICT: 409,
   DOCUMENT_CONTENT_UNAVAILABLE: 503,
   FILE_STORAGE_UNAVAILABLE: 503,
+  STORAGE_LIMIT_REACHED: 507,
+  STORAGE_DOWNLOAD_LIMIT_REACHED: 503,
+  STORAGE_QUOTA_EXCEEDED: 507,
   // Quiz / attempt
   QUIZ_NOT_AVAILABLE: 403,
   QUIZ_CLOSED: 403,
@@ -770,6 +776,9 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   DOCUMENT_CONTENT_CONFLICT: "The document content changed after this editor loaded it (baseContentVersion is stale)",
   DOCUMENT_CONTENT_UNAVAILABLE: "The document body could not be read from storage",
   FILE_STORAGE_UNAVAILABLE: "File storage is switched off (FILE_STORAGE_ENABLED)",
+  STORAGE_LIMIT_REACHED: "The bucket limit is reached; nothing new can be stored for now",
+  STORAGE_DOWNLOAD_LIMIT_REACHED: "The bucket's monthly read limit is reached; files cannot be read for now",
+  STORAGE_QUOTA_EXCEEDED: "The storage quota of this subject or faculty is used up",
   // Quiz / attempt
   QUIZ_NOT_AVAILABLE: "Quiz is not currently available",
   QUIZ_CLOSED: "Quiz is closed",

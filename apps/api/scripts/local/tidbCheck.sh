@@ -33,7 +33,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-unset DATABASE_URL
+unset DATABASE_URL CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_ANALYTICS_TOKEN
 export NODE_ENV=test DOTENV_CONFIG_PATH=/dev/null
 export DB_HOST=127.0.0.1 DB_PORT=$TIDB_PORT DB_USER=tapiz_runtime_test DB_PASSWORD='' DB_NAME=tapiz_runtime_test
 export DB_SSL=false DB_POOL_MAX=4 TAPIZ_MYSQL_TEST=1
@@ -42,9 +42,12 @@ export CLIENT_URL=http://localhost:5173 CRON_SECRET=tidbcheck-cron
 export JWT_SECRET=tidbcheck-jwt-secret-000000000000000000000000
 export JWT_REFRESH_SECRET=tidbcheck-refresh-secret-11111111111111111
 # Outbound services point at a closed port, so nothing leaves this machine.
-for service in MAIL STORAGE PDF EXCEL; do
+for service in MAIL PDF EXCEL; do
   export "${service}_SERVICE_URL=http://127.0.0.1:9" "${service}_SERVICE_SECRET=tidbcheck"
 done
+# File storage is on, so its queries run; the bucket is that same closed port.
+export FILE_STORAGE_ENABLED=true STORAGE_S3_ENDPOINT=http://127.0.0.1:9 STORAGE_S3_BUCKET=tidbcheck
+export STORAGE_S3_ACCESS_KEY_ID=tidbcheck STORAGE_S3_SECRET_ACCESS_KEY=tidbcheck
 SIS_SYNC_ENCRYPTION_KEY="$(printf 'a%.0s' $(seq 64))"
 INTEGRATION_SECRET_KEY="$(printf 'b%.0s' $(seq 64))"
 export SIS_SYNC_ENCRYPTION_KEY INTEGRATION_SECRET_KEY

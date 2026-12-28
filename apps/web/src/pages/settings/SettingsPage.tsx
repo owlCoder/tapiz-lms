@@ -7,7 +7,6 @@ import {
   NotificationsBlock,
   ProfileBand,
   SecurityBlock,
-  StorageSettingsSection,
 } from "../../features/settings";
 import { useNamespace } from "../../i18n/useNamespace";
 
@@ -15,9 +14,6 @@ import { useNamespace } from "../../i18n/useNamespace";
 export default function SettingsPage() {
   const { t } = useNamespace("settings");
   const { user } = useAuth();
-  // Storage is configured per faculty or university; a super admin bound to neither has nothing to configure.
-  const storage = (user?.role === "super_admin" || user?.role === "faculty_manager") && (user.facultyId || user.universityId);
-
   return (
     <div className="space-y-3 pb-6">
       <ScreenTitle title={t("sidebar.settings")} />
@@ -27,7 +23,6 @@ export default function SettingsPage() {
         <DisplayBlock />
         <div className="flex min-w-0 flex-col gap-3">
           {canSetEmailPreferences(user?.role) ? <NotificationsBlock /> : null}
-          {storage ? <StorageSettingsSection /> : null}
           <AboutBlock />
         </div>
       </div>

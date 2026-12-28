@@ -4,8 +4,9 @@ import { MAX_INLINE_IMAGE_SIZE, ALLOWED_INLINE_IMAGE_MIME_TYPES } from "../../..
 import type { IFileStorageProvider, StoredFileListItem } from "../../../Domain/ports/IFileStorageProvider";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
-import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
+import { StorageFileNotFoundError, StorageRefusedError } from "../../../Domain/ports/fileStorageErrors";
 import { sniffImageMime } from "./imageSniff";
+import { refusalCode } from "../storage/storageRefusal";
 
 /** What the client needs to place the image into content and render it immediately. */
 export interface InlineImageUploadResult {
@@ -41,7 +42,7 @@ const HIDDEN_LIBRARY_FOLDER = "editor-library-hidden";
  * container and passes the resolved `subjectId`. That keeps one copy of the size/MIME/storage rules
  * for both domains while leaving each one's own permission model where it belongs.
  *
- * Images live in the storage service (R2) and content stores only the returned `fileId`. Nothing
+ * Images live in file storage (R2) and content stores only the returned `fileId`. Nothing
  * here ever puts bytes or a `data:` URL into Postgres — that is what keeps `decks.slides` and
  * `documents.content` small (see the storage projection in deck.schema.ts).
  */
@@ -100,6 +101,8 @@ export class InlineImageService {
         false,
       );
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       this.logger.error("[InlineImageService.upload] storage error", {
         subjectId: params.subjectId, fileName: params.fileName, error: e,
       });
@@ -111,6 +114,8 @@ export class InlineImageService {
     try {
       url = await this.storage.getDownloadUrl(uploaded.fileId, scope);
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       this.logger.error("[InlineImageService.upload] download-url error", {
         fileId: uploaded.fileId, error: e,
       });
@@ -214,6 +219,9 @@ export class InlineImageService {
       };
     } catch (e) {
       if (e instanceof StorageFileNotFoundError) return null;
+      // A refusal is about the whole bucket: an export that silently lost its pictures would look
+      // complete, so it fails instead.
+      if (e instanceof StorageRefusedError) throw e;
       this.logger.error("[InlineImageService.fetchBytes] storage error", { fileId, subjectId, error: e });
       return null;
     }
@@ -230,6 +238,8 @@ export class InlineImageService {
     try {
       return Ok({ url: await this.storage.getDownloadUrl(fileId, scope) });
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[InlineImageService.resolveUrl] storage error", { fileId, subjectId, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);

@@ -1,6 +1,0 @@
-{
-  "ignoreCommand": "sh ../../scripts/vercel-ignore.sh services/storage services/tsconfig.base.json",
-  "version": 2,
-  "builds": [{ "src": "api/index.ts", "use": "@vercel/node" }],
-  "routes": [{ "src": "/(.*)", "dest": "api/index.ts" }]
-}

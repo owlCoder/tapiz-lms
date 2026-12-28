@@ -61,7 +61,7 @@ interface TextElement extends ElementBase {
 }
 
 /**
- * An image element references a file in the storage service by its `files.id` (UUID);
+ * An image element references a file in file storage by its `files.id` (UUID);
  * it never carries bytes, and never the provider-internal `storage_key` (that is
  * content-addressed and resolved server-side). The Zod schema accepts only a UUID, so
  * a `data:` URL cannot be persisted — that is what keeps base64 blobs out of the

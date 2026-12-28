@@ -352,6 +352,7 @@
     "noSubmissionsHint": "Az eredmények a kvíz beadása után jelennek meg."
   },
   "practical": {
+    "uploadError": "A fájl nem lett feltöltve. Próbálja újra.",
     "downloadError": "Hiba a fájl letöltésekor",
     "allActivities": "Összes tevékenység",
     "title": "Tevékenységek ({{count}})",

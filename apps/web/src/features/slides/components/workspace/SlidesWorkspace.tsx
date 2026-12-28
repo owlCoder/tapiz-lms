@@ -11,6 +11,7 @@ import type { Subject } from "../../../../shared/models/Subject";
 import { DeckImageProvider } from "../canvas/DeckImageContext";
 import { INLINE_IMAGE_ACCEPT } from "../../../../shared/hooks/useInlineImages";
 import { useToast } from "../../../../shared/hooks/useToast";
+import { useStorageErrorText } from "../../../../shared/hooks/useStorageErrorText";
 import { DeckGallery } from "../gallery/DeckGallery";
 import { Inspector } from "../inspector/Inspector";
 import { DeckShareDialog } from "../dialogs/DeckShareDialog";
@@ -155,6 +156,7 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
   const editor = useDeckEditorManager(deck ?? null);
 
   const { showToast } = useToast();
+  const storageErrorText = useStorageErrorText();
   const { resolveApiError } = useApiError();
   const storageOff = useFileStorageOff();
   const qcDecks = useQueryClient();
@@ -228,12 +230,12 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
       const { fileId, width, height } = await deckImages.uploadImage(file);
       editor.addImage(fileId, { width, height });
       setImageLibraryOpen(false);
-    } catch {
-      showToast(t("image.uploadFailed"), false);
+    } catch (error) {
+      showToast(await storageErrorText(error, t("image.uploadFailed")), false);
     } finally {
       setUploadingImage(false);
     }
-  }, [deckImages, editor, showToast, t]);
+  }, [deckImages, editor, showToast, t, storageErrorText]);
 
   const onLibraryImageInsert = useCallback((item: InlineImageLibraryItemDto) => {
     if (!editor.canEdit) return;

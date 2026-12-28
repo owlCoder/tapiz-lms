@@ -1,10 +1,8 @@
 export type {
   StorageQuotaDto,
   StorageFileTypePolicyDto,
-  
   StorageAuditLogEntry,
-  StorageProviderUsageDto,
-  
+  StorageUsageDto,
   StorageProviderScopeBreakdownEntry,
 } from "@stative/sdk/contracts";
 

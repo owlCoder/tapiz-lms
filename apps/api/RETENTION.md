@@ -14,6 +14,7 @@
 | `notifications` (+ `notification_reads` via cascade) | 12 months | Batched delete by `createdAt` |
 | `activity_logs` | 12 months | Batched delete by `created_at` |
 | `audit_logs` | 12 months (aligned with the other operational logs; was 24) | Batched delete by `created_at` |
+| `storage_audit_log` (file uploads, deletes, quota and type rule changes) | 12 months (not overridable) | Batched delete by `created_at`; `storage_files` and the objects themselves are never purged |
 | `login_events` | 6 months (not overridable) | Batched delete by `created_at` |
 | `content_drafts` | Own `expires_at` (7-day TTL on write) | Batched delete — the purge the schema comment always promised |
 | `office_hours_slots` (+ `office_hours_bookings` via cascade) | 12 months after `starts_at` | Batched delete — past slots have no ongoing value once the term has aged out |
@@ -23,8 +24,8 @@
 | Point change history (`score_cell_changes`: who, when, old and new value) | **Forever — never purged**. No foreign keys, so it outlives the sheet, row and student it describes | Written by `ScoreCellRepository` in the same transaction as the value |
 | Academic knowledge results: `quiz_attempts.score`/`maxScore`, `attempt_answers.selectedOptions` | **Forever — never purged** (feeds grades + results review UI) | —; practice attempts beyond the cap are the explicit exception |
 | Forms + responses | Kept. *Future candidate:* archive responses of closed forms ≥2 years — not implemented | — |
-| Documents (Tapiz Docs), decks (Tapiz Slides), materials, posts, subjects, sessions | Forever (sessions rows are small and anchor summaries' totals; material files and inline Docs/Decks images live in the Storage service, which keeps files until they are deleted, no default expiry) | — |
-| Document body objects in Storage (`document-content/<documentId>`, one JSON object per saved version) | Only the version a document points at (`documents.content_file_id`) is kept | A save deletes the replaced object at once; `POST /retention/document-content-gc` (weekly, same workflow) lists every body object under the `lms` storage root, including those of deleted subjects, and deletes the ones older than 24 h that no document points at. Resumable by `cursor`; storage failures are reported (`failures`) and fail the job. Embedded images are never hard-deleted by it |
+| Documents (Tapiz Docs), decks (Tapiz Slides), materials, posts, subjects, sessions | Forever (sessions rows are small and anchor summaries' totals; material files and inline Docs/Decks images live in file storage (the R2/S3 bucket), which keeps files until they are deleted, no expiry) | — |
+| Document body objects in file storage (`document-content/<documentId>`, one JSON object per saved version) | Only the version a document points at (`documents.content_file_id`) is kept | A save deletes the replaced object at once; `POST /retention/document-content-gc` (weekly, same workflow) lists every body object under the `lms` storage scope, including those of deleted subjects, and deletes the ones older than 24 h that no document points at. Resumable by `cursor`; storage failures are reported (`failures`) and fail the job. Embedded images are never hard-deleted by it |
 | Material public tokens | Already self-expiring (`expires_at` checked on read) | Pre-existing |
 
 ## Per-university retention overrides

@@ -8,8 +8,3 @@ export function useFileStorageOff(): boolean {
   const { data } = useSystemStatusQuery({ poll: false });
   return data?.components?.storage?.detailCode === "not_configured";
 }
-
-/** The API refused because storage is off. A refused file download carries no error code, only 503. */
-export function isStorageRefusal(error: unknown): boolean {
-  return (error as { status?: number } | null)?.status === 503;
-}
