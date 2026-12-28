@@ -14,8 +14,7 @@ pnpm-workspace.yaml
 .codex-runtime/
 web-dev.*.log
 
-# Android/Gradle build output (apps/android, packages/sdk/android) — never the generated SDK
-# sources themselves, only compiler/AGP intermediates.
+# Editor and compiler output
 build/
 .gradle/
 .kotlin/

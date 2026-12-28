@@ -390,7 +390,7 @@
       "none": "Aucun modèle enregistré"
     },
     "emptyAssistantTitle": "Aucune annonce pour l'instant",
-    "emptyAssistantBody": "Les annonces parviennent aux étudiants de ce cours sur le web et dans l'application Android.",
+    "emptyAssistantBody": "Les annonces parviennent aux étudiants de ce cours sur le web.",
     "contentPlaceholder": "Rédigez l'annonce...",
     "publishingTab": "Publication",
     "expiresAfterPublish": "La date d’expiration doit suivre la date de publication.",

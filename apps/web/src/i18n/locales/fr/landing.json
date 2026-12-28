@@ -271,10 +271,6 @@
         "q": "Quelles langues sont prises en charge ?",
         "a": "Serbe (latin et cyrillique), anglais, français et hongrois."
       },
-      "android": {
-        "q": "Existe-t-il une application mobile ?",
-        "a": "Il existe une application Android, et la version web fonctionne dans tout navigateur mobile récent."
-      },
       "lead": "Réponses courtes aux questions les plus fréquentes. Écrivez-nous pour le reste.",
       "contact": "Envoyer un message",
       "source": {
@@ -292,7 +288,6 @@
     "titleAccent": "et supports",
     "facts": {
       "languages": "Cinq langues",
-      "android": "Application Android",
       "export": "Export PDF et Excel",
       "twoFactor": "Connexion en deux étapes"
     },

@@ -16,12 +16,9 @@
   "scripts": {
     "generate:openapi": "npm run generate:openapi --workspace=apps/api",
     "generate:sdk:ts": "npm run generate:sdk:ts --workspace=packages/sdk/generator",
-    "generate:sdk:android": "npm run generate:sdk:android --workspace=packages/sdk/generator",
-    "generate:sdk": "npm run generate:sdk:ts && npm run generate:sdk:android",
+    "generate:sdk": "npm run generate:sdk:ts",
     "generate:contracts": "npm run generate:openapi && npm run generate:sdk",
     "generate:contracts:check": "npm run generate:contracts && node scripts/checkContractsDrift.mjs",
-    "generate:contracts:ts": "npm run generate:openapi && npm run generate:sdk:ts",
-    "generate:contracts:ts:check": "npm run generate:contracts:ts && node scripts/checkContractsDrift.mjs --typescript-only",
     "services:typecheck": "npm run typecheck --workspace=services",
     "services:build": "npm run build --workspace=services",
     "services:test": "npm test --workspace=services --if-present",

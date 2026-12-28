@@ -407,10 +407,6 @@
         "q": "Na kojim jezicima radi?",
         "a": "Srpski (latinica i ćirilica), engleski, francuski i mađarski."
       },
-      "android": {
-        "q": "Postoji li aplikacija za telefon?",
-        "a": "Postoji Android aplikacija, a veb verzija radi u svakom modernom pregledaču na telefonu."
-      },
       "lead": "Kratki odgovori na ono što se najčešće pita. Za ostalo nam pišite.",
       "contact": "Pošaljite poruku",
       "source": {
@@ -428,7 +424,6 @@
     "titleAccent": "i materijali",
     "facts": {
       "languages": "Pet jezika",
-      "android": "Android aplikacija",
       "export": "Izvoz u PDF i Excel",
       "twoFactor": "Prijava u dva koraka"
     },

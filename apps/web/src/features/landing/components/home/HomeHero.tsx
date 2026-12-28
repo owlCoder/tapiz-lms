@@ -1,11 +1,10 @@
-import { Download, Globe, GraduationCap, Lock, Play, Shield, Smartphone } from "@stative/ui";
+import { Download, Globe, GraduationCap, Lock, Play, Shield } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SiteButton } from "../site/SiteButton";
 import { HomePreview } from "./HomePreview";
 
 const FACTS = [
   ["languages", Globe],
-  ["android", Smartphone],
   ["export", Download],
   ["twoFactor", Shield],
 ] as const;

@@ -390,7 +390,7 @@
       "none": "No saved templates"
     },
     "emptyAssistantTitle": "No announcements yet",
-    "emptyAssistantBody": "Announcements reach the students of this course on the web and in the Android app.",
+    "emptyAssistantBody": "Announcements reach the students of this course on the web.",
     "contentPlaceholder": "Write the announcement...",
     "publishingTab": "Publishing",
     "expiresAfterPublish": "The expiry date must be after the publish date.",

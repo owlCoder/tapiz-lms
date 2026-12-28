@@ -271,10 +271,6 @@
         "q": "Which languages are supported?",
         "a": "Serbian (Latin and Cyrillic), English, French and Hungarian."
       },
-      "android": {
-        "q": "Is there a phone app?",
-        "a": "There is an Android app, and the web version works in any modern phone browser."
-      },
       "lead": "Short answers to the most common questions. Write to us about anything else.",
       "contact": "Send a message",
       "source": {
@@ -292,7 +288,6 @@
     "titleAccent": "and materials",
     "facts": {
       "languages": "Five languages",
-      "android": "Android app",
       "export": "PDF and Excel export",
       "twoFactor": "Two-step sign-in"
     },

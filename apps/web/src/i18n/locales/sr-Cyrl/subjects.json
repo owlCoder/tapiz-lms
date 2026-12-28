@@ -399,7 +399,7 @@
       "none": "Нема сачуваних шаблона"
     },
     "emptyAssistantTitle": "Нема објава",
-    "emptyAssistantBody": "Објаве стижу студентима овог предмета на вебу и у Android апликацији.",
+    "emptyAssistantBody": "Објаве стижу студентима овог предмета на вебу.",
     "contentPlaceholder": "Унесите садржај објаве...",
     "publishingTab": "Објављивање",
     "expiresAfterPublish": "Датум истека мора бити после датума објаве.",

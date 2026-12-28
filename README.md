@@ -111,7 +111,6 @@ stack, including file storage: [ops/local-mysql/README.md](ops/local-mysql/READM
 | --- | --- |
 | `apps/api` | REST API: Hono, Drizzle, MySQL and Valkey. Runs on Vercel and as a Node server. |
 | `apps/web` | React, TypeScript and Vite. |
-| `apps/android`, `apps/android-admin` | Android clients in Kotlin and Compose. |
 | `packages/ui` | Design system. |
 | `packages/sdk` | API client generated from the OpenAPI contract, and its generator. |
 | `services/pdf`, `services/excel`, `services/mail` | Companion services, one deployment each. File storage is part of `apps/api`. |
@@ -128,7 +127,7 @@ npm run typecheck --workspace=apps/api && npm run lint --workspace=apps/api && n
 npm test --workspace=@stative/sdk
 npm run lint --workspace=apps/web && npm run typecheck --workspace=apps/web && npm test --workspace=apps/web
 npm run audit:locales --workspace=apps/web && npm run audit:cycles --workspace=apps/web
-npm run generate:contracts:ts:check        # OpenAPI and SDK match the contracts
+npm run generate:contracts:check           # OpenAPI and SDK match the contracts
 ```
 
 Schema changes: edit `apps/api/src/Infrastructure/db/schema/`, run

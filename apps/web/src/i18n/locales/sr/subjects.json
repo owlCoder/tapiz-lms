@@ -399,7 +399,7 @@
       "none": "Nema sačuvanih šablona"
     },
     "emptyAssistantTitle": "Nema objava",
-    "emptyAssistantBody": "Objave stižu studentima ovog predmeta na vebu i u Android aplikaciji.",
+    "emptyAssistantBody": "Objave stižu studentima ovog predmeta na vebu.",
     "contentPlaceholder": "Unesite sadržaj objave...",
     "publishingTab": "Objavljivanje",
     "expiresAfterPublish": "Datum isteka mora biti posle datuma objave.",

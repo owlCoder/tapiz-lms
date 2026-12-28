@@ -9,8 +9,6 @@ name: CI
 # on push, so this workflow only needs to gate merges, not run on every commit. Removed from here
 # (still runnable manually via workflow_dispatch or locally):
 #   - `web-e2e` (Playwright browser/a11y/visual suite) — by far the slowest job.
-#   - `android` (Gradle JVM test suite) — slow, and Android changes are infrequent relative to
-#     web/api changes; run `./gradlew :app:testDebugUnitTest` locally before an Android PR instead.
 #   - `debt` (non-blocking dead-code audit) — was already informational/continue-on-error, so it
 #     never gated anything; not worth its own minutes. Run `npm run audit:dead --workspace=apps/web`
 #     locally when doing cleanup work.
@@ -30,7 +28,7 @@ env:
   NODE_VERSION: "24"
 
 jobs:
-  # Contract drift: regenerates the OpenAPI doc + TS/Kotlin SDKs and fails if
+  # Contract drift: regenerates the OpenAPI doc + TypeScript SDK and fails if
   # the result differs from what is committed. Catches "changed a contract,
   # forgot to regenerate" — which is exactly how this repo drifted before.
   quality:
@@ -206,19 +204,3 @@ jobs:
       - name: Cold login budget
         if: github.event_name == 'workflow_dispatch'
         run: npm run audit:login --workspace=apps/web
-
-  cross-domain:
-    name: Web/Android contract harness
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-
-      - run: npm ci
-      - name: Check shared client contract surfaces
-        run: node scripts/checkClientContracts.mjs
-

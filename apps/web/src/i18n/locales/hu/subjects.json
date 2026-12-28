@@ -390,7 +390,7 @@
       "none": "Nincs mentett sablon"
     },
     "emptyAssistantTitle": "Még nincsenek hirdetmények",
-    "emptyAssistantBody": "A hirdetmények weben és az Android alkalmazásban jutnak el a tárgy hallgatóihoz.",
+    "emptyAssistantBody": "A hirdetmények a weben jutnak el a tárgy hallgatóihoz.",
     "contentPlaceholder": "Írja meg a bejelentés szövegét...",
     "publishingTab": "Közzététel",
     "expiresAfterPublish": "A lejárati dátumnak a közzététel utánra kell esnie.",

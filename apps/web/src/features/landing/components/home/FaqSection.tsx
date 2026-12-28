@@ -4,7 +4,7 @@ import { BRAND } from "../../../../config/brand";
 import { SectionTitle } from "../site/SectionTitle";
 import { SiteButton } from "../site/SiteButton";
 
-const FAQ = ["account", "attendance", "points", "languages", "android", "source"] as const;
+const FAQ = ["account", "attendance", "points", "languages", "source"] as const;
 
 export function FaqSection() {
   const { t } = useNamespace("landing");

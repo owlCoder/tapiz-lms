@@ -271,10 +271,6 @@
         "q": "Mely nyelveken érhető el?",
         "a": "Szerb (latin és cirill), angol, francia és magyar."
       },
-      "android": {
-        "q": "Van telefonos alkalmazás?",
-        "a": "Van Android-alkalmazás, a webes változat pedig minden korszerű mobilböngészőben működik."
-      },
       "lead": "Rövid válaszok a leggyakoribb kérdésekre. Minden másról írjon nekünk.",
       "contact": "Üzenet küldése",
       "source": {
@@ -292,7 +288,6 @@
     "titleAccent": "és tananyagok",
     "facts": {
       "languages": "Öt nyelv",
-      "android": "Android alkalmazás",
       "export": "PDF és Excel export",
       "twoFactor": "Kétlépcsős bejelentkezés"
     },
