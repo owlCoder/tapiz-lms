@@ -421,20 +421,6 @@
         "body": "Choisissez un rendu, saisissez les points et un commentaire. Il quitte alors la file."
       }
     },
-    "mail": {
-      "page": {
-        "title": "Courrier",
-        "body": "Les messages de votre compte e-mail. Les nouveaux arrivent tant que cette page est ouverte."
-      },
-      "add": {
-        "title": "Connexion",
-        "body": "Ajoutez Gmail, Outlook ou un compte IMAP."
-      },
-      "folders": {
-        "title": "Dossiers",
-        "body": "Choisissez le dossier à lire. Les messages cochés peuvent être supprimés ensemble."
-      }
-    },
     "tasks": {
       "page": {
         "title": "Mes tâches",

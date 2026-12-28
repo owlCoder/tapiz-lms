@@ -6,7 +6,7 @@ auth planes, each with its own middleware — do not conflate them:
 
 - **`/api/v2/*`** (data plane: uploads/quota/files) — `apiKeyAuth`
   (`src/middleware/authMiddleware.ts`), shared `x-api-secret` with
-  `tapiz-lms/apps/api`'s `HttpFileStorageService`. Server-to-server only.
+  `apps/api`'s `HttpFileStorageService`. Server-to-server only.
 - **`/api/admin/*`** — `adminAuthMiddleware` (`src/middleware/adminAuth.ts`),
   verifies the LMS Bearer JWT locally (HS256, shared secret
   `STORAGE_LMS_JWT_SECRET` = LMS API's `JWT_SECRET` — not JWKS, see that

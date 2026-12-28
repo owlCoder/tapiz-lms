@@ -24,7 +24,6 @@ src/
 ├── app.ts                      # Hono app — route mounting, middleware, docs
 ├── index.ts                    # Local dev entry point
 ├── core/
-│   ├── colors.ts               # Teal RGB palette (matches frontend CSS vars)
 │   └── docs.ts                 # OpenAPI-style HTML docs page
 ├── helpers/
 │   ├── pdf.ts                  # Drawing primitives: header, footer, KPI cards, charts, table styles

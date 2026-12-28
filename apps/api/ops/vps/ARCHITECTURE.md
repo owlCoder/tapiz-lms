@@ -93,7 +93,7 @@ Splitting by container, not just by load-balancer weight, is what makes login
 isolation a structural guarantee: `auth-api-*` at 100% CPU cannot affect
 `scan-api`'s process or its health endpoint.
 
-Mail, PDF/Excel, storage and mailbox services stay external and do
+Mail, PDF/Excel and storage services stay external and do
 not use the LMS database. MySQL is the system of record; Valkey remains required
 for atomic scan operations, deduplication, pending attendance/quiz writes and
 security locks and is not a throwaway cache (`VALKEY-CONFIG.md`).

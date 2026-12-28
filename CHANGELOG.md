@@ -7,6 +7,14 @@ Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace roo
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 
+## [Unreleased]
+
+### Removed
+
+- The university mail client: the Mail pages and menu entries, the `/mailbox` API routes and
+  the mailbox service. Email that Tapiz sends (verification codes, password reset,
+  notifications) is unaffected. No database is touched.
+
 ## [2.261226-w] - 2026-12-26
 
 ### Added

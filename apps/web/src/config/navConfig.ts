@@ -15,7 +15,6 @@ function getStudentNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.myPoints"), to: "/dashboard/grades", icon: Icons.grades, mobileSlot: 2, mobileLabel: t("nav.myPointsShort") } },
     { kind: "item", item: { label: t("nav.qrCode"), to: "/dashboard/scan", icon: Icons.qrCode, mobileSlot: 3, mobileFeatured: true } },
     { kind: "item", item: { label: t("nav.transcript"), to: "/dashboard/transcript", icon: Icons.fileText } },
-    { kind: "item", item: { label: t("nav.mail"), to: "/dashboard/mail", icon: createElement(Mail, { size: 16 }) } },
     { kind: "item", item: { label: t("nav.schedule"), to: "/dashboard/agenda", icon: Icons.calendar, mobileSlot: 4 } },
     { kind: "item", item: { label: t("nav.learning"), to: "/dashboard/flashcards", icon: Icons.layers } },
   ];
@@ -163,7 +162,6 @@ function getAssistantNav(t: TFunction, waiting: NavCounts): NavEntry[] {
       group: {
         key: "komunikacija", label: t("nav.communication"), icon: createElement(Mail, { size: 16 }),
         items: [
-          { label: t("nav.mail"), to: assistantRoutes.mail, icon: createElement(Mail, { size: 16 }) },
           { label: t("nav.posts"), to: assistantRoutes.announcements, icon: Icons.postClipboard },
           { label: t("nav.forms"), to: assistantRoutes.forms, icon: Icons.formIcon },
           { label: t("nav.officeHours"), to: assistantRoutes.officeHours, icon: Icons.officeHours },

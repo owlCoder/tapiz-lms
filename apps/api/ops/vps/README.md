@@ -97,7 +97,7 @@ This stack never connects to the former PostgreSQL host.
 
 ## What remains external initially
 
-Mail, storage, PDF/Excel and mailbox are independent service
+Mail, storage and PDF/Excel are independent service
 boundaries. Moving them is not required to remove the LMS API from Vercel and
 should be handled one service at a time after the core cutover is stable. Ably
 has been fully removed from this codebase (not just made optional) — there is

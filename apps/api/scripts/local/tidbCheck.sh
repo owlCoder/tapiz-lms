@@ -42,7 +42,7 @@ export CLIENT_URL=http://localhost:5173 CRON_SECRET=tidbcheck-cron
 export JWT_SECRET=tidbcheck-jwt-secret-000000000000000000000000
 export JWT_REFRESH_SECRET=tidbcheck-refresh-secret-11111111111111111
 # Outbound services point at a closed port, so nothing leaves this machine.
-for service in MAIL STORAGE PDF EXCEL MAILBOX; do
+for service in MAIL STORAGE PDF EXCEL; do
   export "${service}_SERVICE_URL=http://127.0.0.1:9" "${service}_SERVICE_SECRET=tidbcheck"
 done
 SIS_SYNC_ENCRYPTION_KEY="$(printf 'a%.0s' $(seq 64))"

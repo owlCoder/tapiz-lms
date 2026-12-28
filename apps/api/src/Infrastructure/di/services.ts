@@ -67,8 +67,6 @@ import type { InlineImageService } from "../../Application/services/media/Inline
 import type { TapizTransferService } from "../../Application/services/transfer/TapizTransferService";
 import type { IDeckFolderService } from "../../Domain/services/decks/IDeckFolderService";
 import { buildInfraServices, type InfraServices } from "./services/buildInfraServices";
-import type { IMailboxServiceClient } from "../../Domain/ports/IMailboxServiceClient";
-import { HttpMailboxServiceClient } from "../mailbox/HttpMailboxServiceClient";
 import { buildPlanningServices, type PlanningServices } from "./services/buildPlanningServices";
 import { buildCalendarServices, type CalendarServices } from "./services/buildCalendarServices";
 import { buildContentLibraryServices, type ContentLibraryServices } from "./services/buildContentLibraryServices";
@@ -148,7 +146,6 @@ export interface AppServices extends PlanningServices, CalendarServices, Content
   /** Shared by Decks and Docs — inline image upload / signed-URL resolution. */
   inlineImageService:      InlineImageService;
   tapizTransferService:    TapizTransferService;
-  mailboxClient:           IMailboxServiceClient;
   apiContractService:      IApiContractService;
   dataQualityService:      IDataQualityService;
   dataQualityRemediationService: IDataQualityRemediationService;
@@ -166,10 +163,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const storageService = new HttpFileStorageService({
     baseUrl: process.env.STORAGE_SERVICE_URL    ?? "",
     secret:  process.env.STORAGE_SERVICE_SECRET ?? "",
-  });
-  const mailboxClient = new HttpMailboxServiceClient({
-    baseUrl: process.env.MAILBOX_SERVICE_URL    ?? "",
-    secret:  process.env.MAILBOX_SERVICE_SECRET ?? "",
   });
   const auth = buildAuthServices(r, logger, emailService);
   const scopeResolver = new SubjectScopeResolver(db);
@@ -199,7 +192,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...documents,
     ...decks,
     ...infra,
-    mailboxClient,
     ...buildPlanningServices(r),
     ...buildCalendarServices(r),
     ...buildContentLibraryServices(r),

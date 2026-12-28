@@ -421,20 +421,6 @@
         "body": "Válasszon beadást, adjon pontot és megjegyzést. Az értékelt munka kikerül a sorból."
       }
     },
-    "mail": {
-      "page": {
-        "title": "Levelezés",
-        "body": "Az e-mail-fiókja üzenetei. Az újak maguktól megérkeznek, amíg ez az oldal nyitva van."
-      },
-      "add": {
-        "title": "Fiók csatolása",
-        "body": "Gmail, Outlook vagy más IMAP fiók."
-      },
-      "folders": {
-        "title": "Mappák",
-        "body": "Válassza ki az olvasni kívánt mappát. A kijelölt üzenetek egyszerre törölhetők."
-      }
-    },
     "tasks": {
       "page": {
         "title": "Teendőim",

@@ -42,7 +42,7 @@ try {
   const raw = bodies.reduce((n, body) => n + body.length, 0);
   const gzip = bodies.reduce((n, body) => n + gzipSync(body).length, 0);
   // Login must not pay for generated clients used only by authenticated feature routes.
-  const forbidden = ['/admin/plans', '/admin/licenses', '/mailbox/accounts', '/exams/papers/'];
+  const forbidden = ['/admin/plans', '/admin/licenses', '/exams/papers/'];
   const eagerApis = forbidden.filter(marker => bodies.some(body => body.includes(marker)));
   console.log(`Cold /login: ${bodies.length} JS files, ${(raw / 1024).toFixed(0)} KiB raw, ${(gzip / 1024).toFixed(0)} KiB gzip.`);
   if (eagerApis.length) throw new Error(`Unrelated API clients loaded on login: ${eagerApis.join(', ')}`);

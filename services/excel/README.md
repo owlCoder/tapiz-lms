@@ -24,7 +24,7 @@ src/
 ├── app.ts                      # Hono app — route mounting, middleware, docs
 ├── index.ts                    # Local dev entry point
 ├── core/
-│   ├── colors.ts               # Warm brown RGB palette (matches frontend CSS vars)
+│   ├── colors.ts               # Print palette (from @stative/service-kit)
 │   └── docs.ts                 # OpenAPI-style HTML docs page
 ├── middleware/
 │   └── errorHandler.ts         # Global Hono error handler

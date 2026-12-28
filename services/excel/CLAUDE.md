@@ -11,7 +11,7 @@ stay set. Mount new routes with `mountExport` in `src/app.ts`.
 - Validate external input with Zod where schemas exist; add route-local schema if input is unsafe and missing validation.
 - Keep generators/templates/helpers focused and named by output/use case.
 - No `any` for request payloads.
-- Do not change request/response contract without checking callers in `tapiz-lms/apps/web` (this service has no `apps/api` proxy).
+- Do not change request/response contract without checking callers in `apps/web` (this service has no `apps/api` proxy).
 - Do not expose technical error details to users.
 - Prefer small targeted edits over broad rewrites.
 

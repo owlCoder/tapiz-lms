@@ -25,7 +25,7 @@ import { attendanceService } from "@stative/sdk/attendance";
 queryFn: () => authService.login(payload).then(r => r.data)
 ```
 
-Available subpaths include `auth`, `attendance`, `admin`, `analytics`, `audit`, `decks`, `documents`, `drafts`, `exams`, `faculty-manager`, `flashcards`, `forms`, `grades`, `knowledge`, `mailbox`, `materials`, `news`, `notifications`, `oauth`, `office-hours`, `posts`, `reports`, `score-sheets`, `settings`, `storage`, `storage-settings`, `students`, `subjects`, `system`, `todos`, `activity-log`, and `api-keys`. `storage` is admin-plane only (Tapiz Storage v2, standalone service) — see the workspace root `CLAUDE.md`. `api-keys` is admin CRUD only; external systems call the `/integrations/*` API directly.
+Available subpaths include `auth`, `attendance`, `admin`, `analytics`, `audit`, `decks`, `documents`, `drafts`, `exams`, `faculty-manager`, `flashcards`, `forms`, `grades`, `knowledge`, `materials`, `news`, `notifications`, `oauth`, `office-hours`, `posts`, `reports`, `score-sheets`, `settings`, `storage`, `storage-settings`, `students`, `subjects`, `system`, `todos`, `activity-log`, and `api-keys`. `storage` is admin-plane only (Tapiz Storage v2, standalone service) — see the workspace root `CLAUDE.md`. `api-keys` is admin CRUD only; external systems call the `/integrations/*` API directly.
 
 Contracts/shared types: `import type { ... } from "@stative/sdk/contracts"`.
 

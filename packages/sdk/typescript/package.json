@@ -87,10 +87,6 @@
       "types": "./dist/resources/knowledge/index.d.ts",
       "import": "./dist/resources/knowledge/index.js"
     },
-    "./mailbox": {
-      "types": "./dist/resources/mailbox/index.d.ts",
-      "import": "./dist/resources/mailbox/index.js"
-    },
     "./materials": {
       "types": "./dist/resources/materials/index.d.ts",
       "import": "./dist/resources/materials/index.js"

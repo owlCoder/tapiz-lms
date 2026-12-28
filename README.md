@@ -156,9 +156,9 @@ jobs (attendance and quiz flush, digests, retention) are run by the workflows in
 `CRON_SECRET`.
 
 **Companion services.** Storing uploaded files, documents and slides, sending
-email, the webmail inside the product and PDF and Excel export are done by
-separate services that are **not published yet**. Without them the rest of the
-product works.
+email and PDF and Excel export are done by separate services in
+[`services/`](services/). Each one is deployed on its own, and the rest of the
+product works without them.
 
 **Personal data.** Whoever runs an instance decides what happens with the data in
 it. Before you open it to students, replace the privacy policy and the terms of

@@ -95,7 +95,6 @@ function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): vo
   app.route("/decks", routers.decks);
   app.route("/deck-folders", routers.deckFolders);
   app.route("/media-library", routers.mediaLibrary);
-  app.route("/mailbox", routers.mailbox);
   app.route("/storage-settings", routers.storageSettings);
   app.route("/exams", routers.exams);
   app.route("/teams", routers.teams);

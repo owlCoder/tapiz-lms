@@ -61,7 +61,6 @@ import {
   PrivacyPolicyPage,
   TermsOfServicePage,
   LoginPage,
-  MailPage,
   MaterialsPage,
   OfficeHoursPage,
   ExamsPage,
@@ -172,7 +171,6 @@ export function AppRoutes() {
         <Route path="calendar" element={<Navigate to="/dashboard/agenda" replace />} />
         <Route path="agenda" element={<StudentAgendaPage />} />
         <Route path="academic-calendar" element={<Navigate to="/dashboard/agenda" replace />} />
-        <Route path="mail" element={<MailPage />} />
       </Route>
       <Route path="/dashboard/quiz/:quizId" element={protectedElement("student", <QuizAttemptPage />)} />
 
@@ -267,7 +265,6 @@ export function AppRoutes() {
         <Route path={assistantRouteSegments.examPapers} element={<ExamPapersPage />} />
         <Route path={assistantRouteSegments.assessmentGrading} element={<GradingQueuePage />} />
         <Route path={assistantRouteSegments.tasks} element={<TodosPage />} />
-        <Route path={assistantRouteSegments.mail} element={<MailPage />} />
       </Route>
 
       <Route path={legacyAssistantBaseRoute} element={<ProtectedLayoutRoute requiredRole="assistant" />}>

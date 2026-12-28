@@ -28,8 +28,7 @@
     "dev:pdf": "npm run dev --workspace=services/pdf",
     "dev:excel": "npm run dev --workspace=services/excel",
     "dev:mail": "npm run dev --workspace=services/mail",
-    "dev:storage": "npm run dev --workspace=services/storage",
-    "dev:mailbox": "npm run dev --workspace=services/mailbox"
+    "dev:storage": "npm run dev --workspace=services/storage"
   },
   "overrides": {
     "@tiptap/core": "3.35.3",

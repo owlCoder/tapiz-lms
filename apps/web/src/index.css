@@ -3,7 +3,6 @@
 @import "@stative/ui/tailwind-theme.css";
 @import "./shared/styles/fullscreen-motion.css";
 @import "./css/news.css";
-@import "./css/mail.css";
 @import "./css/admin-tables.css";
 @import "./css/finder-motion.css";
 @source "./**/*.{ts,tsx}";
