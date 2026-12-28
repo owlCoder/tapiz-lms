@@ -104,8 +104,9 @@ and the strip of the last 40 checks.
 
 ## Logo
 
-The letter T built of five week blocks, the last one in the light accent, on an ink tile.
-Source: `apps/web/public/icon.svg`; in React use `LmsMark`, whose last block follows the chosen accent.
+An open book whose two pages also read as a check mark, in one colour on a tile: white on ink, and
+inverted in the dark theme. Source: `apps/web/public/icon.svg`; in React use `LmsMark`. Mail uses
+`public/email-logo.png`, rendered by `apps/web/scripts/generate-og-image.mjs`.
 
 ## Text
 

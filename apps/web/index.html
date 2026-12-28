@@ -28,8 +28,9 @@
         var dark = false;
         try {
           var mode = localStorage.getItem("ev-theme");
+          // With no choice stored the system setting decides.
           dark = mode === "dark" || (
-            mode === "auto" &&
+            mode !== "light" &&
             window.matchMedia("(prefers-color-scheme: dark)").matches
           );
         } catch (_) {
@@ -134,8 +135,8 @@
         height: 56px;
       }
 
-      /* The ink tile needs an edge on the dark page. */
-      html.dark .boot-splash__mark { border-radius: 14px; box-shadow: 0 0 0 1px #2e3033; }
+      /* Inverted on the dark page, where an ink tile would disappear. */
+      html.dark { --lms-mark-tile: #fff; --lms-mark-glyph: #101112; }
 
       .boot-splash__word {
         font-size: 1.25rem;
@@ -194,7 +195,7 @@
 
     <!-- Icons -->
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
   </head>
@@ -202,7 +203,7 @@
     <div class="boot-splash" id="boot-splash" role="status" aria-live="polite" aria-label="Tapiz LMS se učitava">
       <div class="boot-splash__content">
         <div class="boot-splash__brandrow" aria-hidden="true">
-          <svg class="boot-splash__mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="12" fill="#101112"/><rect x="9" y="11" width="9" height="7.5" rx="2.6" fill="#fff"/><rect x="19.5" y="11" width="9" height="7.5" rx="2.6" fill="#fff"/><rect x="30" y="11" width="9" height="7.5" rx="2.6" fill="#fff"/><rect x="19.5" y="20.25" width="9" height="7.5" rx="2.6" fill="#fff"/><rect x="19.5" y="29.5" width="9" height="7.5" rx="2.6" fill="#b4cae6"/></svg>
+          <svg class="boot-splash__mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="var(--lms-mark-tile, #101112)"/><g fill="var(--lms-mark-glyph, #fff)" stroke="var(--lms-mark-glyph, #fff)" stroke-width="2.4" stroke-linejoin="round"><path d="M8.5 30C16 28 22.5 30.5 28.8 35.8V54.5C22.5 50 16 48.5 8.5 49.3Z"/><path d="M35.2 35.8C40 24.5 47 15.5 55.5 11.5V30.5C47 34.5 40 43 35.2 54.5Z"/></g></svg>
           <span class="boot-splash__word">Tapiz LMS</span>
         </div>
         <div class="boot-splash__bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>

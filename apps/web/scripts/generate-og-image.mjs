@@ -1,4 +1,5 @@
-// Renders public/og-image.png (the 1200x630 social preview). Run: node scripts/generate-og-image.mjs
+// Renders the raster copies of public/icon.svg: og-image.png (the 1200x630 social preview),
+// email-logo.png (mail clients drop SVG) and apple-touch-icon.png. Run: node scripts/generate-og-image.mjs
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
@@ -29,4 +30,14 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(html);
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: new URL("../public/og-image.png", import.meta.url).pathname });
+
+const icon = readFileSync(new URL("../public/icon.svg", import.meta.url), "utf8");
+async function raster(name, size, svg, transparent) {
+  await page.setViewportSize({ width: size, height: size });
+  await page.setContent(`<style>body{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`);
+  await page.screenshot({ path: new URL(`../public/${name}`, import.meta.url).pathname, omitBackground: transparent });
+}
+// Twice the 40px it is shown at. The home screen icon stays square: iOS rounds it itself.
+await raster("email-logo.png", 80, icon, true);
+await raster("apple-touch-icon.png", 180, icon.replace(' rx="15"', ""), false);
 await browser.close();

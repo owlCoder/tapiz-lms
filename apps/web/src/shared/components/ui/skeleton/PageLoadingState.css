@@ -29,17 +29,11 @@
 }
 
 .tapiz-loader__mark path {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: tapiz-loader-trace 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  animation: tapiz-loader-page 1.6s ease-in-out infinite;
 }
 
-.tapiz-loader__mark path:nth-of-type(n + 3) {
-  animation-delay: 0.16s;
-}
-
-.tapiz-loader__mark path:nth-of-type(n + 5) {
-  animation-delay: 0.32s;
+.tapiz-loader__mark path:nth-of-type(2) {
+  animation-delay: 0.25s;
 }
 
 .tapiz-loader__label {
@@ -126,10 +120,9 @@
   border-radius: 1rem;
 }
 
-@keyframes tapiz-loader-trace {
-  0% { stroke-dashoffset: 100; }
-  42%, 62% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: -100; }
+@keyframes tapiz-loader-page {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
 }
 
 @keyframes tapiz-loader-rise {
@@ -156,18 +149,12 @@
     animation: none;
   }
 
-  .tapiz-loader__mark path {
-    stroke-dashoffset: 0;
-  }
-
   .tapiz-loader__progress > span {
     left: 33%;
   }
 }
 
-/* The in-app "reduce motion" setting shortens every animation to ~0ms, which would leave the
-   traced mark at its undrawn start; show it whole and still instead. */
+/* The in-app "reduce motion" setting shortens every animation to ~0ms; show the mark whole. */
 html.a11y-reduce-motion .tapiz-loader__mark path {
   animation: none !important;
-  stroke-dashoffset: 0;
 }
