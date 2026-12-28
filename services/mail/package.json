@@ -1,7 +1,7 @@
 {
   "name": "tapiz-mail-service",
   "version": "2.0.0",
-  "description": "Tapiz mail service — Hono + TypeScript",
+  "description": "Tapiz mail service \u2014 Hono + TypeScript",
   "scripts": {
     "predev": "npm run build --workspace=@stative/service-kit",
     "dev": "nodemon --exec ts-node --project tsconfig.json src/index.ts",
@@ -22,7 +22,7 @@
     "hono": "^4.13.28",
     "hono-rate-limiter": "^0.5.3",
     "ioredis": "^5.10.1",
-    "nodemailer": "^8.0.7"
+    "nodemailer": "^11.4.1"
   },
   "devDependencies": {
     "@types/node": "^25.8.0",

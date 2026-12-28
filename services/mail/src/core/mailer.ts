@@ -29,8 +29,12 @@ export function getTransporter(): Transporter {
 }
 
 // Read at call time so Vercel env vars are guaranteed to be injected.
+// Always the bare address: callers add their own display name, and nodemailer refuses a sender
+// such as `"Name" <Name <a@b.c>>`, which is what a "Name <a@b.c>" value in SMTP_FROM would produce.
 export function getSmtpFrom(): string {
-  return process.env.SMTP_FROM ?? process.env.SMTP_USER ?? "noreply@stative.nl";
+  const configured = process.env.SMTP_FROM?.trim() || process.env.SMTP_USER?.trim() || "noreply@stative.nl";
+  const inBrackets = /<([^<>]*)>/.exec(configured)?.[1];
+  return (inBrackets ?? configured).replace(/["']/g, "").trim();
 }
 
 export async function verifySmtp(
