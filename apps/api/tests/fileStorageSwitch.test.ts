@@ -113,12 +113,12 @@ function attachments(storage: object, rows: Array<{ fileId: string; material_id:
 
 test("switched off: material files cannot be removed, also not by deleting the material", async () => {
   const { service, deleted } = attachments({ disabled: true }, [{ fileId: "f1", material_id: 2 }]);
-  for (const result of [await service.delete(OWNER, 2, 9), await service.deleteAllForMaterial(2)]) {
+  for (const result of [await service.delete(OWNER, 2, 9), await service.prepareFileCleanup(2)]) {
     assert.ok(!result.ok);
     assert.equal(result.error.code, MessageCode.FILE_STORAGE_UNAVAILABLE);
   }
   assert.deepEqual(deleted, []);
-  assert.ok((await attachments({ disabled: true }, []).service.deleteAllForMaterial(2)).ok, "no files, nothing to protect");
+  assert.ok((await attachments({ disabled: true }, []).service.prepareFileCleanup(2)).ok, "no files, nothing to protect");
 });
 
 test("a file that storage no longer has keeps its record", async () => {

@@ -48,36 +48,31 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
   }
 
   async deleteActivity(assistantId: number, activityId: number): Promise<Result<void>> {
-    // Cleanup attachments + every student's submission files from storage —
-    // the DB cascade (activity_submissions → practical_activities, then
-    // submission_files → activity_submissions) removes all of these rows the
-    // moment the activity row is deleted, so storage must be cleaned up first
-    // or those files become permanent orphans on R2/MinIO.
+    // The file list (attachments and every student's submission) has to be read before the DB delete,
+    // because the cascade removes those rows. The files are removed only once the activity is gone,
+    // so a refused delete keeps them.
     const attachResult = await this.repo.findAttachmentsByActivity(activityId);
     const submissionFilesResult = await this.repo.findAllSubmissionFilesByActivity(activityId);
-    const hasAttachments = attachResult.ok && attachResult.value.length > 0;
-    const hasSubmissionFiles = submissionFilesResult.ok && submissionFilesResult.value.length > 0;
+    const fileIds = [
+      ...(attachResult.ok ? attachResult.value.map(a => a.fileId) : []),
+      ...(submissionFilesResult.ok ? submissionFilesResult.value.map(f => f.fileId) : []),
+    ];
     if (this.storage.disabled) {
       // The cascade would delete the file records, the only trace of what students handed in.
       if (!attachResult.ok) return attachResult;
       if (!submissionFilesResult.ok) return submissionFilesResult;
-      if (hasAttachments || hasSubmissionFiles) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+      if (fileIds.length > 0) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
     }
-    if (hasAttachments || hasSubmissionFiles) {
-      const activityResult = await this.repo.findById(activityId);
-      if (activityResult.ok && activityResult.value) {
-        const scope = await this.scopeResolver.resolveSubjectScope(activityResult.value.subject_id);
-        const fileIds = [
-          ...(hasAttachments ? attachResult.value.map(a => a.fileId) : []),
-          ...(hasSubmissionFiles ? submissionFilesResult.value.map(f => f.fileId) : []),
-        ];
-        await Promise.allSettled(fileIds.map(fileId => this.storage.delete(fileId, scope)));
-      }
-    }
+    // The scope comes from the activity's subject, so it is resolved while the row still exists.
+    const activityResult = fileIds.length > 0 ? await this.repo.findById(activityId) : null;
+    const scope = activityResult?.ok && activityResult.value
+      ? await this.scopeResolver.resolveSubjectScope(activityResult.value.subject_id)
+      : null;
 
     const result = await this.repo.delete(activityId, assistantId);
     if (!result.ok) return result;
     if (!result.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
+    if (scope) await Promise.allSettled(fileIds.map(fileId => this.storage.delete(fileId, scope)));
     return Ok(undefined);
   }
 

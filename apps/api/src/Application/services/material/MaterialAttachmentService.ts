@@ -62,19 +62,22 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     return this.attachmentRepo.create(materialId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
   }
 
-  async deleteAllForMaterial(materialId: number): Promise<Result<void>> {
+  async prepareFileCleanup(materialId: number): Promise<Result<() => Promise<void>>> {
+    const nothing = async () => {};
     const result = await this.attachmentRepo.findByMaterial(materialId);
     if (this.storage.disabled) {
       // Deleting the material would take the attachment records with it.
       if (!result.ok) return result;
-      return result.value.length > 0 ? ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE) : Ok(undefined);
+      return result.value.length > 0 ? ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE) : Ok(nothing);
     }
-    if (!result.ok) return Ok(undefined);
+    if (!result.ok || result.value.length === 0) return Ok(nothing);
     const materialResult = await this.materialRepo.findById(materialId);
-    if (!materialResult.ok || !materialResult.value) return Ok(undefined);
+    if (!materialResult.ok || !materialResult.value) return Ok(nothing);
     const scope = await this.scopeResolver.resolveSubjectScope(materialResult.value.subject_id);
-    await Promise.allSettled(result.value.map((a) => this.storage.delete(a.fileId, scope)));
-    return Ok(undefined);
+    const files = result.value;
+    return Ok(async () => {
+      await Promise.allSettled(files.map((a) => this.storage.delete(a.fileId, scope)));
+    });
   }
 
   async delete(assistantId: number, materialId: number, attachmentId: number): Promise<Result<void>> {

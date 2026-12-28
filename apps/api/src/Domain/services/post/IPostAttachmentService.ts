@@ -5,6 +5,10 @@ export interface IPostAttachmentService {
   upload(assistantId: number, postId: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<PostAttachment>>;
   delete(assistantId: number, postId: number, attachmentId: number): Promise<Result<void>>;
   getDownloadUrl(attachmentId: number): Promise<Result<string>>;
-  /** Best-effort storage cleanup for every attachment of a post — call before deleting the post row (DB cascade removes attachment rows, so storage files must be cleaned up first). */
-  deleteAllForPost(postId: number): Promise<Result<void>>;
+  /**
+   * Reads which files a post holds, before the DB cascade removes the attachment rows, and returns
+   * the storage cleanup. Run it only after the post row is really gone: the delete query is what
+   * decides whether the caller may remove it.
+   */
+  prepareFileCleanup(postId: number): Promise<Result<() => Promise<void>>>;
 }

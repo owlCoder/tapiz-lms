@@ -66,17 +66,14 @@ export class MaterialService implements IMaterialService {
 
   async delete(assistantId: number, id: number): Promise<Result<void>> {
     const existing = await this.base.getById(id, { id: assistantId, role: "assistant" });
-    // Never touch storage until the ownership-aware read succeeds. `deleteAllForMaterial`
-    // intentionally has no caller parameter, so calling it after a forbidden/not-found result
-    // would let an assistant delete another material's files even though the DB delete returns 403.
     if (!existing.ok) return existing;
-    // Must read + delete storage files BEFORE the DB delete below: the DB
-    // cascade (material_attachments.material_id → materials.id) removes the
-    // attachment rows the moment the material row is deleted, so there would
-    // be nothing left telling us which R2/MinIO files to clean up.
-    const cleared = await this.attachment.deleteAllForMaterial(id);
-    if (!cleared.ok) return cleared;
+    // The file list has to be read before the DB delete (the cascade removes the attachment rows),
+    // but the files are removed only once the row is gone. A co-assistant can read a material they
+    // cannot delete, so the read above is not enough to touch storage.
+    const cleanup = await this.attachment.prepareFileCleanup(id);
+    if (!cleanup.ok) return cleanup;
     const result = await this.base.delete(assistantId, id);
+    if (result.ok) await cleanup.value();
     if (result.ok) {
       const subjectId = existing.value.subject_id;
       const entityTitle = existing.value.title;

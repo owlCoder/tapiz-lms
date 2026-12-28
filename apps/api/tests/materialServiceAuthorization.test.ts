@@ -19,7 +19,7 @@ test("MaterialService.delete does not touch storage when the caller cannot read 
     },
   } as unknown as IMaterialBaseService;
   const attachment = {
-    deleteAllForMaterial: async () => {
+    prepareFileCleanup: async () => {
       storageDeleteCalled = true;
     },
   } as unknown as IMaterialAttachmentService;

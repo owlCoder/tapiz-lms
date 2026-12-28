@@ -60,19 +60,22 @@ export class PostAttachmentService implements IPostAttachmentService {
     return this.attachmentRepo.create(postId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
   }
 
-  async deleteAllForPost(postId: number): Promise<Result<void>> {
+  async prepareFileCleanup(postId: number): Promise<Result<() => Promise<void>>> {
+    const nothing = async () => {};
     const result = await this.attachmentRepo.findByPost(postId);
     if (this.storage.disabled) {
       // Deleting the post would take the attachment records with it.
       if (!result.ok) return result;
-      return result.value.length > 0 ? ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE) : Ok(undefined);
+      return result.value.length > 0 ? ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE) : Ok(nothing);
     }
-    if (!result.ok) return Ok(undefined);
+    if (!result.ok || result.value.length === 0) return Ok(nothing);
     const postResult = await this.postRepo.findById(postId, null);
-    if (!postResult.ok || !postResult.value) return Ok(undefined);
+    if (!postResult.ok || !postResult.value) return Ok(nothing);
     const scope = await this.scopeResolver.resolveSubjectScope(postResult.value.subject_id);
-    await Promise.allSettled(result.value.map((a) => this.storage.delete(a.fileId, scope)));
-    return Ok(undefined);
+    const files = result.value;
+    return Ok(async () => {
+      await Promise.allSettled(files.map((a) => this.storage.delete(a.fileId, scope)));
+    });
   }
 
   async delete(assistantId: number, postId: number, attachmentId: number): Promise<Result<void>> {

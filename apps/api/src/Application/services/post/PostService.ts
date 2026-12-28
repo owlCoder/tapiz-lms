@@ -53,13 +53,12 @@ export class PostService implements IPostService {
 
   async delete(assistantId: number, id: number): Promise<Result<void>> {
     const existing = await this.base.getById(id, null);
-    // Must read + delete storage files BEFORE the DB delete below: the DB
-    // cascade (post_attachments.post_id → posts.id) removes the attachment
-    // rows the moment the post row is deleted, so there would be nothing
-    // left telling us which R2/MinIO files to clean up.
-    const cleared = await this.attachment.deleteAllForPost(id);
-    if (!cleared.ok) return cleared;
+    // The file list has to be read before the DB delete (the cascade removes the attachment rows),
+    // but the files are removed only once the row is gone, so a refused delete keeps them.
+    const cleanup = await this.attachment.prepareFileCleanup(id);
+    if (!cleanup.ok) return cleanup;
     const result = await this.base.delete(assistantId, id);
+    if (result.ok) await cleanup.value();
     if (result.ok) {
       const subjectId = existing.ok ? existing.value.subject_id : undefined;
       const entityTitle = existing.ok ? existing.value.title : undefined;
