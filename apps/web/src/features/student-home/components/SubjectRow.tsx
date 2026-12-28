@@ -5,7 +5,7 @@ import type { SubjectPoints } from "../hooks/useSubjectPoints";
 import { isUnderCondition, type SubjectAttendance } from "../models/attendanceStanding";
 
 export interface SubjectRowProps {
-  subject: { id: number; name: string };
+  subject: { id: number; name: string; academicYear: string };
   /** Null while it loads or when it cannot be loaded. */
   attendance: SubjectAttendance | null;
   points: SubjectPoints;
@@ -22,11 +22,14 @@ export function SubjectRow({ subject, attendance, points }: SubjectRowProps) {
     <li className="border-t border-(--tapiz-card-border)">
       <Link to={`/dashboard?subjectId=${subject.id}`} className="flex flex-col gap-2 px-4 py-3 hover:bg-(--tapiz-bg-soft)" title={t("studentHome.subjects.open", { subject: subject.name })}>
         <span className="flex items-baseline justify-between gap-3">
-          <span className="min-w-0 truncate text-sm font-semibold text-txt-1">{subject.name}</span>
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate text-sm font-semibold text-txt-1">{subject.name}</span>
+            {subject.academicYear && <span className="text-xs tabular-nums text-txt-3">{subject.academicYear}</span>}
+          </span>
           <span className="font-mono text-lg font-semibold tabular-nums">{attendance?.pct == null ? "–" : `${attendance.pct}%`}</span>
         </span>
         <span aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-ink-300">
-          <span className="block h-full rounded-full bg-txt-1" style={{ width: `${attendance?.pct ?? 0}%` }} />
+          <span className="block h-full rounded-full bg-txt-1 transition-[width] duration-300" style={{ width: `${attendance?.pct ?? 0}%` }} />
         </span>
         {attendance && (
           <span className={`text-xs first-letter:uppercase ${bad ? "font-semibold text-signal-400" : "text-txt-3"}`}>

@@ -23,5 +23,5 @@ export function MobileNavIcon({ icon, locked, sizeClassName, active = false, pil
   );
   if (!pill) return glyph;
   const fill = active ? "bg-(--tapiz-accent)" : featured ? "bg-txt-1" : "";
-  return <span className={`flex h-7 w-12 items-center justify-center rounded-full ${fill}`}>{glyph}</span>;
+  return <span className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-200 ${fill}`}>{glyph}</span>;
 }

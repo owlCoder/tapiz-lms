@@ -65,14 +65,14 @@
   --radius-full: 9999px;
 
   /* Animations: kept identical to theme.css (editorial easing, entrances fill `backwards`). */
-  --animate-fade-in-up: fade-in-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-fade-in-up: fade-in-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-fade-in-down: fade-in-down 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-fade-in: fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-fade-out: fade-out 0.25s ease both;
   --animate-count-up: count-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-slide-in-right: slide-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-slide-in-left: slide-in-left 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  --animate-scale-in: scale-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-scale-in: scale-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-progress-fill: progress-fill 1s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
   --animate-shake: shake 0.4s ease both;

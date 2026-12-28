@@ -100,6 +100,8 @@
 }
 
 html.dark {
+  --lms-mark-tile: #fff;
+  --lms-mark-glyph: #101112;
   --chart-grid-color: rgba(161, 161, 170, 0.12);
   --chart-axis-color: rgba(161, 161, 170, 0.62);
 }
@@ -466,4 +468,14 @@ html[data-density="compact"] [data-app-route-content] > .space-y-5 > :not(:last-
     border-color: #cbd5e1;
     color: #0f172a;
   }
+}
+
+/* A new page only fades in. Moving the whole container made its own rows move twice, and a transform
+   here would also drag every fixed element inside it along while it runs. */
+.app-route { animation: tapiz-appear 180ms var(--tapiz-ease) backwards; }
+.app-sheet { animation: tapiz-sheet-up 280ms var(--tapiz-ease) backwards; }
+html { -webkit-tap-highlight-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-route, .app-sheet { animation: none; }
 }

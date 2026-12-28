@@ -175,6 +175,7 @@ export default function StudentSubjectView() {
       </Link>
       <SubjectHeader
         name={subjectName}
+        academicYear={selectedSubject?.academicYear}
         attendancePct={ready ? overallAttendancePct : null}
         perTypeDataList={perTypeDataList}
       />

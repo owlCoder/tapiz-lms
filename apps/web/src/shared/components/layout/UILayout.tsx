@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../i18n/useNamespace';
 // Main app shell - one top bar with section menus on wide screens, bottom bar on phones and tablets.
-import { ReactNode, Suspense, lazy, useState, useEffect, useCallback, useRef } from "react";
+import { ReactNode, Suspense, lazy, useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import { CommandPalette } from "../../../features/search";
 import { useCommandPalette } from "../../../features/search";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -78,8 +78,9 @@ export default function Layout({
     return keepTokenFreshForUnload();
   }, [user]);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
+  // Before the new page paints: scrolling afterwards shows it at the old position and then jumps.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname]);
 
   const activeTo = findActiveItem(navItems, location.pathname)?.to;
@@ -120,7 +121,7 @@ export default function Layout({
 
       {/* One main element for every screen size, so ids and effects exist only once. */}
       <main ref={mainRef} id="sadrzaj" tabIndex={-1} className={`app-main flex-1 ${wide ? "max-w-screen-2xl" : "max-w-6xl"}`}>
-        <div key={location.pathname} data-app-route-content="true" className="animate-fade-in-up">
+        <div key={location.pathname} data-app-route-content="true" className="app-route">
           {children}
         </div>
       </main>
