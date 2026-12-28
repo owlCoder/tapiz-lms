@@ -53,7 +53,8 @@ export function DisplayBlock() {
           size="xs"
           activeId={a11y.fontScale}
           onChange={(id) => a11y.setFontScale(id as A11yFontScale)}
-          items={FONT_SIZES.map(({ id, size }) => ({ id, icon: <span aria-hidden="true" className={`font-bold ${size}`}>A</span>, label: <span className="sr-only">{t(`accessibility.font.${id}`)}</span> }))}
+          iconOnly
+          items={FONT_SIZES.map(({ id, size }) => ({ id, icon: <span aria-hidden="true" className={`font-bold ${size}`}>A</span>, label: t(`accessibility.font.${id}`) }))}
         />
       </SettingLine>
       <SettingLine label={t("overview.compact")} hint={t("appearance.densityDesc")}>

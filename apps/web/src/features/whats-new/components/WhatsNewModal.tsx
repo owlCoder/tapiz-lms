@@ -68,6 +68,8 @@ export function WhatsNewModal({ forceOpen = false, onForceOpenHandled }: WhatsNe
       icon={<Megaphone size={18} />}
       size="xl"
       footer={footer}
+      xShown
+      closeLabel={t("common:common.close")}
     >
       {highlight ? (
         <>

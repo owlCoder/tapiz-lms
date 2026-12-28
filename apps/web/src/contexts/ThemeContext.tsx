@@ -24,7 +24,7 @@ type VTDocument = Document & {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [themeMode, setThemeModeState] = useState<ThemeMode>(() => {
-    return themeModeSchema.catch("light").parse(localStorage.getItem("ev-theme"));
+    return themeModeSchema.catch("auto").parse(localStorage.getItem("ev-theme"));
   });
   const [theme, setThemeState] = useState<Theme>(() => resolveTheme(themeMode));
 

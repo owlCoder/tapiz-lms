@@ -64,7 +64,7 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize, l
           disabled={page === 1}
           title={copy.prevTitle}
           aria-label={copy.prev}
-          className="flex items-center rounded-sm border border-border px-2 py-1.5 text-txt-3 transition-colors hover:border-border-hi hover:text-txt-1 disabled:cursor-not-allowed disabled:opacity-30"
+          className="flex items-center justify-center rounded-sm border border-border px-2 py-1.5 pointer-coarse:h-9 pointer-coarse:w-9 text-txt-3 transition-colors hover:border-border-hi hover:text-txt-1 disabled:cursor-not-allowed disabled:opacity-30"
         >
           <ChevronLeft size={12} />
         </button>
@@ -80,7 +80,7 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize, l
                 key={entry}
                 type="button"
                 onClick={() => onChange(entry)}
-                className={`h-7 w-7 rounded-sm border text-xs font-medium transition-colors ${
+                className={`h-7 w-7 pointer-coarse:h-9 pointer-coarse:w-9 rounded-sm border text-xs font-medium transition-colors ${
                   page === entry
                     ? "border-(--tapiz-selected) bg-(--tapiz-selected) text-(--tapiz-selected-fg)"
                     : "border-border text-txt-3 hover:border-border-hi hover:text-txt-1"
@@ -98,7 +98,7 @@ export function Pagination({ page, totalPages, onChange, totalItems, pageSize, l
           disabled={page >= totalPages}
           title={copy.nextTitle}
           aria-label={copy.next}
-          className="flex items-center rounded-sm border border-border px-2 py-1.5 text-txt-3 transition-colors hover:border-border-hi hover:text-txt-1 disabled:cursor-not-allowed disabled:opacity-30"
+          className="flex items-center justify-center rounded-sm border border-border px-2 py-1.5 pointer-coarse:h-9 pointer-coarse:w-9 text-txt-3 transition-colors hover:border-border-hi hover:text-txt-1 disabled:cursor-not-allowed disabled:opacity-30"
         >
           <ChevronRight size={12} />
         </button>

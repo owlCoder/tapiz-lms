@@ -16,6 +16,8 @@ export interface SegmentedTabsProps extends BaseProps {
   onChange: (id: string) => void;
   size?: "xs" | "sm" | "md";
   buttonClassName?: string;
+  /** Only the icons show; each label is still read out. */
+  iconOnly?: boolean;
 }
 
 const sizeClasses = {
@@ -31,6 +33,7 @@ export function SegmentedTabs({
   size = "sm",
   className = "",
   buttonClassName = "",
+  iconOnly = false,
 }: SegmentedTabsProps) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -102,7 +105,8 @@ export function SegmentedTabs({
                 {item.icon}
               </span>
             ) : null}
-            <span className="flex items-center gap-2.5">{item.label}</span>
+            {/* A visually hidden label must not take a gap, or the icon sits off centre. */}
+            <span className={iconOnly ? "sr-only" : "flex items-center gap-2.5"}>{item.label}</span>
             {item.badge ? (
               <span
                 className={`inline-flex min-w-7 items-center justify-center rounded-full border px-1.5 py-0.5 text-xs font-semibold tabular-nums ${

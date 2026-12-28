@@ -21,10 +21,11 @@ export function AccountThemeRow() {
       <span className="app-account-end">
         <SegmentedTabs
           size="xs"
-          buttonClassName="gap-0! px-2.5"
+          iconOnly
+          buttonClassName="px-2.5"
           activeId={themeMode}
           onChange={(id) => setThemeMode(id as ThemeMode)}
-          items={THEMES.map(({ id, icon }) => ({ id, icon, label: <span className="sr-only">{t(`theme.${id}`)}</span> }))}
+          items={THEMES.map(({ id, icon }) => ({ id, icon, label: t(`theme.${id}`) }))}
         />
       </span>
     </div>

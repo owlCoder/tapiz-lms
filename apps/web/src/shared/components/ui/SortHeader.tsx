@@ -18,7 +18,7 @@ export function SortHeader<K extends string>({ column, sort, onSort, children, c
       type="button"
       aria-pressed={active}
       onClick={() => onSort({ key: column, descending: active && !sort.descending })}
-      className={`inline-flex cursor-pointer items-center gap-1 text-2xs font-semibold uppercase tracking-wide hover:text-txt-1 ${active ? "text-txt-1" : "text-txt-3"} ${className}`}
+      className={`inline-flex cursor-pointer pointer-coarse:min-h-8 items-center gap-1 text-2xs font-semibold uppercase tracking-wide hover:text-txt-1 ${active ? "text-txt-1" : "text-txt-3"} ${className}`}
     >
       {children}
       <Icon size={12} />

@@ -9,7 +9,6 @@ export function MakerLine({ className = "", rights = false }: { className?: stri
   return (
     <p className={`m-0 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-balance text-txt-3 ${className}`.trim()}>
       <PoweredBy />
-      {!rights && <span aria-hidden="true">·</span>}
       <span>{rights ? `© ${year}. ${t("footer.rights")}` : `© ${year}`}</span>
     </p>
   );

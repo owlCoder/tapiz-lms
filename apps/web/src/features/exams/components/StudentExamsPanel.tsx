@@ -1,27 +1,15 @@
 import { useMemo, useState } from "react";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import type { ApiErrorBody } from "@tapizlabs/sdk/contracts";
 import type { StudentExamTerm } from "@tapizlabs/sdk/exams";
 import { Calendar, Clock, ConfirmDialog, EmptyState, Panel, X } from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
-import { useApiError } from "../../../shared/hooks/useApiError";
+import { getApiErrorCode, useApiError } from "../../../shared/hooks/useApiError";
 import { useMyExamTerms, useRegisterExam, useUnregisterExam } from "../hooks/useExams";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { StudentExamRow } from "./StudentExamRow";
 
 const PAGE_SIZE = 5;
-
-interface ApiErrorLike {
-  response?: { data?: ApiErrorBody };
-}
-
-function readErrorCode(error: unknown): string | undefined {
-  if (error && typeof error === "object" && "response" in error) {
-    return (error as ApiErrorLike).response?.data?.code;
-  }
-  return undefined;
-}
 
 interface StudentExamsPanelProps {
   /** When set, only terms of this subject are shown (dashboard per-subject tab). */
@@ -61,7 +49,7 @@ export function StudentExamsPanel({ subjectId, initialTermId }: StudentExamsPane
           setConflictTerm(null);
         },
         onError: (err) => {
-          if (readErrorCode(err) === "EXAM_TIME_CONFLICT") {
+          if (getApiErrorCode(err) === "EXAM_TIME_CONFLICT") {
             setConflictMessage(resolveApiError(err));
             setConflictTerm(term);
             return;

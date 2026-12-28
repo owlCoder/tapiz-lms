@@ -11,6 +11,8 @@
   background: var(--color-ink-200);
   border-bottom: 1px solid var(--color-border);
 }
+/* Sticky table headers reach z-40; an open menu of the bar has to stay above them, under dialogs. */
+.app-top-bar:has([aria-expanded="true"]) { z-index: 45; }
 
 .app-brand {
   display: inline-flex;

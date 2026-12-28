@@ -4,6 +4,7 @@ import { materialService } from "@tapizlabs/sdk/materials";
 import { Button } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
+import { getApiErrorStatus } from "../../../shared/hooks/apiErrorDetails";
 
 interface DownloadArchiveButtonProps {
   subjectId: number;
@@ -29,7 +30,7 @@ export function DownloadArchiveButton({ subjectId }: DownloadArchiveButtonProps)
       URL.revokeObjectURL(url);
     } catch (err) {
       // Error body arrives as a Blob (responseType: "blob"), so no structured code - 404 means "no attachments".
-      const status = (err as { response?: { status?: number } }).response?.status;
+      const status = getApiErrorStatus(err);
       showToast(status === 404 ? t("materials.archiveEmpty") : t("materials.archiveError"), false);
     } finally {
       setDownloading(false);

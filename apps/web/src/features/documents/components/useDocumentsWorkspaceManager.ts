@@ -16,6 +16,7 @@ import type { DocumentTreeActions } from "./tree/documentTreeTypes";
 import type { DocumentConfirmDialogState, DocumentNameDialogState } from "./DocumentActionDialogs";
 import { facultyTemplateIdFrom, getDocumentTemplate } from "../templates/documentTemplates";
 import { documentTemplatesKey, fetchDocumentTemplate } from "../hooks/useDocumentTemplates";
+import { getApiErrorStatus } from "../../../shared/hooks/apiErrorDetails";
 
 /** Share dialog target: a document or a folder, both sharable by the owner. */
 export interface ShareTarget {
@@ -257,7 +258,7 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
              * error toast, so rethrowing would show two. 409 means the faculty already has a
              * template by this name, which is worth saying plainly.
              */
-            const status = (error as { response?: { status?: number } }).response?.status;
+            const status = getApiErrorStatus(error);
             showToast(
               status === 409 ? t("templates.saveAsDuplicate") : t("errors.generic"),
               false,

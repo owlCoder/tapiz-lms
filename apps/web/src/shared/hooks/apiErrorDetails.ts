@@ -1,8 +1,11 @@
 import type { ApiErrorBody } from "@tapizlabs/sdk/contracts";
 
-interface ApiErrorLike { code?: string; message?: string; details?: unknown; response?: { status?: number; data?: ApiErrorBody }; }
+// The SDK throws TapizApiError (`status`, `code`, `details`); `response` covers plain axios errors.
+interface ApiErrorLike { status?: number; code?: string; message?: string; details?: unknown; response?: { status?: number; data?: ApiErrorBody }; }
 export function getApiErrorStatus(error: unknown): number | undefined {
-  return error && typeof error === "object" && "response" in error ? (error as ApiErrorLike).response?.status : undefined;
+  if (!error || typeof error !== "object") return undefined;
+  const value = error as ApiErrorLike;
+  return value.status ?? value.response?.status;
 }
 export function getApiErrorMessage(error: unknown): string | null {
   if (!error || typeof error !== "object") return null;

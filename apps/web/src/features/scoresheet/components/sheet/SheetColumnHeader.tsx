@@ -122,7 +122,7 @@ export const ColHeader = memo(({
             <button
               onClick={() => setMenu(v => !v)}
               aria-label={t("columnOptions")}
-              className="sheet-head-button flex h-5 w-5 items-center justify-center rounded"
+              className="sheet-head-button flex h-5 w-5 pointer-coarse:h-7 pointer-coarse:w-7 items-center justify-center rounded"
             >
               <ChevronDown size={13} />
             </button>

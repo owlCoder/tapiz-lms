@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { materialService } from "@tapizlabs/sdk/materials";
 import { env } from "../../../../lib/env";
 import type { AttachmentDownloadState, PublicMaterialDetail, PublicMaterialStatus } from "./types";
+import { getApiErrorStatus } from "../../../../shared/hooks/apiErrorDetails";
 
 interface UsePublicMaterialViewManagerParams {
   token: string | undefined;
@@ -17,7 +18,7 @@ export function usePublicMaterialViewManager({ token }: UsePublicMaterialViewMan
     materialService.getPublicMaterial(token)
       .then((r) => { setMaterial(r.data); setStatus("ok"); })
       .catch((err) => {
-        setStatus(err?.response?.status === 410 ? "expired" : "notfound");
+        setStatus(getApiErrorStatus(err) === 410 ? "expired" : "notfound");
       });
   }, [token]);
 
