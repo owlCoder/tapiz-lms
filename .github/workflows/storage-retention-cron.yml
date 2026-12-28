@@ -4,9 +4,12 @@ name: Storage retention cron
 # (Tapiz Storage v2 lifecycle/retention policy). Vercel Hobby nema sub-dnevni
 # cron, pa ovo radi GitHub Actions (jednom dnevno) — isti obrazac kao
 # tapiz-sentinel/.github/workflows/retention-cron.yml.
+# Raspored je isključen: workflow je u repou tapiz-services bio ručno ugašen, a u
+# ovom repou bi se posle push-a sam uključio. Za uključivanje vrati `schedule`
+# i postavi vars.STORAGE_URL i secrets.STORAGE_CRON_SECRET u ovom repou.
+#   schedule:
+#     - cron: "5 3 * * *" # svaki dan u 03:05 UTC
 on:
-  schedule:
-    - cron: "5 3 * * *" # svaki dan u 03:05 UTC
   workflow_dispatch: {} # ručno pokretanje iz Actions taba
 
 concurrency:
