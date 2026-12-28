@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target":           "ES2022",
+    "module":           "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib":              ["ES2022"],
+    "outDir":           "./dist",
+    "rootDir":          ".",
+    "strict":           true,
+    "esModuleInterop":  true,
+    "skipLibCheck":     true,
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*", "api/**/*"],
+  // Tests and dev tooling are typechecked by `npm run typecheck` (which uses tsconfig.test.json)
+  // but never emitted: `dist/` is the deployed artifact and must not carry the suite, its fake
+  // transporter, or the local gallery generator.
+  "exclude": ["node_modules", "dist", "src/**/*.test.ts", "src/test", "src/tools"]
+}

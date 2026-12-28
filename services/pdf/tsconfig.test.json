@@ -1,0 +1,9 @@
+/*
+ * Typecheck-only config: same compiler options as the build, but it also pulls in the test suite
+ * (which `tsconfig.json` excludes so the suite never lands in the deployed `dist/`).
+ */
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/**/*", "api/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

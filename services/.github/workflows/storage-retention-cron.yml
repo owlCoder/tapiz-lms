@@ -1,0 +1,31 @@
+name: Storage retention cron
+
+# Briše fajlove starije od 365 dana i audit log zapise starije od 30 dana
+# (Tapiz Storage v2 lifecycle/retention policy). Vercel Hobby nema sub-dnevni
+# cron, pa ovo radi GitHub Actions (jednom dnevno) — isti obrazac kao
+# tapiz-sentinel/.github/workflows/retention-cron.yml.
+on:
+  schedule:
+    - cron: "5 3 * * *" # svaki dan u 03:05 UTC
+  workflow_dispatch: {} # ručno pokretanje iz Actions taba
+
+concurrency:
+  group: storage-retention-cron
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hit storage jobs-tick endpoint
+        env:
+          STORAGE_URL: ${{ vars.STORAGE_URL }}
+          CRON_SECRET: ${{ secrets.STORAGE_CRON_SECRET }}
+        run: |
+          URL="${STORAGE_URL:-https://storage.tapiz.site}/internal/jobs/tick"
+          echo "POST $URL"
+          code=$(curl -sS -X POST -o /tmp/out.txt -w "%{http_code}" \
+            -H "x-cron-secret: ${CRON_SECRET}" "$URL")
+          echo "HTTP $code"
+          cat /tmp/out.txt
+          [ "$code" = "200" ]
