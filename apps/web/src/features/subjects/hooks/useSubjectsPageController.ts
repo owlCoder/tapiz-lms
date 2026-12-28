@@ -206,6 +206,12 @@ export function useSubjectsPageController() {
     showToast(t("toasts.created"), true);
   };
 
+  /** The next year of a course: the list may already hold it from a refetch. */
+  const handleYearCreated = (subject: Subject) => {
+    queryClient.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => [...(prev ?? []).filter((item) => item.id !== subject.id), subject]);
+    selectSubject(subject);
+  };
+
   const handleSubjectUpdated = (updated: Subject, wasSelected: boolean) => {
     queryClient.setQueryData<Subject[]>(qk.subjectsMy(), (prev) => prev?.map((subject) => subject.id === updated.id ? updated : subject));
     if (wasSelected) setSelectedSubject(updated);
@@ -248,6 +254,7 @@ export function useSubjectsPageController() {
     handleHover,
     handleReorder,
     handleSubjectCreated,
+    handleYearCreated,
     clearSelection,
     handleSubjectUpdated,
     handleToggleSelfEnrollment,

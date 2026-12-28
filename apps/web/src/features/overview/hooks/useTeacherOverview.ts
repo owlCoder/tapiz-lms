@@ -10,6 +10,7 @@ import { useMySubjects } from "../../subjects";
 import { useTodos } from "../../todos";
 import { dayEvents } from "../models/calendar";
 import { atRiskCount, latestSession, subjectRows } from "../models/overviewData";
+import { latestYears } from "../../../shared/models/courses";
 
 const STALE_MS = 5 * 60 * 1000;
 
@@ -46,15 +47,19 @@ export function useTeacherOverview() {
   });
 
   const reports = useMemo(() => report.data?.reports ?? [], [report.data]);
+  // Attendance is followed for the year being taught; earlier years stay out of the counts.
+  const taught = latestYears(subjects.data ?? []);
+  const taughtIds = new Set(taught.map((subject) => subject.id));
+  const taughtReports = reports.filter((entry) => taughtIds.has(entry.subjectId));
 
   return {
     isLoading: subjects.isLoading || report.isLoading,
-    rows: subjectRows(subjects.data ?? [], reports),
+    rows: subjectRows(taught, reports),
     session: latestSession(reports),
     waiting: {
       grading: queue.data?.length ?? 0,
       todos: (todos.data ?? []).filter((todo) => !todo.is_done).length,
-      atRisk: atRiskCount(reports),
+      atRisk: atRiskCount(taughtReports),
     },
     events: dayEvents({
       subjects: subjects.data ?? [],

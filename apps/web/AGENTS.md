@@ -60,6 +60,7 @@ A page starts with `ScreenTitle`; lists are `Panel`s of rows (see "Lists of reco
 
 ## Rules
 
+- A subject is one database row per academic year. Screens show one entry per course (code and study programme) with its years, newest first: use `shared/models/courses.ts`, and never list the years as separate subjects.
 - Pages should not import feature internals when feature `index.ts` exists.
 - Presentational components receive props and avoid services/router/React Query.
 - Hooks/container components can use query, mutation, router, and toast.

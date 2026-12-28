@@ -45,6 +45,23 @@ export interface SubjectTemplateCopyOptions {
   shiftDeadlines?: boolean;
 }
 
+/** Everything a new subject takes over from an existing one, by name instead of by position. */
+export interface SubjectFromTemplatePayload extends SubjectTemplateCopyOptions {
+  templateSubjectId: number;
+  name: string;
+  code: string;
+  academicYear: string;
+  absenceThreshold?: number;
+  smer?: string;
+  studyProgramId?: number | null;
+  sessionTypeLimits?: Record<string, number>;
+  weeklyHours?: Record<string, number>;
+  minAttendancePct?: number | null;
+  qrRotateIntervalSec?: number | null;
+  allowSelfEnrollment?: boolean;
+  copyAssistantIds?: number[];
+}
+
 export interface SubjectTemplatePreview {
   syllabusWeeks: number;
   scoreSheets: number;
@@ -113,13 +130,16 @@ export const subjectService = {
       templateSubjectId, name, code, academicYear, absenceThreshold, smer, sessionTypeLimits, copyAssistantIds, copyMaterials, minAttendancePct, ...copyOptions,
     }),
 
+  createFromSubject: (payload: SubjectFromTemplatePayload) =>
+    apiClient.post<SubjectFromTemplateResult>("/subjects/from-template", payload),
+
   previewTemplate: (templateSubjectId: number, academicYear: string) =>
     apiClient.get<SubjectTemplatePreview>(`/subjects/from-template/${templateSubjectId}/preview`, { params: { academicYear } })
       .then((response) => response.data),
 
   update: (
     id: number,
-    data: Partial<{ name: string; code: string; academicYear: string; absenceThreshold: number; sessionTypeLimits: Record<string, number>; weeklyHours: Record<string, number>; minAttendancePct: number | null; qrRotateIntervalSec: number | null; allowSelfEnrollment: boolean; studyProgramId: number | null }>,
+    data: Partial<{ name: string; code: string; smer: string; academicYear: string; absenceThreshold: number; sessionTypeLimits: Record<string, number>; weeklyHours: Record<string, number>; minAttendancePct: number | null; qrRotateIntervalSec: number | null; allowSelfEnrollment: boolean; studyProgramId: number | null }>,
   ) => apiClient.patch<Subject>(`/subjects/${id}`, data),
 
   deactivate: (id: number) => apiClient.delete(`/subjects/${id}`),

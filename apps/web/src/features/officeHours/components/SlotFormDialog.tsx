@@ -6,6 +6,7 @@ import { Stepper } from "../../../shared/components/ui/Stepper";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
 import { useMySubjects } from "../../subjects";
+import { latestYears } from "../../../shared/models/courses";
 import { useCreateSlot, useUpdateSlot } from "../hooks/useOfficeHours";
 import { DateTimeField } from "../../../shared/components/ui/date/DateTimeField";
 
@@ -76,7 +77,7 @@ export function SlotFormDialog({ slot, onDone, onClose }: SlotFormDialogProps) {
           <span className={LABEL}>{t("officeHours.form.subjectLabel")}</span>
           <Select value={subjectId} onChange={(event) => setSubjectId(event.target.value)} required>
             <option value="">{t("officeHours.form.subjectPlaceholder")}</option>
-            {subjects.map((subject) => (
+            {latestYears(subjects, Number(subjectId) || null).map((subject) => (
               <option key={subject.id} value={subject.id}>{subject.name}{subject.academicYear ? ` · ${subject.academicYear}` : ""}</option>
             ))}
           </Select>

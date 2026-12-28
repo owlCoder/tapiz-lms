@@ -16,6 +16,11 @@ export interface SubjectFormProps {
   minAttendancePct: number | null;
   qrRotateIntervalSec: number | null;
   smer?: string;
+  /** Editing: how many academic years the course has, and the code they share. */
+  yearCount?: number;
+  originalCode?: string;
+  codeForAllYears?: boolean;
+  onCodeForAllYears?: (value: boolean) => void;
   loading: boolean;
   onNameChange: (v: string) => void;
   onCodeChange: (v: string) => void;

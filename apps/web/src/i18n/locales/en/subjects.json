@@ -93,7 +93,9 @@
     "tabBasics": "Subject",
     "tabAttendance": "Attendance",
     "tabHours": "Hours",
-    "tabCopy": "Copy"
+    "tabCopy": "Copy",
+    "codeForAllYears": "Write the new code to all years ({{count}})",
+    "codeForAllYearsHint": "When off, this year becomes a subject of its own."
   },
   "students": {
     "table": {
@@ -920,5 +922,75 @@
     "title": "Self-enrollment",
     "on": "Students join on their own, with a code or from the subject list.",
     "off": "You enroll students on the subject."
+  },
+  "years": {
+    "label": "Academic year",
+    "archived": "archived",
+    "new": "New academic year",
+    "review": "Compare points",
+    "link": "Link years",
+    "count_one": "{{count}} year",
+    "count_other": "{{count}} years"
+  },
+  "newYear": {
+    "title": "New academic year",
+    "subtitle": "{{name}}, copied from {{year}}",
+    "basicsHint": "Name, code, study programme and attendance rules are copied for you.",
+    "copyHint": "The subject's content is copied. Students and points are chosen in the next step.",
+    "next": "Students and points",
+    "back": "Back",
+    "create": "Create {{year}}",
+    "retry": "Try again",
+    "working": "Creating the year",
+    "finish": "Done",
+    "loadFailed": "The previous year's tables and students could not be loaded.",
+    "failed": "Something did not go through.",
+    "retryHint": "The year has been created. Trying again only fills in what is missing.",
+    "retryNothingHint": "Nothing was created.",
+    "done": "{{year}} is ready. Students enrolled: {{students}}, values carried over: {{points}}.",
+    "steps": {
+      "subject": "Subject and content",
+      "students": "Enrolling students",
+      "points": "Carrying points over"
+    },
+    "noStudents": "No students to carry over",
+    "noStudentsHint": "The previous year has no enrolled students. You can create the year without them.",
+    "studentsHint": "Tick the students to enroll in the new year and the columns whose points to carry over. With nothing ticked the year starts empty.",
+    "studentsOnlyHint": "The score table is not copied, so points cannot be carried over. Tick the students to enroll.",
+    "sheetLabel": "Table",
+    "search": "Search by name or index",
+    "pickedSummary": "Students: {{students}} · columns: {{columns}}",
+    "pickAll": "Tick all students shown",
+    "student": "Student",
+    "carryColumn": "Carry over column {{name}}",
+    "computed": "computed",
+    "outOf": "out of {{max}}",
+    "unlinked": "Rows without a student account cannot be enrolled: {{value}}."
+  },
+  "review": {
+    "title": "Check the carried points",
+    "subtitle": "{{name}}: {{older}} and {{newer}}",
+    "olderLabel": "Compare with year",
+    "columns": "Columns to compare",
+    "summary": "Students in both years: {{students}} · with a difference: {{different}}",
+    "onlyDifferent": "Differences only",
+    "empty": "Nothing to compare",
+    "emptyHint": "These two years have no students in common in the score table.",
+    "pickColumn": "Choose a column to compare",
+    "allSame": "Everything carried over, no differences",
+    "missing": "not carried over"
+  },
+  "link": {
+    "title": "Link years",
+    "hint": "If the same subject was entered earlier under another code, tick it. It takes this subject's code and study programme and becomes one of its years.",
+    "confirm": "Link",
+    "empty": "No other subjects",
+    "emptyHint": "All your subjects are already part of this one.",
+    "clash": "Has the same academic year, so it cannot be linked.",
+    "sameName": "same name",
+    "changes": "What changes",
+    "safe": "Students, points and attendance stay in their years. Only the code and study programme change.",
+    "failed": "Linking did not work.",
+    "done": "The years are linked"
   }
 }

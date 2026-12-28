@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useMySubjects, useSubjectStudents } from "../../subjects/hooks/useSubjectQueries";
+import { latestYears } from "../../../shared/models/courses";
 import { notificationService } from "@stative/sdk/notifications";
 import type { NotificationCategory, NotificationTargetType } from "@stative/sdk/contracts";
 import type { RecipientMode, SendNotificationModalManager, SendNotificationModalProps } from "./types";
@@ -22,7 +23,7 @@ export function useSendNotificationModalManager({
   initialSubjectName,
 }: UseSendNotificationModalManagerArgs): SendNotificationModalManager {
   const { data: mySubjects = [] } = useMySubjects();
-  const activeSubjects = mySubjects.filter((subject) => subject.isActive !== false);
+  const activeSubjects = latestYears(mySubjects.filter((subject) => subject.isActive !== false));
 
   const [subjectId, setSubjectId] = useState<number | null>(initialSubjectId ?? null);
   const [message, setMessage] = useState("");

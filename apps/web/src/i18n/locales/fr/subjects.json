@@ -93,7 +93,9 @@
     "tabBasics": "Matière",
     "tabAttendance": "Présence",
     "tabHours": "Heures",
-    "tabCopy": "Reprise"
+    "tabCopy": "Reprise",
+    "codeForAllYears": "Appliquer le nouveau code à toutes les années ({{count}})",
+    "codeForAllYearsHint": "Désactivé, cette année devient une matière à part."
   },
   "students": {
     "table": {
@@ -920,5 +922,75 @@
     "title": "Inscription libre",
     "on": "Les étudiants s'inscrivent eux-mêmes, avec un code ou depuis la liste des matières.",
     "off": "C'est vous qui inscrivez les étudiants."
+  },
+  "years": {
+    "label": "Année universitaire",
+    "archived": "archivée",
+    "new": "Nouvelle année universitaire",
+    "review": "Comparer les points",
+    "link": "Relier des années",
+    "count_one": "{{count}} année",
+    "count_other": "{{count}} années"
+  },
+  "newYear": {
+    "title": "Nouvelle année universitaire",
+    "subtitle": "{{name}}, copié depuis {{year}}",
+    "basicsHint": "Le nom, le code, la filière et les règles de présence sont repris automatiquement.",
+    "copyHint": "Le contenu de la matière est copié. Les étudiants et les points se choisissent à l'étape suivante.",
+    "next": "Étudiants et points",
+    "back": "Retour",
+    "create": "Créer {{year}}",
+    "retry": "Réessayer",
+    "working": "Création de l'année",
+    "finish": "Terminé",
+    "loadFailed": "Impossible de charger les tableaux et les étudiants de l'année précédente.",
+    "failed": "Une étape a échoué.",
+    "retryHint": "L'année est créée. Un nouvel essai complète seulement ce qui manque.",
+    "retryNothingHint": "Rien n'a été créé.",
+    "done": "{{year}} est prête. Étudiants inscrits : {{students}}, valeurs reportées : {{points}}.",
+    "steps": {
+      "subject": "Matière et contenu",
+      "students": "Inscription des étudiants",
+      "points": "Report des points"
+    },
+    "noStudents": "Aucun étudiant à reporter",
+    "noStudentsHint": "L'année précédente n'a pas d'étudiants inscrits. Vous pouvez créer l'année sans eux.",
+    "studentsHint": "Cochez les étudiants à inscrire dans la nouvelle année et les colonnes dont les points sont reportés. Sans choix, l'année est vide.",
+    "studentsOnlyHint": "Le tableau de notes n'est pas copié, les points ne peuvent donc pas être reportés. Cochez les étudiants à inscrire.",
+    "sheetLabel": "Tableau",
+    "search": "Chercher par nom ou numéro",
+    "pickedSummary": "Étudiants : {{students}} · colonnes : {{columns}}",
+    "pickAll": "Cocher tous les étudiants affichés",
+    "student": "Étudiant",
+    "carryColumn": "Reporter la colonne {{name}}",
+    "computed": "calculée",
+    "outOf": "sur {{max}}",
+    "unlinked": "Lignes sans compte étudiant, impossibles à inscrire : {{value}}."
+  },
+  "review": {
+    "title": "Vérifier le report",
+    "subtitle": "{{name}} : {{older}} et {{newer}}",
+    "olderLabel": "Comparer avec l'année",
+    "columns": "Colonnes à comparer",
+    "summary": "Étudiants présents les deux années : {{students}} · avec un écart : {{different}}",
+    "onlyDifferent": "Écarts seulement",
+    "empty": "Rien à comparer",
+    "emptyHint": "Ces deux années n'ont aucun étudiant commun dans le tableau des points.",
+    "pickColumn": "Choisissez une colonne à comparer",
+    "allSame": "Tout est reporté, aucun écart",
+    "missing": "non reporté"
+  },
+  "link": {
+    "title": "Relier des années",
+    "hint": "Si la même matière a été saisie auparavant sous un autre code, cochez-la. Elle reprend le code et la filière de celle-ci et devient l'une de ses années.",
+    "confirm": "Relier",
+    "empty": "Aucune autre matière",
+    "emptyHint": "Toutes vos matières font déjà partie de celle-ci.",
+    "clash": "Possède la même année universitaire, elle ne peut pas être reliée.",
+    "sameName": "même nom",
+    "changes": "Ce qui change",
+    "safe": "Les étudiants, les points et les présences restent dans leurs années. Seuls le code et la filière changent.",
+    "failed": "La liaison a échoué.",
+    "done": "Les années sont reliées"
   }
 }

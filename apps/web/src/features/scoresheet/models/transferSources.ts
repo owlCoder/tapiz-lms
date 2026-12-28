@@ -1,3 +1,5 @@
+import { courseKey } from "../../../shared/models/courses";
+
 export interface TransferSubject {
   id: number;
   code: string;
@@ -14,6 +16,6 @@ export function transferSourceSubjects<T extends TransferSubject>(subjects: read
   const current = subjects.find((subject) => subject.id === currentSubjectId);
   if (!current) return [];
   return subjects
-    .filter((subject) => subject.code === current.code && (subject.smer ?? "") === (current.smer ?? "") && subject.academicYear <= current.academicYear)
+    .filter((subject) => courseKey(subject) === courseKey(current) && subject.academicYear <= current.academicYear)
     .sort((a, b) => b.academicYear.localeCompare(a.academicYear));
 }

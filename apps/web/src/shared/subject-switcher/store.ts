@@ -1,3 +1,4 @@
+import { courseOf, groupCourses } from "../models/courses";
 import type { Subject } from "../models/Subject";
 
 /**
@@ -6,6 +7,8 @@ import type { Subject } from "../models/Subject";
  */
 interface SwitcherState {
   activeId: number | null;
+  /** True once a subject was picked since the page loaded, so an older year stays open. */
+  picked: boolean;
   /** The list offered by the page on screen; null when no page needs a subject. */
   choices: Subject[] | null;
 }
@@ -23,7 +26,7 @@ function readStored(): number | null {
 
 const offers = new Map<symbol, Subject[]>();
 const listeners = new Set<() => void>();
-let state: SwitcherState = { activeId: readStored(), choices: null };
+let state: SwitcherState = { activeId: readStored(), picked: false, choices: null };
 
 function update(next: SwitcherState) {
   state = next;
@@ -37,14 +40,24 @@ export const subscribeSwitcher = (listener: () => void) => {
 
 export const readSwitcher = () => state;
 
+/**
+ * The subject to show from a page's list. What is stored from an earlier visit names the course,
+ * which then opens in its newest year; a year picked in this visit is kept as picked.
+ */
+export function resolveSubject(subjects: Subject[], { activeId, picked }: Pick<SwitcherState, "activeId" | "picked">): Subject | undefined {
+  const course = courseOf(subjects, activeId);
+  if (!course) return groupCourses(subjects)[0]?.latest;
+  return picked ? course.years.find((year) => year.id === activeId) : course.latest;
+}
+
 export function setActiveSubjectId(activeId: number) {
-  if (activeId === state.activeId) return;
+  if (activeId === state.activeId && state.picked) return;
   try {
     window.localStorage.setItem(STORAGE_KEY, String(activeId));
   } catch {
     // Storage can be unavailable in private browser contexts.
   }
-  update({ ...state, activeId });
+  update({ ...state, activeId, picked: true });
 }
 
 export function offerSubjects(token: symbol, subjects: Subject[]) {

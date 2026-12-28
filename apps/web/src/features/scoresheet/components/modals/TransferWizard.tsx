@@ -43,7 +43,9 @@ export function TransferWizard({ isOpen, sheet, subjectId, onClose, onDone }: {
     (async () => {
       setLoadingAll(true);
       try {
-        const subjects = transferSourceSubjects(await subjectService.getMy().then(r => r.data), subjectId);
+        // Earlier years are often archived by the time their points are carried over.
+        const [current, archived] = await Promise.all([subjectService.getMy(), subjectService.getInactive()]);
+        const subjects = transferSourceSubjects([...current.data, ...archived.data], subjectId);
         const lists = await mapWithConcurrency(subjects, 4, s =>
           scoreSheetService.list(s.id)
             .then(r => r.data.map(sh => ({ sheet: sh, subjectName: s.name, subjectCode: s.code })))

@@ -94,7 +94,9 @@
     "tabBasics": "Predmet",
     "tabAttendance": "Prisustvo",
     "tabHours": "Časovi",
-    "tabCopy": "Prenos"
+    "tabCopy": "Prenos",
+    "codeForAllYears": "Upiši novu šifru na sve godine ({{count}})",
+    "codeForAllYearsHint": "Kada je isključeno, ova godina postaje zaseban predmet."
   },
   "students": {
     "table": {
@@ -938,5 +940,76 @@
     "title": "Samostalni upis",
     "on": "Studenti se upisuju sami, kodom ili sa spiska predmeta.",
     "off": "Studente na predmet upisujete vi."
+  },
+  "years": {
+    "label": "Akademska godina",
+    "archived": "arhivirana",
+    "new": "Nova akademska godina",
+    "review": "Uporedi poene",
+    "link": "Poveži godine",
+    "count_one": "{{count}} godina",
+    "count_other": "{{count}} godina",
+    "count_few": "{{count}} godine"
+  },
+  "newYear": {
+    "title": "Nova akademska godina",
+    "subtitle": "{{name}}, prepisuje se iz {{year}}",
+    "basicsHint": "Naziv, šifra, smer i pravila prisustva prepisuju se sami.",
+    "copyHint": "Kopira se sadržaj predmeta. Studenti i poeni se biraju u sledećem koraku.",
+    "next": "Studenti i poeni",
+    "back": "Nazad",
+    "create": "Napravi {{year}}",
+    "retry": "Pokušaj ponovo",
+    "working": "Pravim godinu",
+    "finish": "Gotovo",
+    "loadFailed": "Tabele i studente prethodne godine nije moguće učitati.",
+    "failed": "Nešto nije prošlo.",
+    "retryHint": "Godina je napravljena. Ponovni pokušaj samo dopunjuje ono što nedostaje.",
+    "retryNothingHint": "Ništa nije napravljeno.",
+    "done": "Godina {{year}} je spremna. Upisani studenti: {{students}}, prenete vrednosti: {{points}}.",
+    "steps": {
+      "subject": "Predmet i sadržaj",
+      "students": "Upis studenata",
+      "points": "Prenos poena"
+    },
+    "noStudents": "Nema studenata za prenos",
+    "noStudentsHint": "Prethodna godina nema upisanih studenata. Godinu možete napraviti i bez njih.",
+    "studentsHint": "Označite studente koje upisujete u novu godinu i kolone čije poene prenosite. Bez izbora se pravi prazna godina.",
+    "studentsOnlyHint": "Tabela ocena se ne kopira, pa se poeni ne mogu preneti. Označite studente koje upisujete.",
+    "sheetLabel": "Tabela",
+    "search": "Traži po imenu ili indeksu",
+    "pickedSummary": "Studenata: {{students}} · kolona: {{columns}}",
+    "pickAll": "Označi sve prikazane studente",
+    "student": "Student",
+    "carryColumn": "Prenesi kolonu {{name}}",
+    "computed": "računa se",
+    "outOf": "od {{max}}",
+    "unlinked": "Redovi bez studentskog naloga ne mogu da se upišu: {{value}}."
+  },
+  "review": {
+    "title": "Provera prenosa",
+    "subtitle": "{{name}}: {{older}} i {{newer}}",
+    "olderLabel": "Uporedi sa godinom",
+    "columns": "Kolone za poređenje",
+    "summary": "Studenata u obe godine: {{students}} · sa razlikom: {{different}}",
+    "onlyDifferent": "Samo razlike",
+    "empty": "Nema šta da se uporedi",
+    "emptyHint": "Ove dve godine nemaju zajedničkih studenata u tabeli poena.",
+    "pickColumn": "Izaberite kolonu za poređenje",
+    "allSame": "Sve preneto, nema razlika",
+    "missing": "nije preneto"
+  },
+  "link": {
+    "title": "Poveži godine",
+    "hint": "Ako je isti predmet ranije unet pod drugom šifrom, označite ga. Dobiće šifru i smer ovog predmeta i postaće njegova godina.",
+    "confirm": "Poveži",
+    "empty": "Nema drugih predmeta",
+    "emptyHint": "Svi vaši predmeti su već u ovom.",
+    "clash": "Ima istu akademsku godinu, pa ne može da se poveže.",
+    "sameName": "isti naziv",
+    "changes": "Šta se menja",
+    "safe": "Studenti, poeni i prisustvo ostaju na svojim godinama. Menjaju se samo šifra i smer.",
+    "failed": "Povezivanje nije uspelo.",
+    "done": "Godine su povezane"
   }
 }

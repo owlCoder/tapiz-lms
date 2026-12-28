@@ -1,4 +1,4 @@
-import { Select } from "@stative/ui";
+import { Select, Switch } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/academicYear";
 import type { SubjectFormProps } from "./SubjectForm.types";
@@ -50,6 +50,14 @@ export function SubjectBasicsFields(props: SubjectFormProps) {
           )}
         </div>
       </div>
+      {mode === "edit" && (props.yearCount ?? 1) > 1 && code !== props.originalCode && (
+        <Switch
+          checked={props.codeForAllYears ?? true}
+          onChange={(checked) => props.onCodeForAllYears?.(checked)}
+          label={t("form.codeForAllYears", { count: props.yearCount })}
+          description={t("form.codeForAllYearsHint")}
+        />
+      )}
       {studyPrograms.length > 0 && (
         <div>
           <label className="label">{t("form.studyProgramLabel")}</label>

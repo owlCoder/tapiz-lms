@@ -121,15 +121,19 @@
       },
       "new": {
         "title": "New subject",
-        "body": "Open a subject for a new school year here."
+        "body": "Create a new subject here. For a new year of an existing one use “New academic year”."
       },
       "subjects": {
         "title": "Subject list",
-        "body": "Click a subject to open it. Drag to change the order; archived ones are under Inactive."
+        "body": "A subject is one entry with all its years. Click to open it. Drag to change the order; archived ones are under Inactive."
       },
       "subject": {
         "title": "Chosen subject",
         "body": "Edit its details, turn on self-enrollment and enroll students here. A subject is never deleted, only archived."
+      },
+      "years": {
+        "title": "Academic years",
+        "body": "The newest year opens; choose an older one here. “New academic year” copies the subject and carries points over, “Compare points” checks what was carried."
       }
     },
     "attendance": {

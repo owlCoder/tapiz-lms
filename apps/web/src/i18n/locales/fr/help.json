@@ -121,15 +121,19 @@
       },
       "new": {
         "title": "Nouvelle matière",
-        "body": "Ouvrez ici une matière pour une nouvelle année."
+        "body": "Créez ici une nouvelle matière. Pour une nouvelle année d’une matière existante, utilisez « Nouvelle année universitaire »."
       },
       "subjects": {
         "title": "Liste des matières",
-        "body": "Cliquez sur une matière pour l’ouvrir. Faites glisser pour changer l’ordre ; les matières archivées sont sous Inactives."
+        "body": "Une matière est une seule entrée avec toutes ses années. Cliquez pour l’ouvrir. Faites glisser pour changer l’ordre ; les archivées sont sous Inactives."
       },
       "subject": {
         "title": "Matière choisie",
         "body": "Modifiez ses données, activez l’inscription libre et inscrivez des étudiants ici. Une matière n’est jamais supprimée, seulement archivée."
+      },
+      "years": {
+        "title": "Années universitaires",
+        "body": "L’année la plus récente s’ouvre ; choisissez une plus ancienne ici. « Nouvelle année universitaire » copie la matière et reporte les points, « Comparer les points » vérifie le report."
       }
     },
     "attendance": {

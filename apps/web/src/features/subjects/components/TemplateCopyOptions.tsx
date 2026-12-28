@@ -9,13 +9,15 @@ interface TemplateCopyOptionsProps {
   failed: boolean;
   onRetry: () => void;
   onChange: (key: keyof SubjectTemplateCopyOptions, value: boolean) => void;
+  /** Replaces the line under the title where students and points are carried over separately. */
+  hint?: string;
 }
 
 const optionKeys: Array<keyof SubjectTemplateCopyOptions> = [
   "copySyllabus", "copyScoreSheet", "copyQuizzes", "copyForms", "copyMaterials", "copyPostTemplates",
 ];
 
-export function TemplateCopyOptions({ options, preview, loading, failed, onRetry, onChange }: TemplateCopyOptionsProps) {
+export function TemplateCopyOptions({ options, preview, loading, failed, onRetry, onChange, hint }: TemplateCopyOptionsProps) {
   const { t } = useTranslation("subjects");
   const countFor = (key: keyof SubjectTemplateCopyOptions): number => {
     if (!preview) return 0;
@@ -36,7 +38,7 @@ export function TemplateCopyOptions({ options, preview, loading, failed, onRetry
   return (
     <div>
       <h4 className="text-sm font-semibold text-txt-1">{t("form.templateCopyTitle")}</h4>
-      <p className="text-xs text-txt-3">{t("form.templateCopyHint")}</p>
+      <p className="text-xs text-txt-3">{hint ?? t("form.templateCopyHint")}</p>
       {loading ? <p className="mt-2 text-xs text-txt-3">{t("form.templatePreviewLoading")}</p> : null}
       {failed ? <div className="mt-2 flex items-center justify-between gap-2 text-xs text-warn"><span>{t("form.templatePreviewError")}</span><Button size="sm" variant="secondary" icon={<RefreshCw size={15} />} onClick={onRetry}>{t("form.templatePreviewRetry")}</Button></div> : null}
       <ul className="mt-2 rounded-xl border border-border">

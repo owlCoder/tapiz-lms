@@ -40,6 +40,7 @@
                 "type": "new",
                 "key": "v2_271226_facultypick"
             },
+            { "type": "new", "key": "v2_271226_years" },
             {
                 "type": "improved",
                 "key": "v2_271226_signin"

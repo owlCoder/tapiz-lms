@@ -121,15 +121,19 @@
       },
       "new": {
         "title": "Novi predmet",
-        "body": "Ovde otvarate predmet za novu školsku godinu."
+        "body": "Ovde otvarate nov predmet. Za novu godinu postojećeg koristite „Nova akademska godina”."
       },
       "subjects": {
         "title": "Spisak predmeta",
-        "body": "Kliknite na predmet da ga otvorite. Redosled menjate prevlačenjem, a arhivirani su pod Neaktivni."
+        "body": "Predmet je jedan unos sa svim svojim godinama. Kliknite da ga otvorite. Redosled menjate prevlačenjem, a arhivirani su pod Neaktivni."
       },
       "subject": {
         "title": "Izabrani predmet",
         "body": "Ovde menjate podatke, uključujete samostalni upis i upisujete studente. Predmet se ne briše, već samo arhivira."
+      },
+      "years": {
+        "title": "Akademske godine",
+        "body": "Otvara se najnovija godina, a starije birate ovde. „Nova akademska godina” prepisuje predmet i prenosi poene, „Uporedi poene” proverava prenos."
       }
     },
     "attendance": {

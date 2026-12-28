@@ -121,15 +121,19 @@
       },
       "new": {
         "title": "Új tárgy",
-        "body": "Itt nyithat tárgyat az új tanévre."
+        "body": "Itt hozhat létre új tantárgyat. Meglévő tantárgy új évéhez az „Új tanév” szolgál."
       },
       "subjects": {
         "title": "Tantárgylista",
-        "body": "Kattintson egy tantárgyra a megnyitáshoz. A sorrend húzással módosítható, az archiváltak az Inaktív fülön vannak."
+        "body": "Egy tantárgy egyetlen bejegyzés az összes évével. Kattintson a megnyitásához. A sorrend húzással módosítható, az archiváltak az Inaktívak alatt vannak."
       },
       "subject": {
         "title": "Kiválasztott tantárgy",
         "body": "Itt szerkesztheti az adatait, bekapcsolhatja az önálló jelentkezést és felvehet hallgatókat. A tantárgy nem törölhető, csak archiválható."
+      },
+      "years": {
+        "title": "Tanévek",
+        "body": "A legújabb év nyílik meg; a korábbiakat itt választhatja. Az „Új tanév” átmásolja a tantárgyat és átviszi a pontokat, a „Pontok összevetése” ellenőrzi az átvitelt."
       }
     },
     "attendance": {

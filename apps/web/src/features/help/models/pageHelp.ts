@@ -7,7 +7,7 @@ const PAGES: Record<string, string> = {
   studentSubject: "page sections:sections",
   students: "page search:search tabs:tabs add:actions table:table",
   activity: "page find:search list detail",
-  courses: "page new:actions subjects:subjects subject:subject",
+  courses: "page new:actions subjects:subjects subject:subject years:years",
   attendance: "page export:actions table:table",
   analytics: "page export:actions chart:chart",
   scoresheets: "page ribbon:actions table:table save",

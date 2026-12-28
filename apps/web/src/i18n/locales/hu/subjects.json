@@ -93,7 +93,9 @@
     "tabBasics": "Tantárgy",
     "tabAttendance": "Jelenlét",
     "tabHours": "Órák",
-    "tabCopy": "Átvitel"
+    "tabCopy": "Átvitel",
+    "codeForAllYears": "Az új kód minden évhez ({{count}})",
+    "codeForAllYearsHint": "Kikapcsolva ez az év külön tantárgy lesz."
   },
   "students": {
     "table": {
@@ -920,5 +922,75 @@
     "title": "Önálló jelentkezés",
     "on": "A hallgatók maguk jelentkeznek kóddal vagy a tantárgylistából.",
     "off": "A hallgatókat Ön veszi fel a tantárgyra."
+  },
+  "years": {
+    "label": "Tanév",
+    "archived": "archivált",
+    "new": "Új tanév",
+    "review": "Pontok összevetése",
+    "link": "Évek összekapcsolása",
+    "count_one": "{{count}} év",
+    "count_other": "{{count}} év"
+  },
+  "newYear": {
+    "title": "Új tanév",
+    "subtitle": "{{name}}, másolás innen: {{year}}",
+    "basicsHint": "A név, a kód, a szak és a jelenléti szabályok maguktól átkerülnek.",
+    "copyHint": "A tantárgy tartalma másolódik. A hallgatókat és a pontokat a következő lépésben választja ki.",
+    "next": "Hallgatók és pontok",
+    "back": "Vissza",
+    "create": "{{year}} létrehozása",
+    "retry": "Újra",
+    "working": "A tanév készül",
+    "finish": "Kész",
+    "loadFailed": "Az előző év tábláit és hallgatóit nem sikerült betölteni.",
+    "failed": "Valami nem sikerült.",
+    "retryHint": "A tanév elkészült. Az újbóli próbálkozás csak a hiányzókat pótolja.",
+    "retryNothingHint": "Semmi nem jött létre.",
+    "done": "A(z) {{year}} tanév kész. Beiratott hallgatók: {{students}}, átvitt értékek: {{points}}.",
+    "steps": {
+      "subject": "Tantárgy és tartalom",
+      "students": "Hallgatók beiratása",
+      "points": "Pontok átvitele"
+    },
+    "noStudents": "Nincs átvihető hallgató",
+    "noStudentsHint": "Az előző évben nincs beiratott hallgató. A tanév nélkülük is létrehozható.",
+    "studentsHint": "Jelölje ki az új tanévbe beiratandó hallgatókat és az átviendő pontok oszlopait. Kijelölés nélkül üres tanév készül.",
+    "studentsOnlyHint": "A pontozótábla nem másolódik, ezért a pontok nem vihetők át. Jelölje ki a beiratandó hallgatókat.",
+    "sheetLabel": "Tábla",
+    "search": "Keresés név vagy azonosító szerint",
+    "pickedSummary": "Hallgatók: {{students}} · oszlopok: {{columns}}",
+    "pickAll": "Minden látható hallgató kijelölése",
+    "student": "Hallgató",
+    "carryColumn": "{{name}} oszlop átvitele",
+    "computed": "számított",
+    "outOf": "max. {{max}}",
+    "unlinked": "Hallgatói fiók nélküli, be nem iratható sorok: {{value}}."
+  },
+  "review": {
+    "title": "Az átvitel ellenőrzése",
+    "subtitle": "{{name}}: {{older}} és {{newer}}",
+    "olderLabel": "Összevetés ezzel az évvel",
+    "columns": "Összevetendő oszlopok",
+    "summary": "Mindkét évben szereplő hallgatók: {{students}} · eltéréssel: {{different}}",
+    "onlyDifferent": "Csak az eltérések",
+    "empty": "Nincs mit összevetni",
+    "emptyHint": "A két évnek nincs közös hallgatója a pontozótáblában.",
+    "pickColumn": "Válasszon összevetendő oszlopot",
+    "allSame": "Minden átkerült, nincs eltérés",
+    "missing": "nem került át"
+  },
+  "link": {
+    "title": "Évek összekapcsolása",
+    "hint": "Ha ugyanazt a tantárgyat korábban más kóddal vették fel, jelölje ki. Megkapja e tantárgy kódját és szakát, és az egyik éve lesz.",
+    "confirm": "Összekapcsolás",
+    "empty": "Nincs más tantárgy",
+    "emptyHint": "Minden tantárgya már ennek a része.",
+    "clash": "Ugyanaz a tanéve, ezért nem kapcsolható össze.",
+    "sameName": "azonos név",
+    "changes": "Mi változik",
+    "safe": "A hallgatók, a pontok és a jelenlét a saját évükben maradnak. Csak a kód és a szak változik.",
+    "failed": "Az összekapcsolás nem sikerült.",
+    "done": "Az évek össze vannak kapcsolva"
   }
 }

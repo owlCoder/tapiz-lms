@@ -1,5 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
+import { qk } from "../../../shared/queryKeys";
 import { subjectService } from "@stative/sdk/subjects";
 import type { SubjectTemplateCopyOptions, SubjectTemplatePreview } from "@stative/sdk/subjects";
 import { Subject } from "../../../shared/models/Subject";
@@ -22,6 +24,8 @@ interface UseSubjectFormReturn {
   formLoading: boolean;
   showCreateForm: boolean; setShowCreateForm: (v: boolean) => void;
   editingSubject: Subject | null;
+  /** A new code is written to every year of the course, which keeps the years together. */
+  codeForAllYears: boolean; setCodeForAllYears: (v: boolean) => void;
   templateSubjectId: number | null;
   selectedTemplateAssistantIds: Set<number>;
   templateCopyOptions: Required<SubjectTemplateCopyOptions>;
@@ -44,6 +48,7 @@ interface UseSubjectFormReturn {
     selectedSubjectId: number | undefined,
     onDone: (updated: Subject, wasSelected: boolean) => void,
     onError: (msg: string) => void,
+    otherYearIds?: number[],
   ) => Promise<void>;
 }
 
@@ -51,6 +56,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
   const { t } = useTranslation("common");
   const { t: tSubjects } = useTranslation("subjects");
   const { resolveApiError } = useApiError();
+  const queryClient = useQueryClient();
   const [formName, setFormName]               = useState("");
   const [formCode, setFormCode]               = useState("");
   const [formAcademicYear, setFormAcademicYear] = useState(DEFAULT_YEAR);
@@ -64,6 +70,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
   const [formLoading, setFormLoading]         = useState(false);
   const [showCreateForm, setShowCreateForm]   = useState(false);
   const [editingSubject, setEditingSubject]   = useState<Subject | null>(null);
+  const [codeForAllYears, setCodeForAllYears] = useState(true);
   const [templateSubjectId, setTemplateSubjectId] = useState<number | null>(null);
   const [selectedTemplateAssistantIds, setSelectedTemplateAssistantIds] = useState<Set<number>>(new Set());
   const [templatePreview, setTemplatePreview] = useState<SubjectTemplatePreview | null>(null);
@@ -124,6 +131,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
   };
 
   const startEdit = (s: Subject) => {
+    setCodeForAllYears(true);
     setEditingSubject(s); setFormName(s.name); setFormCode(s.code);
     setFormAcademicYear(s.academicYear || DEFAULT_YEAR);
     setFormThreshold(s.absenceThreshold);
@@ -199,6 +207,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
     selectedSubjectId: number | undefined,
     onDone: (updated: Subject, wasSelected: boolean) => void,
     onError: (msg: string) => void,
+    otherYearIds: number[] = [],
   ) => {
     if (!editingSubject) return;
     setFormLoading(true);
@@ -211,6 +220,10 @@ export function useSubjectForm(): UseSubjectFormReturn {
         minAttendancePct: formMinAttendancePct,
         qrRotateIntervalSec: formQrRotateIntervalSec,
       });
+      if (codeForAllYears && formCode !== editingSubject.code) {
+        for (const id of otherYearIds) await subjectService.update(id, { code: formCode });
+        void queryClient.invalidateQueries({ queryKey: qk.subjects() });
+      }
       cancelForm(); onDone(res.data, selectedSubjectId === editingSubject.id);
     } catch (e) {
       onError(resolveApiError(e, t("common.error")));
@@ -228,7 +241,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
     formMinAttendancePct, setFormMinAttendancePct,
     formQrRotateIntervalSec, setFormQrRotateIntervalSec,
     formLoading, showCreateForm, setShowCreateForm,
-    editingSubject, templateSubjectId, selectedTemplateAssistantIds,
+    editingSubject, codeForAllYears, setCodeForAllYears, templateSubjectId, selectedTemplateAssistantIds,
     templateCopyOptions, templatePreview, templatePreviewLoading, templatePreviewError,
     retryTemplatePreview: () => {
       if (templateSubjectId !== null) loadTemplatePreview(templateSubjectId, formAcademicYear);

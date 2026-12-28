@@ -9,7 +9,7 @@ import { SortableSubjectRow } from "./SortableSubjectRow";
 import { SubjectRow } from "./SubjectRow";
 
 /** The teacher's subjects in the order set by dragging, with the archived ones folded underneath. */
-export function SubjectListPanel({ subjects, inactiveSubjects, selectedSubjectId, onSelect, onHover, onCreate, onReorder }: SubjectListPanelProps) {
+export function SubjectListPanel({ subjects, inactiveSubjects, yearCounts, selectedSubjectId, onSelect, onHover, onCreate, onReorder }: SubjectListPanelProps) {
   const { t } = useNamespace("subjects");
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -38,6 +38,7 @@ export function SubjectListPanel({ subjects, inactiveSubjects, selectedSubjectId
 
   const row = (subject: Subject) => ({
     subject,
+    yearCount: yearCounts.get(subject.id),
     selected: selectedSubjectId === subject.id,
     onSelect: () => onSelect(subject),
     onHover: () => onHover(subject.id),

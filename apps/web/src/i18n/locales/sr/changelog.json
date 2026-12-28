@@ -242,5 +242,6 @@
   "slide_help_body": "Dugme Pomoć vodi vas kroz stranicu korak po korak i uokviruje deo o kom govori.",
   "v2_271226_facultypick": "Administrator bira fakultet gore u meniju i radi na istim ekranima kao zaduženo lice.",
   "v2_271226_signin": "Prijava se čuva u zaštićenom kolačiću. Osoblje se posle ove verzije jednom ponovo prijavljuje.",
-  "v2_271226_fixes": "Ispravljeno: preuzimanje uverenja, brisanje termina u kalendaru, brisanje ustanove koja ima podatke i numeracija nasumičnih timova."
+  "v2_271226_fixes": "Ispravljeno: preuzimanje uverenja, brisanje termina u kalendaru, brisanje ustanove koja ima podatke i numeracija nasumičnih timova.",
+  "v2_271226_years": "Predmet je jedan unos sa svojim akademskim godinama. „Nova akademska godina” prepisuje sadržaj, upisuje izabrane studente i prenosi njihove poene, a prenos možete uporediti sa starom godinom."
 }

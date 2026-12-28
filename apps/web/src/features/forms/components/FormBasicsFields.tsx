@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Input, Select, Textarea } from "@stative/ui";
 import { useMySubjects } from "../../subjects";
+import { latestYears } from "../../../shared/models/courses";
 import { DateTimeField } from "../../../shared/components/ui/date/DateTimeField";
 
 export interface FormBasics {
@@ -38,7 +39,7 @@ export function FormBasicsFields({ value, onChange, subjectLocked }: FormBasicsF
         <span className={LABEL}>{t("builder.subjectLabel")}</span>
         <Select value={value.subjectId ?? ""} disabled={subjectLocked} onChange={(e) => onChange({ subjectId: Number(e.target.value) || null })}>
           <option value="">{t("builder.subjectNone")}</option>
-          {subjects.map((subject) => (
+          {latestYears(subjects, value.subjectId).map((subject) => (
             <option key={subject.id} value={subject.id}>{subject.academicYear} {subject.name}</option>
           ))}
         </Select>

@@ -19,6 +19,7 @@ import { ScreenTitle } from "../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../shared/components/ui/skeleton/PageLoadingState";
 import { useApiError } from "../../shared/hooks/useApiError";
 import { useAssistantSubjects } from "../../shared/hooks/useContentSourceCatalog";
+import { latestYears } from "../../shared/models/courses";
 import { useToast } from "../../shared/hooks/useToast";
 
 const NO_FILTERS: LibraryFilterValues = { search: "", state: "", scope: "", contentType: "", taxonomyId: null };
@@ -152,7 +153,7 @@ export default function ContentLibraryPage() {
       {editing !== null && (
         <CollectionDialog
           collection={editing === "new" ? null : editing}
-          subjects={(subjects.data ?? []).map(({ id, name, code }) => ({ id, name, code }))}
+          subjects={latestYears(subjects.data ?? []).map(({ id, name, code }) => ({ id, name, code }))}
           taxonomies={taxonomies}
           registeredReferences={library.references.data ?? []}
           saving={library.saveCollection.isPending}

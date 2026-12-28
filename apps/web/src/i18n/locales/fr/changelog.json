@@ -242,5 +242,6 @@
   "slide_help_body": "Le bouton Aide vous guide dans la page et encadre la partie dont il parle.",
   "v2_271226_facultypick": "L'administrateur choisit une faculté dans le menu et travaille sur les mêmes écrans que la personne responsable.",
   "v2_271226_signin": "La connexion est conservée dans un cookie protégé. Le personnel se reconnecte une fois après cette version.",
-  "v2_271226_fixes": "Corrigé : le téléchargement du relevé, la suppression d'une période du calendrier, la suppression d'un établissement contenant des données et la numérotation des équipes aléatoires."
+  "v2_271226_fixes": "Corrigé : le téléchargement du relevé, la suppression d'une période du calendrier, la suppression d'un établissement contenant des données et la numérotation des équipes aléatoires.",
+  "v2_271226_years": "Une matière est désormais une seule entrée avec ses années universitaires. « Nouvelle année universitaire » copie le contenu, inscrit les étudiants choisis et reporte leurs points, que vous pouvez comparer à l'année précédente."
 }
