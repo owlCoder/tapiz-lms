@@ -347,6 +347,7 @@
     "QUIZ_CLOSED": "Kviz je zatvoren.",
     "ATTEMPT_TIME_EXPIRED": "Vreme za ovaj pokušaj je isteklo.",
     "ATTEMPTS_EXHAUSTED": "Iskoristili ste sve pokušaje za ovaj kviz.",
+    "QUIZ_HAS_NO_QUESTIONS": "Ovaj kviz još nema pitanja. Javite nastavnom osoblju.",
     "ATTEMPT_NOT_COMPLETED": "Pokušaj nije završen.",
     "FORM_CLOSED": "Forma je zatvorena.",
     "FORM_NOT_OPEN_YET": "Forma još nije otvorena.",

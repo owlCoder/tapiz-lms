@@ -347,6 +347,7 @@
     "QUIZ_CLOSED": "A kvíz lezárva.",
     "ATTEMPT_TIME_EXPIRED": "A kísérlet ideje lejárt.",
     "ATTEMPTS_EXHAUSTED": "Elhasználta az összes kísérletét ehhez a kvízhez.",
+    "QUIZ_HAS_NO_QUESTIONS": "Ez a kvíz még nem tartalmaz kérdéseket. Jelezze az oktatóknak.",
     "ATTEMPT_NOT_COMPLETED": "A kísérlet nincs befejezve.",
     "FORM_CLOSED": "Az űrlap lezárva.",
     "FORM_NOT_OPEN_YET": "Az űrlap még nem nyílt meg.",

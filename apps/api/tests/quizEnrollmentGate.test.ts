@@ -58,7 +58,7 @@ function buildService(quiz: Record<string, unknown>, enrolled: EnrollmentResult,
     findById: async () => ({ ok: true, value: quiz }),
     findQuizQuestionsWithOptions: async () => {
       calls.questions += 1;
-      return { ok: true, value: [] };
+      return { ok: true, value: [{ id: 1, options: [] }] };
     },
   };
 
@@ -81,7 +81,7 @@ function buildService(quiz: Record<string, unknown>, enrolled: EnrollmentResult,
     drawByBankAndTags: async () => ({ ok: true, value: [] }),
     findQuestionsByIds: async () => {
       calls.questions += 1;
-      return { ok: true, value: [] };
+      return { ok: true, value: [{ id: 1, options: [] }] };
     },
   };
 

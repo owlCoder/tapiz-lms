@@ -442,6 +442,7 @@ export class QuizAttemptStartService {
       const { questionOrder, optionOrders } = getAttemptOrder(active);
       const questions = await this.questionsForExistingAttempt(quiz, quizId, questionOrder, fixedPool);
       if (!questions.ok) return questions;
+      if (questions.value.length === 0) return ErrCode(MessageCode.QUIZ_HAS_NO_QUESTIONS);
       return Ok(this.buildStartDto(
         quiz, quizId, active.id, active.startedAt,
         questions.value, questionOrder, optionOrders, active.draftAnswers ?? {},
@@ -454,6 +455,8 @@ export class QuizAttemptStartService {
 
     const questions = await this.questionsForNewAttempt(quiz, quizId, fixedPool);
     if (!questions.ok) return questions;
+    // An empty paper must not cost the student an attempt.
+    if (questions.value.length === 0) return ErrCode(MessageCode.QUIZ_HAS_NO_QUESTIONS);
     const { questionOrder, optionOrders } = this.buildAttemptOrder(quiz, questions.value);
 
     const attempt = await this.createAttemptHandlingRace(

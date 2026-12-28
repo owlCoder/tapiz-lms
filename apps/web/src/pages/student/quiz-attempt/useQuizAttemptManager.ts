@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import type { AxiosError } from "axios";
+import { getApiErrorCode } from "../../../shared/hooks/useApiError";
+import { getApiErrorMessage } from "../../../shared/hooks/apiErrorDetails";
 import { quizService } from "../../../features/knowledge";
 import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "../../../features/knowledge";
 import type { QuizAttemptPhase } from "./types";
@@ -17,12 +18,6 @@ interface UseQuizAttemptManagerParams {
   quizId: number | null;
   startErrorMessage: string;
   submitErrorMessage: string;
-}
-
-interface ErrorDto {
-  code?: string;
-  message?: string;
-  error?: string;
 }
 
 function answersToRecord(attempt: QuizAttemptStartDto, answers: Map<number, number[]>): Record<number, number[]> {
@@ -43,13 +38,14 @@ function restoreAnswers(draft: Record<number, number[]>): Map<number, number[]> 
   return map;
 }
 
-function resolveError(t: (key: string, options?: { defaultValue: string }) => string, body: ErrorDto | undefined, fallback: string): string {
+function resolveError(t: (key: string, options?: { defaultValue: string }) => string, error: unknown, fallback: string): string {
   // Structured errors carry a stable code with a localized message in `common:errors`.
-  if (body?.code) {
-    const byCode = t(`common:errors.${body.code}`, { defaultValue: "" });
+  const code = getApiErrorCode(error);
+  if (code) {
+    const byCode = t(`common:errors.${code}`, { defaultValue: "" });
     if (byCode) return byCode;
   }
-  const apiMessage = body?.message ?? body?.error;
+  const apiMessage = getApiErrorMessage(error);
   if (!apiMessage) return fallback;
   const translated = t(apiMessage);
   return translated !== apiMessage ? translated : fallback;
@@ -94,8 +90,8 @@ export function useQuizAttemptManager({
       }
       setPhase("attempt");
     },
-    onError: (errorResponse: AxiosError<ErrorDto>) => {
-      setStartError(resolveError(t, errorResponse.response?.data, startErrorMessage));
+    onError: (error: unknown) => {
+      setStartError(resolveError(t, error, startErrorMessage));
     },
   });
   const startQuiz = startMutation.mutate;
@@ -109,7 +105,7 @@ export function useQuizAttemptManager({
       setResult(response.data);
       setPhase("result");
     },
-    onError: (errorResponse: AxiosError<ErrorDto>) => {
+    onError: (error: unknown) => {
       if (submitRetriesRef.current < SUBMIT_MAX_RETRIES && attemptRef.current) {
         submitRetriesRef.current += 1;
         const currentAttempt = attemptRef.current;
@@ -128,7 +124,7 @@ export function useQuizAttemptManager({
         // inside the attempt view rather than replacing it.
         submittingRef.current = false;
         submitRetriesRef.current = 0;
-        setSubmitError(resolveError(t, errorResponse.response?.data, submitErrorMessage));
+        setSubmitError(resolveError(t, error, submitErrorMessage));
       }
     },
   });

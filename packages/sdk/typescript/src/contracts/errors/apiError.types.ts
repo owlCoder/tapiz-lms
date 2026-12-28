@@ -120,6 +120,7 @@ export type ApiMessageCode =
   | "QUIZ_CLOSED"
   | "ATTEMPT_TIME_EXPIRED"
   | "ATTEMPTS_EXHAUSTED"
+  | "QUIZ_HAS_NO_QUESTIONS"
   | "ATTEMPT_NOT_COMPLETED"
   // Forms
   | "FORM_CLOSED"

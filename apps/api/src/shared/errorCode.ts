@@ -152,6 +152,7 @@ export const MessageCode = {
   QUIZ_WINDOW_INVALID: "QUIZ_WINDOW_INVALID",
   ATTEMPT_TIME_EXPIRED: "ATTEMPT_TIME_EXPIRED",
   ATTEMPTS_EXHAUSTED: "ATTEMPTS_EXHAUSTED",
+  QUIZ_HAS_NO_QUESTIONS: "QUIZ_HAS_NO_QUESTIONS",
   ATTEMPT_NOT_COMPLETED: "ATTEMPT_NOT_COMPLETED",
 
   // — Forms ——————————————————————————————————————————————————————————————
@@ -485,6 +486,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   QUIZ_WINDOW_INVALID: 400,
   ATTEMPT_TIME_EXPIRED: 403,
   ATTEMPTS_EXHAUSTED: 403,
+  QUIZ_HAS_NO_QUESTIONS: 409,
   ATTEMPT_NOT_COMPLETED: 400,
   // Forms
   FORM_CLOSED: 403,
@@ -773,6 +775,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   QUIZ_WINDOW_INVALID: "The closing time must be after the opening time",
   ATTEMPT_TIME_EXPIRED: "Attempt time has expired",
   ATTEMPTS_EXHAUSTED: "You have used all attempts for this quiz",
+  QUIZ_HAS_NO_QUESTIONS: "This quiz has no questions yet",
   ATTEMPT_NOT_COMPLETED: "Attempt is not completed",
   // Forms
   FORM_CLOSED: "Form is closed",

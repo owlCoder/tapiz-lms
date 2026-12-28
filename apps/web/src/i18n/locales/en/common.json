@@ -347,6 +347,7 @@
     "QUIZ_CLOSED": "Quiz is closed.",
     "ATTEMPT_TIME_EXPIRED": "Time has expired for this attempt.",
     "ATTEMPTS_EXHAUSTED": "You have used all attempts for this quiz.",
+    "QUIZ_HAS_NO_QUESTIONS": "This quiz has no questions yet. Let the teaching staff know.",
     "ATTEMPT_NOT_COMPLETED": "Attempt is not completed.",
     "FORM_CLOSED": "Form is closed.",
     "FORM_NOT_OPEN_YET": "Form is not open yet.",

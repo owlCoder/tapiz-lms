@@ -51,7 +51,7 @@ function deps(quiz: Record<string, unknown>) {
   return {
     quizReadRepo: {
       findById: async () => ({ ok: true, value: quiz }),
-      findQuizQuestionsWithOptions: async () => ({ ok: true, value: [] }),
+      findQuizQuestionsWithOptions: async () => ({ ok: true, value: [{ id: 1, options: [] }] }),
     },
     quizAttemptRepo: {
       countAttempts: async () => ({ ok: true, value: 0 }),

@@ -23,7 +23,7 @@ async function buildCrudService(captured: { create?: CreateQuizDto; update?: Upd
     {
       isOwner: async () => ({ ok: true, value: true }),
       findById: async () => ({ ok: true, value: { status: "draft", drawMode: "fixed" } }),
-      findQuizQuestionsWithOptions: async () => ({ ok: true, value: [] }),
+      findQuizQuestionsWithOptions: async () => ({ ok: true, value: [{ id: 1, options: [] }] }),
     } as never,
     {
       create: async (_a: number, _s: number, dto: CreateQuizDto) => {
@@ -97,7 +97,7 @@ function buildStartService(quiz: Record<string, unknown>, attemptCount: number) 
   return {
     quizReadRepo: {
       findById: async () => ({ ok: true, value: quiz }),
-      findQuizQuestionsWithOptions: async () => ({ ok: true, value: [] }),
+      findQuizQuestionsWithOptions: async () => ({ ok: true, value: [{ id: 1, options: [] }] }),
     },
     quizAttemptRepo: {
       countAttempts: async () => ({ ok: true, value: attemptCount }),
@@ -151,4 +151,23 @@ test("startAttempt: a practice quiz allows retries past maxAttempts", async () =
   const result = await service.startAttempt(quizId, 9);
 
   assert.equal(result.ok, true);
+});
+
+test("startAttempt: a quiz with no questions is refused before an attempt is created", async () => {
+  const { QuizAttemptStartService } = await import("../src/Application/services/knowledge/QuizAttemptStartService");
+  const quizId = nextQuizId++;
+  const deps = buildStartService({ ...baseQuiz, id: quizId, isPractice: false }, 0);
+  deps.quizReadRepo.findQuizQuestionsWithOptions = async () => ({ ok: true, value: [] });
+  let created = 0;
+  const create = deps.quizAttemptRepo.createAttempt;
+  deps.quizAttemptRepo.createAttempt = async () => { created += 1; return create(); };
+  const service = new QuizAttemptStartService(
+    deps.quizReadRepo as never, deps.quizAttemptRepo as never, deps.questionRepo as never,
+    { isStudentEnrolled: async () => ({ ok: true, value: true }) } as never,
+  );
+
+  const result = await service.startAttempt(quizId, 9);
+
+  assert.equal(result.ok, false);
+  assert.equal(created, 0);
 });
