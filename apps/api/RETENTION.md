@@ -2,8 +2,7 @@
 
 > Single source of truth for what gets purged, when, and how. The implementation lives in
 > `Application/services/maintenance/RetentionService.ts` (policy constants at the top) —
-> keep the two in sync. Decided 2026-07-16; analysis in
-> `_local/reference/lms/campus-sharding-analysis.md` (workspace root, gitignored).
+> keep the two in sync. Decided 2026-07-16.
 
 ## Policy at a glance
 
@@ -52,7 +51,7 @@ owning university:
 
 Why `audit_logs` dropped from 24 to 12 months: the original 24-month figure treated every
 audit action as equally compliance-sensitive, but the action list (`Domain/models/AuditLog.ts`)
-mixes genuinely sensitive events (`login`, `license_*`, `invoice_*`, student/assistant
+mixes genuinely sensitive events (`login`, student and assistant
 activation) with high-frequency operational ones (`attendance_added`/`removed` fires per QR
 scan correction). Rather than split the table into two retention classes, it's aligned to the
 same 12 months as `activity_logs`/`notifications` — simpler, and 12 months already covers a
@@ -112,41 +111,10 @@ remains queryable forever, only per-session detail is dropped.
 - Suggested schedule: weekly (e.g. Sunday 03:00), same external cron that drives the flush
   endpoints. First production run: call with `?dryRun=1` and eyeball the counts.
 
-## DDL for environments
+## Schema
 
-Schema (including `attendance_summaries`, `universities.*_retention_months` columns, and
-`idx_quiz_attempts_submitted_at`) is defined in `src/Infrastructure/db/schema/*.ts` and applied
-with `npm run db:push` (both dev and prod — see `CLAUDE.md` "Migrations / prod schema state").
-The copy below is kept as documentation of the retention design, not the thing you run.
-
-For reference, the additive statements are:
-
-```sql
-CREATE TABLE IF NOT EXISTS attendance_summaries (
-  id             SERIAL PRIMARY KEY,
-  student_id     INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
-  subject_id     INTEGER NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
-  academic_year  VARCHAR(9) NOT NULL,
-  attended_count INTEGER NOT NULL,
-  total_sessions INTEGER NOT NULL,
-  aggregated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE UNIQUE INDEX IF NOT EXISTS attendance_summaries_student_subject_unique
-  ON attendance_summaries (student_id, subject_id);
-CREATE INDEX IF NOT EXISTS idx_attendance_summaries_subject
-  ON attendance_summaries (subject_id);
-CREATE INDEX IF NOT EXISTS idx_attendance_summaries_student_year
-  ON attendance_summaries (student_id, academic_year);
-
-CREATE INDEX IF NOT EXISTS idx_quiz_attempts_submitted_at
-  ON quiz_attempts ("submittedAt");
-
-ALTER TABLE universities ADD COLUMN IF NOT EXISTS notification_retention_months INTEGER;
-ALTER TABLE universities ADD COLUMN IF NOT EXISTS activity_log_retention_months INTEGER;
-ALTER TABLE universities ADD COLUMN IF NOT EXISTS audit_log_retention_months INTEGER;
-ALTER TABLE universities ADD COLUMN IF NOT EXISTS office_hours_retention_months INTEGER;
-ALTER TABLE universities ADD COLUMN IF NOT EXISTS quiz_attempt_payload_retention_months INTEGER;
-```
+The tables and columns this relies on are defined in `src/Infrastructure/db/schema/` and applied
+with the versioned migrations in `drizzle/` (`npm run db:migrate`).
 
 ## User-facing transparency
 
@@ -158,4 +126,4 @@ for the current + previous academic year and older years show aggregate counts o
 
 If `attendances` ever grows past what batched deletes handle comfortably (~tens of millions
 of rows per purge), the next step is partitioning by academic year + `DROP PARTITION`
-(instant, no bloat) — see the campus-sharding analysis. Not needed at current scale.
+(instant, no bloat). Not needed at current scale.

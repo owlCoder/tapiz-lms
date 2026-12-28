@@ -19,12 +19,12 @@ test("checkSeedTarget: allows loopback and docker host forms", () => {
 });
 
 test("checkSeedTarget: allows the named dev Aiven instance", () => {
-  const v = checkSeedTarget({ dbHost: "***REMOVED***" });
+  const v = checkSeedTarget({ dbHost: "shared-dev.example.com" });
   assert.equal(v.allowed, true);
 });
 
 test("checkSeedTarget: refuses the production Aiven instance", () => {
-  const v = checkSeedTarget({ dbHost: "pg-odp-ad-sistem.e.aivencloud.com" });
+  const v = checkSeedTarget({ dbHost: "other-project.example.com" });
   assert.equal(v.allowed, false);
   assert.match(v.allowed === false ? v.reason : "", /not recognized as a local or dev database/);
 });
@@ -61,7 +61,7 @@ test("checkSeedTarget: 'dev' inside a longer word does not make a host a dev hos
  */
 test("checkSeedTarget: a production DATABASE_URL is refused even when DB_HOST looks like dev", () => {
   const v = checkSeedTarget({
-    databaseUrl: "postgres://user:pw@pg-odp-ad-sistem.e.aivencloud.com:5432/defaultdb",
+    databaseUrl: "postgres://user:pw@other-project.example.com:5432/defaultdb",
     dbHost: "localhost",
   });
   assert.equal(v.allowed, false);
@@ -69,7 +69,7 @@ test("checkSeedTarget: a production DATABASE_URL is refused even when DB_HOST lo
 
 test("checkSeedTarget: a dev DATABASE_URL is allowed", () => {
   const v = checkSeedTarget({
-    databaseUrl: "postgres://user:pw@***REMOVED***:5432/defaultdb",
+    databaseUrl: "postgres://user:pw@shared-dev.example.com:5432/defaultdb",
   });
   assert.equal(v.allowed, true);
 });
@@ -82,7 +82,7 @@ test("checkSeedTarget: a dev DATABASE_URL is allowed", () => {
  * which is exactly the bypass this guard exists to prevent.
  */
 test("checkSeedTarget: 'dev' outside the hostname does not qualify a production host", () => {
-  const prodHost = "pg-odp-ad-sistem.e.aivencloud.com";
+  const prodHost = "other-project.example.com";
   const cases = [
     `postgres://dev:pw@${prodHost}:5432/defaultdb`,
     `postgres://user:dev@${prodHost}:5432/defaultdb`,
@@ -103,7 +103,7 @@ test("checkSeedTarget: 'dev' outside the hostname does not qualify a production 
 /** The host still decides in the other direction: a dev host stays allowed whatever surrounds it. */
 test("checkSeedTarget: a dev hostname is allowed regardless of the rest of the URL", () => {
   const v = checkSeedTarget({
-    databaseUrl: "postgres://prod:prod@***REMOVED***:5432/production",
+    databaseUrl: "postgres://prod:prod@shared-dev.example.com:5432/production",
   });
   assert.equal(v.allowed, true);
 });
@@ -145,7 +145,7 @@ test("redact: leaves a bare host untouched", () => {
 
 test("checkSeedTarget: the refusal message never leaks a password", () => {
   const v = checkSeedTarget({
-    databaseUrl: "postgres://admin:hunter2@pg-odp-ad-sistem.e.aivencloud.com:5432/defaultdb",
+    databaseUrl: "postgres://admin:hunter2@other-project.example.com:5432/defaultdb",
   });
   assert.equal(v.allowed, false);
   assert.ok(!(v.allowed === false ? v.reason : "").includes("hunter2"));

@@ -1,6 +1,6 @@
 # Tapiz LMS — setup baze i servisa od nule
 
-Uputstvo za podizanje kompletnog sistema (LMS API + baza + skladište fajlova) na potpuno praznoj MySQL 8.4 bazi — npr. nova dev instanca, lokalni Docker (`ops/local-mysql`) ili nov Aiven MySQL servis. Ne pretpostavlja da bilo šta već postoji.
+Uputstvo za podizanje kompletnog sistema (LMS API + baza + skladište fajlova) na potpuno praznoj MySQL 8.4 bazi — npr. nova dev instanca, lokalni Docker (`ops/local-mysql`) ili nova produkciona baza. Ne pretpostavlja da bilo šta već postoji.
 
 ## 1. Preduslovi
 

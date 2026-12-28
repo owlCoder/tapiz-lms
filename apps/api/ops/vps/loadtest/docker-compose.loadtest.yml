@@ -1,7 +1,7 @@
 # Disposable local burst-mode load test stack. Overlays ../docker-compose.yml with:
-#   - fresh, uniquely-named volumes (never a real Aiven MySQL or Aiven Valkey)
+#   - fresh, uniquely-named volumes (never a real database or Valkey)
 #   - a disposable local MySQL 8.4 container (the base compose file runs no database; production
-#     uses managed Aiven MySQL) with a host-mapped port so the seed script can run from the
+#     uses a managed database) with a host-mapped port so the seed script can run from the
 #     host (checkSeedTarget requires a "local"/"dev" hostname — localhost qualifies), and
 #     lane overrides that allow plain-TCP access to it (NODE_ENV=development +
 #     TAPIZ_LOCAL_STACK=tapiz-mysql-local, DB_SSL=false; see src/Infrastructure/db/index.ts)

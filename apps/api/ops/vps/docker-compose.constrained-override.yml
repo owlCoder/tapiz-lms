@@ -19,7 +19,7 @@
 # distribute a 2 vCPU / 4096 MB budget with priority weighted toward the two login lanes,
 # since password hashing is the actual measured CPU-heavy path (GENERAL-API-AUDIT.md), not
 # toward scan-api/general-api/worker, which iteration 1 showed running at near-zero CPU
-# throughout a 50-login burst. The database is the managed Aiven MySQL service and takes no
+# throughout a 50-login burst. The database is the managed database and takes no
 # budget on this host (the postgres and pgbouncer services this history mentions were removed).
 #
 # Iteration 1 (0.40/0.40 auth-api-1/2, 0.20 scan-api, 0.30 general-api, 0.10 worker, 0.05

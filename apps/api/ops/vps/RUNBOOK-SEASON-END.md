@@ -5,7 +5,7 @@ This document describes the steps a real, separately-approved seasonal switch
 would take. Writing it down is not authorization to run it. See
 [SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md) for the model.
 
-Both runtimes use the same Aiven MySQL and Aiven Valkey, so **no data moves**
+Both runtimes use the same TiDB database and Aiven Valkey, so **no data moves**
 (no replication barrier, sequence sync or subscription teardown): the switch only
 changes which runtime serves traffic and holds write authority.
 
@@ -14,10 +14,10 @@ changes which runtime serves traffic and holds write authority.
 - The Vercel API deploy is healthy and reachable, and its env is prepared: same
   `JWT_SECRET`/`JWT_REFRESH_SECRET`/`CRON_SECRET` as the VPS
   (rotating at switch time logs out every session), the same `DB_*`/`DB_SSL_CA`
-  and `VALKEY_URL` (shared Aiven services).
-- Aiven MySQL is reachable from Vercel, and Vercel's pools plus the standby VPS
-  pools fit under the plan's `max_connections` (verify on the Aiven plan).
-- A recent Aiven backup exists (`BACKUP-RESTORE-RUNBOOK.md`). Any schema migration
+  and `VALKEY_URL` (shared services).
+- TiDB is reachable from Vercel, and Vercel's pools plus the standby VPS
+  pools fit under the plan's `max_connections` (verify on the database plan).
+- A recent database backup exists (`BACKUP-RESTORE-RUNBOOK.md`). Any schema migration
   is already applied and compatible with both runtimes' code.
 
 ## Procedure

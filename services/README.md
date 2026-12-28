@@ -28,8 +28,9 @@ Docker slike se grade iz korena repoa: `docker build -f services/<servis>/Docker
 
 ## Deploy
 
-**Root Directory** Vercel projekta je `services/<folder>`. Podešavanja i redosled koraka su u
-[`docs/monorepo-vercel.md`](../docs/monorepo-vercel.md).
+**Root Directory** Vercel projekta je `services/<folder>`, sa uključenom opcijom
+"Include source files outside of the Root Directory", jer se servisi grade sa
+`packages/service-kit`. Env promenljive su nabrojane u `.env.example` servisa.
 
 ## Konvencije
 

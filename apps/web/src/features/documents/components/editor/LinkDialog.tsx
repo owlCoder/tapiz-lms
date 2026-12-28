@@ -9,7 +9,7 @@ import { BaseModal, Button, ExternalLink, FormError, Input, Check, X, Trash } fr
  */
 const ALLOWED_SCHEMES = ["http:", "https:", "mailto:"];
 
-/** Bare `tapiz.rs/x` reads as a URL to a person, so assume https rather than rejecting it. */
+/** Bare `example.org/x` reads as a URL to a person, so assume https rather than rejecting it. */
 function normalizeHref(raw: string): string | null {
   const trimmed = raw.trim();
   if (!trimmed) return null;

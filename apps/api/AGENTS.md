@@ -3,7 +3,7 @@
 TypeScript Hono REST API with Clean Architecture. Vercel Serverless is the primary
 production runtime; the standalone Node server is the VPS standby, used when needed.
 Part of the `tapiz-lms` monorepo (not the legacy `tapiz-rest-api` repo) — see
-workspace root [`../../../CLAUDE.md`](../../../CLAUDE.md) and [`MAP.md`](MAP.md)
+[`MAP.md`](MAP.md)
 for navigation.
 
 ## Structure
@@ -60,7 +60,7 @@ must remain valid in both entrypoints.
 - Fire-and-forget is acceptable only when launched *before* the response and the consequence of it not completing is non-critical (e.g. best-effort expiration). Work that must finish after the response goes through `runInBackground` (Vercel `waitUntil`). Document why it is safe in a comment.
 
 **Database connections**
-- Database: Aiven MySQL 8.4 through `mysql2` + `drizzle-orm/mysql2` (`Infrastructure/db/index.ts`). Each warm Vercel instance holds one pool with `DB_POOL_MAX=1` (default); instances compete for the provider's connection limit under load. Every pooled connection is pinned to `time_zone = '+00:00'`: DATETIME columns hold UTC instants.
+- Database: TiDB through `mysql2` + `drizzle-orm/mysql2` (`Infrastructure/db/index.ts`). Each warm Vercel instance holds one pool with `DB_POOL_MAX=1` (default); instances compete for the provider's connection limit under load. Every pooled connection is pinned to `time_zone = '+00:00'`: DATETIME columns hold UTC instants.
 - `api/index.ts` closes idle pooled connections before writing every response (`releaseIdleDbConnections`). A frozen Vercel instance otherwise keeps its connection for minutes, and a 100-scan burst exhausted the 20 slots this way. Do not remove it or replace it with `attachDatabasePool` without re-running `ops/vps/loadtest/k6-scan-burst.js`: the explicit close is what was verified under load. `runInBackground` does the same after a background task settles.
 - Do not add extra DB queries to hot paths (scan, quiz start, login). Prefer Valkey cache reads.
 - `connectTimeout` and the per-query `timeout` (`DB_QUERY_TIMEOUT_MS`, default 8 s) are already configured. Do not remove them.
@@ -95,7 +95,7 @@ must remain valid in both entrypoints.
 - Deployment assets and the cutover runbook live in `ops/vps/`. The baseline is
   one Node process with `DB_POOL_MAX=10`; do not add replicas or PM2 cluster mode
   without dividing the connection budget per process and measuring pool waiters.
-- Valkey stays private on the Docker network; the database is the managed Aiven MySQL service over verified TLS. Valkey uses AOF and
+- Valkey stays private on the Docker network; the database is the managed TiDB cluster over verified TLS. Valkey uses AOF and
   `noeviction`: attendance/quiz pending data and assistant-lock keys make it more
   than an expendable cache (required settings and how to verify
   them on Aiven or a VPS: `ops/vps/VALKEY-CONFIG.md`).
@@ -133,7 +133,7 @@ Checks for MySQL-specific behaviour: `TAPIZ_MYSQL_TEST=1` runs `tests/*.integrat
 
 ## Tenancy (Phase-0 sharding seam — conventions, not infrastructure)
 
-Decided 2026-07-16 (analysis in `_local/reference/lms/campus-sharding-analysis.md`). There is ONE shared database today and no plan to shard by default; a physically separate DB is a potential future option. To keep that path cheap:
+Decided 2026-07-16. There is ONE shared database today and no plan to shard by default; a physically separate DB is a potential future option. To keep that path cheap:
 
 - `authenticate` puts a `TenantContext` (`universityId`/`facultyId` from JWT claims) on the request: `c.get("tenant")` (`Infrastructure/tenancy/tenantContext.ts`).
 - **New** repositories/services obtain their DB handle via `getDb(tenant)` (`Infrastructure/db/index.ts`) instead of importing `db` directly. It returns the shared `db` today — it is a seam, not a router. Existing repositories are NOT being migrated retroactively; convert opportunistically when touching one.

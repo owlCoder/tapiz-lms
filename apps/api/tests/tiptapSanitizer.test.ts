@@ -146,7 +146,7 @@ function sanitizedHref(href: unknown): string | undefined {
 }
 
 test("sanitizeTiptapDoc keeps http, https and mailto links", () => {
-  assert.equal(sanitizedHref("https://tapiz.rs/materijali"), "https://tapiz.rs/materijali");
+  assert.equal(sanitizedHref("https://example.org/materijali"), "https://example.org/materijali");
   assert.equal(sanitizedHref("http://example.com/a?b=1"), "http://example.com/a?b=1");
   assert.equal(sanitizedHref("mailto:profesor@fakultet.rs"), "mailto:profesor@fakultet.rs");
 });
@@ -188,13 +188,13 @@ test("sanitizeTiptapDoc does not persist target or rel from stored content", () 
         text: "Uputstvo",
         marks: [{
           type: "link",
-          attrs: { href: "https://tapiz.rs", target: "_self", rel: "opener" },
+          attrs: { href: "https://example.org", target: "_self", rel: "opener" },
         }],
       }],
     }],
   });
   assert.deepEqual(sanitized.content[0]?.content?.[0]?.marks?.[0]?.attrs, {
-    href: "https://tapiz.rs/",
+    href: "https://example.org/",
   });
 });
 

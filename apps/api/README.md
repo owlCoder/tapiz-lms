@@ -1,7 +1,7 @@
 # Tapiz REST API
 
 Hono REST API with a standalone Node entrypoint and a Vercel-compatible serverless
-entrypoint. The database is Aiven MySQL 8.4 (Drizzle, versioned migrations in
+entrypoint. The database is TiDB (Drizzle, versioned migrations in
 `drizzle/`) with Valkey for cache and write-behind buffers. Production runs on
 Vercel; [ops/vps](ops/vps/README.md) holds the standalone VPS stack and
 [ops/vps/ARCHITECTURE.md](ops/vps/ARCHITECTURE.md) the seasonal runtime model.
@@ -34,7 +34,7 @@ Copy `.env.example` to `.env` and fill in values. Required variables:
 | Variable | Purpose |
 |---|---|
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (or `DATABASE_URL`) | MySQL connection |
-| `DB_SSL` / `DB_SSL_CA` | Verified TLS (Aiven project CA) |
+| `DB_SSL` / `DB_SSL_CA` | Verified TLS (the provider's CA) |
 | `DB_POOL_MAX` | Shared process pool size. VPS baseline: `10`; Vercel compatibility: `1` |
 | `VALKEY_URL` | Valkey/Redis connection |
 | `JWT_SECRET` | Auth token signing |
@@ -46,7 +46,7 @@ Copy `.env.example` to `.env` and fill in values. Required variables:
 
 The production-shaped Compose stack, capacity baseline and database/cache
 migration order are documented in [ops/vps/README.md](ops/vps/README.md).
-Valkey stays private; only Caddy exposes ports 80/443. The database is the managed Aiven MySQL over verified TLS.
+Valkey stays private; only Caddy exposes ports 80/443. The database is the managed TiDB over verified TLS.
 
 ## Vercel
 

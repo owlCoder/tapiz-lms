@@ -2,7 +2,7 @@
 
 Simulates the target scenario from `../ARCHITECTURE.md`'s "Burst" capacity mode — traffic-isolated
 API lanes plus one dedicated worker — against a **completely disposable local Docker stack**: a
-fresh local MySQL 8.4 container and Valkey volumes only. This never connects to the Aiven MySQL
+fresh local MySQL 8.4 container and Valkey volumes only. This never connects to the managed database
 or Aiven Valkey services, and never any named production volume. Safe to run alongside another local Caddy or Aura Beats
 instance — this stack never binds port 80/443 (the load-balanced Caddy listener used by this
 harness runs on `:8090` instead — see step 3).

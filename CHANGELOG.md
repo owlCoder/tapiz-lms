@@ -2,8 +2,7 @@
 
 All notable changes to Tapiz LMS are documented in this file.
 
-Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace root
-`CLAUDE.md`), not semver. `-w` marks a web release, `-a` an Android release. The
+Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme, not semver. `-w` marks a web release, `-a` an Android release. The
 user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
 which drives the in-app changelog page and the "What's New" modal.
 

@@ -39,17 +39,6 @@ Cold-start backstop, ne primarni put: in-process `QuizSubmitFlushWorker` već fl
 **Endpoint:** `POST /api/reports/digest/run?cadence=weekly`
 **Auth:** `Authorization: Bearer <CRON_SECRET>`
 
-Zamenjuje `weekly-digest.yml` (čita `digestCadence` po korisniku umesto starog `weeklyDigestEmailEnabled` boolean-a).
-
-## Weekly Digest Emails (superseded by digest-weekly.yml)
-
-**Fajl:** `.github/workflows/weekly-digest.yml`
-**Raspored:** samo `workflow_dispatch` — schedule je namerno isključen.
-**Endpoint:** `POST /api/reports/weekly-digest/run`
-**Auth:** `Authorization: Bearer <CRON_SECRET>`
-
-Ostaje kao manuelni fallback dok `digest-weekly.yml` ne odradi čist produkcioni run; ruta i dalje radi i base URL se ažurira zajedno sa ostalima (da ručno pokretanje tokom VPS sezone gađa aktivni runtime), ali fajl se ne briše niti mu se vraća schedule kao deo ovog zadatka.
-
 ## Storage Quota Alerts
 
 **Fajl:** `.github/workflows/storage-quota-alerts.yml`

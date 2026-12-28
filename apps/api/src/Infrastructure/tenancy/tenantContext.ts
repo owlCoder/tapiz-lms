@@ -1,8 +1,7 @@
 import type { JwtPayload } from "../../Domain/types";
 
 /**
- * Phase-0 tenancy seam (see _local/reference/campus-sharding-analysis.md and the
- * "Tenancy" section in apps/api/CLAUDE.md).
+ * Phase-0 tenancy seam (see the "Tenancy" section in apps/api/AGENTS.md).
  *
  * A TenantContext identifies which university/faculty a request acts for. Today
  * every tenant lives in the single shared database, so the context is carried for

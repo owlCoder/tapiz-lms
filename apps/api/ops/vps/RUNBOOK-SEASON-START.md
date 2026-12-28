@@ -5,7 +5,7 @@ This document describes the steps a real, separately-approved seasonal switch
 would take. Writing it down is not authorization to run it. See
 [SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md) for the model.
 
-Both runtimes use the same Aiven MySQL and Aiven Valkey, so **no data moves**:
+Both runtimes use the same TiDB database and Aiven Valkey, so **no data moves**:
 this switch only changes which runtime serves traffic and holds write authority.
 
 ## Preconditions (must all hold before starting)
@@ -13,19 +13,19 @@ this switch only changes which runtime serves traffic and holds write authority.
 - The VPS stack is running in standby (`RUNTIME_KIND=vps`, `ACTIVE_WRITE_RUNTIME`
   still pointing at `serverless`) with `.env` carrying the **same** JWT/refresh/
   `CRON_SECRET` values as Vercel, the `DB_*`/`DB_SSL_CA`/
-  `VALKEY_URL` values, and the VPS egress IP in Aiven's allowed-IP lists.
+  `VALKEY_URL` values, and the VPS egress IP in the database and Valkey allowed-IP lists.
   Health checks pass and the lanes connect to MySQL over verified TLS.
 - A stable VPS API hostname with valid TLS is provisioned.
   `tapizlms.vercel.app` and `tapiz-prod.vercel.app` are Vercel UI hosts and
   cannot double as this.
 - The real OVH load test has passed (see `loadtest/README.md`'s labeling — a
   local constrained simulation is not sufficient on its own).
-- A recent Aiven backup exists and a restore verification has been done
+- A recent database backup exists and a restore verification has been done
   (`BACKUP-RESTORE-RUNBOOK.md`). Schema is already migrated to the version both
   runtimes run (`npm run db:migrate` is a separate, approved step, not part of
   this runbook).
-- Connection budget re-checked: VPS pools + Vercel pools fit under the Aiven
-  plan's `max_connections` (verify on the Aiven plan; `ARCHITECTURE.md`).
+- Connection budget re-checked: VPS pools + Vercel pools fit under the database
+  plan's `max_connections` (verify on the database plan; `ARCHITECTURE.md`).
 
 ## Procedure
 

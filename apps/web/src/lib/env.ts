@@ -7,7 +7,6 @@ const envSchema = z.object({
   // A path such as "/api" means the web app's own origin, which proxies to the API.
   VITE_TAPIZ_AUTH_API_URL: z.union([z.url(), z.string().startsWith("/")]).optional(),
   VITE_TAPIZ_PROD_URL: z.url().optional(),
-  VITE_TAPIZ_SPECS_URL: z.url().optional(),
   VITE_TAPIZ_DEV_ENV: z.string().optional(),
   VITE_TAPIZ_QR_EXPIRY_SECONDS: z.string().optional(),
 });
@@ -18,7 +17,6 @@ export function createEnv(source: unknown): {
   pdfApiUrl: string;
   authApiUrl?: string;
   prodUrl?: string;
-  specsUrl: string;
   devEnv?: string;
   qrExpirySeconds?: string;
 } {
@@ -36,7 +34,6 @@ export function createEnv(source: unknown): {
       ? `${window.location.origin}${raw.VITE_TAPIZ_AUTH_API_URL}`
       : raw.VITE_TAPIZ_AUTH_API_URL,
     prodUrl: raw.VITE_TAPIZ_PROD_URL,
-    specsUrl: raw.VITE_TAPIZ_SPECS_URL ?? "https://specs.tapizlabs.com",
     devEnv: raw.VITE_TAPIZ_DEV_ENV,
     qrExpirySeconds: raw.VITE_TAPIZ_QR_EXPIRY_SECONDS,
   };

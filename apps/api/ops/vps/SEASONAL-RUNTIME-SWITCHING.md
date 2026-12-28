@@ -57,9 +57,9 @@ dual-runtime model" section for the full design rationale, and Part 11 of the
 implementation plan (or the two gate files' own code comments) for the
 fail-closed semantics.
 
-## Shared Aiven MySQL and Valkey
+## Shared TiDB and Valkey
 
-Both runtimes use the same Aiven MySQL service (`DB_*`, `DB_SSL=true`,
+Both runtimes use the same TiDB cluster (`DB_*`, `DB_SSL=true`,
 `DB_SSL_CA`). Schema changes (`npm run db:migrate`) are a separate, approved step
 done before either runtime needs them; keep both runtimes' code compatible with
 the one schema. Their connection pools share the plan's `max_connections` (budget:
@@ -74,7 +74,7 @@ pending state into it.
 
 ## Production activation preconditions (not satisfied by local `dev` work)
 
-This repository's `dev` checkout has no production, Aiven, or OVH access. The
+A checkout of this repository has no access to production. The
 following are real preconditions to an actual season-start cutover — they are
 documented as gates in the runbooks, not steps any local task can execute or
 claim to have satisfied:
@@ -82,7 +82,7 @@ claim to have satisfied:
 - `LMS_API_BASE_URL` GitHub variable actually set, and every scheduled
   workflow confirmed to have run successfully against it at least once,
   before a real VPS cutover is attempted.
-- The VPS egress IP is in the Aiven MySQL and Valkey allowed-IP lists, and the
+- The VPS egress IP is in the database and Valkey allowed-IP lists, and the
   VPS can open TLS connections to both with the service CA.
 - A stable VPS API hostname with valid TLS provisioned (DNS/certificate work,
   entirely manual, outside any code task).

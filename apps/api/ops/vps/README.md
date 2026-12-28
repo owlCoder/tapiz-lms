@@ -34,7 +34,7 @@ an optional `standalone-ingress` profile for isolated rollback/local use only.
 
 `docker-compose.yml` implements two capacity modes:
 
-- **Initial** (single API process, `DB_POOL_MAX=10`, direct to Aiven MySQL)
+- **Initial** (single API process, `DB_POOL_MAX=10`, direct to TiDB)
   — described in ARCHITECTURE.md's capacity table, not the
   topology currently checked into `docker-compose.yml`.
 - **Burst, traffic-isolated by path** (`auth-api-1` + `auth-api-2` for
@@ -46,7 +46,7 @@ an optional `standalone-ingress` profile for isolated rollback/local use only.
   brief total outage under the same load — see ARCHITECTURE.md's Status
   section and `loadtest/README.md` for the topology and why the split exists.
   Pool budget: `ARCHITECTURE.md` "Connection budget" (shared with the Vercel
-  runtime, limited by the Aiven plan's `max_connections`).
+  runtime, limited by the database plan's `max_connections`).
 
 Valkey stays in the architecture regardless of mode. Attendance and quiz
 submissions are buffered there before the MySQL flush, and several
@@ -74,7 +74,7 @@ gateway repository; do not attach private data services to it.
 
 For the full burst-mode load test (traffic-isolated auth-api-1/auth-api-2/
 scan-api/general-api lanes + worker against a fresh, disposable local
-MySQL/Valkey — never the Aiven MySQL or Valkey services),
+MySQL/Valkey — never the database or Valkey services),
 see [`loadtest/README.md`](loadtest/README.md). That harness never binds
 80/443 (its Caddy listener uses a separate plain-HTTP `:8090` port instead)
 and is safe to run alongside another local Caddy/Aura Beats instance. It has
@@ -85,7 +85,7 @@ topology currently checked in measured passing it with 0 failures.
 
 ## Moving the API onto the VPS
 
-There is no data migration step. The data already lives in Aiven MySQL and both
+There is no data migration step. The data already lives in TiDB and both
 runtimes connect to it. Activation is the seasonal switch in
 [RUNBOOK-SEASON-START.md](RUNBOOK-SEASON-START.md): provision the host (firewall
 to SSH and HTTP/HTTPS, Docker), fill `.env` from `env.example` with the **same

@@ -36,7 +36,7 @@ const DEV_PATTERN = /(?:^|[^a-z])(?:dev|development|staging|test)(?:[^a-z]|$)/;
  * Reduces a connection string to just its hostname.
  *
  * Matching against the whole string is unsafe: every other part of a URL is attacker- or
- * accident-controlled in a way the host is not. `postgres://dev:pw@prod.aivencloud.com/defaultdb`
+ * accident-controlled in a way the host is not. `postgres://dev:pw@prod.example.com/defaultdb`
  * contains "dev" in the *username*, so a whole-string match reads a production host as a
  * developer's own database and lets the seed script delete rows in it. Only the host decides
  * which server the writes land on, so only the host is allowed to answer the question.

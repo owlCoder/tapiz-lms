@@ -4,7 +4,7 @@ Frontend za **Tapiz LMS** — React/TypeScript klijent za praćenje nastave,
 prisustva i akademsko upravljanje. Konzumira `apps/api` iz istog monorepo-a
 preko `@stative/sdk`.
 
-🔗 [tapizlms.vercel.app](https://tapizlms.vercel.app)
+🔗 [tapizlms.stative.nl](https://tapizlms.stative.nl)
 
 ## Stack
 
@@ -37,10 +37,7 @@ src/lib/tapizSdk.ts            jedina SDK instanca (export `tapiz`)
 - Prezentacione komponente primaju props; hooks/container koriste query/router/toast.
 - UI primitive isključivo iz `@stative/ui` (`FormError`, `InfoBanner`, `BaseModal`, …).
 
-Detaljna pravila su u [`CLAUDE.md`](CLAUDE.md).
-Kanonski popis implementiranih funkcija je u
-[`../../../_local/reference/lms/tapiz-lms-features.md`](../../../_local/reference/lms/tapiz-lms-features.md);
-`src/features` folderi su tehničke granice i nisu zaseban product roadmap.
+Detaljna pravila su u [`AGENTS.md`](AGENTS.md).
 
 ## Komande
 

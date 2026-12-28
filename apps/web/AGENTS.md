@@ -76,7 +76,7 @@ A page starts with `ScreenTitle`; lists are `Panel`s of rows (see "Lists of reco
 
 ## Versioning & Changelog
 
-App version follows the ecosystem `M.DDMMYY[.N]-w` scheme documented in the workspace root `CLAUDE.md` (e.g. `1.160726-w` = major 1, 16 July 2026, web build) — **not semver**. Source of truth: `apps/web/package.json`'s `version` field; keep `public/changelog.json`'s latest entry's `version` in sync with it whenever bumping.
+App version follows the ecosystem `M.DDMMYY[.N]-w` scheme (e.g. `1.160726-w` = major 1, 16 July 2026, web build) — **not semver**. Source of truth: `apps/web/package.json`'s `version` field; keep `public/changelog.json`'s latest entry's `version` in sync with it whenever bumping.
 
 When shipping a release worth surfacing to users:
 - Bump `package.json` `version` to the new `vM.DDMMYY`.

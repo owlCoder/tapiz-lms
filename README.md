@@ -172,9 +172,6 @@ Bug reports, ideas and pull requests are welcome. Start with
 described in [SECURITY.md](SECURITY.md). Changes are listed in the
 [changelog](CHANGELOG.md).
 
-The `rs.tapizlabs.*` application ids are technical identifiers kept from the
-earlier name.
-
 ## License
 
 [GNU AGPL-3.0](LICENSE). If you run a modified version as a service, you have to

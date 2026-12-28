@@ -2,7 +2,7 @@
 
 Design record for the VPS runtime. It is not evidence that any production
 activation has happened. The VPS runs **only the API lanes, the worker and
-(optionally) Caddy**. The database is the managed **Aiven MySQL 8.4** service
+(optionally) Caddy**. The database is the managed **TiDB** cluster
 and Valkey is the shared external **Aiven Valkey** service; neither runs on the
 VPS.
 
@@ -16,7 +16,7 @@ Two production runtimes are intentionally supported:
 - **Serverless mode**: Vercel Functions, authoritative during low-traffic
   periods. The VPS can be fully shut down.
 
-**Both runtimes use the same Aiven MySQL database and the same Aiven Valkey
+**Both runtimes use the same TiDB database and the same Aiven Valkey
 instance.** There is nothing to replicate, dump or promote when switching:
 a season switch only moves API traffic (and the write-authority flags) between
 runtimes. See [SEASONAL-RUNTIME-SWITCHING.md](SEASONAL-RUNTIME-SWITCHING.md),
@@ -43,7 +43,7 @@ Valkey/MySQL containers exist only in test and load-test Compose files
 
 - **Measured locally on 2026-09-06/07 against the former PostgreSQL stack**
   (Docker Desktop, not the real host). Treat the numbers as directional for the
-  application tier only; the database tier has since changed to Aiven MySQL, so
+  application tier only; the database tier has since changed to TiDB, so
   re-run the k6 harness (`loadtest/README.md`) before quoting any capacity number.
   1. One shared API container: median login latency ~30.0 s.
   2. Two shared replicas: ~16.6 s median, but a login burst starved both health
@@ -85,7 +85,7 @@ Tapiz private Docker network
   worker -> attendance/quiz flush timers (the only process running them)
 
 External (shared with the serverless runtime)
-  every lane and the worker -> Aiven MySQL 8.4 (TLS, DB_SSL=true + DB_SSL_CA)
+  every lane and the worker -> TiDB (TLS, DB_SSL=true + DB_SSL_CA)
   every lane and the worker -> Aiven Valkey (TLS, rediss://)
 ```
 
@@ -103,8 +103,8 @@ security locks and is not a throwaway cache (`VALKEY-CONFIG.md`).
 
 | Mode | API | DB path | Use for |
 |---|---|---|---|
-| Initial | 1 API process (`api` service, not present when running burst mode), `DB_POOL_MAX=10` | direct to Aiven MySQL | normal traffic and a 150-scan burst |
-| Burst (traffic-isolated) | `auth-api-1` + `auth-api-2` (login only), `scan-api` (QR/manual scan only), `general-api` (everything else), one `worker` | direct to Aiven MySQL, per-lane `*_DB_POOL_MAX` (default 5 each) | what `docker-compose.yml` defines today; isolation measured passing 500 logins + 50 scans on 2026-09-06 (see Status); the native-bcrypt CPU ceiling at 500 simultaneous fresh logins is a separate, open capacity question (`GENERAL-API-AUDIT.md`) |
+| Initial | 1 API process (`api` service, not present when running burst mode), `DB_POOL_MAX=10` | direct to TiDB | normal traffic and a 150-scan burst |
+| Burst (traffic-isolated) | `auth-api-1` + `auth-api-2` (login only), `scan-api` (QR/manual scan only), `general-api` (everything else), one `worker` | direct to TiDB, per-lane `*_DB_POOL_MAX` (default 5 each) | what `docker-compose.yml` defines today; isolation measured passing 500 logins + 50 scans on 2026-09-06 (see Status); the native-bcrypt CPU ceiling at 500 simultaneous fresh logins is a separate, open capacity question (`GENERAL-API-AUDIT.md`) |
 
 Burst mode needs at least 4 vCPU / 8 GB RAM when co-hosting Tapiz and Aura
 Beats, explicit container limits (set per service) and exactly one worker. Every
@@ -114,22 +114,22 @@ timers (`apps/api/src/index.ts`).
 ## Connection budget
 
 There is no connection proxy on the VPS: each process holds its own mysql2 pool
-straight to Aiven MySQL (a proxy is added only after measured pool saturation or
+straight to TiDB (a proxy is added only after measured pool saturation or
 before multiple replicas, per `apps/api/CLAUDE.md`).
 
 - Pools on this host: 4 API lanes + 1 worker (`AUTH_API_DB_POOL_MAX`,
   `SCAN_API_DB_POOL_MAX`, `GENERAL_API_DB_POOL_MAX`, `WORKER_DB_POOL_MAX`) = with
   the defaults, 25 connections in burst mode (`auth-api-*` counts twice).
-- **The budget is the Aiven MySQL plan's `max_connections`, split between the
+- **The budget is the database plan's `max_connections`, split between the
   two runtimes.** The Vercel runtime opens its own pools (`DB_POOL_MAX`, default
   1 per function instance, scaling with concurrency), and only one runtime
   is write-authoritative at a time but the standby may still serve health
   checks. Reserve headroom for the cron-triggered calls (they flow through
   `general-api`, not a separate connection), `npm run db:migrate`, admin/psql-style
-  sessions and Aiven's own reserved connections.
+  sessions and the provider's own reserved connections.
 - Do not assume a number: read the plan's actual limit (`SHOW VARIABLES LIKE
-  'max_connections'` with an operator account, or the Aiven console) and
-  re-derive the sums. **Value: verify on the Aiven plan.**
+  'max_connections'` with an operator account, or the provider console) and
+  re-derive the sums. **Value: verify on the database plan.**
 - Failure behaviour: a request whose process has used all `DB_POOL_MAX`
   connections queues in the pool and fails with a connection-timeout error if
   none frees up within the configured timeout (`src/Infrastructure/db/index.ts`);
@@ -141,7 +141,7 @@ before multiple replicas, per `apps/api/CLAUDE.md`).
   connections (`GENERAL-API-AUDIT.md`, "Third pass"). Re-check that on MySQL.
 
 **Monitor on the real host** (no alerting is wired yet): connection count versus
-the plan limit (Aiven metrics, or `SHOW STATUS LIKE 'Threads_connected'`), slow
+the plan limit (provider metrics, or `SHOW STATUS LIKE 'Threads_connected'`), slow
 queries and replica/standby lag if the plan has a standby, per-lane container CPU
 for `auth-api-*`, and the application-level connection-timeout error rate.
 
@@ -183,8 +183,8 @@ Writing these down is not authorization to run them.
 
 ## Backup, restore-test and observability
 
-- **Database**: Aiven MySQL managed backups and point-in-time recovery are the
-  backup of record (retention and PITR window: verify on the Aiven plan). An
+- **Database**: TiDB managed backups and point-in-time recovery are the
+  backup of record (retention and PITR window: verify on the database plan). An
   optional logical `mysqldump --single-transaction` into a disposable local MySQL
   proves restorability. No backup is stored on the VPS. Procedure:
   [BACKUP-RESTORE-RUNBOOK.md](BACKUP-RESTORE-RUNBOOK.md).

@@ -34,7 +34,7 @@ services:
   # budget entirely.
   #
   # DISABLE_BACKGROUND_WORKERS keeps flush timers out of every lane — `worker` below is the only
-  # process that runs them. All lanes connect directly to the managed Aiven MySQL service over
+  # process that runs them. All lanes connect directly to the managed TiDB cluster over
   # verified TLS (DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME, DB_SSL=true, DB_SSL_CA); there is
   # no database container and no connection proxy on this host.
 
