@@ -14,14 +14,14 @@ export function MessageField({ message, onChange }: MessageFieldProps) {
     <label className="block text-xs font-semibold text-txt-2">
       {t("modal.messageLabel")}
       <Textarea
-        rows={4}
+        rows={8}
         value={message}
         invalid={isOverLimit}
         onChange={(event) => onChange(event.target.value)}
         className="mt-1.5 w-full resize-none text-sm font-normal"
         placeholder={t("modal.messagePlaceholder")}
       />
-      <span className={`mt-1 block text-right text-2xs font-normal ${isOverLimit ? "text-warn" : "text-txt-4"}`}>
+      <span className={`mt-1 block text-right text-2xs font-normal tabular-nums ${isOverLimit ? "text-warn" : "text-txt-4"}`}>
         {t("modal.charCount", { count: message.length })}
       </span>
     </label>

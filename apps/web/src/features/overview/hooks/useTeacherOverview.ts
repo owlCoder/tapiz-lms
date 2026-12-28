@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { examService } from "@stative/sdk/exams";
 import { practicalService, quizService } from "@stative/sdk/knowledge";
-import { useFacultyCalendar } from "../../academic-calendar";
+import { calendarEntries, useFacultyCalendar } from "../../academic-calendar";
 import { useMonthlyReport } from "../../analytics";
 import { useGradingQueue } from "../../knowledge";
 import { useAssistantSlots } from "../../officeHours";
@@ -46,6 +46,10 @@ export function useTeacherOverview() {
     })),
   });
 
+  const entries = calendarEntries(calendar.data ?? null);
+  // Days off may be entered as breaks or as periods; the same one is listed once.
+  const daysOff = [...new Map(entries.filter((entry) => entry.kind === "non_working").map((entry) => [`${entry.from}|${entry.to}|${entry.title}`, entry])).values()];
+
   const reports = useMemo(() => report.data?.reports ?? [], [report.data]);
   // Attendance is followed for the year being taught; earlier years stay out of the counts.
   const taught = latestYears(subjects.data ?? []);
@@ -68,7 +72,8 @@ export function useTeacherOverview() {
       exams: exams.flatMap((query) => query.data ?? []),
       practicals: practicals.flatMap((query, index) => (query.data ?? []).map((activity) => ({ ...activity, subjectId: ids[index] }))),
       quizzes: quizzes.flatMap((query) => query.data ?? []),
-      blackouts: calendar.data?.blackouts ?? [],
+      blackouts: daysOff.map((entry) => ({ id: entry.id, name: entry.title, startsAt: `${entry.from}T00:00:00`, endsAt: `${entry.to}T00:00:00` })),
     }),
+    calendar: { entries, categories: calendar.data?.categories ?? [] },
   };
 }

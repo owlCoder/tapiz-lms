@@ -458,6 +458,16 @@
       "atRisk_other": "{{count}} hallgató a feltétel alatt",
       "emptyHint": "Ha felvesz egy tárgyat és hallgatókat, itt látja a jelenlétüket.",
       "emptyAction": "Ugrás a tárgyakhoz"
+    },
+    "calendar": {
+      "title": "Munkanaptár",
+      "all": "Teljes naptár",
+      "coming": "Következik a naptárban",
+      "running": "Folyamatban",
+      "inDays_one": "{{count}} nap múlva",
+      "inDays_other": "{{count}} nap múlva",
+      "empty": "Nincs közelgő bejegyzés a naptárban.",
+      "freeDay": "Ezen a napon nincs semmi."
     }
   },
   "schedule": {

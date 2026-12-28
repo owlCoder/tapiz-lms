@@ -32,6 +32,10 @@
       "subjects": {
         "title": "Présence par matière",
         "body": "La moyenne de chaque matière et les étudiants qui décrochent."
+      },
+      "calendar": {
+        "title": "Calendrier universitaire",
+        "body": "Jours fériés, sessions d’examens et semaines de cours de la faculté. Cliquez sur un jour pour voir ce qu’il contient."
       }
     },
     "studentHome": {

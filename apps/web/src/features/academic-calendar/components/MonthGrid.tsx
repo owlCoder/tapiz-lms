@@ -10,12 +10,14 @@ interface MonthGridProps {
   selected: string | null;
   onSelect: (day: string) => void;
   className?: string;
+  /** The caller names the month itself. */
+  hideTitle?: boolean;
 }
 
 const WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 
 /** One month; a day takes the colour of what happens on it. */
-export function MonthGrid({ value, entries, categories, today, selected, onSelect, className = "" }: MonthGridProps) {
+export function MonthGrid({ value, entries, categories, today, selected, onSelect, className = "", hideTitle = false }: MonthGridProps) {
   const { t } = useNamespace("common");
   const { year, month } = value;
   const blanks = (new Date(year, month, 1).getDay() + 6) % 7;
@@ -23,9 +25,11 @@ export function MonthGrid({ value, entries, categories, today, selected, onSelec
 
   return (
     <section className={className}>
-      <h3 className="mb-2 hidden text-sm font-bold text-txt-1 sm:block">
-        {t(`academicCalendar.months.${month}`)} {year}
-      </h3>
+      {!hideTitle && (
+        <h3 className="mb-2 hidden text-sm font-bold text-txt-1 sm:block">
+          {t(`academicCalendar.months.${month}`)} {year}
+        </h3>
+      )}
       <div className="grid grid-cols-7 gap-0.5 text-center">
         {WEEKDAYS.map((weekday) => (
           <span key={weekday} className="text-3xs font-semibold uppercase text-txt-4">

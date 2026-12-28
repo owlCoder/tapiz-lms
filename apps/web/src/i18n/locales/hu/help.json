@@ -32,6 +32,10 @@
       "subjects": {
         "title": "Jelenlét tárgyanként",
         "body": "Tárgyankénti átlag és a lemaradó hallgatók."
+      },
+      "calendar": {
+        "title": "Munkanaptár",
+        "body": "A kar szabadnapjai, vizsgaidőszakai és oktatási hetei. Egy napra kattintva látszik, mi esik rá."
       }
     },
     "studentHome": {

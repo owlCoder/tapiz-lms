@@ -243,5 +243,7 @@
   "v2_271226_facultypick": "Az adminisztrátor a felső menüben kart választ, és ugyanazokon a képernyőkön dolgozik, mint a kari felelős.",
   "v2_271226_signin": "A bejelentkezés védett sütiben marad. A munkatársaknak a frissítés után egyszer újra be kell jelentkezniük.",
   "v2_271226_fixes": "Javítva: a kivonat letöltése, naptári időszak törlése, adatot tartalmazó intézmény törlése és a véletlen csapatok számozása.",
-  "v2_271226_years": "Egy tantárgy mostantól egyetlen bejegyzés a tanéveivel. Az „Új tanév” átmásolja a tartalmat, beiratja a kiválasztott hallgatókat és átviszi a pontjaikat, amelyeket a régi évvel összevethet."
+  "v2_271226_years": "Egy tantárgy mostantól egyetlen bejegyzés a tanéveivel. Az „Új tanév” átmásolja a tartalmat, beiratja a kiválasztott hallgatókat és átviszi a pontjaikat, amelyeket a régi évvel összevethet.",
+  "v2_291226_calendar": "Az oktatói kezdőlapon megjelent a kar munkanaptára: a hónap és a közelgő bejegyzések. A szabadnapok a „Mi következik” listában is látszanak.",
+  "v2_291226_notify": "Új ablakban küldhet értesítést: balra a címzettek, jobbra az üzenet, és küldés előtt látszik, ki kapja meg."
 }

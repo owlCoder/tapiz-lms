@@ -1,7 +1,6 @@
-import { BookOpen } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Subject } from "../../../shared/models/Subject";
-import { FilterChip } from "../../../shared/components/ui/FilterChip";
+import { ChoiceRow } from "./ChoiceRow";
 
 interface SubjectSelectorProps {
   subjects: Subject[];
@@ -18,17 +17,17 @@ export function SubjectSelector({ subjects, selectedSubjectId, onSelect }: Subje
       {subjects.length === 0 ? (
         <p className="text-xs text-txt-3">{t("modal.noSubjects")}</p>
       ) : (
-        <div className="flex flex-wrap gap-1.5">
+        <ul className="max-h-60 overflow-y-auto rounded-xl border border-(--tapiz-card-border)">
           {subjects.map((subject) => (
-            <FilterChip
+            <ChoiceRow
               key={subject.id}
-              icon={<BookOpen size={13} />}
-              label={`${subject.name} · ${subject.academicYear}`}
-              active={selectedSubjectId === subject.id}
-              onClick={() => onSelect(subject.id)}
+              title={subject.name}
+              detail={[subject.code, subject.academicYear].filter(Boolean).join(" · ")}
+              checked={selectedSubjectId === subject.id}
+              onSelect={() => onSelect(subject.id)}
             />
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );

@@ -243,5 +243,7 @@
   "v2_271226_facultypick": "The administrator picks a faculty in the top menu and works on the same screens as the person in charge.",
   "v2_271226_signin": "Your sign-in is kept in a protected cookie. Staff sign in again once after this version.",
   "v2_271226_fixes": "Fixed: downloading the transcript, deleting a calendar period, deleting an institution that has data and numbering of random teams.",
-  "v2_271226_years": "A subject is now one entry with its academic years. “New academic year” copies the content, enrolls the students you choose and carries their points over, and you can compare them with the old year."
+  "v2_271226_years": "A subject is now one entry with its academic years. “New academic year” copies the content, enrolls the students you choose and carries their points over, and you can compare them with the old year.",
+  "v2_291226_calendar": "The teaching staff overview now shows the faculty work calendar: the month and what is coming up. Days off also appear under “What's next”.",
+  "v2_291226_notify": "Sending an announcement has a new dialog: choose who on the left, write on the right, and see who receives it before sending."
 }

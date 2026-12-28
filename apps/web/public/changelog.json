@@ -1,5 +1,14 @@
 [
     {
+        "version": "2.291226-w",
+        "date": "2026-12-29",
+        "tag": "release",
+        "changes": [
+            { "type": "new", "key": "v2_291226_calendar" },
+            { "type": "improved", "key": "v2_291226_notify" }
+        ]
+    },
+    {
         "version": "2.271226-w",
         "date": "2026-12-27",
         "tag": "release",

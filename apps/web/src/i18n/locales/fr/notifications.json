@@ -21,7 +21,7 @@
     "subjectLabel": "Matière",
     "recipientLabel": "Destinataire",
     "allStudents": "Tous les étudiants inscrits",
-    "individual": "Individuel",
+    "individual": "Un seul étudiant",
     "searchStudents": "Rechercher des étudiants...",
     "loadingStudents": "Chargement...",
     "noStudents": "Aucun étudiant.",
@@ -35,6 +35,11 @@
     "send": "Envoyer",
     "close": "Fermer",
     "studentLabel_one": "étudiant",
-    "studentLabel_other": "étudiants"
+    "studentLabel_other": "étudiants",
+    "toGroup": "Destinataires",
+    "contentGroup": "Contenu",
+    "individualHint": "Choisissez un étudiant dans la liste",
+    "summary": "Envoyé à : {{recipients}}",
+    "categoryLabel": "Type"
   }
 }

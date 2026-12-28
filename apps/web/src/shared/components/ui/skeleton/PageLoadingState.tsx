@@ -2,7 +2,7 @@ import { useContext, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLoadingScopeContext } from "./PageLoadingScopeContext";
 import "./PageLoadingState.css";
-import { LmsMark } from "../LmsMark";
+import { SkeletonPanel } from "./SkeletonPanel";
 
 interface Props {
   size?: "compact" | "default";
@@ -10,55 +10,45 @@ interface Props {
 }
 
 /**
- * App-level branded loading state, same language as the boot splash in index.html:
- * the LMS mark tracing itself stroke by stroke in ink, a serif caption and a hairline
- * progress bar.
+ * The one loading state: a quiet outline of what is coming (a title and cards of rows), so the page
+ * does not jump from a logo to its content. The first one on a page draws the page; later ones
+ * only their own card.
  *
- * This is the one place that resolves the wait label. `common` is the default
- * namespace and is always
- * loaded, so this renders correctly without the page declaring `useNamespace`.
- *
- * The old per-area skeletons all delegate here, which keeps the in-flight
- * language identical across every role instead of drifting per feature.
+ * This is also the one place that resolves the wait label, read out by screen readers. `common` is
+ * the default namespace and always loaded, so this renders without the page declaring it.
  */
 export function PageLoadingState({ size = "default", className }: Props) {
   const { t } = useTranslation("common");
   const message = t("common.preparingData");
   const instanceId = useId();
   const scope = useContext(PageLoadingScopeContext);
-  const isBrandedLoader = scope?.claimBrandedLoader(instanceId) ?? true;
+  const isPageLoader = scope?.claimBrandedLoader(instanceId) ?? true;
 
-  if (!isBrandedLoader) {
-    return (
-      <div
-        className={`tapiz-section-loader tapiz-section-loader--${size}${className ? ` ${className}` : ""}`}
-        role="status"
-        aria-live="polite"
-        aria-label={message}
-      >
-        <span className="tapiz-section-loader__line tapiz-section-loader__line--wide" />
-        <span className="tapiz-section-loader__line" />
-        <span className="tapiz-section-loader__tiles">
-          <span />
-          <span />
-          <span />
-        </span>
-      </div>
-    );
-  }
+  const compact = size === "compact";
 
   return (
     <div
-      className={`tapiz-loader tapiz-loader--${size}${className ? ` ${className}` : ""}`}
+      className={`${isPageLoader ? "tapiz-loader" : "tapiz-section-loader"} tapiz-skeleton${className ? ` ${className}` : ""}`}
       role="status"
       aria-live="polite"
       aria-label={message}
     >
-      <LmsMark size={56} className="tapiz-loader__mark" />
-      <span className="tapiz-loader__label" aria-hidden="true">{message}</span>
-      <span className="tapiz-loader__progress" aria-hidden="true">
-        <span />
-      </span>
+      {isPageLoader && !compact ? (
+        <>
+          <span className="tapiz-skeleton__title" aria-hidden="true">
+            <span className="tapiz-bone" />
+            <span className="tapiz-bone" />
+          </span>
+          <span className="tapiz-skeleton__columns" aria-hidden="true">
+            <SkeletonPanel rows={5} />
+            <SkeletonPanel rows={3} className="tapiz-skeleton__aside" />
+          </span>
+        </>
+      ) : (
+        <span aria-hidden="true">
+          <SkeletonPanel rows={compact ? 2 : 3} />
+        </span>
+      )}
     </div>
   );
 }

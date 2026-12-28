@@ -20,7 +20,7 @@
     "subjectLabel": "Subject",
     "recipientLabel": "Recipient",
     "allStudents": "All enrolled students",
-    "individual": "Individual",
+    "individual": "One student",
     "searchStudents": "Search students...",
     "loadingStudents": "Loading...",
     "noStudents": "No students.",
@@ -34,6 +34,11 @@
     "send": "Send",
     "close": "Close",
     "studentLabel_one": "student",
-    "studentLabel_other": "students"
+    "studentLabel_other": "students",
+    "toGroup": "To",
+    "contentGroup": "Content",
+    "individualHint": "Pick a student from the list",
+    "summary": "Goes to: {{recipients}}",
+    "categoryLabel": "Type"
   }
 }

@@ -473,6 +473,17 @@
       "atRisk_other": "{{count}} studenata ispod uslova",
       "emptyHint": "Kada dodate predmet i upišete studente, ovde se vidi njihovo prisustvo.",
       "emptyAction": "Idi na predmete"
+    },
+    "calendar": {
+      "title": "Radni kalendar",
+      "all": "Ceo kalendar",
+      "coming": "Sledeće u kalendaru",
+      "running": "Traje",
+      "inDays_one": "za {{count}} dan",
+      "inDays_few": "za {{count}} dana",
+      "inDays_other": "za {{count}} dana",
+      "empty": "U kalendaru nema predstojećih unosa.",
+      "freeDay": "Ovog dana nema ničega."
     }
   },
   "schedule": {

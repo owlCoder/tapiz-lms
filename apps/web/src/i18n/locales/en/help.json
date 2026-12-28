@@ -32,6 +32,10 @@
       "subjects": {
         "title": "Attendance by subject",
         "body": "The average for each subject and the students who are falling behind."
+      },
+      "calendar": {
+        "title": "Work calendar",
+        "body": "Days off, exam periods and teaching weeks of the faculty. Press a day to see what falls on it."
       }
     },
     "studentHome": {

@@ -2,7 +2,7 @@ import type { HelpStep } from "./resolveSteps";
 
 /** The steps of each page as `topic` or `topic:mark`. A topic is a message under `help:pages.<page>`. */
 const PAGES: Record<string, string> = {
-  overview: "page days:days agenda:agenda now:now queue:queue subjects:subjects",
+  overview: "page days:days agenda:agenda calendar:calendar now:now queue:queue subjects:subjects",
   studentHome: "page days:days agenda:agenda now:now waiting:waiting subjects:subjects news:news",
   studentSubject: "page sections:sections",
   students: "page search:search tabs:tabs add:actions table:table",

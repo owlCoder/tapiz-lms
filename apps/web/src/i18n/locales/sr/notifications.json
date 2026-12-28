@@ -22,7 +22,7 @@
     "subjectLabel": "Predmet",
     "recipientLabel": "Primalac",
     "allStudents": "Svi upisani studenti",
-    "individual": "Pojedinačno",
+    "individual": "Jedan student",
     "searchStudents": "Pretraži studente...",
     "loadingStudents": "Učitavanje...",
     "noStudents": "Nema studenata.",
@@ -37,6 +37,11 @@
     "close": "Zatvori",
     "studentLabel_one": "student",
     "studentLabel_few": "studenta",
-    "studentLabel_other": "studenata"
+    "studentLabel_other": "studenata",
+    "toGroup": "Kome",
+    "contentGroup": "Sadržaj",
+    "individualHint": "Izaberite studenta sa spiska",
+    "summary": "Prima: {{recipients}}",
+    "categoryLabel": "Vrsta"
   }
 }

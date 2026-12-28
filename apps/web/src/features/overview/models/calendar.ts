@@ -19,7 +19,7 @@ export interface CalendarSources {
   exams: { id: number; subjectId: number; name: string; examAt: string; location: string; registeredCount: number }[];
   practicals: { id: number; subjectId: number; title: string; uploadsCloseAt: string | null; submissionCount: number }[];
   quizzes: { id: number; subject_id: number; title: string; closesAt: string | null; status: string }[];
-  blackouts: { id: number; name: string; startsAt: string; endsAt: string }[];
+  blackouts: { id: number | string; name: string; startsAt: string; endsAt: string }[];
 }
 
 /** Every dated thing of the teacher's subjects, oldest first. */

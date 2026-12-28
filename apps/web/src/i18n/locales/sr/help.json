@@ -32,6 +32,10 @@
       "subjects": {
         "title": "Prisustvo po predmetima",
         "body": "Prosečno prisustvo na svakom predmetu i studenti koji zaostaju."
+      },
+      "calendar": {
+        "title": "Radni kalendar",
+        "body": "Neradni dani, ispitni rokovi i nedelje nastave fakulteta. Klik na dan pokazuje šta je tada."
       }
     },
     "studentHome": {

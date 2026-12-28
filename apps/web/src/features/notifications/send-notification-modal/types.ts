@@ -27,6 +27,9 @@ export interface SendNotificationModalManager {
   sendError: boolean;
   canSend: boolean;
   filteredStudents: StudentSubject[];
+  enrolled: number;
+  /** Who receives it, in words; empty until that is decided. */
+  recipients: string;
   resolvedSubjectName: string;
   resolvedAcademicYear: string;
   setSubject: (value: number) => void;

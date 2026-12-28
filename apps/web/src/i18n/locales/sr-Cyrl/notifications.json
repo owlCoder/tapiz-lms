@@ -22,7 +22,7 @@
     "subjectLabel": "Предмет",
     "recipientLabel": "Прималац",
     "allStudents": "Сви уписани студенти",
-    "individual": "Појединачно",
+    "individual": "Један студент",
     "searchStudents": "Претражи студенте...",
     "loadingStudents": "Учитавање...",
     "noStudents": "Нема студената.",
@@ -37,6 +37,11 @@
     "close": "Затвори",
     "studentLabel_one": "студент",
     "studentLabel_few": "студента",
-    "studentLabel_other": "студената"
+    "studentLabel_other": "студената",
+    "toGroup": "Коме",
+    "contentGroup": "Садржај",
+    "individualHint": "Изаберите студента са списка",
+    "summary": "Прима: {{recipients}}",
+    "categoryLabel": "Врста"
   }
 }

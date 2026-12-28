@@ -1,13 +1,20 @@
 import { useQuery } from "@tanstack/react-query";
-import { Select } from "@stative/ui";
+import { Bell, ClipboardCheck, Clock, FileText, GraduationCap, Select } from "@stative/ui";
 import type { NotificationCategory } from "@stative/sdk/contracts";
 import { practicalService } from "@stative/sdk/knowledge";
 import { officeHoursService } from "@stative/sdk/office-hours";
 import { scoreSheetService } from "@stative/sdk/score-sheets";
 import { examService } from "@stative/sdk/exams";
 import { useNamespace } from "../../../i18n/useNamespace";
+import { FilterChip } from "../../../shared/components/ui/FilterChip";
 
-const categories: NotificationCategory[] = ["GENERAL", "GRADES", "ASSIGNMENTS", "OFFICE_HOURS", "EXAMS"];
+const categories: { id: NotificationCategory; icon: typeof Bell }[] = [
+  { id: "GENERAL", icon: Bell },
+  { id: "GRADES", icon: GraduationCap },
+  { id: "ASSIGNMENTS", icon: ClipboardCheck },
+  { id: "OFFICE_HOURS", icon: Clock },
+  { id: "EXAMS", icon: FileText },
+];
 
 interface NotificationTargetFieldsProps {
   subjectId: number;
@@ -45,7 +52,7 @@ function targetQuery(subjectId: number, category: NotificationCategory): Promise
 
 /** Subject-scoped entity selection. Only an allow-listed entity id can enter the payload. */
 export function NotificationTargetFields({ subjectId, category, targetId, onCategoryChange, onTargetIdChange }: NotificationTargetFieldsProps) {
-  const { t } = useNamespace("settings");
+  const { t } = useNamespace(["settings", "notifications"]);
   const needsTarget = category !== "GENERAL";
   const { data: options = [], isLoading } = useQuery({
     queryKey: ["notification-target-options", subjectId, category],
@@ -54,13 +61,15 @@ export function NotificationTargetFields({ subjectId, category, targetId, onCate
   });
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
-      <label className="block text-xs font-semibold text-txt-2">
-        {t("notifications.categories.title")}
-        <Select value={category} className="mt-1.5 w-full" onChange={(event) => onCategoryChange(event.target.value as NotificationCategory)}>
-          {categories.map((value) => <option key={value} value={value}>{t(`notifications.categories.items.${value}.label`)}</option>)}
-        </Select>
-      </label>
+    <div className="flex flex-col gap-3">
+      <div>
+        <p className="mb-1.5 text-xs font-semibold text-txt-2">{t("notifications:modal.categoryLabel")}</p>
+        <div className="flex flex-wrap gap-1.5">
+          {categories.map(({ id, icon: Icon }) => (
+            <FilterChip key={id} icon={<Icon size={13} />} label={t(`notifications.categories.items.${id}.label`)} active={category === id} onClick={() => onCategoryChange(id)} />
+          ))}
+        </div>
+      </div>
       {needsTarget ? (
         <label className="block text-xs font-semibold text-txt-2">
           {t("notifications.categories.target.label")}

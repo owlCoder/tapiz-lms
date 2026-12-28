@@ -458,6 +458,16 @@
       "atRisk_other": "{{count}} students below the condition",
       "emptyHint": "Once you add a subject and enroll students, their attendance shows here.",
       "emptyAction": "Go to subjects"
+    },
+    "calendar": {
+      "title": "Work calendar",
+      "all": "Full calendar",
+      "coming": "Coming up in the calendar",
+      "running": "Ongoing",
+      "inDays_one": "in {{count}} day",
+      "inDays_other": "in {{count}} days",
+      "empty": "Nothing is coming up in the calendar.",
+      "freeDay": "Nothing on this day."
     }
   },
   "schedule": {

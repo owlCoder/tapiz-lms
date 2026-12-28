@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { useMySubjects, useSubjectStudents } from "../../subjects/hooks/useSubjectQueries";
 import { latestYears } from "../../../shared/models/courses";
 import { notificationService } from "@stative/sdk/notifications";
@@ -22,10 +23,13 @@ export function useSendNotificationModalManager({
   initialSubjectId,
   initialSubjectName,
 }: UseSendNotificationModalManagerArgs): SendNotificationModalManager {
+  const { t } = useNamespace("notifications");
   const { data: mySubjects = [] } = useMySubjects();
   const activeSubjects = latestYears(mySubjects.filter((subject) => subject.isActive !== false));
 
-  const [subjectId, setSubjectId] = useState<number | null>(initialSubjectId ?? null);
+  const [picked, setSubjectId] = useState<number | null>(initialSubjectId ?? null);
+  // With a single subject there is nothing to choose.
+  const subjectId = picked ?? (activeSubjects.length === 1 ? activeSubjects[0].id : null);
   const [message, setMessage] = useState("");
   const [category, setCategory] = useState<NotificationCategory>("GENERAL");
   const [targetId, setTargetId] = useState("");
@@ -48,6 +52,12 @@ export function useSendNotificationModalManager({
       String(enrolledStudent.student.indexNumber).includes(query)
     );
   });
+
+  const chosen = enrollment.find((entry) => entry.student.id === selectedStudentId)?.student;
+  const recipients = subjectId === null ? ""
+    : mode === "single"
+      ? chosen ? `${chosen.firstName} ${chosen.lastName}` : ""
+      : studentsLoading ? "" : `${enrollment.length} ${t("modal.studentLabel", { count: enrollment.length })}`;
 
   const sendMutation = useMutation({
     mutationFn: () =>
@@ -87,6 +97,8 @@ export function useSendNotificationModalManager({
     sendError: sendMutation.isError,
     canSend,
     filteredStudents,
+    enrolled: enrollment.length,
+    recipients,
     resolvedSubjectName,
     resolvedAcademicYear,
     setSubject: (value: number) => {

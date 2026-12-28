@@ -458,6 +458,16 @@
       "atRisk_other": "{{count}} étudiants sous le seuil",
       "emptyHint": "Dès qu'une matière a des étudiants, leur présence apparaît ici.",
       "emptyAction": "Voir les matières"
+    },
+    "calendar": {
+      "title": "Calendrier universitaire",
+      "all": "Calendrier complet",
+      "coming": "Prochainement",
+      "running": "En cours",
+      "inDays_one": "dans {{count}} jour",
+      "inDays_other": "dans {{count}} jours",
+      "empty": "Rien à venir dans le calendrier.",
+      "freeDay": "Rien ce jour-là."
     }
   },
   "schedule": {

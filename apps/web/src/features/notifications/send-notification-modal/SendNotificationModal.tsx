@@ -27,7 +27,7 @@ export function SendNotificationModal({
 
   return (
     <BaseModal
-      size="lg"
+      size={manager.sent !== null ? "md" : "2xl"}
       isOpen={isOpen}
       onClose={onClose}
       title={t("modal.title")}
@@ -41,6 +41,9 @@ export function SendNotificationModal({
           </Button>
         ) : (
           <>
+            {manager.recipients ? (
+              <p className="mr-auto min-w-0 truncate text-xs font-semibold text-txt-3 max-sm:w-full">{t("modal.summary", { recipients: manager.recipients })}</p>
+            ) : null}
             <Button variant="secondary" icon={<X size={14} />} onClick={onClose} disabled={manager.sendPending}>
               {t("modal.cancel")}
             </Button>
@@ -51,26 +54,19 @@ export function SendNotificationModal({
         )
       }
     >
-      <div className="flex flex-col gap-5">
-        {manager.sent !== null ? (
-          <SendNotificationSuccess sent={manager.sent} />
-        ) : (
-          <>
+      {manager.sent !== null ? (
+        <SendNotificationSuccess sent={manager.sent} />
+      ) : (
+        // Who on the left, what on the right; one column on a phone.
+        <div className="grid items-start gap-6 md:grid-cols-2">
+          <section className="flex min-w-0 flex-col gap-4">
+            <h4 className="text-sm font-semibold text-txt-1">{t("modal.toGroup")}</h4>
             {!initialSubjectId && (
-              <SubjectSelector
-                subjects={manager.activeSubjects}
-                selectedSubjectId={manager.subjectId}
-                onSelect={manager.setSubject}
-              />
+              <SubjectSelector subjects={manager.activeSubjects} selectedSubjectId={manager.subjectId} onSelect={manager.setSubject} />
             )}
-
             {manager.subjectId && (
-              <RecipientModeSelector
-                mode={manager.mode}
-                onChange={manager.setMode}
-              />
+              <RecipientModeSelector mode={manager.mode} enrolled={manager.enrolled} onChange={manager.setMode} />
             )}
-
             {manager.subjectId && manager.mode === "single" && (
               <StudentPicker
                 search={manager.search}
@@ -81,7 +77,10 @@ export function SendNotificationModal({
                 onSelectStudent={manager.setSelectedStudentId}
               />
             )}
+          </section>
 
+          <section className="flex min-w-0 flex-col gap-4 md:border-l md:border-(--tapiz-card-border) md:pl-6">
+            <h4 className="text-sm font-semibold text-txt-1">{t("modal.contentGroup")}</h4>
             {manager.subjectId && (
               <NotificationTargetFields
                 subjectId={manager.subjectId}
@@ -91,13 +90,11 @@ export function SendNotificationModal({
                 onTargetIdChange={manager.setTargetId}
               />
             )}
-
             <MessageField message={manager.message} onChange={manager.setMessage} />
-
             <FormError message={manager.sendError ? t("modal.sendError") : null} />
-          </>
-        )}
-      </div>
+          </section>
+        </div>
+      )}
     </BaseModal>
   );
 }
