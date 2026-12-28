@@ -36,7 +36,6 @@ src/
 │   │   ├── index.ts            #   messagesFor / localeAndMessages
 │   │   ├── format.ts           #   dates, times, money, plural rules
 │   │   └── messages.<loc>.ts   #   one catalogue per locale; `sr` is the contract
-│   ├── Result.ts               # Ok / Err result type
 │   └── valkeyClient.ts         # ioredis singleton
 ├── middleware/
 │   ├── errorHandler.ts         # Global Hono error handler

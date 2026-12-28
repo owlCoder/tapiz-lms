@@ -12,8 +12,6 @@ Built with **Hono** + **TypeScript** on Node.js, deployed as a Vercel serverless
 |---|---|
 | HTTP framework | [Hono](https://hono.dev/) |
 | PDF engine | jsPDF + jspdf-autotable |
-| Rate limiting | hono-rate-limiter (Valkey-backed) |
-| Cache / ephemeral | Valkey (Redis-compatible, via ioredis) |
 | Runtime | Node.js ≥ 18 |
 | Deployment | Vercel Serverless |
 
@@ -27,15 +25,12 @@ src/
 ├── index.ts                    # Local dev entry point
 ├── core/
 │   ├── colors.ts               # Teal RGB palette (matches frontend CSS vars)
-│   ├── docs.ts                 # OpenAPI-style HTML docs page
-│   ├── Result.ts               # Ok / Err result type
-│   └── valkeyClient.ts         # ioredis singleton
+│   └── docs.ts                 # OpenAPI-style HTML docs page
 ├── helpers/
 │   ├── pdf.ts                  # Drawing primitives: header, footer, KPI cards, charts, table styles
 │   └── text.ts                 # cyrillicToLatin, formatDate, formatDateTime
 ├── middleware/
-│   ├── errorHandler.ts         # Global Hono error handler
-│   └── rateLimiter.ts          # 10 req / 15 min per IP, Valkey-backed
+│   └── errorHandler.ts         # Global Hono error handler
 └── routes/
     ├── statsRoute.ts           # POST /api/pdf/stats
     ├── scoresheetRoute.ts      # POST /api/pdf/scoresheet
@@ -51,7 +46,6 @@ api/
 ### Prerequisites
 
 - Node.js ≥ 18
-- A running Valkey / Redis instance (optional — rate limiter falls back to in-memory if unavailable)
 
 ### Install
 
@@ -71,7 +65,6 @@ cp .env.example .env
 |---|---|---|
 | `PORT` | | Local dev port (default: `3002`) |
 | `CLIENT_URL` | | CORS allowed origin(s), comma-separated (default: `*`) |
-| `VALKEY_URL` | | Redis-compatible URL, e.g. `redis://localhost:6379` or `rediss://...` for TLS |
 
 ### Development
 
@@ -123,12 +116,6 @@ All endpoints:
 - Accept `Content-Type: application/json` with a 50 MB body limit
 - Return `Content-Type: application/pdf` with `Content-Disposition: attachment`
 - Filenames are automatically transliterated from Cyrillic/diacritics to Latin
-- Return `429` when the rate limit is exceeded
-
-### Rate Limiting
-
-**10 requests per IP per 15 minutes**, applied across all `/api/pdf/*` routes.  
-Backed by Valkey for consistency across serverless instances. Degrades gracefully to in-memory if Valkey is unavailable.
 
 ---
 
