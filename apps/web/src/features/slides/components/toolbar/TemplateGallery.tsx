@@ -7,7 +7,7 @@ import { DeckTemplateCard } from "./DeckTemplateCard";
 import {
   DECK_TEMPLATE_CATEGORIES,
   DECK_TEMPLATES,
-  getTemplateSlideCount,
+  TEMPLATE_SLIDE_COUNT,
   type DeckTemplateCategory,
 } from "../../templates/deckTemplates";
 
@@ -35,7 +35,6 @@ const CATEGORY_KEY: Record<"Sve" | DeckTemplateCategory, string> = {
   Kreativno: "creative",
   Poslovno: "business",
   Tehnologija: "technology",
-  Urađeno: "completed",
 };
 
 export function TemplateGallery({
@@ -70,7 +69,6 @@ export function TemplateGallery({
   }, [category, query, t]);
 
   const selected = DECK_TEMPLATES.find((template) => template.id === selectedId) ?? DECK_TEMPLATES[0];
-  const starterSlideCount = getTemplateSlideCount(selected.id);
 
   /* Re-seed the picker each time the dialog opens: the target depends on where the create started. */
   useEffect(() => {
@@ -103,7 +101,7 @@ export function TemplateGallery({
           ) : (
             <>
               <Button variant="secondary" icon={<Grid size={15} />} onClick={() => onApply?.(selected.id, true)}>
-                {t("templateGallery.useStarter", { count: starterSlideCount })}
+                {t("templateGallery.useStarter", { count: TEMPLATE_SLIDE_COUNT })}
               </Button>
               <Button variant="primary" icon={<Palette size={15} />} onClick={() => onApply?.(selected.id, false)}>
                 {t("templateGallery.applyStyle")}
@@ -138,7 +136,7 @@ export function TemplateGallery({
               )}
             </>
           ) : (
-            <p className="text-sm text-txt-3">{t("templateGallery.applyHint", { count: starterSlideCount })}</p>
+            <p className="text-sm text-txt-3">{t("templateGallery.applyHint", { count: TEMPLATE_SLIDE_COUNT })}</p>
           )}
           <div className="hidden space-y-2 lg:block">
             <DeckThemePreview template={selected} className="w-full" />

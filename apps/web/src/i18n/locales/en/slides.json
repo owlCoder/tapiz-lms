@@ -255,8 +255,7 @@
       "minimal": "Minimal",
       "creative": "Creative",
       "business": "Business",
-      "technology": "Technology",
-      "completed": "Completed"
+      "technology": "Technology"
     },
     "categoryDescriptions": {
       "all": "Carefully designed themes for different types of presentations.",
@@ -265,8 +264,7 @@
       "minimal": "A clean layout with generous space and precise typography.",
       "creative": "Bold colors and playful shapes for stories that need to stand out.",
       "business": "A polished theme for strategy, results, reports, and decisions.",
-      "technology": "A modern visual language for products, data, code, and infrastructure.",
-      "completed": "Complete, ready-to-use course presentations and reference examples."
+      "technology": "A modern visual language for products, data, code, and infrastructure."
     },
     "deckSubject": "Subject"
   },

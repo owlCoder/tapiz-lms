@@ -8,17 +8,12 @@ import type {
 import { newId } from "../models/geometry";
 import type { DeckTemplate, DeckTemplateCategory } from "./templateTypes";
 export type { DeckTemplate, DeckTemplateCategory } from "./templateTypes";
-import { ensureLessonContrast } from "./lessonContrast";
 import { ADDITIONAL_DECK_THEMES } from "./additionalDeckThemes";
 
 export interface TemplateDeck {
   slides: Slide[];
   deckConfig: DeckConfig;
 }
-
-/* Export the live catalogue binding up front. This keeps the named export
-   stable for Vite's hot-module graph while the list itself is assembled below. */
-export let DECK_TEMPLATES: DeckTemplate[] = [];
 
 /*
  * Corner radii, in deck units on the 1920x1080 canvas. These are ~3x the CSS
@@ -27,8 +22,6 @@ export let DECK_TEMPLATES: DeckTemplate[] = [];
  */
 const RADIUS_FRAME = 28;
 const RADIUS_CARD = 24;
-const RADIUS_PILL = 18;
-
 /*
  * Content inset. The prototype's `.slide-body` pads 6cqw at the sides, which on
  * its ~1657px stage is 99px, i.e. 115 deck units; 92 is the established inset
@@ -117,23 +110,9 @@ export const DECK_TEMPLATE_CATEGORIES: Array<"Sve" | DeckTemplateCategory> = [
   "Kreativno",
   "Poslovno",
   "Tehnologija",
-  "Urađeno",
 ];
 
-const UNSORTED_DECK_TEMPLATES: DeckTemplate[] = [
-  /*
-   * OIB_01 … OIB_09 are the full lesson decks, kept as their own entries so the
-   * themes they are drawn on stay ordinary 8-slide starters. They are working
-   * completed examples, deliberately kept after the ordinary themes.
-   */
-  /*
-   * ERS_01A mirrors the course's own intro deck (FTN, Примењено софтверско
-   * инжењерство): flat white, black headings, grey information cards with pale
-   * blue for "take note" and pale red for hard rules. It builds its own chrome
-   * in `ersLesson01.ts` rather than using `frame()`, so this palette is only
-   * consulted for the theme chip and for `genericSlides` if the deck is ever
-   * started from the theme alone.
-   */
+export const DECK_TEMPLATES: DeckTemplate[] = [
   {
     id: "mint-signal",
     name: "Mint Signal",
@@ -621,7 +600,6 @@ function slide(background: string, elements: SlideElement[], notes?: string): Sl
  */
 function frame(theme: DeckTemplate, background: string, number: string, section: string): SlideElement[] {
   const { palette, fontFamily } = theme;
-  const isOibLesson = theme.id.startsWith("oib-");
   /* Every slide opens with its frame, so this is where the heading measurement
      from the previous slide is cleared. Without it a slide that centres content
      without calling `lessonHeading` would inherit the last slide's heading
@@ -634,28 +612,17 @@ function frame(theme: DeckTemplate, background: string, number: string, section:
     shapeElement("rect", background, 16, 16, 1888, 1048, {
       stroke: palette.ink,
       strokeWidth: 2,
-      cornerRadius: isOibLesson ? 8 : RADIUS_FRAME,
+      cornerRadius: RADIUS_FRAME,
       z: 0,
       opacity: 0.9,
       locked: true,
     }),
-    ...(isOibLesson
-      ? [
-          ...Array.from({ length: 19 }, (_, index) => shapeElement("rect", palette.ink, 64 + index * 96, 0, 1, 1080, {
-            opacity: 0.055, z: 1, locked: true,
-          })),
-          ...Array.from({ length: 11 }, (_, index) => shapeElement("rect", palette.ink, 0, 64 + index * 96, 1920, 1, {
-            opacity: 0.055, z: 1, locked: true,
-          })),
-        ]
-      : [
-          shapeElement("ellipse", "transparent", 1670, 128, 420, 420, {
-            stroke: "#ffffff", strokeWidth: 54, opacity: 0.34, z: 1, locked: true,
-          }),
-          shapeElement("ellipse", "transparent", -124, 934, 316, 316, {
-            stroke: "#ffffff", strokeWidth: 48, opacity: 0.3, z: 1, locked: true,
-          }),
-        ]),
+    shapeElement("ellipse", "transparent", 1670, 128, 420, 420, {
+      stroke: "#ffffff", strokeWidth: 54, opacity: 0.34, z: 1, locked: true,
+    }),
+    shapeElement("ellipse", "transparent", -124, 934, 316, 316, {
+      stroke: "#ffffff", strokeWidth: 48, opacity: 0.3, z: 1, locked: true,
+    }),
     textElement(section.toUpperCase(), 44, 40, 1080, lineBox(T.kicker), {
       color: palette.ink, size: T.kicker, font: fontFamily, bold: true,
       letterSpacing: 3, vAlign: "middle", locked: true, z: 20,
@@ -671,288 +638,6 @@ function frame(theme: DeckTemplate, background: string, number: string, section:
       align: "center", vAlign: "middle", locked: true, z: 20,
     }),
   ];
-}
-
-const CYRILLIC_TECH_TOKENS = [
-  "CORS wildcard",
-  "Secure defaults",
-  "Secure Defaults",
-  "Fail-safe",
-  "fail-safe",
-  "Cookie",
-  "cookie",
-  "Tapiz Security Lab",
-  "Information disclosure",
-  "Elevation of privilege",
-  "Denial of service",
-  "Threat modeling",
-  "threat modeling",
-  /*
-   * Lesson 03/04 vocabulary. Ordered before the shorter tokens below for the
-   * same reason "HTTPS" precedes "HTTP": the matcher takes the first token that
-   * fits, so "credential stuffing" has to be offered before "Credential", and
-   * "mass assignment" before "assignment", or the tail is letter-mapped and the
-   * phrase comes out half Latin, half Cyrillic.
-   */
-  "Insecure Direct Object Reference",
-  /*
-   * "TypeScript", "DevTools", "phishing" and "hashing" were being letter-mapped
-   * into "ТипеСцрипт", "ДевТоолс", "пхисхинг" and "хасхинг". The first two are
-   * product names and the second two are terms the field uses in Latin; the
-   * transliterated forms are not words in Serbian. "hashing" must follow
-   * "password hashing" so the two-word form still wins.
-   */
-  "TypeScript",
-  "JavaScript",
-  "DevTools",
-  "Host header",
-  "Host",
-  "phishing",
-  "Phishing",
-  "hashing",
-  "Hashing",
-  "separation of duties",
-  "credential stuffing",
-  "Credential stuffing",
-  "prototype pollution",
-  "Prototype pollution",
-  "mass assignment",
-  "Mass assignment",
-  "least privilege",
-  "Least privilege",
-  "rate limiting",
-  "Rate limiting",
-  "rate limita",
-  "rate limit",
-  "brute-force",
-  "Brute-force",
-  "user enumeration",
-  "User enumeration",
-  "backup kodovi",
-  "Backup kodovi",
-  "hardware token",
-  "updateSchema",
-  "displayName",
-  "passphrase",
-  "middleware",
-  "allowlist",
-  "Allowlist",
-  "lockout",
-  "monitoring",
-  "Monitoring",
-  "alerting",
-  "fingerprint",
-  "endpoint",
-  "Endpoint",
-  "bypass",
-  "Bypass",
-  "Default",
-  "default",
-  "resourceId",
-  "tenantId",
-  "userId",
-  "isAdmin",
-  "ownerId",
-  "balance",
-  "status",
-  "scope",
-  "Scope",
-  "sendStatus",
-  "findUnique",
-  "req.body",
-  "TOTP",
-  "MFA",
-  "2FA",
-  "SMS",
-  "PIN",
-  "DAC",
-  "MAC",
-  "ABAC",
-  "ORM",
-  "role header",
-  "session cookie",
-  "audit trail",
-  "stack trace",
-  "token theft",
-  "password hashing",
-  "Password hashing",
-  "Algorithm confusion",
-  "algorithm confusion",
-  "passwordHash",
-  "black-box",
-  "hard-coded",
-  "requireAuth",
-  "session ključ",
-  "Checklist",
-  "checklist",
-  "findFirst",
-  "bcrypt",
-  "argon2",
-  "Plaintext",
-  "plaintext",
-  "Confusion",
-  "secret",
-  "Secret",
-  "vault",
-  "token",
-  "Token",
-  "salt",
-  "Salt",
-  "pepper",
-  "Pepper",
-  "hash",
-  "Hash",
-  "Spoofing",
-  "Tampering",
-  "Repudiation",
-  "Payload",
-  "payload",
-  "Exploit",
-  "exploit",
-  "Network",
-  "JS bundle",
-  "Security Lab",
-  "Tapiz",
-  "impact",
-  "owner",
-  "tenant",
-  "headers",
-  "cookie",
-  "login",
-  "reset",
-  "upload",
-  "debug",
-  "flag",
-  "admin",
-  "user",
-  "STRIDE",
-  "takeover",
-  "IDOR",
-  "DDoS",
-  "DoS",
-  "CORS",
-  "CVE",
-  "JSON",
-  "JWT",
-  "RBAC",
-  "XSS",
-  "CSRF",
-  "SQL",
-  "HTTPS",
-  "HTTP",
-  "MD5",
-  "SHA-1",
-  "AES",
-  "RSA",
-  "ECC",
-  "TLS",
-  "PKI",
-  "URL",
-  "API",
-  "CIA",
-  "UI",
-  ".env",
-] as const;
-
-const CYRILLIC_EXACT_LATIN = new Set([
-  "A", "C", "D", "E", "I", "R", "S", "T",
-  "C · I · A", "S · T · R", "I · D · E",
-]);
-
-/** Tokens like ".env" and "black-box" carry regex metacharacters, so escape before matching. */
-function escapeForRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function toSerbianCyrillic(value: string): string {
-  if (CYRILLIC_EXACT_LATIN.has(value.trim())) return value;
-
-  const protectedValues: string[] = [];
-  let converted = value;
-  // Protect compound terms before their short pieces: e.g. "CORS wildcard"
-  // must be handled before the standalone "CORS" token.
-  for (const token of [...CYRILLIC_TECH_TOKENS].sort((left, right) => right.length - left.length)) {
-    // Case-insensitive on purpose: section labels and kickers are rendered through
-    // `.toUpperCase()` before they reach the transliterator, so a case-sensitive match
-    // would miss "THREAT MODELING" and letter-map it into "\u0422\u0425\u0420\u0415\u0410\u0422 \u041C\u041E\u0414\u0415\u041B\u0418\u041D\u0413". The
-    // original casing is preserved by restoring the matched slice, not the token.
-    //
-    // Boundaries are mandatory alongside the `i` flag: without them short acronyms
-    // match inside ordinary Serbian words ("DoS" in "dosta", "API" in "papirom"),
-    // leaving Latin fragments stranded mid-Cyrillic. `\b` is unreliable here because
-    // tokens may start or end with a non-word character (".env"), so guard on the
-    // neighbouring character being a letter/digit instead.
-    const pattern = new RegExp(
-      `(?<![\\p{L}\\p{N}])${escapeForRegExp(token)}(?![\\p{L}\\p{N}])`,
-      "giu",
-    );
-    if (!pattern.test(converted)) continue;
-    pattern.lastIndex = 0;
-    converted = converted.replace(pattern, (match) => {
-      const marker = `\uE000${protectedValues.length}\uE001`;
-      protectedValues.push(match);
-      return marker;
-    });
-  }
-
-  converted = converted
-    .split("DŽ").join("Џ").split("Dž").join("Џ").split("dž").join("џ")
-    .split("LJ").join("Љ").split("Lj").join("Љ").split("lj").join("љ")
-    .split("NJ").join("Њ").split("Nj").join("Њ").split("nj").join("њ");
-
-  const letters: Record<string, string> = {
-    A: "А", B: "Б", V: "В", G: "Г", D: "Д", Đ: "Ђ", E: "Е", Ž: "Ж",
-    Z: "З", I: "И", J: "Ј", K: "К", L: "Л", M: "М", N: "Н", O: "О",
-    P: "П", R: "Р", S: "С", T: "Т", Ć: "Ћ", U: "У", F: "Ф", H: "Х",
-    C: "Ц", Č: "Ч", Š: "Ш",
-    a: "а", b: "б", v: "в", g: "г", d: "д", đ: "ђ", e: "е", ž: "ж",
-    z: "з", i: "и", j: "ј", k: "к", l: "л", m: "м", n: "н", o: "о",
-    p: "п", r: "р", s: "с", t: "т", ć: "ћ", u: "у", f: "ф", h: "х",
-    c: "ц", č: "ч", š: "ш",
-    // Letters absent from the Serbian Latin alphabet. Without them a loanword such as
-    // "web" half-converts into "wеб" (Latin w, Cyrillic е/б), which reads as broken
-    // mixed script. Mapped to their Serbian phonetic equivalents instead.
-    W: "В", w: "в", Q: "К", q: "к", X: "Кс", x: "кс", Y: "И", y: "и",
-  };
-  converted = [...converted].map((letter) => letters[letter] ?? letter).join("");
-
-  return converted.replace(/\uE000(\d+)\uE001/g, (_match, index: string) => (
-    protectedValues[Number(index)] ?? ""
-  ));
-}
-
-function looksLikeCode(value: string): boolean {
-  // A semicolon is also ordinary punctuation in teaching prose. Code keywords,
-  // braces, JSX and arrows still keep genuine snippets out of transliteration.
-  return /(?:^\s*(?:const|let|var|function|type|interface|class|return|if|for|while|await|export|import|GET|POST|PUT|DELETE|curl|npm)\b|<\/?[A-Za-z][^>]*>|=>|[{}]|`)/m.test(value);
-}
-
-function cyrillicizeLessonSlide(item: Slide): Slide {
-  return {
-    ...item,
-    notes: item.notes ? toSerbianCyrillic(item.notes) : item.notes,
-    elements: item.elements.map((element) => {
-      if (element.type !== "text") return element;
-      const content = structuredClone(element.content) as TextElement["content"];
-      const walk = (node: unknown): void => {
-        if (!node || typeof node !== "object") return;
-        const typed = node as {
-          text?: string;
-          marks?: Array<{ attrs?: { fontFamily?: string } }>;
-          content?: unknown[];
-        };
-        const isCode = typed.marks?.some((mark) => (
-          mark.attrs?.fontFamily === "Courier New" || mark.attrs?.fontFamily === "Consolas"
-        ));
-        if (typed.text && !isCode && !looksLikeCode(typed.text)) {
-          typed.text = toSerbianCyrillic(typed.text);
-        }
-        for (const child of typed.content ?? []) walk(child);
-      };
-      walk(content);
-      return { ...element, content };
-    }),
-  };
 }
 
 /**
@@ -1011,68 +696,6 @@ function centreBand(height: number, top = BODY_TOP, bottom = BODY_BOTTOM): numbe
   const floor = Math.max(top, lastHeadingBottom + 56);
   const centred = Math.max(floor, Math.round(floor + (bottom - floor - height) / 2));
   return Math.min(centred, lastHeadingBottom + MAX_HEAD_GAP);
-}
-
-/**
- * Top of a body block that is laid out inline rather than through one of the
- * band helpers (the checklist, rezime and pravila lists, and the two-column
- * card slides).
- *
- * These all used a literal `470`, chosen before the type scale grew. Because
- * they never went through `centreBand`, they kept a ~190u gap under a one-line
- * heading no matter what the heading measured. `bodyTop` gives them the same
- * heading-relative anchor without changing how they stack their own rows.
- */
-function bodyTop(): number {
-  return Math.max(BODY_TOP, lastHeadingBottom + 56);
-}
-
-/**
- * Agenda rail (prototype: `.agenda-path`) — a rule with a dot, number, title
- * and caption per column.
- *
- * Both lesson decks open with this layout and each had its own copy, with the
- * rows pinned at fixed offsets (546 for the title, 636 for the caption). At the
- * reading sizes a two-line title closed that gap, so the two copies are now one
- * helper whose rows follow the measured height above them.
- */
-function agendaRail(
-  theme: DeckTemplate,
-  items: Array<[string, string, string]>,
-  dot: string,
-): SlideElement[] {
-  const { palette: p, fontFamily: f } = theme;
-  const width = CONTENT_W / items.length;
-  const inner = width - 40;
-  const numberH = lineBox(T.bodySm);
-  const titleH = Math.max(...items.map(([, title]) => textHeight(title, T.itemTitle, inner, 1.1, f)));
-  const detailH = Math.max(...items.map(([, , d]) => textHeight(d, T.detail, inner, 1.25, f, false)));
-  const numberTop = 36;
-  const titleTop = numberTop + numberH + 14;
-  const detailTop = titleTop + titleH + 16;
-  const railY = centreBand(detailTop + detailH);
-  return [
-    shapeElement("rect", p.ink, M, railY, CONTENT_W, 3, { z: 2, cornerRadius: 2 }),
-    ...items.flatMap(([n, title, detail], i) => {
-      const x = M + i * width;
-      return [
-        shapeElement("ellipse", dot, x, railY - 8, 18, 18, { stroke: p.ink, strokeWidth: 2, z: 5 }),
-        ...(i > 0
-          ? [shapeElement("rect", p.ink, x - 20, railY + 16, 2, detailTop + detailH - 40,
-              { z: 2, opacity: 0.22, cornerRadius: 2 })]
-          : []),
-        textElement(n, x, railY + numberTop, inner, numberH, {
-          color: p.accent, size: T.bodySm, font: f, bold: true, letterSpacing: 1.4, z: 4,
-        }),
-        textElement(title, x, railY + titleTop, inner, titleH, {
-          color: p.ink, size: T.itemTitle, font: f, bold: true, lineHeight: 1.1, z: 4,
-        }),
-        textElement(detail, x, railY + detailTop, inner, detailH, {
-          color: p.muted, size: T.detail, font: f, lineHeight: 1.25, z: 4,
-        }),
-      ];
-    }),
-  ];
 }
 
 function lessonHeading(
@@ -1153,12 +776,8 @@ function estimateLines(
 /**
  * Script-widening allowance used when measuring.
  *
- * The OIB deck is laid out from Latin source text but rendered only after
- * `cyrillicizeLessonSlide` transliterates it, and Serbian Cyrillic sets wider
- * than the Latin it replaces. Measuring the Latin string alone therefore
- * under-reserves height and the final line is shaved off. Every box is
- * measured as if its copy were ~8% longer, which costs a little slack on the
- * Latin templates and prevents clipping on the Cyrillic one.
+ * Cyrillic and the wider display fonts set wider than the estimate, so every box is measured as if
+ * its copy were ~8% longer. It costs a little slack and prevents a clipped last line.
  */
 const SCRIPT_WIDTH_FACTOR = 1.08;
 
@@ -1405,81 +1024,10 @@ function takeawayLine(theme: DeckTemplate, text: string, y = 900, width = 1300):
 }
 
 /**
- * Rounded "stamp" callout (prototype: `.question-stamp`) — sun fill, hairline
- * border, hard offset shadow. Height derives from the copy so it never clips.
- */
-function questionStamp(
-  theme: DeckTemplate,
-  text: string,
-  x: number,
-  y: number,
-  w: number,
-  h?: number,
-): SlideElement[] {
-  const { palette: p, fontFamily: f } = theme;
-  const padX = 30;
-  const padY = 24;
-  const inner = w - padX * 2;
-  const textH = textHeight(text, T.stamp, inner, 1.25, f);
-  const height = h ?? textH + padY * 2;
-  return [
-    shapeElement("rect", p.secondary, x, y, w, height, {
-      stroke: p.ink, strokeWidth: 2, cornerRadius: 28, z: 3,
-      shadow: { color: p.ink, offsetX: 9, offsetY: 10, blur: 0 },
-    }),
-    textElement(text, x + padX, y + padY, inner, height - padY * 2, {
-      color: p.ink, size: T.stamp, font: f, bold: true, lineHeight: 1.25, vAlign: "middle", z: 4,
-    }),
-  ];
-}
-
-/**
- * Monospace code panel with a corner label (prototype: `.code-block`).
+ * The eight-slide starter deck every template builds.
  *
- * The label sits flush inside the panel's top-left corner, as
- * `.code-label { position:absolute; top:0; left:0 }` does. It used to float
- * above the panel edge, where it collided with the slide heading.
- */
-function codePanel(
-  theme: DeckTemplate,
-  label: string,
-  code: string,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  labelFill: string,
-  tone: "bad" | "good" = "bad",
-): SlideElement[] {
-  const { palette: p } = theme;
-  const labelH = 50;
-  const labelW = 238;
-  const codeLines = code.split("\n").length;
-  const codeSize = codeLines > 8 ? 25 : 27;
-  return [
-    shapeElement("rect", tone === "good" ? "#143a31" : "#1d1b35", x, y, w, h, {
-      stroke: p.ink, strokeWidth: 2, cornerRadius: 8, z: 2,
-    }),
-    shapeElement("rect", labelFill, x + 26, y + 24, labelW, labelH, {
-      cornerRadius: 6, z: 4,
-    }),
-    textElement(label.toUpperCase(), x + 26, y + 24, labelW, labelH, {
-      color: "#17162f", size: T.nano, font: theme.fontFamily, bold: true,
-      align: "center", vAlign: "middle", letterSpacing: 1.6, z: 5,
-    }),
-    textElement(code, x + 32, y + 100, w - 64, h - 130, {
-      color: "#f8f6ff", size: codeSize, font: "Courier New", lineHeight: 1.22, z: 4,
-    }),
-  ];
-}
-
-/**
- * The eight-slide starter deck every non-OIB template builds.
- *
- * Uses the same `T` scale and the same helpers as the lecture deck, so a
- * template is a restyle of one layout system rather than its own set of
- * one-off sizes. Previously these five slides carried arbitrary values (18u
- * kickers, 15u body copy) that read as unstyled next to the featured deck.
+ * Every slide uses the shared `T` scale and helpers, so a template is a restyle
+ * of one layout system rather than its own set of one-off sizes.
  */
 function genericSlides(theme: DeckTemplate): Slide[] {
   const p = theme.palette;
@@ -1640,26 +1188,7 @@ function genericSlides(theme: DeckTemplate): Slide[] {
 }
 
 /** Slides in the starter deck every ordinary theme builds. */
-const GENERIC_SLIDE_COUNT = 8;
-
-/**
- * Templates that build a full lesson instead of the generic starter.
- *
- * A map rather than a ternary chain: the count and the builder for a lesson are
- * declared once, side by side, so adding the next lecture cannot leave
- * `getTemplateSlideCount` disagreeing with what `createTemplateDeck` returns.
- */
-/**
- * Ordinary starter themes are listed first; complete OIB/ERS examples form a
- * clearly separated final group in the gallery and theme picker.
- */
-DECK_TEMPLATES = [
-  ...UNSORTED_DECK_TEMPLATES.filter((template) => template.category !== "Urađeno"),
-  ...UNSORTED_DECK_TEMPLATES.filter((template) => template.category === "Urađeno"),
-];
-
-const LESSON_DECKS: Record<string, { slideCount: number; build: (theme: DeckTemplate) => Slide[] }> = {
-};
+export const TEMPLATE_SLIDE_COUNT = 8;
 
 function getDeckTemplate(templateId: string): DeckTemplate {
   return DECK_TEMPLATES.find((template) => template.id === templateId) ?? DECK_TEMPLATES[0];
@@ -1668,7 +1197,7 @@ function getDeckTemplate(templateId: string): DeckTemplate {
 export function createTemplateDeck(templateId: string): TemplateDeck {
   const theme = getDeckTemplate(templateId);
   return {
-    slides: LESSON_DECKS[theme.id]?.build(theme) ?? genericSlides(theme),
+    slides: genericSlides(theme),
     deckConfig: {
       background: { type: "color", color: theme.palette.background },
       fontFamily: theme.fontFamily,
@@ -1676,10 +1205,6 @@ export function createTemplateDeck(templateId: string): TemplateDeck {
       themeId: theme.id,
     },
   };
-}
-
-export function getTemplateSlideCount(templateId: string): number {
-  return LESSON_DECKS[templateId]?.slideCount ?? GENERIC_SLIDE_COUNT;
 }
 
 function recolorTextElement(element: TextElement, theme: DeckTemplate): TextElement {

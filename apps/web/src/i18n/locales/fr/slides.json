@@ -255,8 +255,7 @@
       "minimal": "Minimal",
       "creative": "Créatif",
       "business": "Entreprise",
-      "technology": "Technologie",
-      "completed": "Terminé"
+      "technology": "Technologie"
     },
     "categoryDescriptions": {
       "all": "Des thèmes soigneusement conçus pour différents types de présentations.",
@@ -265,8 +264,7 @@
       "minimal": "Une mise en page épurée avec beaucoup d’espace et une typographie précise.",
       "creative": "Des couleurs audacieuses et des formes ludiques pour se démarquer.",
       "business": "Un thème soigné pour la stratégie, les résultats, les rapports et les décisions.",
-      "technology": "Un langage visuel moderne pour les produits, les données, le code et l’infrastructure.",
-      "completed": "Présentations de cours complètes et exemples de référence prêts à l’emploi."
+      "technology": "Un langage visuel moderne pour les produits, les données, le code et l’infrastructure."
     },
     "deckSubject": "Matière"
   },

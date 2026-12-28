@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { createTemplateDeck, DECK_TEMPLATES } from "./deckTemplates";
-import { findContrastIssues } from "./lessonContrast";
-import type { TextElement } from "../models";
 
 function contrast(left: string, right: string): number {
   const luminance = (hex: string) => {
@@ -16,52 +14,42 @@ function contrast(left: string, right: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-function textBoxRequirement(element: TextElement): number {
-  const paragraphs = element.content.content ?? [];
-  const firstText = paragraphs
-    .flatMap((paragraph) => paragraph.content ?? [])
-    .find((node) => node.type === "text");
-  const style = firstText?.marks?.find((mark) => mark.type === "textStyle");
-  const size = Number.parseFloat(String(style?.attrs?.fontSize));
-  if (!Number.isFinite(size) || size <= 0) return 0;
-
-  const font = String(style?.attrs?.fontFamily ?? "Arial");
-  const isCode = /^(Consolas|Courier New|Cascadia Code)$/i.test(font);
-  // Deliberately err slightly high. The templates use Cyrillic copy in several
-  // lessons, whose average glyph width is greater than the Latin source used
-  // during authoring; a smaller estimate would miss exactly the last-line crop
-  // this check exists to catch.
-  const advance = isCode ? 0.64 : 0.58;
-  const lineHeight = element.lineHeight ?? 1.16;
-  const lines = paragraphs.reduce((total, paragraph) => {
-    const value = (paragraph.content ?? [])
-      .map((node) => node.type === "text" ? node.text ?? "" : "")
-      .join("");
-    const words = value.split(/\s+/).filter(Boolean);
-    if (!words.length) return total + 1;
-    let used = 0;
-    let paragraphLines = 1;
-    for (const word of words) {
-      const wordWidth = word.length * size * advance;
-      const gap = used === 0 ? 0 : size * advance;
-      if (used > 0 && used + gap + wordWidth > element.w) {
-        paragraphLines += 1;
-        used = wordWidth;
-      } else {
-        used += gap + wordWidth;
-      }
-    }
-    return total + paragraphLines;
-  }, 0);
-  const paragraphGaps = isCode ? 0 : Math.max(0, paragraphs.length - 1) * size * 0.38;
-  return Math.ceil(lines * size * lineHeight + paragraphGaps + size * 0.12);
-}
-
 describe("deck templates", () => {
-  it("offers 71 uniquely named themes", () => {
-    expect(DECK_TEMPLATES).toHaveLength(71);
-    expect(new Set(DECK_TEMPLATES.map((template) => template.id)).size).toBe(71);
-    expect(new Set(DECK_TEMPLATES.map((template) => template.name)).size).toBe(71);
+  it("offers 61 uniquely named themes", () => {
+    expect(DECK_TEMPLATES).toHaveLength(61);
+    expect(new Set(DECK_TEMPLATES.map((template) => template.id)).size).toBe(61);
+    expect(new Set(DECK_TEMPLATES.map((template) => template.name)).size).toBe(61);
   });
 
+  it("builds editable starter slides for every theme", () => {
+    for (const template of DECK_TEMPLATES) {
+      const deck = createTemplateDeck(template.id);
+      expect(deck.slides).toHaveLength(8);
+      expect(deck.slides.every((slide) => slide.elements.length > 0)).toBe(true);
+      expect(deck.deckConfig.fontFamily).toBe(template.fontFamily);
+      expect(deck.deckConfig.accentColor).toBe(template.palette.accent);
+    }
+  });
+
+  it("keeps all 30 new theme palettes readable on their core surfaces", () => {
+    const additions = DECK_TEMPLATES.filter((template) =>
+      [
+        "ocean-signal", "ember-focus", "forest-studio", "solar-ink", "lavender-pulse",
+        "aurora-lecture", "atlas-classroom", "cedar-seminar", "formula-blue", "library-burgundy",
+        "nordic-fog", "linen-note", "graphite-air", "pearl-grid", "olive-margin",
+        "memphis-bloom", "neon-papaya", "indigo-collage", "retro-citrus", "rose-quartz",
+        "boardroom-teal", "copper-strategy", "slate-brief", "market-violet", "horizon-gold",
+        "quantum-lime", "circuit-amber", "arctic-code", "infra-violet", "data-coral",
+      ].includes(template.id),
+    );
+    expect(additions).toHaveLength(30);
+
+    for (const theme of additions) {
+      const { background, surface, soft, secondary, ink, muted } = theme.palette;
+      for (const tone of [background, surface, soft, secondary]) {
+        expect(contrast(ink, tone), `${theme.id}: ink on ${tone}`).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(contrast(muted, background), `${theme.id}: muted on background`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 });

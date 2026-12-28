@@ -259,8 +259,7 @@
       "minimal": "Minimalno",
       "creative": "Kreativno",
       "business": "Poslovno",
-      "technology": "Tehnologija",
-      "completed": "Urađeno"
+      "technology": "Tehnologija"
     },
     "categoryDescriptions": {
       "all": "Pažljivo dizajnirane teme za različite vrste prezentacija.",
@@ -269,8 +268,7 @@
       "minimal": "Čist raspored sa mnogo prostora i preciznom tipografijom.",
       "creative": "Smela paleta i razigrani oblici za priče koje treba da se izdvoje.",
       "business": "Uređena tema za strategiju, rezultate, izveštaje i odluke.",
-      "technology": "Savremen vizuelni jezik za proizvode, podatke, kod i infrastrukturu.",
-      "completed": "Kompletne, spremne prezentacije i referentni primeri."
+      "technology": "Savremen vizuelni jezik za proizvode, podatke, kod i infrastrukturu."
     },
     "deckSubject": "Predmet"
   },

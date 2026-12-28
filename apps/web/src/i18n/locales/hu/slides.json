@@ -255,8 +255,7 @@
       "minimal": "Minimál",
       "creative": "Kreatív",
       "business": "Üzleti",
-      "technology": "Technológia",
-      "completed": "Elkészült"
+      "technology": "Technológia"
     },
     "categoryDescriptions": {
       "all": "Gondosan megtervezett témák különböző prezentációkhoz.",
@@ -265,8 +264,7 @@
       "minimal": "Letisztult elrendezés sok térrel és pontos tipográfiával.",
       "creative": "Merész színek és játékos formák a figyelemfelkeltő történetekhez.",
       "business": "Rendezett téma stratégiához, eredményekhez, jelentésekhez és döntésekhez.",
-      "technology": "Modern vizuális nyelv termékekhez, adatokhoz, kódhoz és infrastruktúrához.",
-      "completed": "Teljes, használatra kész kurzusbemutatók és referenciaanyagok."
+      "technology": "Modern vizuális nyelv termékekhez, adatokhoz, kódhoz és infrastruktúrához."
     },
     "deckSubject": "Tantárgy"
   },

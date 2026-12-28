@@ -29,7 +29,7 @@ import { DeckPrintLayer } from "../canvas/DeckPrintLayer";
 import { useDeckEditorManager } from "../editor/useDeckEditorManager";
 import { useSlidesWorkspaceShortcuts } from "../editor/useSlidesWorkspaceShortcuts";
 import { TemplateGallery } from "../toolbar/TemplateGallery";
-import { getTemplateSlideCount } from "../../templates/deckTemplates";
+import { TEMPLATE_SLIDE_COUNT } from "../../templates/deckTemplates";
 import { useArchiveImport, TAPIZ_DECK_ACCEPT } from "../../../../shared/hooks/useArchiveImport";
 import { deckService } from "@stative/sdk/decks";
 import type { InlineImageLibraryItemDto } from "@stative/sdk/contracts";
@@ -648,7 +648,7 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
           if (
             replaceSlides
             && !window.confirm(t("workspace.replaceConfirm", {
-              count: getTemplateSlideCount(templateId),
+              count: TEMPLATE_SLIDE_COUNT,
             }))
           ) return;
           editor.applyTemplate(templateId, replaceSlides);

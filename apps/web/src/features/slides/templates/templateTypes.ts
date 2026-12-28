@@ -6,8 +6,7 @@ export type DeckTemplateCategory =
   | "Minimalno"
   | "Kreativno"
   | "Poslovno"
-  | "Tehnologija"
-  | "Urađeno";
+  | "Tehnologija";
 
 export interface DeckTemplate {
   id: string;
@@ -24,6 +23,5 @@ export interface DeckTemplate {
     accent: string;
     secondary: string;
   };
-  lessonStyle?: "blueprint";
   featured?: boolean;
 }
