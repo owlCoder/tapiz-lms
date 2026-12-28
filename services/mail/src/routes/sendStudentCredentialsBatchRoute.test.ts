@@ -17,8 +17,8 @@ import {
  */
 process.env.MAIL_SEND_DELAY_MS = "0";
 
-const LOGIN_URL = "https://lms.tapiz.site/login";
-const SET_PASSWORD_LINK = "https://lms.tapiz.site/auth/set-password?token=abc123def456";
+const LOGIN_URL = "https://tapizlms.stative.nl/login";
+const SET_PASSWORD_LINK = "https://tapizlms.stative.nl/auth/set-password?token=abc123def456";
 
 let transporter: FakeTransporter;
 let router: Hono;

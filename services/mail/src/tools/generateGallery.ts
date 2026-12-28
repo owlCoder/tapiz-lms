@@ -40,9 +40,9 @@ const APP = "Tapiz LMS";
  *  - a long tokenised URL, the shape that used to get truncated.
  */
 const LINK =
-  "https://lms.tapiz.site/auth/set-password?token=eyJhbGciOiJIUzI1NiJ9.abcdefghijklmnopqrstuvwxyz0123456789&uid=91827364-5abc";
-const LOGIN_URL = "https://lms.tapiz.site/login";
-const PREFS_URL = "https://lms.tapiz.site/settings/notifications";
+  "https://tapizlms.stative.nl/auth/set-password?token=eyJhbGciOiJIUzI1NiJ9.abcdefghijklmnopqrstuvwxyz0123456789&uid=91827364-5abc";
+const LOGIN_URL = "https://tapizlms.stative.nl/login";
+const PREFS_URL = "https://tapizlms.stative.nl/settings/notifications";
 const FACULTY = "Fakultet tehničkih nauka, Univerzitet u Novom Sadu";
 
 const DIGEST_SUBJECTS = [
@@ -127,7 +127,7 @@ const ENTRIES: GalleryEntry[] = [
         trigger: "New issue",
         projectName: "tapiz-lms-api",
         issueTitle: "TypeError: Cannot read properties of undefined (reading 'facultyId')",
-        issueUrl: "https://sentinel.tapiz.site/issues/8f21c",
+        issueUrl: "https://sentinel.example.com/issues/8f21c",
         timesSeen: 47,
         locale: l,
       }),

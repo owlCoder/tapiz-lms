@@ -172,7 +172,8 @@ Writing these down is not authorization to run them.
 - Preserve authentication secrets (JWT, refresh, `CRON_SECRET`)
   verbatim between runtimes; rotating any logs out every session
   clients. Rotate later, deliberately.
-- Before moving `api.tapiz.site` or `LMS_API_BASE_URL`, verify on a temporary
+- Before moving `api.tapizlms.stative.nl` (or the old `api.tapiz.site` alias, which
+  older Android builds still call) or `LMS_API_BASE_URL`, verify on a temporary
   hostname: health, login, refresh, QR scan, quiz flush, CORS origins
   (`CLIENT_URL`), external-service
   endpoints and public TLS through Caddy.

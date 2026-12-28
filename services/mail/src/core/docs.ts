@@ -2,14 +2,14 @@
  * Minimal status / landing page served at `/` and `/api/docs`.
  *
  * Intentionally lightweight — just enough so the service root is a branded
- * status page instead of a bare 404. Full API documentation lives in
- * `tapiz-docs`; this page only confirms the service is up and links there.
+ * status page instead of a bare 404. It only confirms the service is up and links
+ * to Tapiz LMS.
  */
 
 const SERVICE_NAME = "Tapiz Mail";
 const SERVICE_TAG = "MAIL SERVICE";
 const VERSION = process.env.npm_package_version ?? "2.0.0";
-const DOCS_URL = "https://owlcoder.github.io/tapiz-docs/";
+const SITE_URL = "https://tapizlms.stative.nl";
 
 const THEME = /* css */ `
 :root {
@@ -100,7 +100,7 @@ export const docsHtml = /* html */ `<!DOCTYPE html>
       <span class="chip" title="Optional &quot;locale&quot; on any request body; defaults to sr">sr · sr-Cyrl · en · hu · fr</span>
     </div>
 
-    <a class="docs" href="${DOCS_URL}">API documentation →</a>
+    <a class="docs" href="${SITE_URL}">Tapiz LMS →</a>
   </main>
 </div>
 <script>

@@ -9,7 +9,7 @@ the **same managed database** (TiDB), so a switch moves API traffic only; no dat
 is copied. The
 web application always calls whichever runtime is currently authoritative via
 the `LMS_API_BASE_URL`/`VITE_TAPIZ_REST_API_URL` values set for that season —
-never a hardcoded `api.tapiz.site` assumption in new code (see `CRONS.md`).
+never a hardcoded `api.tapizlms.stative.nl` assumption in new code (see `CRONS.md`).
 This stack runs **no database and no Valkey**: it takes the values Vercel uses
 (`DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`, `DB_SSL=true` and the
 service CA in `DB_SSL_CA`; TLS is mandatory for any non-local host), and VPS and

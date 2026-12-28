@@ -7,9 +7,9 @@ import { studentCredentialsTemplate, studentCredentialsText } from "./studentCre
  * to get truncated or line-wrapped into uselessness.
  */
 const LINK =
-  "https://lms.tapiz.site/auth/set-password?token=eyJhbGciOiJIUzI1NiJ9.abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOP&uid=91827364-5abc-4def-8901-234567890abc";
+  "https://tapizlms.stative.nl/auth/set-password?token=eyJhbGciOiJIUzI1NiJ9.abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOP&uid=91827364-5abc-4def-8901-234567890abc";
 
-const LOGIN_URL = "https://lms.tapiz.site/login";
+const LOGIN_URL = "https://tapizlms.stative.nl/login";
 
 const credentials = {
   firstName: "Ana",

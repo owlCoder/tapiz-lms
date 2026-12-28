@@ -101,8 +101,8 @@ describe("POST send-2fa — locale on the wire", () => {
 });
 
 describe("POST send-student-credentials-batch — per-recipient locale", () => {
-  const LOGIN_URL = "https://lms.tapiz.site/login";
-  const LINK = "https://lms.tapiz.site/auth/set-password?token=abc123";
+  const LOGIN_URL = "https://tapizlms.stative.nl/login";
+  const LINK = "https://tapizlms.stative.nl/auth/set-password?token=abc123";
 
   async function post(body: unknown): Promise<Response> {
     return credentials.request("/", jsonPost(body));

@@ -25,7 +25,7 @@ jobs:
           STORAGE_URL: ${{ vars.STORAGE_URL }}
           CRON_SECRET: ${{ secrets.STORAGE_CRON_SECRET }}
         run: |
-          URL="${STORAGE_URL:-https://storage.tapiz.site}/internal/jobs/tick"
+          URL="${STORAGE_URL:-https://tapiz-storage-service.vercel.app}/internal/jobs/tick"
           echo "POST $URL"
           code=$(curl -sS -X POST -o /tmp/out.txt -w "%{http_code}" \
             -H "x-cron-secret: ${CRON_SECRET}" "$URL")

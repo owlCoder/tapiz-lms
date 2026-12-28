@@ -74,7 +74,7 @@ describe("resolveEmailLocale — validation and fallback", () => {
 
 describe("security templates — all locales", () => {
   const CODE = "123456";
-  const LINK = "https://lms.tapiz.site/auth/reset?token=abc123";
+  const LINK = "https://tapizlms.stative.nl/auth/reset?token=abc123";
 
   test("2FA renders in every locale, in that locale's own words", () => {
     const bodies = new Map<EmailLocale, string>();

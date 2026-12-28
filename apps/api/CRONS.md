@@ -5,7 +5,7 @@ Cron jobs su implementirani kao GitHub Actions workflow-i u `.github/workflows/`
 Svi workflow-i koji zovu produkcioni API koriste jednu GitHub repo varijablu,
 `vars.LMS_API_BASE_URL`, umesto hardkodovanog domena — ovo je isti base URL koji
 se menja na svakom sezonskom cutover-u (VPS host tokom semestra, `https://tapiz-api-prod.vercel.app`
-tokom serverless perioda). Nikada ne hardkodirati `api.tapiz.site` u novom workflow-u.
+tokom serverless perioda). Nikada ne hardkodirati `api.tapizlms.stative.nl` u novom workflow-u.
 
 ## Attendance Flush
 
