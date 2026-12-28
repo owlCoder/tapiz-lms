@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DataQualityRunStartRequest } from '@tapizlabs/sdk-generated-ts';
+import { DataQualityRunStartRequest } from '@stative/sdk-generated-ts';
 
 const instance: DataQualityRunStartRequest = {
     universityId,

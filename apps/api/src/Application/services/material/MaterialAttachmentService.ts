@@ -9,7 +9,8 @@ import type { IMaterialAttachmentService } from "../../../Domain/services/materi
 import type { IMaterialSubjectAccess, MaterialCaller } from "../../../Domain/services/material/IMaterialBaseService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
-import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
+import { StorageFileNotFoundError } from "../../../Domain/ports/fileStorageErrors";
+import { refusalCode } from "../storage/storageRefusal";
 
 export class MaterialAttachmentService implements IMaterialAttachmentService {
   constructor(
@@ -28,6 +29,8 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     mimeType: string,
     buffer: Buffer,
   ): Promise<Result<MaterialAttachment>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     if (buffer.byteLength > MAX_ATTACHMENT_SIZE) {
       return ErrCode(MessageCode.FILE_TOO_LARGE, { maxMb: 10 });
     }
@@ -50,6 +53,8 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     try {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `assistant:${assistantId}`, `materials/${materialId}`, true);
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       this.logger.error("[MaterialAttachmentService.upload] storage error", { materialId, fileName, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }
@@ -57,16 +62,24 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     return this.attachmentRepo.create(materialId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
   }
 
-  async deleteAllForMaterial(materialId: number): Promise<void> {
+  async deleteAllForMaterial(materialId: number): Promise<Result<void>> {
     const result = await this.attachmentRepo.findByMaterial(materialId);
-    if (!result.ok) return;
+    if (this.storage.disabled) {
+      // Deleting the material would take the attachment records with it.
+      if (!result.ok) return result;
+      return result.value.length > 0 ? ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE) : Ok(undefined);
+    }
+    if (!result.ok) return Ok(undefined);
     const materialResult = await this.materialRepo.findById(materialId);
-    if (!materialResult.ok || !materialResult.value) return;
+    if (!materialResult.ok || !materialResult.value) return Ok(undefined);
     const scope = await this.scopeResolver.resolveSubjectScope(materialResult.value.subject_id);
     await Promise.allSettled(result.value.map((a) => this.storage.delete(a.fileId, scope)));
+    return Ok(undefined);
   }
 
   async delete(assistantId: number, materialId: number, attachmentId: number): Promise<Result<void>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const ownerResult = await this.materialRepo.isOwner(materialId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
@@ -93,6 +106,8 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
   }
 
   async getDownloadUrl(attachmentId: number, caller: MaterialCaller): Promise<Result<string>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const attachResult = await this.attachmentRepo.findById(attachmentId);
     if (!attachResult.ok) return attachResult;
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
@@ -113,14 +128,10 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
-      if (e instanceof StorageFileNotFoundError) {
-        // File was permanently deleted on the storage side (user delete, which
-        // is immediate/irreversible, or the 365-day retention purge) but this
-        // row was never told — clean it up so it stops showing as a permanently
-        // broken download to students/assistants.
-        await this.attachmentRepo.delete(attachmentId, attachResult.value.material_id);
-        return ErrCode(MessageCode.FILE_NOT_FOUND);
-      }
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
+      // The record stays: a missing object may come back (restored bucket, new key), a row cannot.
+      if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[MaterialAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }

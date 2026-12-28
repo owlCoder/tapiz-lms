@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { authService, type ActiveSessionDto } from "@tapizlabs/sdk/auth";
+import { authService, type ActiveSessionDto } from "@stative/sdk/auth";
 import { qk } from "../../../shared/queryKeys";
 
 export function useActiveSessions() {

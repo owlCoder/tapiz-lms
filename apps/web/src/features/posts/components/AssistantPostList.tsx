@@ -1,6 +1,7 @@
-import { Button, ConfirmDialog, EmptyState, Megaphone, Pin, Plus, StatusBadge, Trash } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, Megaphone, Pin, Plus, StatusBadge, Trash } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { Pagination } from "../../../shared/components/shared/Pagination";
+import { FileStorageNotice } from "../../../shared/components/shared/FileStorageNotice";
 import { ListDetail } from "../../../shared/components/ui/ListDetail";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { SelectList } from "../../../shared/components/ui/SelectList";
@@ -31,6 +32,8 @@ export function AssistantPostList({ subjectId, subjectName }: AssistantPostListP
       >
         {add}
       </ScreenTitle>
+
+      <FileStorageNotice />
 
       {manager.listPending ? (
         <PageLoadingState />

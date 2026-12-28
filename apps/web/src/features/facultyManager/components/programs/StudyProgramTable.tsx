@@ -1,5 +1,5 @@
-import { ActionMenu, Ban, CheckCircle, Edit, Ellipsis, Progress, StatusBadge } from "@tapizlabs/ui";
-import type { StudyProgram } from "@tapizlabs/sdk/faculty-manager";
+import { ActionMenu, Ban, CheckCircle, Edit, Ellipsis, Progress, StatusBadge } from "@stative/ui";
+import type { StudyProgram } from "@stative/sdk/faculty-manager";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface StudyProgramTableProps {

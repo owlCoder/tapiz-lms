@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CourseDesignGet200ResponseWorkloadCurrentInner } from '@tapizlabs/sdk-generated-ts';
+import { CourseDesignGet200ResponseWorkloadCurrentInner } from '@stative/sdk-generated-ts';
 
 const instance: CourseDesignGet200ResponseWorkloadCurrentInner = {
     key,

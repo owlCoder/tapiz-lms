@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { deckService } from "@tapizlabs/sdk/decks";
+import { deckService } from "@stative/sdk/decks";
 import { useSubjectAssistants } from "../../../subjects";
 import { AccessShareDialog } from "../../../../shared/components/overlays/AccessShareDialog";
 import { useToast } from "../../../../shared/hooks/useToast";

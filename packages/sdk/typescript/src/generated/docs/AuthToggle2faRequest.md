@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthToggle2faRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthToggle2faRequest } from '@stative/sdk-generated-ts';
 
 const instance: AuthToggle2faRequest = {
     enabled,

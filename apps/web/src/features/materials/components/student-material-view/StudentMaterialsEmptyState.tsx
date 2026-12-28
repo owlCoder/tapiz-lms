@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { EmptyState, Layers } from "@tapizlabs/ui";
+import { EmptyState, Layers } from "@stative/ui";
 
 export function StudentMaterialsEmptyState() {
   const { t } = useTranslation("subjects");

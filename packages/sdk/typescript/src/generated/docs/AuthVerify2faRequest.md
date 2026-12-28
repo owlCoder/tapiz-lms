@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthVerify2faRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthVerify2faRequest } from '@stative/sdk-generated-ts';
 
 const instance: AuthVerify2faRequest = {
     challengeToken,

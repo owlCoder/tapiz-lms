@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronRight, Icons, Info, Languages, Megaphone } from "@tapizlabs/ui";
+import { ChevronRight, Icons, Info, Languages, Megaphone } from "@stative/ui";
 import { hasUnseenWhatsNew } from "../../../../features/whats-new/storage";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { AuthUser } from "../../../../models/auth/AuthUser";

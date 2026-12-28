@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { Select } from "@tapizlabs/ui";
-import type { NotificationCategory } from "@tapizlabs/sdk/contracts";
-import { practicalService } from "@tapizlabs/sdk/knowledge";
-import { officeHoursService } from "@tapizlabs/sdk/office-hours";
-import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
-import { examService } from "@tapizlabs/sdk/exams";
+import { Select } from "@stative/ui";
+import type { NotificationCategory } from "@stative/sdk/contracts";
+import { practicalService } from "@stative/sdk/knowledge";
+import { officeHoursService } from "@stative/sdk/office-hours";
+import { scoreSheetService } from "@stative/sdk/score-sheets";
+import { examService } from "@stative/sdk/exams";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 const categories: NotificationCategory[] = ["GENERAL", "GRADES", "ASSIGNMENTS", "OFFICE_HOURS", "EXAMS"];

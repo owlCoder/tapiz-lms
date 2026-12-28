@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormListShares200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { FormListShares200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: FormListShares200ResponseInner = {
     assistantId,

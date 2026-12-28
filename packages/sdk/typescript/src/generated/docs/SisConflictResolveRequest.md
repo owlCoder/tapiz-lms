@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SisConflictResolveRequest } from '@tapizlabs/sdk-generated-ts';
+import { SisConflictResolveRequest } from '@stative/sdk-generated-ts';
 
 const instance: SisConflictResolveRequest = {
     status,

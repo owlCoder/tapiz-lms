@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { Select } from "@tapizlabs/ui";
+import { Select } from "@stative/ui";
 
 // Guards the design-system Select used across the app: an <option> without a value attribute
 // takes its text as the value, like a native select (enrollment year pickers rely on this).

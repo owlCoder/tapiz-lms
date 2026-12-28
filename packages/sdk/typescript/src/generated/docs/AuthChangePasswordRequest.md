@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthChangePasswordRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthChangePasswordRequest } from '@stative/sdk-generated-ts';
 
 const instance: AuthChangePasswordRequest = {
     currentPassword,

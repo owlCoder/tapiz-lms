@@ -1,5 +1,5 @@
-import { Info, Check, Clock, FileText } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Info, Check, Clock, FileText } from "@stative/ui";
+import { Button } from "@stative/ui";
 import { PublicPageShell } from "../../../../shared/components/ui/PublicPageShell";
 import type { Form } from "../../models";
 import { PublicFormQuestionField } from "./PublicFormQuestionField";

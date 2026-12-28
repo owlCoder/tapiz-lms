@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FmGetDepartmentAnalytics200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { FmGetDepartmentAnalytics200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: FmGetDepartmentAnalytics200ResponseInner = {
     departmentId,

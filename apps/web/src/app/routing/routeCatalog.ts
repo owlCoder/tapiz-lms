@@ -36,7 +36,6 @@ export const assistantRouteSegments = {
   practical: "assessments/practical",
   examDraw: "assessments/draw",
   flashcardSets: "assessments/flashcards",
-  mail: "mail",
 } as const;
 
 type AssistantRouteKey = keyof typeof assistantRouteSegments;

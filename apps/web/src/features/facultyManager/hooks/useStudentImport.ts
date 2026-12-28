@@ -3,7 +3,7 @@ import { useCallback } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useToast } from "../../../shared/hooks/useToast";
-import { adminService } from "@tapizlabs/sdk/admin";
+import { adminService } from "@stative/sdk/admin";
 import { getApiErrorMessage } from "../../../shared/hooks/apiErrorDetails";
 
 export function useStudentImport() {

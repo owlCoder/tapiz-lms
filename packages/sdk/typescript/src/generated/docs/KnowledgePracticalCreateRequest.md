@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgePracticalCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgePracticalCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgePracticalCreateRequest = {
     title,

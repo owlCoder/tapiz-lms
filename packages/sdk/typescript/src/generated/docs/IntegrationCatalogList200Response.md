@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { IntegrationCatalogList200Response } from '@tapizlabs/sdk-generated-ts';
+import { IntegrationCatalogList200Response } from '@stative/sdk-generated-ts';
 
 const instance: IntegrationCatalogList200Response = {
     checkedAt,

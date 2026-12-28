@@ -25,7 +25,7 @@ All URIs are relative to */api*
 import {
     WebhooksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new WebhooksApi(configuration);
@@ -92,7 +92,7 @@ const { status, data } = await apiInstance.webhookDeliveryList(
 import {
     WebhooksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new WebhooksApi(configuration);
@@ -155,7 +155,7 @@ import {
     WebhooksApi,
     Configuration,
     WebhookEndpointCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new WebhooksApi(configuration);
@@ -215,7 +215,7 @@ const { status, data } = await apiInstance.webhookEndpointCreate(
 import {
     WebhooksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new WebhooksApi(configuration);
@@ -276,7 +276,7 @@ void (empty response body)
 import {
     WebhooksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new WebhooksApi(configuration);
@@ -337,7 +337,7 @@ const { status, data } = await apiInstance.webhookEndpointGet(
 import {
     WebhooksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new WebhooksApi(configuration);
@@ -395,7 +395,7 @@ import {
     WebhooksApi,
     Configuration,
     WebhookEndpointPatchRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new WebhooksApi(configuration);
@@ -459,7 +459,7 @@ const { status, data } = await apiInstance.webhookEndpointPatch(
 import {
     WebhooksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new WebhooksApi(configuration);
@@ -521,7 +521,7 @@ import {
     WebhooksApi,
     Configuration,
     WebhookSubscriptionsPutRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new WebhooksApi(configuration);
@@ -585,7 +585,7 @@ const { status, data } = await apiInstance.webhookSubscriptionsPut(
 import {
     WebhooksApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new WebhooksApi(configuration);

@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { documentService } from "@tapizlabs/sdk/documents";
+import { documentService } from "@stative/sdk/documents";
 import type {
   DocumentTemplateDetail,
   DocumentTemplateListItem,
-} from "@tapizlabs/sdk/contracts";
+} from "@stative/sdk/contracts";
 
 export const documentTemplatesKey = ["documents", "templates"] as const;
 

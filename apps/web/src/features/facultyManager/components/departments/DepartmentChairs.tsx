@@ -1,4 +1,4 @@
-import { Button, Edit, EmptyState, Layers, Panel, Plus, Trash, Users } from "@tapizlabs/ui";
+import { Button, Edit, EmptyState, Layers, Panel, Plus, Trash, Users } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { EntityRow } from "../../../../shared/components/ui/EntityRow";
 import type { FMChair } from "./types";

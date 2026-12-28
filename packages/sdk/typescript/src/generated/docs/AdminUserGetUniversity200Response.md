@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AdminUserGetUniversity200Response } from '@tapizlabs/sdk-generated-ts';
+import { AdminUserGetUniversity200Response } from '@stative/sdk-generated-ts';
 
 const instance: AdminUserGetUniversity200Response = {
     id,

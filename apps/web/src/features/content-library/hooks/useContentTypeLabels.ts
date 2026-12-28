@@ -1,4 +1,4 @@
-import type { ContentType } from "@tapizlabs/sdk/content-library";
+import type { ContentType } from "@stative/sdk/content-library";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 export function useContentTypeLabels(): Record<ContentType, string> {

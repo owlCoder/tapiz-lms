@@ -1,6 +1,6 @@
 // Multi-step TOTP setup wizard: scan ? verify ? recovery codes.
 import { useState, useEffect } from "react";
-import { Check } from "@tapizlabs/ui";
+import { Check } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { TotpStepScan } from "./totp/TotpStepScan";
 import { TotpStepVerify } from "./totp/TotpStepVerify";

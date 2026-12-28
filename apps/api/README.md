@@ -40,7 +40,7 @@ Copy `.env.example` to `.env` and fill in values. Required variables:
 | `JWT_SECRET` | Auth token signing |
 | `CRON_SECRET` | Protects scheduled endpoints |
 | `MAIL_SERVICE_URL` / `MAIL_SERVICE_SECRET` | Mail service |
-| `STORAGE_SERVICE_URL` / `STORAGE_SERVICE_SECRET` | Storage service |
+| `FILE_STORAGE_ENABLED`, `STORAGE_S3_*` | File storage in an R2/S3 bucket (see `.env.example`) |
 
 ## VPS
 
@@ -63,14 +63,14 @@ Required production env vars on Vercel:
 | `CRON_SECRET` | Scheduled endpoint protection |
 | `CLIENT_URL` | Allowed frontend origin(s), comma-separated |
 | `MAIL_SERVICE_URL` / `MAIL_SERVICE_SECRET` | Mail microservice |
-| `STORAGE_SERVICE_URL` / `STORAGE_SERVICE_SECRET` | Storage microservice |
+| `FILE_STORAGE_ENABLED`, `STORAGE_S3_*` | File storage in an R2 bucket |
 | `PDF_SERVICE_URL` | PDF microservice |
 | `EXCEL_SERVICE_URL` | Excel microservice |
 
 Notes:
 
 - The Vercel bridge disables the default body parser and forwards request/response streams so file downloads work correctly in serverless mode.
-- For production, set `STORAGE_SERVICE_URL`, `MAIL_SERVICE_URL`, `PDF_SERVICE_URL`, and `EXCEL_SERVICE_URL` to deployed HTTPS service URLs, not localhost values.
+- For production, set `MAIL_SERVICE_URL`, `PDF_SERVICE_URL`, and `EXCEL_SERVICE_URL` to deployed HTTPS service URLs, not localhost values.
 
 ## Scheduled Jobs
 

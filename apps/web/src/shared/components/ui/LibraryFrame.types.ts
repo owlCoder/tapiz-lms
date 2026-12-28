@@ -1,4 +1,4 @@
-import type { ActionMenuItem } from "@tapizlabs/ui";
+import type { ActionMenuItem } from "@stative/ui";
 
 export interface LibraryFolder {
   id: number;

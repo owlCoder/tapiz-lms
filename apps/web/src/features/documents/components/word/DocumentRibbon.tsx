@@ -1,6 +1,6 @@
 import type { Editor } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
-import { Gear } from "@tapizlabs/ui";
+import { Gear } from "@stative/ui";
 import { Ribbon } from "../../../../shared/components/ui/ribbon/Ribbon";
 import { RibbonButton } from "../../../../shared/components/ui/ribbon/RibbonButton";
 import { RibbonGroup } from "../../../../shared/components/ui/ribbon/RibbonGroup";

@@ -18,7 +18,7 @@ All URIs are relative to */api*
 import {
     SystemApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SystemApi(configuration);
@@ -61,7 +61,7 @@ No authorization required
 import {
     SystemApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SystemApi(configuration);
@@ -105,7 +105,7 @@ No authorization required
 import {
     SystemApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SystemApi(configuration);

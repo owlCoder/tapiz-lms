@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { materialService } from "@tapizlabs/sdk/materials";
-import { BaseModal, Button, ConfirmDialog, Copy, ExternalLink, StatusBadge, Trash } from "@tapizlabs/ui";
+import { materialService } from "@stative/sdk/materials";
+import { BaseModal, Button, ConfirmDialog, Copy, ExternalLink, StatusBadge, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useToast } from "../../../shared/hooks/useToast";

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Book, EmptyState, Panel } from "@tapizlabs/ui";
-import type { SubjectActivityKpi } from "@tapizlabs/sdk/faculty-manager";
+import { Book, EmptyState, Panel } from "@stative/ui";
+import type { SubjectActivityKpi } from "@stative/sdk/faculty-manager";
 
 export function SubjectActivityPanel({ subjects }: { subjects: SubjectActivityKpi[] }) {
   const { t } = useTranslation("admin");

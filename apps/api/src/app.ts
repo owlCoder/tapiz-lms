@@ -9,7 +9,6 @@ import { buildContainer, startWorkers as startContainerWorkers } from "./Infrast
 import type { QuizSubmitFlushService } from "./Infrastructure/cache/quizSubmitFlush";
 import { errorHandler, sendError } from "./presentation/middleware/errorHandler";
 import { correlationId } from "./presentation/middleware/correlationId";
-import { initTelemetry } from "./Infrastructure/logging/telemetry";
 import { swaggerUI } from "@hono/swagger-ui";
 import { buildSwaggerDocsHtml } from "./presentation/docsSwagger";
 import { buildOpenApiDocument } from "./presentation/openapi/buildOpenApiDocument";
@@ -96,8 +95,7 @@ function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): vo
   app.route("/decks", routers.decks);
   app.route("/deck-folders", routers.deckFolders);
   app.route("/media-library", routers.mediaLibrary);
-  app.route("/mailbox", routers.mailbox);
-  app.route("/storage-settings", routers.storageSettings);
+  app.route("/storage-admin", routers.storageAdmin);
   app.route("/exams", routers.exams);
   app.route("/teams", routers.teams);
   app.route("/syllabus", routers.syllabus);
@@ -139,16 +137,6 @@ function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): vo
     c.redirect("/api/docs", 302),
   );
 }
-
-// Initialize error telemetry at module load so it runs in both the Node server
-// and the Vercel serverless handler. No-op when TELEMETRY_URL is unset. Loads the
-// ESM-only SDK via dynamic import; we don't await it here, the error handler
-// guards on the SDK being ready.
-//
-// On Vercel `api/index.ts` has already called `bootstrapTelemetry()` before this
-// module was imported (so that a top-level throw above is still reportable); this
-// call covers the standalone Node server entrypoint, and is idempotent otherwise.
-void initTelemetry();
 
 const app = new Hono().basePath("/api");
 app.use("*", correlationId);

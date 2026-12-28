@@ -46,7 +46,7 @@ All URIs are relative to */api*
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -100,7 +100,7 @@ import {
     AuthApi,
     Configuration,
     AuthApproveStudentsRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -154,7 +154,7 @@ import {
     AuthApi,
     Configuration,
     AuthChangePasswordRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -208,7 +208,7 @@ import {
     AuthApi,
     Configuration,
     AuthChangePasswordRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -262,7 +262,7 @@ import {
     AuthApi,
     Configuration,
     AuthConfirmPasswordResetRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -314,7 +314,7 @@ import {
     AuthApi,
     Configuration,
     AuthUnlockSessionRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -368,7 +368,7 @@ import {
     AuthApi,
     Configuration,
     AuthUnlockSessionRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -421,7 +421,7 @@ const { status, data } = await apiInstance.authDeactivateStudentAccount(
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -466,7 +466,7 @@ This endpoint does not have any parameters.
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -511,7 +511,7 @@ This endpoint does not have any parameters.
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -556,7 +556,7 @@ This endpoint does not have any parameters.
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -602,7 +602,7 @@ This endpoint does not have any parameters.
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -647,7 +647,7 @@ This endpoint does not have any parameters.
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -692,7 +692,7 @@ This endpoint does not have any parameters.
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -738,7 +738,7 @@ import {
     AuthApi,
     Configuration,
     AuthLoginRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -790,7 +790,7 @@ import {
     AuthApi,
     Configuration,
     AuthRefreshRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -843,7 +843,7 @@ import {
     AuthApi,
     Configuration,
     AuthRegisterRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -896,7 +896,7 @@ import {
     AuthApi,
     Configuration,
     AuthRequestPasswordResetRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -948,7 +948,7 @@ import {
     AuthApi,
     Configuration,
     AuthResetStudentPasswordRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1001,7 +1001,7 @@ const { status, data } = await apiInstance.authResetStudentPassword(
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1054,7 +1054,7 @@ const { status, data } = await apiInstance.authRevokeActiveSession(
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1100,7 +1100,7 @@ This endpoint does not have any parameters.
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1146,7 +1146,7 @@ import {
     AuthApi,
     Configuration,
     AuthToggle2faRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1199,7 +1199,7 @@ const { status, data } = await apiInstance.authToggle2fa(
 import {
     AuthApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1245,7 +1245,7 @@ import {
     AuthApi,
     Configuration,
     AuthUnlockSessionRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1299,7 +1299,7 @@ import {
     AuthApi,
     Configuration,
     AuthUpdateAssistantEmailPreferencesRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1353,7 +1353,7 @@ import {
     AuthApi,
     Configuration,
     AuthUpdateAssistantProfileRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1407,7 +1407,7 @@ import {
     AuthApi,
     Configuration,
     AuthUpdateAssistantSessionLockRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1461,7 +1461,7 @@ import {
     AuthApi,
     Configuration,
     AuthUpdateStudentEmailPreferencesRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1515,7 +1515,7 @@ import {
     AuthApi,
     Configuration,
     AuthUpdateStudentProfileRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);
@@ -1569,7 +1569,7 @@ import {
     AuthApi,
     Configuration,
     AuthVerify2faRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AuthApi(configuration);

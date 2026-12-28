@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { documentService } from "@tapizlabs/sdk/documents";
+import { documentService } from "@stative/sdk/documents";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Subject } from "../../../shared/models/Subject";
 import { useArchiveImport, TAPIZ_DOC_ACCEPT } from "../../../shared/hooks/useArchiveImport";
 import { useToast } from "../../../shared/hooks/useToast";
+import { useApiError } from "../../../shared/hooks/useApiError";
 import { useSubjectSwitcher } from "../../../shared/subject-switcher/useSubjectSwitcher";
 import { documentTreeKey } from "../hooks/useDocumentTree";
 import { DocumentDeleteDialog, DocumentNameDialog } from "./DocumentActionDialogs";
@@ -19,6 +20,7 @@ export function DocumentsWorkspace({ subjects }: { subjects: Subject[] }) {
   const { t } = useTranslation("documents");
   const wm = useDocumentsWorkspaceManager(subjects);
   const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
   const qc = useQueryClient();
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [folderId, setFolderId] = useState<number | null>(null);
@@ -42,7 +44,7 @@ export function DocumentsWorkspace({ subjects }: { subjects: Subject[] }) {
       wm.setSelectedId(created.id);
       showToast(t("actions.importSucceeded"), true);
     },
-    onError: () => showToast(t("actions.importFailed"), false),
+    onError: (error) => showToast(resolveApiError(error, t("actions.importFailed")), false),
   });
 
   return (

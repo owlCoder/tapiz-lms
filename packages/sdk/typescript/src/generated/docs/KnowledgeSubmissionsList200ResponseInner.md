@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeSubmissionsList200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeSubmissionsList200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeSubmissionsList200ResponseInner = {
     id,

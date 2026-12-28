@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FormulaIcon } from "@tapizlabs/ui";
+import { FormulaIcon } from "@stative/ui";
 
 interface FormulaBarProps {
   /** Address such as `C4`; empty when no cell is selected. */

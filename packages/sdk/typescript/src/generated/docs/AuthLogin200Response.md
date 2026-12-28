@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthLogin200Response } from '@tapizlabs/sdk-generated-ts';
+import { AuthLogin200Response } from '@stative/sdk-generated-ts';
 
 const instance: AuthLogin200Response = {
     token,

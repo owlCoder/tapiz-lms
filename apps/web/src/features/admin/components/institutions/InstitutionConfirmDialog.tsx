@@ -1,4 +1,4 @@
-import { Ban, ConfirmDialog, RefreshCw, Trash } from "@tapizlabs/ui";
+import { Ban, ConfirmDialog, RefreshCw, Trash } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { InstitutionConfirm } from "./institutionTypes";
 

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useStudentSheetView } from "../../../features/scoresheet";
-import { CheckCircle, ChevronDown, StatusBadge, WarningTriangle } from "@tapizlabs/ui";
+import { CheckCircle, ChevronDown, StatusBadge, WarningTriangle } from "@stative/ui";
 import { GradePath } from "./GradePath";
 import { gradeTotal } from "../models/gradePath";
 import "./score-parts.css";

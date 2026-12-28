@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { bankService } from "@tapizlabs/sdk/knowledge";
-import { ArrowLeft, BaseModal, BookOpen, Button, ChevronRight, EmptyState, Link2 } from "@tapizlabs/ui";
+import { bankService } from "@stative/sdk/knowledge";
+import { ArrowLeft, BaseModal, BookOpen, Button, ChevronRight, EmptyState, Link2 } from "@stative/ui";
 import { useMySubjects } from "../../../../../subjects/hooks/useSubjectQueries";
 import { PageLoadingState } from "../../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useToast } from "../../../../../../shared/hooks/useToast";

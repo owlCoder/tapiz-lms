@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { releaseCalendarService } from "@tapizlabs/sdk/release-calendar";
+import { releaseCalendarService } from "@stative/sdk/release-calendar";
 import {
   BaseModal,
   Button,
@@ -14,7 +14,7 @@ import {
   Textarea,
   Trash,
   X,
-} from "@tapizlabs/ui";
+} from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useManagedSubjects } from "../../../shared/hooks/useContentSourceCatalog";
 import type {

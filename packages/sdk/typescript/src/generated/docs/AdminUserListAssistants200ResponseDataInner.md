@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AdminUserListAssistants200ResponseDataInner } from '@tapizlabs/sdk-generated-ts';
+import { AdminUserListAssistants200ResponseDataInner } from '@stative/sdk-generated-ts';
 
 const instance: AdminUserListAssistants200ResponseDataInner = {
     id,

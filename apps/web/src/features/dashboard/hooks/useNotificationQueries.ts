@@ -1,6 +1,6 @@
 // React Query hooks for notifications and unread count.
 import { useQuery } from "@tanstack/react-query";
-import { notificationService } from "@tapizlabs/sdk/notifications";
+import { notificationService } from "@stative/sdk/notifications";
 import { qk } from "../../../shared/queryKeys";
 
 export const NOTIF_PAGE = 1;

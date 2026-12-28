@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentAcquireLease200Response } from '@tapizlabs/sdk-generated-ts';
+import { DocumentAcquireLease200Response } from '@stative/sdk-generated-ts';
 
 const instance: DocumentAcquireLease200Response = {
     sessionId,

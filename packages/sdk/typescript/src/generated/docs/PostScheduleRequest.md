@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PostScheduleRequest } from '@tapizlabs/sdk-generated-ts';
+import { PostScheduleRequest } from '@stative/sdk-generated-ts';
 
 const instance: PostScheduleRequest = {
     publishAt,

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Plus } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Plus } from "@stative/ui";
+import { Button } from "@stative/ui";
 import { Pagination } from "../../../../../../shared/components/shared/Pagination";
 import { ImportedQuestionEditor } from "./ImportedQuestionEditor";
 import type { QuestionImportPreviewProps } from "./types";

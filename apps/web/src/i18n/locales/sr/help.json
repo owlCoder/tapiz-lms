@@ -421,20 +421,6 @@
         "body": "Izaberite predaju, upišite poene i komentar. Ocenjena izlazi iz reda."
       }
     },
-    "mail": {
-      "page": {
-        "title": "Pošta",
-        "body": "Poruke sa vašeg imejl naloga. Nove stižu same dok je ova stranica otvorena."
-      },
-      "add": {
-        "title": "Povezivanje naloga",
-        "body": "Dodajte Gmail, Outlook ili drugi IMAP nalog da biste čitali i slali poštu."
-      },
-      "folders": {
-        "title": "Folderi",
-        "body": "Birate folder čije poruke čitate. Označene poruke možete obrisati odjednom."
-      }
-    },
     "tasks": {
       "page": {
         "title": "Moje obaveze",

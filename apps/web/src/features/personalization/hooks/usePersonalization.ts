@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
-import { settingsService, type PersonalizationDto, type PersonalizationUpdate } from "@tapizlabs/sdk/settings";
+import { settingsService, type PersonalizationDto, type PersonalizationUpdate } from "@stative/sdk/settings";
 import { useAuth } from "../../auth";
 import { dashboardLayoutSchema } from "../dashboardLayout";
 import { useUserPref } from "./useUserPref";

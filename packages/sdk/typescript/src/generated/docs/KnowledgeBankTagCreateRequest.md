@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeBankTagCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeBankTagCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeBankTagCreateRequest = {
     name,

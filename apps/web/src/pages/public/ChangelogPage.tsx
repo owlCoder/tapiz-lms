@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { History } from "@tapizlabs/ui";
+import { History } from "@stative/ui";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { ensureNamespace } from "../../i18n/config";
 import { PageHero, SiteLayout } from "../../features/landing";

@@ -1,4 +1,4 @@
-import { X, EmptyState, UserPlus } from "@tapizlabs/ui";
+import { X, EmptyState, UserPlus } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { Student } from "../../../models/Student";
 import { fullName, indexLabel } from "../../../../utils/studentNames";

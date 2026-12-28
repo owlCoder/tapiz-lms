@@ -7,7 +7,7 @@ import {
   Spinner,
   Trash,
   Users,
-} from "@tapizlabs/ui";
+} from "@stative/ui";
 import type { TeamWindowRow } from "./useQuizAvailabilityManager";
 import { DateTimeField } from "../../../../../../shared/components/ui/date/DateTimeField";
 

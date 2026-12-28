@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Select } from "@tapizlabs/ui";
+import { Select } from "@stative/ui";
 import { ColorMenu } from "../../../../shared/components/ui/ColorMenu";
 import { RibbonGroup } from "../../../../shared/components/ui/ribbon/RibbonGroup";
 import { ToolButton } from "../../../../shared/components/ui/ToolButton";

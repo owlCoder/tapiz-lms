@@ -1,4 +1,4 @@
-import { Lock } from "@tapizlabs/ui";
+import { Lock } from "@stative/ui";
 import type { ReactNode } from "react";
 
 interface MobileNavIconProps {

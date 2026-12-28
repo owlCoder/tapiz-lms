@@ -1,11 +1,11 @@
 import { useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Trash } from "@tapizlabs/ui";
+import { Trash } from "@stative/ui";
 import type { Column } from "../../../shared/models/Column";
 import type { SheetFull } from "../../../shared/models/SheetFull";
 import type { SheetSummary } from "../../../shared/models/SheetSummary";
-import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
+import { scoreSheetService } from "@stative/sdk/score-sheets";
 import { applyFormulas, exportScoreSheetPdf } from "../../../utils/scoreSheet";
 import { fetchAndDownloadExport } from "../../../lib/exportApi";
 import { mapWithConcurrency } from "../../../utils/concurrency";

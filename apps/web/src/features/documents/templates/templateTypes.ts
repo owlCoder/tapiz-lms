@@ -26,7 +26,7 @@ export interface DocumentTemplate {
   build: () => TiptapDoc;
 }
 
-/** Names must exist in the `@tapizlabs/ui` icon barrel. */
+/** Names must exist in the `@stative/ui` icon barrel. */
 export type DocumentTemplateIcon =
   | "FileText"
   | "BookOpen"

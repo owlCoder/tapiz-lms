@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { flashcardService } from "@tapizlabs/sdk/flashcards";
+import { flashcardService } from "@stative/sdk/flashcards";
 import type {
   CreateFlashcardPayload,
   CreateFlashcardSetPayload,
   UpdateFlashcardPayload,
-} from "@tapizlabs/sdk/flashcards";
+} from "@stative/sdk/flashcards";
 
 const flashcardKeys = {
   sets: () => ["flashcards", "sets"] as const,

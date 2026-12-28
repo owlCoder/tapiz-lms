@@ -31,7 +31,6 @@ const PAGES: Record<string, string> = {
   courseDesign: "page tabs:tabs rules",
   assessments: "page new:actions list:list detail:detail",
   grading: "page how",
-  mail: "page add folders:folders",
   tasks: "page add",
   settings: "page profile:profile security:security display:display",
   calendar: "page list:list filters:filters export:actions",
@@ -70,12 +69,12 @@ const STAFF: Record<string, string> = {
   "/docs": "docs", "/decks": "decks", "/office-hours": "officeHours", "/exams": "exams", "/exams/papers": "examPapers", "/teams": "teams", "/syllabus": "syllabus",
   "/course-preview": "coursePreview", "/course-design": "courseDesign", "/assessments": "assessments", "/assessments/grading": "grading",
   "/assessments/quizzes": "quizzes", "/assessments/practical": "practical", "/assessments/draw": "examDraw", "/assessments/flashcards": "flashcardSets",
-  "/mail": "mail", "/tasks": "tasks", "/settings": "settings", "/academic-calendar": "calendar", "/content-library": "library",
+  "/tasks": "tasks", "/settings": "settings", "/academic-calendar": "calendar", "/content-library": "library",
 };
 
 const STUDENT: Record<string, string> = {
   "/dashboard": "studentHome", "/dashboard/grades": "grades", "/dashboard/transcript": "transcript", "/dashboard/scan": "scan",
-  "/dashboard/mail": "mail", "/dashboard/agenda": "agenda",
+  "/dashboard/agenda": "agenda",
   "/dashboard/flashcards": "flashcards", "/dashboard/settings": "settings",
   "/content-library": "library",
 };

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Book, CheckSquare, ClipboardCheck, EmptyState, Eye, Layers, Panel, Search, StatusBadge, type StatusBadgeVariant } from "@tapizlabs/ui";
-import type { CoursePreviewItem, CoursePreviewStatus } from "@tapizlabs/sdk/course-preview";
+import { Book, CheckSquare, ClipboardCheck, EmptyState, Eye, Layers, Panel, Search, StatusBadge, type StatusBadgeVariant } from "@stative/ui";
+import type { CoursePreviewItem, CoursePreviewStatus } from "@stative/sdk/course-preview";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { FilterChip } from "../../../shared/components/ui/FilterChip";
 import { dateLocale } from "../../../utils/date";

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapizlabs/ui";
-import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts";
+import * as Icon from "@stative/ui";
+import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@stative/sdk/contracts";
 import type { Slide } from "../../models";
 import { SlideThumb } from "../canvas/SlideThumb";
 import { MenuItem } from "../contextMenu";

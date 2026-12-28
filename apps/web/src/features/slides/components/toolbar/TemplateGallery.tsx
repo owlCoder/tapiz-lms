@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, EmptyState, Grid, Layers, Palette, Plus, Presentation, Search, Select, X } from "@tapizlabs/ui";
+import { BaseModal, Button, EmptyState, Grid, Layers, Palette, Plus, Presentation, Search, Select, X } from "@stative/ui";
 import { FilterChip } from "../../../../shared/components/ui/FilterChip";
 import { DeckThemePreview } from "../browser/DeckThemePreview";
 import { DeckTemplateCard } from "./DeckTemplateCard";

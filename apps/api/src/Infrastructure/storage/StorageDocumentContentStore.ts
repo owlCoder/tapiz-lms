@@ -12,7 +12,7 @@ const LIST_PAGE_SIZE = 200;
 const LMS_ROOT_SCOPE = "lms";
 
 /**
- * Document bodies as private JSON objects in Tapiz Storage, under the document's subject scope
+ * Document bodies as private JSON objects in file storage, under the document's subject scope
  * so they count towards the same faculty quota as its images.
  */
 export class StorageDocumentContentStore implements IDocumentContentStore {

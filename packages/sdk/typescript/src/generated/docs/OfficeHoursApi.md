@@ -25,7 +25,7 @@ import {
     OfficeHoursApi,
     Configuration,
     OfficeHoursBookSlotRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new OfficeHoursApi(configuration);
@@ -84,7 +84,7 @@ const { status, data } = await apiInstance.officeHoursBookSlot(
 import {
     OfficeHoursApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new OfficeHoursApi(configuration);
@@ -138,7 +138,7 @@ const { status, data } = await apiInstance.officeHoursBySubject(
 import {
     OfficeHoursApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new OfficeHoursApi(configuration);
@@ -194,7 +194,7 @@ import {
     OfficeHoursApi,
     Configuration,
     OfficeHoursCreateSlotRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new OfficeHoursApi(configuration);
@@ -248,7 +248,7 @@ const { status, data } = await apiInstance.officeHoursCreateSlot(
 import {
     OfficeHoursApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new OfficeHoursApi(configuration);
@@ -303,7 +303,7 @@ const { status, data } = await apiInstance.officeHoursDeleteSlot(
 import {
     OfficeHoursApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new OfficeHoursApi(configuration);
@@ -356,7 +356,7 @@ const { status, data } = await apiInstance.officeHoursListSlots(
 import {
     OfficeHoursApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new OfficeHoursApi(configuration);
@@ -402,7 +402,7 @@ This endpoint does not have any parameters.
 import {
     OfficeHoursApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new OfficeHoursApi(configuration);
@@ -458,7 +458,7 @@ import {
     OfficeHoursApi,
     Configuration,
     OfficeHoursCreateSlotRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new OfficeHoursApi(configuration);

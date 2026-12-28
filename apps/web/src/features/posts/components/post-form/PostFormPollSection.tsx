@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, Input, Plus, Switch, Trash } from "@tapizlabs/ui";
+import { Button, Input, Plus, Switch, Trash } from "@stative/ui";
 import { POST_LABEL_CLASSNAME } from "./constants";
 import { DateTimeField } from "../../../../shared/components/ui/date/DateTimeField";
 

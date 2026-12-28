@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { EligibilityCondition, ExamTerm } from "@tapizlabs/sdk/exams";
-import { BaseModal, Button, Calendar, Check, FieldLabel, FormError, X } from "@tapizlabs/ui";
+import type { EligibilityCondition, ExamTerm } from "@stative/sdk/exams";
+import { BaseModal, Button, Calendar, Check, FieldLabel, FormError, X } from "@stative/ui";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useSheets } from "../../scoresheet";

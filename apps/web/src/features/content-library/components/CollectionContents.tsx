@@ -1,5 +1,5 @@
-import type { ContentCollection, ContentLibraryTaxonomy } from "@tapizlabs/sdk/content-library";
-import { EmptyState, Layers } from "@tapizlabs/ui";
+import type { ContentCollection, ContentLibraryTaxonomy } from "@stative/sdk/content-library";
+import { EmptyState, Layers } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useContentTypeLabels } from "../hooks/useContentTypeLabels";
 import { referenceKey } from "../models/content";

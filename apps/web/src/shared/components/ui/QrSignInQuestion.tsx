@@ -1,4 +1,4 @@
-import { Button, Check, X } from "@tapizlabs/ui";
+import { Button, Check, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 /**

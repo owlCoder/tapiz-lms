@@ -352,6 +352,7 @@
     "noSubmissionsHint": "Results appear when students submit the quiz."
   },
   "practical": {
+    "uploadError": "The file was not uploaded. Please try again.",
     "downloadError": "Error downloading file",
     "allActivities": "All activities",
     "title": "Activities ({{count}})",

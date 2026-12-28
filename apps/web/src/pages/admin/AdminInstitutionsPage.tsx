@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, Button, EmptyState, Plus, University as UniversityIcon } from "@tapizlabs/ui";
+import { ArrowLeft, Button, EmptyState, Plus, University as UniversityIcon } from "@stative/ui";
 import {
   FacultyLogoDialog,
   FacultyStructure,

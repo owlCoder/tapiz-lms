@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { useNotifications } from "./useNotifications";
 
 const api = vi.hoisted(() => ({ getAll: vi.fn(), getUnreadCount: vi.fn(), getSnooze: vi.fn() }));
-vi.mock("@tapizlabs/sdk/notifications", () => ({ notificationService: api }));
+vi.mock("@stative/sdk/notifications", () => ({ notificationService: api }));
 vi.mock("../../auth/hooks/useAuth", () => ({ useAuth: () => ({ user: { role: "student" } }) }));
 vi.mock("../../../shared/hooks/useToast", () => ({ useToast: () => ({ showToast: vi.fn() }) }));
 vi.mock("../../../i18n/useNamespace", () => ({ useNamespace: () => ({ t: (key: string) => key }) }));

@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ApiKeyCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { ApiKeyCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: ApiKeyCreateRequest = {
     name,

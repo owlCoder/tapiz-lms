@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
-import { examService } from "@tapizlabs/sdk/exams";
-import { practicalService, quizService } from "@tapizlabs/sdk/knowledge";
+import { examService } from "@stative/sdk/exams";
+import { practicalService, quizService } from "@stative/sdk/knowledge";
 import { useFacultyCalendar } from "../../academic-calendar";
 import { useMonthlyReport } from "../../analytics";
 import { useGradingQueue } from "../../knowledge";

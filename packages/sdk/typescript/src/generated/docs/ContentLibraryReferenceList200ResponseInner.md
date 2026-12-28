@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ContentLibraryReferenceList200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { ContentLibraryReferenceList200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: ContentLibraryReferenceList200ResponseInner = {
     id,

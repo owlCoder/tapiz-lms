@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NotificationGetPreferences200ResponsePreferencesInner } from '@tapizlabs/sdk-generated-ts';
+import { NotificationGetPreferences200ResponsePreferencesInner } from '@stative/sdk-generated-ts';
 
 const instance: NotificationGetPreferences200ResponsePreferencesInner = {
     category,

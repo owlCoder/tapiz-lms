@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DataQualityRemediationCreate200ResponseItemsInner } from '@tapizlabs/sdk-generated-ts';
+import { DataQualityRemediationCreate200ResponseItemsInner } from '@stative/sdk-generated-ts';
 
 const instance: DataQualityRemediationCreate200ResponseItemsInner = {
     id,

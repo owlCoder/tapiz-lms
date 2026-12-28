@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ContentLibraryCollectionCreateRequestReferencesInner } from '@tapizlabs/sdk-generated-ts';
+import { ContentLibraryCollectionCreateRequestReferencesInner } from '@stative/sdk-generated-ts';
 
 const instance: ContentLibraryCollectionCreateRequestReferencesInner = {
     contentType,

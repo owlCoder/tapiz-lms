@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { DocumentCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: DocumentCreateRequest = {
     title,

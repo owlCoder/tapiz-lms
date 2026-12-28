@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { HealthStatus200ResponseHistoryInnerComponentsValue } from '@tapizlabs/sdk-generated-ts';
+import { HealthStatus200ResponseHistoryInnerComponentsValue } from '@stative/sdk-generated-ts';
 
 const instance: HealthStatus200ResponseHistoryInnerComponentsValue = {
     status,

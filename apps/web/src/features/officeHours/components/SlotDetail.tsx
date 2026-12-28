@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import type { SlotDto } from "@tapizlabs/sdk/office-hours";
-import { Button, Edit, EmptyState, StatusBadge, Trash, Users } from "@tapizlabs/ui";
+import type { SlotDto } from "@stative/sdk/office-hours";
+import { Button, Edit, EmptyState, StatusBadge, Trash, Users } from "@stative/ui";
 import { DetailPane } from "../../../shared/components/ui/DetailPane";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { dateLocale, formatTime } from "../../../utils/date";

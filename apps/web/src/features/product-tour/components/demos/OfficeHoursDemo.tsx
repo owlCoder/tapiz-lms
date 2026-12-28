@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Check, Trash, X } from "@tapizlabs/ui";
+import { Button, Check, Trash, X } from "@stative/ui";
 import { SlotRow } from "../../../officeHours/components/SlotRow";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockOfficeHourSlots } from "../../models/mockOfficeHourSlots";

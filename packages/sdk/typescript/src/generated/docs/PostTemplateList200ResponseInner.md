@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PostTemplateList200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { PostTemplateList200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: PostTemplateList200ResponseInner = {
     id,

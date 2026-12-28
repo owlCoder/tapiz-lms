@@ -18,10 +18,7 @@ export interface StructuredError {
    * The underlying thrown error, when this result came from a caught exception.
    *
    * Internal only: `sendError` never serializes it, so a stack trace or driver message can
-   * never reach a client. It exists so the original error survives the trip from the
-   * repository up to `errorHandler`, which is the single place that reports to Sentinel —
-   * reporting from each catch site instead would cost one telemetry flush per failed query,
-   * on exactly the requests where the database is already struggling.
+   * never reach a client. It keeps the original error available on the server side.
    */
   readonly cause?: unknown;
 }

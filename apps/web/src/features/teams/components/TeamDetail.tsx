@@ -1,5 +1,5 @@
-import type { Team } from "@tapizlabs/sdk/teams";
-import { ArrowLeft, Button, Edit, Trash } from "@tapizlabs/ui";
+import type { Team } from "@stative/sdk/teams";
+import { ArrowLeft, Button, Edit, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { ScoreColumnOption } from "../../scoresheet";
 import { TeamMembersPanel } from "./TeamMembersPanel";

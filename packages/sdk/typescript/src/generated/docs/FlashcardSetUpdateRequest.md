@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FlashcardSetUpdateRequest } from '@tapizlabs/sdk-generated-ts';
+import { FlashcardSetUpdateRequest } from '@stative/sdk-generated-ts';
 
 const instance: FlashcardSetUpdateRequest = {
     name,

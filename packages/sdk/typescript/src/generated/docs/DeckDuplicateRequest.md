@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DeckDuplicateRequest } from '@tapizlabs/sdk-generated-ts';
+import { DeckDuplicateRequest } from '@stative/sdk-generated-ts';
 
 const instance: DeckDuplicateRequest = {
     title,

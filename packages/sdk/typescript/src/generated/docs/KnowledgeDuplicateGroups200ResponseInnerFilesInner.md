@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeDuplicateGroups200ResponseInnerFilesInner } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeDuplicateGroups200ResponseInnerFilesInner } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeDuplicateGroups200ResponseInnerFilesInner = {
     submissionId,

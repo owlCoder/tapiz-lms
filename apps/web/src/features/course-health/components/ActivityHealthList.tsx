@@ -1,6 +1,6 @@
-import { CheckSquare, Progress } from "@tapizlabs/ui";
+import { CheckSquare, Progress } from "@stative/ui";
 import { useTranslation } from "react-i18next";
-import type { CourseHealthResult } from "@tapizlabs/sdk/course-health";
+import type { CourseHealthResult } from "@stative/sdk/course-health";
 import { warningsFirst } from "../utils/warningsFirst";
 import { HealthColumn } from "./HealthColumn";
 import { SignalBadge } from "./SignalBadge";

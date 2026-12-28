@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Briefcase, University as UniversityIcon, UserCheck, Users } from "@tapizlabs/ui";
+import { Briefcase, University as UniversityIcon, UserCheck, Users } from "@stative/ui";
 import { adminRoutes } from "../../app/routing/routeCatalog";
 import { adminService, InstitutionSummaryPanel, useUniversities } from "../../features/admin";
 import { AuditLogList, auditService, type AuditPageResult } from "../../features/audit";

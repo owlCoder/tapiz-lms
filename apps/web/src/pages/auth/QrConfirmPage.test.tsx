@@ -5,7 +5,7 @@ import QrConfirmPage from "./QrConfirmPage";
 
 const { qrConfirm } = vi.hoisted(() => ({ qrConfirm: vi.fn(() => Promise.resolve({ ok: true })) }));
 
-vi.mock("@tapizlabs/sdk/auth", () => ({ authService: { qrConfirm } }));
+vi.mock("@stative/sdk/auth", () => ({ authService: { qrConfirm } }));
 vi.mock("../../i18n/useNamespace", () => ({ useNamespace: () => ({ t: (key: string) => key }) }));
 vi.mock("../../shared/components/ui/PoweredBy", () => ({ PoweredBy: () => null }));
 

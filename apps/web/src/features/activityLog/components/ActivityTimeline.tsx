@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { EmptyState, History } from "@tapizlabs/ui";
-import type { ActivityLogDto } from "@tapizlabs/sdk/activity-log";
+import { EmptyState, History } from "@stative/ui";
+import type { ActivityLogDto } from "@stative/sdk/activity-log";
 import { ActivityTimelineSkeleton } from "./ActivityTimelineSkeleton";
 
 interface ActivityTimelineProps {

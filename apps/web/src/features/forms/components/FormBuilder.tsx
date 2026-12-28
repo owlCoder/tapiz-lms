@@ -1,7 +1,7 @@
 // Question builder for creating and editing survey forms.
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, EmptyState, FormError, FormIcon, HelpCircle, Plus, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, EmptyState, FormError, FormIcon, HelpCircle, Plus, X } from "@stative/ui";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
 import type { Form } from "../models/Form";
 import type { FormQuestion } from "../models/FormQuestion";

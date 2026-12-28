@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Check, EmptyState, Plus, Search, X } from "@tapizlabs/ui";
+import { Button, Check, EmptyState, Plus, Search, X } from "@stative/ui";
 import { ListSearchInput } from "../../../../shared/components/ui/ListSearchInput";
 import type { AssignItem } from "./types";
 

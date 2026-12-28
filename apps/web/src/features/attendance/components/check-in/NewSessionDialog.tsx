@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, FormError, Input, Plus, QrCode, Select, X, BaseModal } from "@tapizlabs/ui";
-import { sessionService } from "@tapizlabs/sdk/attendance";
+import { Button, FormError, Input, Plus, QrCode, Select, X, BaseModal } from "@stative/ui";
+import { sessionService } from "@stative/sdk/attendance";
 import { SESSION_TYPES, type Session, type SessionType } from "../../../../shared/models/Session";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 

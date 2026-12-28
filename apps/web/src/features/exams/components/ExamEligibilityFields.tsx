@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import type { CompareOp } from "@tapizlabs/sdk/exams";
-import { Button, FieldLabel, Plus, Select, Trash } from "@tapizlabs/ui";
+import type { CompareOp } from "@stative/sdk/exams";
+import { Button, FieldLabel, Plus, Select, Trash } from "@stative/ui";
 import type { EditableCondition, EligibilitySheet } from "./examTermForm.types";
 
 /** Most common gate (`>=`) first; same vocabulary as the scoresheet formula engine. */

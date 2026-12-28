@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BarChart, BookOpen, Calendar, CheckSquare, ClipboardCheck, FileText, FlaskConical, Mail, Presentation, Search, Trophy, Users } from "@tapizlabs/ui";
+import { BarChart, BookOpen, Calendar, CheckSquare, ClipboardCheck, FileText, FlaskConical, Mail, Presentation, Search, Trophy, Users } from "@stative/ui";
 import type { DocumentTemplateIcon } from "../templates/templateTypes";
 
 /** The icon a document template is shown with. */

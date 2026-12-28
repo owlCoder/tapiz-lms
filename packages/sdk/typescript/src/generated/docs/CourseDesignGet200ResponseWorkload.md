@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CourseDesignGet200ResponseWorkload } from '@tapizlabs/sdk-generated-ts';
+import { CourseDesignGet200ResponseWorkload } from '@stative/sdk-generated-ts';
 
 const instance: CourseDesignGet200ResponseWorkload = {
     overloadThresholdMinutes,

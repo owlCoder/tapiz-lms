@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { CourseDesignNode, CourseDesignPlan } from "@tapizlabs/sdk/course-design";
-import { Activity, BaseModal, Button, CalendarWeek, Check, ConfirmDialog, FormError, InfoBanner, RotateCcw } from "@tapizlabs/ui";
+import type { CourseDesignNode, CourseDesignPlan } from "@stative/sdk/course-design";
+import { Activity, BaseModal, Button, CalendarWeek, Check, ConfirmDialog, FormError, InfoBanner, RotateCcw } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { ContentType } from "@tapizlabs/sdk/content-library";
-import { Button, Check, Plus, Select } from "@tapizlabs/ui";
+import type { ContentType } from "@stative/sdk/content-library";
+import { Button, Check, Plus, Select } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useContentSourceCatalog, type ContentSourceCatalogItem } from "../../../shared/hooks/useContentSourceCatalog";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";

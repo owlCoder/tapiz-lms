@@ -1,4 +1,4 @@
-import { Spinner } from "@tapizlabs/ui";
+import { Spinner } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 
 type QRImagePanelProps = {

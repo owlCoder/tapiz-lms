@@ -1,8 +1,10 @@
 import { useParams } from "react-router-dom";
-import { Button, Clock, Download, FileText, Folder, WarningTriangle } from "@tapizlabs/ui";
+import { Button, Clock, Download, FileText, Folder, WarningTriangle } from "@stative/ui";
 import { PublicNotice } from "../../shared/components/ui/PublicNotice";
 import { PublicPageShell } from "../../shared/components/ui/PublicPageShell";
 import { useNamespace } from "../../i18n/useNamespace";
+import { FileStorageNotice } from "../../shared/components/shared/FileStorageNotice";
+import { useFileStorageOff } from "../../shared/hooks/useFileStorageOff";
 import { usePublicMaterialViewManager } from "../../features/materials";
 import styles from "./PublicMaterialPage.module.css";
 
@@ -16,6 +18,7 @@ export default function PublicMaterialPage() {
   const { t } = useNamespace("misc");
   const { token } = useParams<{ token: string }>();
   const { material, status, downloadState, downloadAttachment } = usePublicMaterialViewManager({ token });
+  const storageOff = useFileStorageOff();
 
   return (
     <PublicPageShell>
@@ -45,6 +48,8 @@ export default function PublicMaterialPage() {
               <p className={styles.description}>{material.description}</p>
             )}
 
+            <FileStorageNotice />
+
             {material.attachments.length > 0 ? (
               <div className={styles.attachments}>
                 <h2 className={styles.attachmentsTitle}>{t("publicMaterial.filesCount", { count: material.attachments.length })}</h2>
@@ -72,7 +77,7 @@ export default function PublicMaterialPage() {
                             variant="primary"
                             size="sm"
                             icon={<Download size={14} />}
-                            disabled={state === "downloading"}
+                            disabled={storageOff || state === "downloading"}
                             onClick={() => downloadAttachment(att.id, att.fileName)}
                           >
                             {t("publicMaterial.download")}

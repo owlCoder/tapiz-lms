@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { BaseModal, Layers } from "@tapizlabs/ui";
+import { BaseModal, Layers } from "@stative/ui";
 import { useStudySession } from "../hooks/useStudySession";
 import { FlashcardFlipCard } from "./FlashcardFlipCard";
 

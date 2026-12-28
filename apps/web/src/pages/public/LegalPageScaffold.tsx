@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "react";
 import { Link } from "react-router-dom";
-import { Calendar, FileText, Mail, Rows3 as List, Scale, Shield } from "@tapizlabs/ui";
+import { Calendar, FileText, Mail, Rows3 as List, Scale, Shield } from "@stative/ui";
 import { BRAND } from "../../config/brand";
 import { useNamespace } from "../../i18n/useNamespace";
 import { PageHero, SiteLayout } from "../../features/landing";

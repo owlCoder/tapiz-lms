@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { PageLoadingState } from "../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { CheckCircle, EmptyState, StatusBadge } from "@tapizlabs/ui";
+import { CheckCircle, EmptyState, StatusBadge } from "@stative/ui";
 import { ListDetail } from "../../../../../shared/components/ui/ListDetail";
 import { SelectList } from "../../../../../shared/components/ui/SelectList";
 import type { UngradedSubmissionDto } from "../../../models";

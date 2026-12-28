@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Select } from "@tapizlabs/ui";
+import { Select } from "@stative/ui";
 import { ADMIN_ACTIONS, FACULTY_ACTIONS } from "./auditActions";
 
 interface Props {

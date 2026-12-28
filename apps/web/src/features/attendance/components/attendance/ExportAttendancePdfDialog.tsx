@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Download, Pdf, Select, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Download, Pdf, Select, X } from "@stative/ui";
 import { ChoiceRow } from "../../../../shared/components/ui/ChoiceRow";
 import type { Session } from "../../../../shared/models/Session";
 import { sessionOptionDetails } from "../../sessionOptionLabel";

@@ -136,7 +136,7 @@ export const subjectEnrollCodeSchema = z.object({
   enrollCode: z.string(),
 });
 
-/** Mirrors Tapiz Storage v2's `GET /api/v2/usage` response shape (`UsageState`, `quotaService.ts`). */
+/** Mirrors `SubjectStorageUsageDto`. */
 export const subjectStorageUsageSchema = z.object({
   scope: z.string(),
   limitBytes: z.number().nullable(),

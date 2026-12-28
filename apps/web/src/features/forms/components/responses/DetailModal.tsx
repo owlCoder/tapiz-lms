@@ -1,4 +1,4 @@
-import { BaseModal, Eye } from "@tapizlabs/ui";
+import { BaseModal, Eye } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import {
   DetailModalFooter,

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AttendanceMyQrToken200Response } from '@tapizlabs/sdk-generated-ts';
+import { AttendanceMyQrToken200Response } from '@stative/sdk-generated-ts';
 
 const instance: AttendanceMyQrToken200Response = {
     token,

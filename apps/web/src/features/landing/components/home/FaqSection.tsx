@@ -1,4 +1,4 @@
-import { ChevronDown, HelpCircle, Mail } from "@tapizlabs/ui";
+import { ChevronDown, HelpCircle, Mail } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { BRAND } from "../../../../config/brand";
 import { SectionTitle } from "../site/SectionTitle";

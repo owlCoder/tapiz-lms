@@ -1,4 +1,4 @@
-import { Avatar } from "@tapizlabs/ui";
+import { Avatar } from "@stative/ui";
 import type { Student } from "../../../models/Student";
 import { fullName, indexLabel } from "../../../../utils/studentNames";
 import { CheckMark } from "../CheckMark";

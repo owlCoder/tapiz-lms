@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { materialService } from "@tapizlabs/sdk/materials";
-import type { SyllabusWeek } from "@tapizlabs/sdk/syllabus";
-import { BaseModal, Book, Button, Check, FormError, Input, Textarea, X } from "@tapizlabs/ui";
+import { materialService } from "@stative/sdk/materials";
+import type { SyllabusWeek } from "@stative/sdk/syllabus";
+import { BaseModal, Book, Button, Check, FormError, Input, Textarea, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { CheckMark } from "../../../shared/components/ui/CheckMark";
 import { Stepper } from "../../../shared/components/ui/Stepper";

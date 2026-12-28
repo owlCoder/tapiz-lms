@@ -1,4 +1,4 @@
-import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts";
+import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@stative/sdk/contracts";
 
 /**
  * Geometry helpers for the slide canvas.

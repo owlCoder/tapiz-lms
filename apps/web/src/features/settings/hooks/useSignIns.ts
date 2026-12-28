@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { authService, type SignInEventDto } from "@tapizlabs/sdk/auth";
+import { authService, type SignInEventDto } from "@stative/sdk/auth";
 import { qk } from "../../../shared/queryKeys";
 
 /**

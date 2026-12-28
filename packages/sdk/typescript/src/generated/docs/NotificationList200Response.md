@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NotificationList200Response } from '@tapizlabs/sdk-generated-ts';
+import { NotificationList200Response } from '@stative/sdk-generated-ts';
 
 const instance: NotificationList200Response = {
     data,

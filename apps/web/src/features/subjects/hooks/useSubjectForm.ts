@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { subjectService } from "@tapizlabs/sdk/subjects";
-import type { SubjectTemplateCopyOptions, SubjectTemplatePreview } from "@tapizlabs/sdk/subjects";
+import { subjectService } from "@stative/sdk/subjects";
+import type { SubjectTemplateCopyOptions, SubjectTemplatePreview } from "@stative/sdk/subjects";
 import { Subject } from "../../../shared/models/Subject";
 import { getCurrentAcademicYear } from "../../../utils/academicYear";
 import { useApiError } from "../../../shared/hooks/useApiError";

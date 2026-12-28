@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "../../shared/hooks/useToast";
-import { ConfirmDialog, University, UserCheck, UserMinus } from "@tapizlabs/ui";
+import { ConfirmDialog, University, UserCheck, UserMinus } from "@stative/ui";
 import { Pagination } from "../../shared/components/shared/Pagination";
 import { AssistantInstitutionDialog, FilterBar, adminService, institutionLabel, useAllFaculties, useUniversities, useFacultiesByUniversity, type AssistantRow } from "../../features/admin";
 import { ScreenTitle } from "../../shared/components/ui/ScreenTitle";

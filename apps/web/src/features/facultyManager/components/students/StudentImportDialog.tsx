@@ -2,8 +2,8 @@
 // Stays mounted (parent passes isOpen) for the close animation; transient state resets on open.
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check, Eye, FileUpload, Info, UserCheck, X } from "@tapizlabs/ui";
-import { BaseModal, Button, InfoBanner } from "@tapizlabs/ui";
+import { Check, Eye, FileUpload, Info, UserCheck, X } from "@stative/ui";
+import { BaseModal, Button, InfoBanner } from "@stative/ui";
 import { useStudentImport } from "../../hooks/useStudentImport";
 import { StudentImportPreviewTable } from "./StudentImportPreviewTable";
 

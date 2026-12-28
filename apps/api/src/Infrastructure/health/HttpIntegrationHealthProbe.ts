@@ -3,27 +3,18 @@ import type {
   IntegrationHealthComponent,
   IntegrationHealthExternalComponent,
 } from "../../Domain/ports/IIntegrationHealthProbe";
+import type { IObjectStore } from "../../Domain/ports/IObjectStore";
 
 export interface IntegrationHealthProbeConfig {
   emailUrl: string;
-  storageUrl: string;
+  /** `null` while file storage is switched off or not configured. */
+  objectStore: Pick<IObjectStore, "ping"> | null;
   pdfUrl: string;
   excelUrl: string;
   timeoutMs?: number;
 }
 
 type ProbeResponse = { ok: boolean; status: number; bodyStatus?: string };
-
-const READY_DETAILS: Record<
-  "email" | "storage",
-  {
-    ready: "smtp_reachable" | "provider_reachable";
-    failed: "smtp_unreachable" | "provider_unreachable";
-  }
-> = {
-  email: { ready: "smtp_reachable", failed: "smtp_unreachable" },
-  storage: { ready: "provider_reachable", failed: "provider_unreachable" },
-};
 
 export class HttpIntegrationHealthProbe implements IIntegrationHealthProbe {
   private readonly timeoutMs: number;
@@ -33,9 +24,9 @@ export class HttpIntegrationHealthProbe implements IIntegrationHealthProbe {
   }
 
   check(component: IntegrationHealthExternalComponent): Promise<IntegrationHealthComponent> {
+    if (component === "storage") return this.checkBucket();
     const baseUrl = {
       email: this.config.emailUrl,
-      storage: this.config.storageUrl,
       pdf: this.config.pdfUrl,
       excel: this.config.excelUrl,
     }[component];
@@ -43,19 +34,29 @@ export class HttpIntegrationHealthProbe implements IIntegrationHealthProbe {
       return Promise.resolve({ status: "unavailable", checkMode: component === "pdf" || component === "excel" ? "liveness" : "readiness", detailCode: "not_configured" });
     }
 
-    if (component === "email" || component === "storage") return this.checkReadiness(component, baseUrl);
+    if (component === "email") return this.checkReadiness(baseUrl);
     return this.checkLiveness(baseUrl);
   }
 
-  private async checkReadiness(component: "email" | "storage", baseUrl: string): Promise<IntegrationHealthComponent> {
+  private async checkBucket(): Promise<IntegrationHealthComponent> {
+    if (!this.config.objectStore) return { status: "unavailable", checkMode: "readiness", detailCode: "not_configured" };
+    try {
+      await this.config.objectStore.ping(this.timeoutMs);
+      return { status: "operational", checkMode: "readiness", detailCode: "provider_reachable" };
+    } catch {
+      return { status: "unavailable", checkMode: "readiness", detailCode: "provider_unreachable" };
+    }
+  }
+
+  private async checkReadiness(baseUrl: string): Promise<IntegrationHealthComponent> {
     const ready = await this.request(`${baseUrl}/api/ready`);
     if (ready.ok && ready.bodyStatus === "ready") {
-      return { status: "operational", checkMode: "readiness", detailCode: READY_DETAILS[component].ready };
+      return { status: "operational", checkMode: "readiness", detailCode: "smtp_reachable" };
     }
-    // Both integrations intentionally answer 503 with `status: "not_ready"`
-    // when the service is alive but SMTP/provider readiness fails.
+    // The mail service intentionally answers 503 with `status: "not_ready"`
+    // when it is alive but SMTP is not.
     if (ready.bodyStatus === "not_ready") {
-      return { status: "unavailable", checkMode: "readiness", detailCode: READY_DETAILS[component].failed };
+      return { status: "unavailable", checkMode: "readiness", detailCode: "smtp_unreachable" };
     }
     if (ready.ok) {
       return { status: "degraded", checkMode: "readiness", detailCode: "readiness_failed" };

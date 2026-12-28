@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, ConfirmDialog } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { BaseModal, Button, ConfirmDialog } from "@stative/ui";
+import * as Icon from "@stative/ui";
 
 export interface DocumentNameDialogState {
   mode: "create-document" | "create-folder" | "rename-document" | "rename-folder" | "save-as-template";

@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DataQualityRemediationOptions200ResponseOptionsInner } from '@tapizlabs/sdk-generated-ts';
+import { DataQualityRemediationOptions200ResponseOptionsInner } from '@stative/sdk-generated-ts';
 
 const instance: DataQualityRemediationOptions200ResponseOptionsInner = {
     exception,

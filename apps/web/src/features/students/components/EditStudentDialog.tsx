@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { BaseModal, Button, Check, Edit, FormError, RefreshCw, Switch, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, Edit, FormError, RefreshCw, Switch, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Student } from "../../../shared/models/Student";
 import { SettingRow } from "../../../shared/components/ui/SettingRow";

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CourseDesignGet200ResponsePlanScheduleChangesInner } from '@tapizlabs/sdk-generated-ts';
+import { CourseDesignGet200ResponsePlanScheduleChangesInner } from '@stative/sdk-generated-ts';
 
 const instance: CourseDesignGet200ResponsePlanScheduleChangesInner = {
     nodeKey,

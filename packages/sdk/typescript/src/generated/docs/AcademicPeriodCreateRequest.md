@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AcademicPeriodCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { AcademicPeriodCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: AcademicPeriodCreateRequest = {
     scope,

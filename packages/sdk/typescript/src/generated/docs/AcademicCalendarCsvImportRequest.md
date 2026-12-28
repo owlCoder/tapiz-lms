@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AcademicCalendarCsvImportRequest } from '@tapizlabs/sdk-generated-ts';
+import { AcademicCalendarCsvImportRequest } from '@stative/sdk-generated-ts';
 
 const instance: AcademicCalendarCsvImportRequest = {
     facultyId,

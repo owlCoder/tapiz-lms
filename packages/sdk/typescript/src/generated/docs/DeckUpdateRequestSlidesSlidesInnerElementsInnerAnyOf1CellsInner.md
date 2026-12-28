@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1CellsInner } from '@tapizlabs/sdk-generated-ts';
+import { DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1CellsInner } from '@stative/sdk-generated-ts';
 
 const instance: DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1CellsInner = {
     content,

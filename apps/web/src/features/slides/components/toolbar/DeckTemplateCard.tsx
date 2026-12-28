@@ -1,4 +1,4 @@
-import { Check } from "@tapizlabs/ui";
+import { Check } from "@stative/ui";
 import type { DeckTemplate } from "../../templates/deckTemplates";
 import { DeckThemePreview } from "../browser/DeckThemePreview";
 

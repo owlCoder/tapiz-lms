@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Play, Presentation, SlidersHorizontal } from "@tapizlabs/ui";
+import { Play, Presentation, SlidersHorizontal } from "@stative/ui";
 import { RibbonButton } from "../../../../shared/components/ui/ribbon/RibbonButton";
 import { RibbonGroup } from "../../../../shared/components/ui/ribbon/RibbonGroup";
 

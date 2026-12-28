@@ -71,6 +71,13 @@
       "when": 1798404894137,
       "tag": "0009_drop_retired_billing_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1798467348398,
+      "tag": "0010_file_storage",
+      "breakpoints": true
     }
   ]
 }

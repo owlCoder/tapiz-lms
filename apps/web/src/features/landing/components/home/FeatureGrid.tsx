@@ -1,4 +1,4 @@
-import { BarChart, Bell, Calendar, CheckSquare, FileUpload, Layers, QrCode, Table } from "@tapizlabs/ui";
+import { BarChart, Bell, Calendar, CheckSquare, FileUpload, Layers, QrCode, Table } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionTitle } from "../site/SectionTitle";
 import { AttendanceMock } from "./AttendanceMock";

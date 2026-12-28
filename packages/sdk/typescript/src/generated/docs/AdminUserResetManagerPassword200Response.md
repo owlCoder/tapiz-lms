@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AdminUserResetManagerPassword200Response } from '@tapizlabs/sdk-generated-ts';
+import { AdminUserResetManagerPassword200Response } from '@stative/sdk-generated-ts';
 
 const instance: AdminUserResetManagerPassword200Response = {
     message,

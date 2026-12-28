@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Trophy, Zap } from "@tapizlabs/ui";
+import { Trophy, Zap } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { useCometDodge } from "../hooks/useCometDodge";
 

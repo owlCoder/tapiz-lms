@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AdminUserUpdateManagerRequest } from '@tapizlabs/sdk-generated-ts';
+import { AdminUserUpdateManagerRequest } from '@stative/sdk-generated-ts';
 
 const instance: AdminUserUpdateManagerRequest = {
     firstName,

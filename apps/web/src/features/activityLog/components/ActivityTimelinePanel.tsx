@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Calendar, History, Panel, SegmentedTabs } from "@tapizlabs/ui";
+import { Calendar, History, Panel, SegmentedTabs } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useMyActivity, useFacultyActivity } from "../hooks/useActivityLog";
 import { ActivityTimeline } from "./ActivityTimeline";

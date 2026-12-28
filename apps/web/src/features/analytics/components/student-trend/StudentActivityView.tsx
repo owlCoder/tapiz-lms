@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Book, EmptyState } from "@tapizlabs/ui";
+import { Book, EmptyState } from "@stative/ui";
 import { useMySubjects } from "../../../subjects";
 import { DetailPane } from "../../../../shared/components/ui/DetailPane";
 import { ListDetail } from "../../../../shared/components/ui/ListDetail";

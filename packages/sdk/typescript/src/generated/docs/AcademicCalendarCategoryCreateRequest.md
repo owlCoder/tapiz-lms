@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AcademicCalendarCategoryCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { AcademicCalendarCategoryCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: AcademicCalendarCategoryCreateRequest = {
     facultyId,

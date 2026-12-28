@@ -7,9 +7,9 @@ import type { UserRole } from "../../../Domain/types";
 import { MessageCode } from "../../../shared/errorCode";
 import { Result, Ok, ErrCode } from "../../../shared/result";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
-import type { HttpStorageUsageClient } from "../../../Infrastructure/storage/HttpStorageUsageClient";
+import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+import type { IStorageAdminService } from "../../../Domain/services/storage/IStorageAdminService";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
-import type { ILogger } from "../../../Domain/ports/ILogger";
 import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../shared/cacheKey";
 
@@ -17,9 +17,9 @@ export class SubjectAssistantService implements ISubjectAssistantService {
   constructor(
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly subjectRepo: ISubjectBaseRepository,
-    private readonly storageUsageClient: HttpStorageUsageClient,
+    private readonly fileStorage: Pick<IFileStorageProvider, "disabled">,
+    private readonly storageAdminService: Pick<IStorageAdminService, "scopeUsage">,
     private readonly scopeResolver: SubjectScopeResolver,
-    private readonly logger: ILogger,
   ) {}
 
   async getMySubjects(assistantId: number): Promise<Result<Subject[]>> {
@@ -62,13 +62,8 @@ export class SubjectAssistantService implements ISubjectAssistantService {
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
 
+    if (this.fileStorage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
     const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
-    try {
-      const usage = await this.storageUsageClient.getUsage(scope);
-      return Ok(usage);
-    } catch (e) {
-      this.logger.error("[SubjectAssistantService.getStorageUsage] storage error", { subjectId, error: e });
-      return ErrCode(MessageCode.INTERNAL_ERROR);
-    }
+    return this.storageAdminService.scopeUsage(scope);
   }
 }

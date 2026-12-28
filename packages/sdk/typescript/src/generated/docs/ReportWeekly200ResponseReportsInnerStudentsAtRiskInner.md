@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ReportWeekly200ResponseReportsInnerStudentsAtRiskInner } from '@tapizlabs/sdk-generated-ts';
+import { ReportWeekly200ResponseReportsInnerStudentsAtRiskInner } from '@stative/sdk-generated-ts';
 
 const instance: ReportWeekly200ResponseReportsInnerStudentsAtRiskInner = {
     studentId,

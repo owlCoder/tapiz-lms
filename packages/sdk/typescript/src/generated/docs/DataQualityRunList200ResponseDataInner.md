@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DataQualityRunList200ResponseDataInner } from '@tapizlabs/sdk-generated-ts';
+import { DataQualityRunList200ResponseDataInner } from '@stative/sdk-generated-ts';
 
 const instance: DataQualityRunList200ResponseDataInner = {
     id,

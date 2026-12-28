@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormGetPublicResults200ResponseStatsQuestionsInner } from '@tapizlabs/sdk-generated-ts';
+import { FormGetPublicResults200ResponseStatsQuestionsInner } from '@stative/sdk-generated-ts';
 
 const instance: FormGetPublicResults200ResponseStatsQuestionsInner = {
     id,

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FmUnassignAssistantFromChairRequest } from '@tapizlabs/sdk-generated-ts';
+import { FmUnassignAssistantFromChairRequest } from '@stative/sdk-generated-ts';
 
 const instance: FmUnassignAssistantFromChairRequest = {
     assistantId,

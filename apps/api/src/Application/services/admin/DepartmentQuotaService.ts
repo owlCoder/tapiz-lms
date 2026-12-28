@@ -46,8 +46,8 @@ export class DepartmentQuotaService {
    * One row per department of `facultyId`: quota allocation (real) + active-student count broken
    * down by smer (approximated — see `IStudentBaseRepository.countActiveByDepartmentsGroupedBySmer`,
    * no direct student→department link exists in this schema). Storage *consumption* per department is
-   * intentionally not attempted: the storage service only tracks usage at faculty/university
-   * scope, so only the allocated quota is shown here.
+   * intentionally not attempted: storage scopes are faculties and subjects, not departments,
+   * so only the allocated quota is shown here.
    */
   async getFacultyDepartmentUsage(facultyId: number): Promise<Result<DepartmentUsageRowDto[]>> {
     const departments = await this.departmentRepo.findByFaculty(facultyId);

@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { OfficeHoursSlotBookings200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { OfficeHoursSlotBookings200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: OfficeHoursSlotBookings200ResponseInner = {
     id,

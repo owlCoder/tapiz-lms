@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Progress } from "@tapizlabs/ui";
+import { Progress } from "@stative/ui";
 import { Pagination } from "../../../../../../shared/components/shared/Pagination";
 import { DifficultyBadge } from "./DifficultyBadge";
 import { DiscriminationBadge } from "./DiscriminationBadge";

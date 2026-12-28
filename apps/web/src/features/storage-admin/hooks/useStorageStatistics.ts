@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { storageService } from "@tapizlabs/sdk/storage";
+import { storageService } from "@stative/sdk/storage";
 
 export function useStorageStatistics() {
   return useQuery({

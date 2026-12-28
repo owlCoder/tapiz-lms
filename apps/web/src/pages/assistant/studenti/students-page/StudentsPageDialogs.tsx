@@ -1,4 +1,4 @@
-import { ConfirmDialog, RefreshCw, Trash, UserCheck } from "@tapizlabs/ui";
+import { ConfirmDialog, RefreshCw, Trash, UserCheck } from "@stative/ui";
 import { AddStudentDialog, EditStudentDialog, ResetPasswordDialog } from "../../../../features/students";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { useStudentsPageActions } from "./useStudentsPageActions";

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { WebhookTest200Response } from '@tapizlabs/sdk-generated-ts';
+import { WebhookTest200Response } from '@stative/sdk-generated-ts';
 
 const instance: WebhookTest200Response = {
     accepted,

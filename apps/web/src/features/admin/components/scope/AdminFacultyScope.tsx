@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { Button, EmptyState, University } from "@tapizlabs/ui";
+import { Button, EmptyState, University } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { FacultyScopeContext } from "../../../../shared/faculty-switcher/FacultyScopeContext";

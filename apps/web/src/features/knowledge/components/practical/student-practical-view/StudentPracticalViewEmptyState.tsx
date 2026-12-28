@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { EmptyState, FileUpload } from "@tapizlabs/ui";
+import { EmptyState, FileUpload } from "@stative/ui";
 
 export function StudentPracticalViewEmptyState() {
   const { t } = useTranslation("knowledge");

@@ -1,6 +1,6 @@
 import { useNamespace } from "../../../i18n/useNamespace";
-import { SearchInput as TapizSearchInput } from "@tapizlabs/ui";
-import type { SearchInputProps as TapizSearchInputProps } from "@tapizlabs/ui";
+import { SearchInput as TapizSearchInput } from "@stative/ui";
+import type { SearchInputProps as TapizSearchInputProps } from "@stative/ui";
 
 interface Props extends Omit<TapizSearchInputProps, "clearTitle" | "placeholder"> {
   placeholder?: string;

@@ -1,4 +1,4 @@
-import { Check, RefreshCw, Spinner, WarningTriangle } from "@tapizlabs/ui";
+import { Check, RefreshCw, Spinner, WarningTriangle } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { BotCheckStatus } from "./useBotCheck";
 

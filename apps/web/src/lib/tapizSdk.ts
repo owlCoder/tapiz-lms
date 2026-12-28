@@ -1,4 +1,4 @@
-import { configureTapizSdk } from "@tapizlabs/sdk/config";
+import { configureTapizSdk } from "@stative/sdk/config";
 import { env } from "./env";
 
 export function configureAppSdk(appEnv: typeof env) {
@@ -7,7 +7,6 @@ export function configureAppSdk(appEnv: typeof env) {
       restApi: appEnv.restApiUrl,
       excelApi: appEnv.excelApiUrl,
       pdfApi: appEnv.pdfApiUrl,
-      storageApi: appEnv.storageApiUrl,
       authApi: appEnv.authApiUrl,
       prodUrl: appEnv.prodUrl,
     },

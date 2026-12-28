@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { PublishedFlashcardSet } from "@tapizlabs/sdk/flashcards";
-import { Button, ConfirmDialog, EmptyState, Eye, EyeOff, Layers, StatusBadge, Trash } from "@tapizlabs/ui";
+import type { PublishedFlashcardSet } from "@stative/sdk/flashcards";
+import { Button, ConfirmDialog, EmptyState, Eye, EyeOff, Layers, StatusBadge, Trash } from "@stative/ui";
 import { DetailPane } from "../../../shared/components/ui/DetailPane";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useApiError } from "../../../shared/hooks/useApiError";

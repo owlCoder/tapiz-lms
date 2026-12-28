@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ReleaseCalendarScheduleRequest } from '@tapizlabs/sdk-generated-ts';
+import { ReleaseCalendarScheduleRequest } from '@stative/sdk-generated-ts';
 
 const instance: ReleaseCalendarScheduleRequest = {
     contentType,

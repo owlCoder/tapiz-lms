@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { systemService } from "@tapizlabs/sdk/system";
+import { systemService } from "@stative/sdk/system";
 import type { HealthReadyData } from "../models";
 import { qk } from "../../../shared/queryKeys";
 

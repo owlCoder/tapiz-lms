@@ -3,7 +3,7 @@
 // Deliberately router/auth-free - after a crash those contexts may be gone,
 // so navigation goes through window.location.
 import { useTranslation } from "react-i18next";
-import { Home, RefreshCw } from "@tapizlabs/ui";
+import { Home, RefreshCw } from "@stative/ui";
 import { ErrorPageShell } from "../pages/public/ErrorPageShell";
 
 export function AppErrorFallback() {

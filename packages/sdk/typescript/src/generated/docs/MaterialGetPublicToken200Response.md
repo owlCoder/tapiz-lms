@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MaterialGetPublicToken200Response } from '@tapizlabs/sdk-generated-ts';
+import { MaterialGetPublicToken200Response } from '@stative/sdk-generated-ts';
 
 const instance: MaterialGetPublicToken200Response = {
     token,

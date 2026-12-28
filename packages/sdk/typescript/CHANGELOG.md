@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `@tapizlabs/sdk` will be documented here.
+All notable changes to `@stative/sdk` will be documented here.
 
 ## Unreleased
 

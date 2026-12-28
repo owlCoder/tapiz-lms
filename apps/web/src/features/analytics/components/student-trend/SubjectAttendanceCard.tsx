@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, History, Progress, StatusBadge } from "@tapizlabs/ui";
+import { Button, History, Progress, StatusBadge } from "@stative/ui";
 import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
 import type { Session } from "../../../../shared/models/Session";
 import type { Subject } from "../../../../shared/models/Subject";

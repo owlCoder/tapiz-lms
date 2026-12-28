@@ -38,7 +38,8 @@ export function createRetentionRouter(
     }
     const dryRun = c.req.query("dryRun") === "1";
     const cursor = c.req.query("cursor") || undefined;
-    if (cursor !== undefined && Number.isNaN(Date.parse(cursor))) return c.json({ error: "Invalid cursor" }, 400);
+    // A file list cursor is `<ISO time>|<file id>`.
+    if (cursor !== undefined && Number.isNaN(Date.parse(cursor.split("|")[0]!))) return c.json({ error: "Invalid cursor" }, 400);
     const report = await documentContentGcService.run({ dryRun, cursor });
     return c.json(report);
   });

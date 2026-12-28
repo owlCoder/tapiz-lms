@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentTree200ResponseMineDocumentsInner } from '@tapizlabs/sdk-generated-ts';
+import { DocumentTree200ResponseMineDocumentsInner } from '@stative/sdk-generated-ts';
 
 const instance: DocumentTree200ResponseMineDocumentsInner = {
     id,

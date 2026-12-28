@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import { validateFormula } from "../../../../../utils/scoreSheet";
 import { Column } from "../../../../../shared/models/Column";
-import { BaseModal, Button, Check, Edit, Switch, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, Edit, Switch, X } from "@stative/ui";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector, ColumnType } from "./ColumnTypeSelector";
 import { DateTimeField } from "../../../../../shared/components/ui/date/DateTimeField";

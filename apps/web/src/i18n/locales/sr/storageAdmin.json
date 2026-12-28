@@ -68,7 +68,6 @@
     "setBy": "Postavio {{name}}"
   },
   "statistics": {
-    "purgeNote": "Sve datoteke se automatski i trajno brišu najkasnije 12 meseci nakon otpremanja.",
     "topScopesSection": "Obuhvati koji zauzimaju najviše prostora",
     "trendSection": "Dnevni trend",
     "empty": "Nema dostupnih podataka.",
@@ -85,7 +84,7 @@
   },
   "audit": {
     "title": "Istorija promena u skladištu",
-    "retentionNote": "Istorija promena čuva se 30 dana, a zatim se zapisi brišu.",
+    "retentionNote": "Istorija promena čuva se 12 meseci, a zatim se zapisi brišu.",
     "empty": "Nema zabeleženih promena",
     "columns": {},
     "filter": {
@@ -105,7 +104,6 @@
     "overviewSection": "Pregled",
     "breakdownSection": "Potrošnja po fakultetu",
     "breakdownEmpty": "Nema zabeležene potrošnje.",
-    "noLimit": "bez limita",
     "thresholdNote": "Novo otpremanje i preuzimanje datoteka biće zaustavljeno kada potrošnja dostigne {{pct}}% bilo kog limita.",
     "actions": {
       "editLimits": "Izmeni limite"
@@ -125,10 +123,17 @@
       "classBOpsLimit": "Mesečni limit čitanja",
       "classBOpsLimitPlaceholder": "npr. 10000000",
       "softThreshold": "Prag blokade (%)",
-      "softThresholdHint": "Podrazumevano je 90%. Kada potrošnja dostigne ovaj procenat bilo kog limita, nova otpremanja i preuzimanja se privremeno zaustavljaju."
+      "softThresholdHint": "Najviše {{pct}}%. Kad potrošnja dostigne taj deo nekog limita, nova otpremanja ili preuzimanja se zaustavljaju.",
+      "outOfRange": "Polja se mogu samo smanjiti: najviše {{storage}} GB, {{classA}} i {{classB}} operacija i prag {{pct}}%."
     },
     "toastSaved": "Limiti usluge su sačuvani.",
-    "toastSaveError": "Limite usluge nije moguće sačuvati."
+    "toastSaveError": "Limite usluge nije moguće sačuvati.",
+    "counts": "Cloudflare: {{account}} · aplikacija: {{own}}",
+    "source": {
+      "cloudflare": "Podaci sa Cloudflare-a za ceo nalog (svi bucket-i), očitani u {{time}}. Kasne, pa se uzima veća od dve brojke.",
+      "unreachable": "Cloudflare trenutno ne odgovara, pa se prikazuje brojanje aplikacije.",
+      "own": "Brojanje aplikacije, samo za njen bucket. Cloudflare statistika nije podešena."
+    }
   },
   "rules": {
     "title": "Pravila skladišta",

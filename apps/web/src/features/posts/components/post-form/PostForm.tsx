@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, FormError, Megaphone, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, FormError, Megaphone, X } from "@stative/ui";
+import { useFileStorageOff } from "../../../../shared/hooks/useFileStorageOff";
 import { PostFormAttachmentsSection } from "./PostFormAttachmentsSection";
 import { PostFormFields } from "./PostFormFields";
 import { PostFormPollSection } from "./PostFormPollSection";
@@ -12,6 +13,7 @@ import { usePostFormManager } from "./usePostFormManager";
 export function PostForm({ subjectId, subjectName, post, onDone, onCancel, invalidateKey }: PostFormProps) {
   const { t } = useTranslation("subjects");
   const manager = usePostFormManager({ subjectId, post, onDone, invalidateKey });
+  const storageOff = useFileStorageOff();
 
   return (
     <BaseModal
@@ -68,6 +70,7 @@ export function PostForm({ subjectId, subjectName, post, onDone, onCancel, inval
               pendingFiles={manager.pendingFiles}
               uploadingFile={manager.uploadingFile}
               deletingId={manager.deletingId}
+              storageOff={storageOff}
               onFilesSelected={manager.handleFilesSelected}
               onDeleteAttachment={manager.handleDeleteAttachment}
               onDownloadAttachment={manager.handleDownload}

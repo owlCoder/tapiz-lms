@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
-import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDecksWorkspaceManager } from "../../hooks";
+import { ConfirmDialog } from "@stative/ui";
+import * as Icon from "@stative/ui";
+import { collectDeckImageFileIds, useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDecksWorkspaceManager } from "../../hooks";
 import { InlineImageLibraryPanel } from "../../../../shared/components/InlineImageLibraryPanel";
+import { FileStorageNotice } from "../../../../shared/components/shared/FileStorageNotice";
+import { useApiError } from "../../../../shared/hooks/useApiError";
+import { useFileStorageOff } from "../../../../shared/hooks/useFileStorageOff";
 import type { Subject } from "../../../../shared/models/Subject";
 import { DeckImageProvider } from "../canvas/DeckImageContext";
 import { INLINE_IMAGE_ACCEPT } from "../../../../shared/hooks/useInlineImages";
 import { useToast } from "../../../../shared/hooks/useToast";
+import { useStorageErrorText } from "../../../../shared/hooks/useStorageErrorText";
 import { DeckGallery } from "../gallery/DeckGallery";
 import { Inspector } from "../inspector/Inspector";
 import { DeckShareDialog } from "../dialogs/DeckShareDialog";
@@ -27,8 +31,8 @@ import { useSlidesWorkspaceShortcuts } from "../editor/useSlidesWorkspaceShortcu
 import { TemplateGallery } from "../toolbar/TemplateGallery";
 import { getTemplateSlideCount } from "../../templates/deckTemplates";
 import { useArchiveImport, TAPIZ_DECK_ACCEPT } from "../../../../shared/hooks/useArchiveImport";
-import { deckService } from "@tapizlabs/sdk/decks";
-import type { InlineImageLibraryItemDto } from "@tapizlabs/sdk/contracts";
+import { deckService } from "@stative/sdk/decks";
+import type { InlineImageLibraryItemDto } from "@stative/sdk/contracts";
 import { deckTreeKey } from "../../hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTapizFullscreen } from "../../../../shared/hooks/useTapizFullscreen";
@@ -152,6 +156,9 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
   const editor = useDeckEditorManager(deck ?? null);
 
   const { showToast } = useToast();
+  const storageErrorText = useStorageErrorText();
+  const { resolveApiError } = useApiError();
+  const storageOff = useFileStorageOff();
   const qcDecks = useQueryClient();
   const importSubjectIdRef = useRef<number | null>(null);
 
@@ -173,9 +180,9 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
       setDeckId(created.id);
       showToast(t("actions.importSucceeded"), true);
     },
-    onError: () => {
+    onError: (error) => {
       importSubjectIdRef.current = null;
-      showToast(t("actions.importFailed"), false);
+      showToast(resolveApiError(error, t("actions.importFailed")), false);
     },
   });
 
@@ -223,12 +230,12 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
       const { fileId, width, height } = await deckImages.uploadImage(file);
       editor.addImage(fileId, { width, height });
       setImageLibraryOpen(false);
-    } catch {
-      showToast(t("image.uploadFailed"), false);
+    } catch (error) {
+      showToast(await storageErrorText(error, t("image.uploadFailed")), false);
     } finally {
       setUploadingImage(false);
     }
-  }, [deckImages, editor, showToast, t]);
+  }, [deckImages, editor, showToast, t, storageErrorText]);
 
   const onLibraryImageInsert = useCallback((item: InlineImageLibraryItemDto) => {
     if (!editor.canEdit) return;
@@ -439,6 +446,7 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
             fullscreen={editorFullscreen}
             exportingPdf={isExportingPdf}
             exportingArchive={isExportingArchive}
+            archiveDisabled={storageOff && collectDeckImageFileIds(deck.slides).length > 0}
             lockPending={lockPending}
             onBack={() => {
               if (leavingEditor) return;
@@ -475,6 +483,8 @@ export function SlidesWorkspace({ subjects }: SlidesWorkspaceProps) {
               : undefined}
             onShare={isOwner ? () => wm.setShareTarget({ id: deck.id, title: deck.title, subjectId: deck.subjectId, ownerAssistantId: deck.ownerAssistantId }) : undefined}
           />
+
+          <FileStorageNotice className="m-2" />
 
           <DeckRibbon
             editor={editor}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BaseModal, Button, ColorSwatchPicker, Edit, FormError, Input, Palette, Plus, Trash, X } from "@tapizlabs/ui";
+import { BaseModal, Button, ColorSwatchPicker, Edit, FormError, Input, Palette, Plus, Trash, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { AcademicCalendarCategory } from "../types";
 

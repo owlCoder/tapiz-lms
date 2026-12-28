@@ -1,5 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Calendar, Hash, Select, Users } from "@tapizlabs/ui";
+import { Calendar, Hash, Select, Users } from "@stative/ui";
 import { YEARS, type RegisterForm } from "../../../../utils/register";
 import { AuthField } from "../layout/AuthField";
 

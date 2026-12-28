@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ApiUsageQuotaUpdateRequest } from '@tapizlabs/sdk-generated-ts';
+import { ApiUsageQuotaUpdateRequest } from '@stative/sdk-generated-ts';
 
 const instance: ApiUsageQuotaUpdateRequest = {
     monthlyRequestBudget,

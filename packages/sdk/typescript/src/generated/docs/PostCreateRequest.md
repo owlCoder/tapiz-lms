@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PostCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { PostCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: PostCreateRequest = {
     title,

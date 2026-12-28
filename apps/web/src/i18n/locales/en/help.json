@@ -421,20 +421,6 @@
         "body": "Pick a submission, enter points and a comment. Graded work leaves the queue."
       }
     },
-    "mail": {
-      "page": {
-        "title": "Mail",
-        "body": "Messages from your email account. New ones arrive on their own while this page is open."
-      },
-      "add": {
-        "title": "Connecting",
-        "body": "Add Gmail, Outlook or another IMAP account to read and send mail."
-      },
-      "folders": {
-        "title": "Folders",
-        "body": "Choose the folder whose messages you read. Ticked messages can be deleted together."
-      }
-    },
     "tasks": {
       "page": {
         "title": "My tasks",

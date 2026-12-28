@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CoursePreviewRun200ResponseItemsInner } from '@tapizlabs/sdk-generated-ts';
+import { CoursePreviewRun200ResponseItemsInner } from '@stative/sdk-generated-ts';
 
 const instance: CoursePreviewRun200ResponseItemsInner = {
     kind,

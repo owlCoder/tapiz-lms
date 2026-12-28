@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
-import { materialService } from "@tapizlabs/sdk/materials";
+import { materialService } from "@stative/sdk/materials";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../shared/hooks/useApiError";
+import { useFileStorageOff } from "../../../../shared/hooks/useFileStorageOff";
 import type { MaterialSummaryDto } from "../../models/MaterialSummaryDto";
 import { timeAgo } from "./utils";
 
@@ -14,6 +15,7 @@ export function MaterialCard({ material }: MaterialCardProps) {
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
+  const storageOff = useFileStorageOff();
 
   const handleDownload = async (attachmentId: number) => {
     try {
@@ -32,7 +34,7 @@ export function MaterialCard({ material }: MaterialCardProps) {
         {timeAgo(material.createdAt)}
         {material.attachmentCount > 0 && ` · ${t("materials.fileCount", { count: material.attachmentCount })}`}
       </p>
-      {material.attachments.length > 0 && <MaterialAttachmentList attachments={material.attachments} onDownload={handleDownload} />}
+      {material.attachments.length > 0 && <MaterialAttachmentList attachments={material.attachments} onDownload={handleDownload} disabled={storageOff} />}
     </li>
   );
 }

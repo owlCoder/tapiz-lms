@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { authService } from "@tapizlabs/sdk/auth";
+import { authService } from "@stative/sdk/auth";
 import { useAuth } from "../../auth";
-import { Ban, BaseModal, Button, FormError, Input, X } from "@tapizlabs/ui";
+import { Ban, BaseModal, Button, FormError, Input, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { deactivationSchema, type DeactivationFields } from "../schemas/settingsSchemas";

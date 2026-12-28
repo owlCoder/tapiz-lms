@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SisConnectorPreview200ResponseItemsInner } from '@tapizlabs/sdk-generated-ts';
+import { SisConnectorPreview200ResponseItemsInner } from '@stative/sdk-generated-ts';
 
 const instance: SisConnectorPreview200ResponseItemsInner = {
     entityType,

@@ -2,8 +2,8 @@ import { useTranslation } from "react-i18next";
 import { PageLoadingState } from "../../../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../../shared/queryKeys";
-import { quizService } from "@tapizlabs/sdk/knowledge";
-import { Check, X } from "@tapizlabs/ui";
+import { quizService } from "@stative/sdk/knowledge";
+import { Check, X } from "@stative/ui";
 import { MathText } from "../../../shared/MathText";
 
 interface AttemptAnswerPanelProps {

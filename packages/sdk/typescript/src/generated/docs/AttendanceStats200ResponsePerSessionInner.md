@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AttendanceStats200ResponsePerSessionInner } from '@tapizlabs/sdk-generated-ts';
+import { AttendanceStats200ResponsePerSessionInner } from '@stative/sdk-generated-ts';
 
 const instance: AttendanceStats200ResponsePerSessionInner = {
     sessionId,

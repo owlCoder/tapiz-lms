@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Checkbox, Input, Textarea, ToggleGroup } from "@tapizlabs/ui";
-import { Check, CheckSquare, Circle, Plus, X } from "@tapizlabs/ui";
+import { Button, Checkbox, Input, Textarea, ToggleGroup } from "@stative/ui";
+import { Check, CheckSquare, Circle, Plus, X } from "@stative/ui";
 import type { QuestionTagDto } from "../../../../models/QuestionBank";
 import type { QuestionFormState, QuestionType } from "./types";
 

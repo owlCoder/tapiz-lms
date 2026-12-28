@@ -1,7 +1,7 @@
 // Panel for copying columns into the current sheet from another sheet the assistant can access.
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, Copy, InfoBanner, Select, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, Copy, InfoBanner, Select, X } from "@stative/ui";
 import { useMySubjects } from "../../../subjects";
 import { useSheets } from "../../hooks/useSheetQueries";
 

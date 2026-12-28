@@ -1,4 +1,4 @@
-import { Avatar, Button, ListRow, Panel, UserMinus, Users } from "@tapizlabs/ui";
+import { Avatar, Button, ListRow, Panel, UserMinus, Users } from "@stative/ui";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useRemoveAssistant, useSubjectAssistants } from "../hooks/useSubjectQueries";

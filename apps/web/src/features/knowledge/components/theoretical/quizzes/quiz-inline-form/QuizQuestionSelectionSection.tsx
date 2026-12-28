@@ -1,5 +1,5 @@
-import { Checkbox } from "@tapizlabs/ui";
-import { ClipboardCheck, EmptyState, Input, Layers, Select } from "@tapizlabs/ui";
+import { Checkbox } from "@stative/ui";
+import { ClipboardCheck, EmptyState, Input, Layers, Select } from "@stative/ui";
 import { SegmentedTabs } from "../../../../../../shared/components/ui/segmentedTabs";
 import type { QuizQuestionSelectionActions, QuizQuestionSelectionData } from "./types";
 import { QuizFixedPoolPicker } from "./QuizFixedPoolPicker";

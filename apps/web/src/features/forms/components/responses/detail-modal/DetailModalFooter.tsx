@@ -1,4 +1,4 @@
-import { Button, Check, ChevronLeft, ChevronRight, Edit, X } from "@tapizlabs/ui";
+import { Button, Check, ChevronLeft, ChevronRight, Edit, X } from "@stative/ui";
 
 interface DetailModalFooterProps {
   editing: boolean;

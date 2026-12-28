@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, CalendarMonth, ChevronDown, ChevronUp, EmptyState, Panel, Plus } from "@tapizlabs/ui";
+import { Button, CalendarMonth, ChevronDown, ChevronUp, EmptyState, Panel, Plus } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { entryColor, type CalendarEntry } from "../models/calendarEntries";
 import type { AcademicCalendarCategory } from "../types";

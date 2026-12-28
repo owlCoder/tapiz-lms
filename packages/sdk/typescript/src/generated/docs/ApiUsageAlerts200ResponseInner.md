@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ApiUsageAlerts200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { ApiUsageAlerts200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: ApiUsageAlerts200ResponseInner = {
     id,

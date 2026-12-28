@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { SegmentedTabs, Surface } from "@tapizlabs/ui";
+import { SegmentedTabs, Surface } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockDepartments } from "../../models/mockDepartments";
-import { Briefcase } from "@tapizlabs/ui";
+import { Briefcase } from "@stative/ui";
 
 export function DepartmentAnalyticsDemo() {
   const { t } = useNamespace("productTour");

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, ConfirmDialog, Copy, InfoBanner, Link2, X } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, Copy, InfoBanner, Link2, X } from "@stative/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import {
   useCreateFlashcardShareLink,

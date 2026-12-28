@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ActionMenu, Book, Button, ConfirmDialog, Download, Edit, Ellipsis, EmptyState, Layers, Pdf, Plus, StatusBadge, Trash, X } from "@tapizlabs/ui";
+import { ActionMenu, Book, Button, ConfirmDialog, Download, Edit, Ellipsis, EmptyState, Layers, Pdf, Plus, StatusBadge, Trash, X } from "@stative/ui";
 import { Pagination } from "../../../../../shared/components/shared/Pagination";
 import { SearchInput } from "../../../../../shared/components/shared/SearchInput";
 import { DetailPane } from "../../../../../shared/components/ui/DetailPane";

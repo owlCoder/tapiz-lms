@@ -3,8 +3,8 @@ import { PageLoadingState } from "../../../../../../shared/components/ui/skeleto
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../../shared/queryKeys";
-import { quizService } from "@tapizlabs/sdk/knowledge";
-import { ChevronRight, Trophy } from "@tapizlabs/ui";
+import { quizService } from "@stative/sdk/knowledge";
+import { ChevronRight, Trophy } from "@stative/ui";
 import { AttemptAnswersPanel } from "./AttemptAnswersPanel";
 import { formatQuizDate, formatScorePercent } from "./utils";
 

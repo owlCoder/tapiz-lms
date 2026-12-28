@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import { BaseModal, BookOpen, Button, EmptyState, Layers, Plus, X } from "@tapizlabs/ui";
-import type { FlashcardSet } from "@tapizlabs/sdk/flashcards";
+import { BaseModal, BookOpen, Button, EmptyState, Layers, Plus, X } from "@stative/ui";
+import type { FlashcardSet } from "@stative/sdk/flashcards";
 import {
   useAddFlashcard,
   useDeleteFlashcard,

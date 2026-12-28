@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { CourseHealthResult } from "@tapizlabs/sdk/course-health";
+import type { CourseHealthResult } from "@stative/sdk/course-health";
 import { StatTiles } from "../../../shared/components/ui/StatTiles";
 
 /** The numbers above the signals. */

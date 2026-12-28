@@ -129,28 +129,6 @@
     "editData": "Edit data",
     "deactivate": "Deactivate account"
   },
-  "storage": {
-    "title": "Storage",
-    "byosLabel": "Bring your own storage",
-    "byosDescEnabled": "Files are stored in your own bucket.",
-    "byosDescDisabled": "Files are stored on Tapiz's shared storage.",
-    "disableCta": "Disconnect",
-    "formTitle": "Connect your own S3-compatible storage",
-    "formDesc": "Provide your bucket's connection details. Credentials are encrypted and never shown again.",
-    "endpoint": "Endpoint URL",
-    "region": "Region",
-    "bucket": "Bucket name",
-    "accessKeyId": "Access key ID",
-    "secretAccessKey": "Secret access key",
-    "migrateExisting": "Move existing files to this bucket",
-    "migrateExistingDesc": "Existing files stay accessible either way - this copies them to your new bucket in the background.",
-    "connect": "Connect",
-    "cancel": "Cancel",
-    "disableConfirm": "New uploads will go back to Tapiz's shared storage. Existing files already in your bucket stay there. Continue?",
-    "errGeneric": "Something went wrong. Please try again.",
-    "successEnabled": "Your storage is now connected.",
-    "successDisabled": "Reverted to Tapiz's shared storage."
-  },
   "profile": {
     "descAssistant": "Update your first name, last name or email address.",
     "descStudent": "Update your first name, last name or group number.",

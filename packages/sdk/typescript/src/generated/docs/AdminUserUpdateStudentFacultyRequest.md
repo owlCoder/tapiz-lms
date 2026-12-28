@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AdminUserUpdateStudentFacultyRequest } from '@tapizlabs/sdk-generated-ts';
+import { AdminUserUpdateStudentFacultyRequest } from '@stative/sdk-generated-ts';
 
 const instance: AdminUserUpdateStudentFacultyRequest = {
     universityId,

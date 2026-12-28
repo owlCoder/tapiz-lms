@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExamPaperPackageCreate201ResponseBlueprint } from '@tapizlabs/sdk-generated-ts';
+import { ExamPaperPackageCreate201ResponseBlueprint } from '@stative/sdk-generated-ts';
 
 const instance: ExamPaperPackageCreate201ResponseBlueprint = {
     packageId,

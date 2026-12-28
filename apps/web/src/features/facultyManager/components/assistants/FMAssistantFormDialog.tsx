@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BaseModal, Button, Check, FormError, Input, Select, UserPlus, Users, X } from "@tapizlabs/ui";
-import { facultyManagerService } from "@tapizlabs/sdk/faculty-manager";
+import { BaseModal, Button, Check, FormError, Input, Select, UserPlus, Users, X } from "@stative/ui";
+import { facultyManagerService } from "@stative/sdk/faculty-manager";
 import {
   EMPTY_FM_ASSISTANT_CREATE,
   type FMAssistantRow,

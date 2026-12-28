@@ -1,5 +1,5 @@
-import type { ContentCollection, ContentLibraryTaxonomy } from "@tapizlabs/sdk/content-library";
-import { BaseModal, Button, Folder, X } from "@tapizlabs/ui";
+import type { ContentCollection, ContentLibraryTaxonomy } from "@stative/sdk/content-library";
+import { BaseModal, Button, Folder, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { CollectionContents } from "./CollectionContents";
 

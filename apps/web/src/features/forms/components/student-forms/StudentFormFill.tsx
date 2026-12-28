@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, Button, Check, FormError, Send } from "@tapizlabs/ui";
+import { ArrowLeft, Button, Check, FormError, Send } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 import { useStudentFormView, useMyFormResponse, useSubmitStudentForm } from "../../hooks/useFormQueries";

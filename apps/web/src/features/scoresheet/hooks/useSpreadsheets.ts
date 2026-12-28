@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { applyFormulas } from "../../../utils/scoreSheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
-import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
+import { scoreSheetService } from "@stative/sdk/score-sheets";
 import { qk } from "../../../shared/queryKeys";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useNamespace } from "../../../i18n/useNamespace";

@@ -1,5 +1,5 @@
 import type { FormEvent, ReactNode } from "react";
-import { BaseModal, Button, Check, FormError, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, FormError, X } from "@stative/ui";
 
 interface FormDialogProps {
   title: string;

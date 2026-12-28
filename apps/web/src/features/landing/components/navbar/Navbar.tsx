@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { HelpCircle, Layers, LayoutDashboard, Lock, Play, UserPlus, LandingNavbarShell, type LandingNavbarItem } from "@tapizlabs/ui";
+import { HelpCircle, Layers, LayoutDashboard, Lock, Play, UserPlus, LandingNavbarShell, type LandingNavbarItem } from "@stative/ui";
 import { useAuth } from "../../../auth";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Brand } from "../primitives/Brand";

@@ -1,4 +1,4 @@
-import { Bell, Button, Check, Panel, EmptyState } from "@tapizlabs/ui";
+import { Bell, Button, Check, Panel, EmptyState } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useNotifications } from "../../dashboard/hooks/useNotifications";
 import { NewsRow } from "./NewsRow";

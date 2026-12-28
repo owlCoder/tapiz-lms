@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FileText } from "@tapizlabs/ui";
+import { FileText } from "@stative/ui";
 
 interface DeckStatusBarProps {
   slide: number;

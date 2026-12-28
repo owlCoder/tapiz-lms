@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import type { ImageElement, LineElement, ShapeElement, SlideElement } from "../../models";
 import { TapizColorPicker } from "../toolbar/TapizColorPicker";
 import { CompactSlider } from "../toolbar/slide-toolbar/ToolbarPrimitives";
-import { Button, Layers } from "@tapizlabs/ui";
+import { Button, Layers } from "@stative/ui";
 import { InspectorSection } from "../../../../shared/components/ui/InspectorSection";
 
 interface ShapeSectionProps {

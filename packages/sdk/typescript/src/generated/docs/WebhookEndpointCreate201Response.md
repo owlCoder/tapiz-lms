@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { WebhookEndpointCreate201Response } from '@tapizlabs/sdk-generated-ts';
+import { WebhookEndpointCreate201Response } from '@stative/sdk-generated-ts';
 
 const instance: WebhookEndpointCreate201Response = {
     id,

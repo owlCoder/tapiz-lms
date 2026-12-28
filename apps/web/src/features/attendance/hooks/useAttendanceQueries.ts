@@ -1,6 +1,6 @@
 // React Query hooks for attendance records and statistics.
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
-import { attendanceService } from "@tapizlabs/sdk/attendance";
+import { attendanceService } from "@stative/sdk/attendance";
 import { qk } from "../../../shared/queryKeys";
 
 // Share the same cache shape with the scanner: request start time protects scans

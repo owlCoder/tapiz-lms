@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ActionMenu, Ellipsis, type ActionMenuItem } from "@tapizlabs/ui";
+import { ActionMenu, Ellipsis, type ActionMenuItem } from "@stative/ui";
 
 interface PersonRowProps {
   firstName: string;

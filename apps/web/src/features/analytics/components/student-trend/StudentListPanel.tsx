@@ -1,4 +1,4 @@
-import { Button, Select, X } from "@tapizlabs/ui";
+import { Button, Select, X } from "@stative/ui";
 import { ListSearchInput } from "../../../../shared/components/ui/ListSearchInput";
 import { SelectList } from "../../../../shared/components/ui/SelectList";
 import { Pagination } from "../../../../shared/components/shared/Pagination";

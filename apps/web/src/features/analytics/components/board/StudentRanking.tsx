@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, EmptyState, Panel, Repeat, Search, Users } from "@tapizlabs/ui";
+import { Button, EmptyState, Panel, Repeat, Search, Users } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { ListSearchInput } from "../../../../shared/components/ui/ListSearchInput";
 import { matchesQuery } from "../../../../utils/search";

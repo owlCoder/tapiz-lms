@@ -8,13 +8,13 @@ test("email link origin is one canonical frontend URL, not the CORS allowlist", 
   const { resolvePublicClientUrl } = await import("../src/shared/config");
 
   assert.equal(
-    resolvePublicClientUrl("https://tapiz.site,https://tapizlms.vercel.app,https://tapiz-prod.vercel.app"),
-    "https://tapiz.site",
+    resolvePublicClientUrl("https://tapizlms.stative.nl,https://tapizlms.vercel.app,https://tapiz-prod.vercel.app"),
+    "https://tapizlms.stative.nl",
   );
   assert.equal(
-    resolvePublicClientUrl("  , https://tapiz.site/// , https://preview.example.com"),
-    "https://tapiz.site",
+    resolvePublicClientUrl("  , https://tapizlms.stative.nl/// , https://preview.example.com"),
+    "https://tapizlms.stative.nl",
   );
-  assert.equal(resolvePublicClientUrl("https://tapiz.site/"), "https://tapiz.site");
+  assert.equal(resolvePublicClientUrl("https://tapizlms.stative.nl/"), "https://tapizlms.stative.nl");
   assert.equal(resolvePublicClientUrl(""), "");
 });

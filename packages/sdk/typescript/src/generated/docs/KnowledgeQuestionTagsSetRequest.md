@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeQuestionTagsSetRequest } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeQuestionTagsSetRequest } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeQuestionTagsSetRequest = {
     tagIds,

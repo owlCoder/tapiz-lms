@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AcademicBlackoutPatchRequest } from '@tapizlabs/sdk-generated-ts';
+import { AcademicBlackoutPatchRequest } from '@stative/sdk-generated-ts';
 
 const instance: AcademicBlackoutPatchRequest = {
     name,

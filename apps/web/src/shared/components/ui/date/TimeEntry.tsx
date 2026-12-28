@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Clock } from "@tapizlabs/ui";
+import { Clock } from "@stative/ui";
 
 interface TimeEntryProps {
   hour: number;

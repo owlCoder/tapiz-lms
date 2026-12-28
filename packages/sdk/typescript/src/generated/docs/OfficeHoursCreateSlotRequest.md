@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { OfficeHoursCreateSlotRequest } from '@tapizlabs/sdk-generated-ts';
+import { OfficeHoursCreateSlotRequest } from '@stative/sdk-generated-ts';
 
 const instance: OfficeHoursCreateSlotRequest = {
     subjectId,

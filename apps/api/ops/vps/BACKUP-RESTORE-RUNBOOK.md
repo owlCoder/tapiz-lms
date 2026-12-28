@@ -50,8 +50,9 @@ touching production.
    definition, so there is no sequence reconciliation step as there was on
    PostgreSQL.
 4. Optionally start the API against the copy with side effects blocked: leave
-   `MAIL_SERVICE_URL`, `STORAGE_SERVICE_URL`, `PDF_SERVICE_URL`,
-   `EXCEL_SERVICE_URL` and billing provider credentials unset, use fresh throwaway
+   `MAIL_SERVICE_URL`, `STORAGE_S3_*`, `PDF_SERVICE_URL`,
+   `EXCEL_SERVICE_URL` and billing provider credentials unset and
+   `FILE_STORAGE_ENABLED` off, use fresh throwaway
    JWT/`CRON_SECRET` values, and bind to localhost only. A restored dataset
    contains real email addresses and storage keys; nothing may send mail or touch
    real storage.

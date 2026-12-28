@@ -1,4 +1,4 @@
-import { CheckCircle } from "@tapizlabs/ui";
+import { CheckCircle } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 /** Seven rows of a code pattern. It is a picture only and scans as nothing. */

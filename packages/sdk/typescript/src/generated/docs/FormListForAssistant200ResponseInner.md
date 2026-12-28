@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormListForAssistant200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { FormListForAssistant200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: FormListForAssistant200ResponseInner = {
     id,

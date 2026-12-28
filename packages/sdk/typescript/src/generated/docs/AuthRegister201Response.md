@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthRegister201Response } from '@tapizlabs/sdk-generated-ts';
+import { AuthRegister201Response } from '@stative/sdk-generated-ts';
 
 const instance: AuthRegister201Response = {
     code,

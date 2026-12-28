@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Check, Copy, Edit, StatusBadge } from "@tapizlabs/ui";
+import { Button, Check, Copy, Edit, StatusBadge } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { formatDateTime } from "../../../../utils/date";

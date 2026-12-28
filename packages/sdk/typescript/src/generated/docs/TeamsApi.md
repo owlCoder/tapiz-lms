@@ -25,7 +25,7 @@ import {
     TeamsApi,
     Configuration,
     TeamAddMemberRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TeamsApi(configuration);
@@ -85,7 +85,7 @@ import {
     TeamsApi,
     Configuration,
     TeamAddMembersBulkRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TeamsApi(configuration);
@@ -144,7 +144,7 @@ import {
     TeamsApi,
     Configuration,
     TeamCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TeamsApi(configuration);
@@ -201,7 +201,7 @@ const { status, data } = await apiInstance.teamCreate(
 import {
     TeamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TeamsApi(configuration);
@@ -256,7 +256,7 @@ const { status, data } = await apiInstance.teamDelete(
 import {
     TeamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TeamsApi(configuration);
@@ -310,7 +310,7 @@ const { status, data } = await apiInstance.teamList(
 import {
     TeamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TeamsApi(configuration);
@@ -365,7 +365,7 @@ import {
     TeamsApi,
     Configuration,
     TeamRandomizeRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TeamsApi(configuration);
@@ -422,7 +422,7 @@ const { status, data } = await apiInstance.teamRandomize(
 import {
     TeamsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TeamsApi(configuration);
@@ -481,7 +481,7 @@ import {
     TeamsApi,
     Configuration,
     TeamRenameRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TeamsApi(configuration);

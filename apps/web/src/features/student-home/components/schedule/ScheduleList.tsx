@@ -1,4 +1,4 @@
-import { Calendar, EmptyState } from "@tapizlabs/ui";
+import { Calendar, EmptyState } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { dateLocale } from "../../../../utils/date";
 import { AgendaLine } from "../../../../shared/components/ui/days/AgendaLine";

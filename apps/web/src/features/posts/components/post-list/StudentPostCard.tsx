@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Button, ChevronDown, ChevronUp, Pin, StatusBadge } from "@tapizlabs/ui";
-import { postService } from "@tapizlabs/sdk/posts";
+import { Button, ChevronDown, ChevronUp, Pin, StatusBadge } from "@stative/ui";
+import { postService } from "@stative/sdk/posts";
 import { qk } from "../../../../shared/queryKeys";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../shared/hooks/useApiError";
+import { useFileStorageOff } from "../../../../shared/hooks/useFileStorageOff";
 import { dateLocale } from "../../../../utils/date";
 import type { PostSummaryDto } from "../../models/PostSummaryDto";
 import { LazyPostEditor } from "../LazyPostEditor";
@@ -20,6 +21,7 @@ export function StudentPostCard({ summary }: { summary: PostSummaryDto }) {
   const [expanded, setExpanded] = useState(false);
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
+  const storageOff = useFileStorageOff();
 
   const { data: post } = useQuery({
     queryKey: qk.post(summary.id),
@@ -66,7 +68,7 @@ export function StudentPostCard({ summary }: { summary: PostSummaryDto }) {
 
       {summary.poll && <PostPollBlock postId={summary.id} poll={summary.poll} canVote />}
 
-      <PostAttachmentList attachments={post?.attachments ?? summary.attachments} onDownload={(id) => void download(id)} />
+      <PostAttachmentList attachments={post?.attachments ?? summary.attachments} onDownload={(id) => void download(id)} disabled={storageOff} />
     </article>
   );
 }

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, FileText, X } from "@tapizlabs/ui";
+import { Button, FileText, X } from "@stative/ui";
 import { formatKilobytes } from "./utils";
 
 interface PendingPostFileListProps {

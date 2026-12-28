@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { adminService } from "@tapizlabs/sdk/admin";
+import { adminService } from "@stative/sdk/admin";
 import type { University } from "../components/institutions/universityTypes";
 
 export function useUniversities(enabled = true) {

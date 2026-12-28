@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, Check, Surface, Users, X, Square, CheckSquare } from "@tapizlabs/ui";
+import { Button, Check, Surface, Users, X, Square, CheckSquare } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockSessionRoster } from "../../models/mockSessionRoster";
 

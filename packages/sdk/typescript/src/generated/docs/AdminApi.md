@@ -37,7 +37,7 @@ import {
     AdminApi,
     Configuration,
     FmActivateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -96,7 +96,7 @@ import {
     AdminApi,
     Configuration,
     FmActivateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -155,7 +155,7 @@ import {
     AdminApi,
     Configuration,
     AdminInstitutionCreateChairRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -210,7 +210,7 @@ import {
     AdminApi,
     Configuration,
     AdminInstitutionCreateDepartmentRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -265,7 +265,7 @@ import {
     AdminApi,
     Configuration,
     AdminInstitutionCreateFacultyRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -320,7 +320,7 @@ import {
     AdminApi,
     Configuration,
     AdminInstitutionCreateUniversityRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -374,7 +374,7 @@ const { status, data } = await apiInstance.adminInstitutionCreateUniversity(
 import {
     AdminApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -429,7 +429,7 @@ const { status, data } = await apiInstance.adminInstitutionDeleteChair(
 import {
     AdminApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -484,7 +484,7 @@ const { status, data } = await apiInstance.adminInstitutionDeleteDepartment(
 import {
     AdminApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -540,7 +540,7 @@ const { status, data } = await apiInstance.adminInstitutionDeleteFaculty(
 import {
     AdminApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -596,7 +596,7 @@ const { status, data } = await apiInstance.adminInstitutionDeleteUniversity(
 import {
     AdminApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -650,7 +650,7 @@ const { status, data } = await apiInstance.adminInstitutionListChairsByDepartmen
 import {
     AdminApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -705,7 +705,7 @@ import {
     AdminApi,
     Configuration,
     AdminInstitutionUpdateChairRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -764,7 +764,7 @@ import {
     AdminApi,
     Configuration,
     AdminInstitutionUpdateDepartmentRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -823,7 +823,7 @@ import {
     AdminApi,
     Configuration,
     AdminInstitutionUpdateFacultyRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -882,7 +882,7 @@ import {
     AdminApi,
     Configuration,
     AdminInstitutionUpdateUniversityRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -940,7 +940,7 @@ const { status, data } = await apiInstance.adminInstitutionUpdateUniversity(
 import {
     AdminApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -996,7 +996,7 @@ import {
     AdminApi,
     Configuration,
     DepartmentQuotaUpsertRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -1055,7 +1055,7 @@ const { status, data } = await apiInstance.departmentQuotaUpsert(
 import {
     AdminApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -1111,7 +1111,7 @@ import {
     AdminApi,
     Configuration,
     StudentImportPreviewRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);
@@ -1166,7 +1166,7 @@ import {
     AdminApi,
     Configuration,
     StudentImportPreviewRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminApi(configuration);

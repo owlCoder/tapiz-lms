@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Pin, PinOff } from "@tapizlabs/ui";
+import { Pin, PinOff } from "@stative/ui";
 import { MAX_PINNED_PAGES, usePinnedPages } from "../hooks/usePinnedPages";
 
 /**

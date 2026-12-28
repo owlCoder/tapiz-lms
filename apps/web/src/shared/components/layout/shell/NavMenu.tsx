@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
-import { ChevronDown } from "@tapizlabs/ui";
+import { ChevronDown } from "@stative/ui";
 import type { NavItem } from "../../../../types/NavItem";
 import { NavLinkItem } from "./NavLinkItem";
 import { useDisclosure } from "./useDisclosure";

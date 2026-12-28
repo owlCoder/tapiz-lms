@@ -1,9 +1,8 @@
 @import "tailwindcss";
-@import "@tapizlabs/ui/theme.css";
-@import "@tapizlabs/ui/tailwind-theme.css";
+@import "@stative/ui/theme.css";
+@import "@stative/ui/tailwind-theme.css";
 @import "./shared/styles/fullscreen-motion.css";
 @import "./css/news.css";
-@import "./css/mail.css";
 @import "./css/admin-tables.css";
 @import "./css/finder-motion.css";
 @source "./**/*.{ts,tsx}";
@@ -16,7 +15,7 @@
    so bind Tailwind's `dark:` variant to that class instead of the OS preference. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Geist ships with @tapizlabs/ui and swaps in; the system face covers the first paint. */
+/* Geist ships with @stative/ui and swaps in; the system face covers the first paint. */
 :root {
   --font-body: 'Geist Variable', 'Inter Variable', system-ui, sans-serif;
   --font-display: 'Geist Variable', 'Inter Variable', system-ui, sans-serif;
@@ -58,7 +57,7 @@
   --container-7xl: 80rem;
 }
 
-/* Standard page intro: the editorial panel itself ships in @tapizlabs/ui's PageHeader.
+/* Standard page intro: the editorial panel itself ships in @stative/ui's PageHeader.
    Dashboard routes use their own role-specific hero components. */
 
 .app-info-banner {
@@ -73,9 +72,9 @@
 }
 
 /* Tapiz UI framework polish overrides
-   Keep the local app theme as the source of truth while consuming @tapizlabs/ui. */
+   Keep the local app theme as the source of truth while consuming @stative/ui. */
 :root {
-  /* Page, canvas and surface come from @tapizlabs/ui: page = ink-100, cards = ink-200 in both
+  /* Page, canvas and surface come from @stative/ui: page = ink-100, cards = ink-200 in both
      themes. Overriding them here for dark (cards on ink-100) made every ink-100 panel blend into
      its card in dark while it reads as a recessed panel in light. */
   --tapiz-border-subtle: color-mix(
@@ -121,12 +120,12 @@ html.dark {
   animation-timing-function: ease;
 }
 
-/* The theme-switching transition guard now ships in @tapizlabs/ui >= 0.2.4 (theme.css). */
+/* The theme-switching transition guard now ships in @stative/ui >= 0.2.4 (theme.css). */
 
-/* 2.0: InfoBanner styling now lives in @tapizlabs/ui — the old app-level
+/* 2.0: InfoBanner styling now lives in @stative/ui — the old app-level
    !important color overrides are removed so the component's look applies. */
 
-/* 2.0: .kicker styling now lives in @tapizlabs/ui theme.css (plain muted label). */
+/* 2.0: .kicker styling now lives in @stative/ui theme.css (plain muted label). */
 
 .faculty-logo {
   opacity: 0.88;
@@ -143,7 +142,7 @@ html:not(.dark) .faculty-logo {
   filter: grayscale(1) contrast(1.15) brightness(0.9);
 }
 
-/* Toast iz @tapizlabs/ui je blizu ivice; lokalno ga odmičemo radi boljeg app layout-a. */
+/* Toast iz @stative/ui je blizu ivice; lokalno ga odmičemo radi boljeg app layout-a. */
 .pointer-events-none.fixed.z-9999.flex.justify-center {
   bottom: 28px !important;
   left: 16px !important;
@@ -162,7 +161,7 @@ html:not(.dark) .faculty-logo {
 }
 
 /* 2.0 brand buttons: the old signal-colored offset-edge hover signature is
-   retired. @tapizlabs/ui@2 defines the button language (inverse-surface fill,
+   retired. @stative/ui@2 defines the button language (inverse-surface fill,
    4px radius, soft hover) — no app-level box-shadow overrides needed. */
 
 /* Ink & Ember scrollbar: thin, rounded, borderless — matches the 2.x soft-elevation
@@ -292,7 +291,7 @@ html:not(.dark) .faculty-logo {
 /* The authenticated sidebar brand should stay readable on light theme.
    Keep this scoped: auth pages also use a dark <aside> in light mode. */
 
-/* 2.0: --tapiz-shadow-brutal* now ship as soft elevation in @tapizlabs/ui@2 —
+/* 2.0: --tapiz-shadow-brutal* now ship as soft elevation in @stative/ui@2 —
    the old signal/cyan offset overrides are removed. */
 
 /* Older screens still use primary utilities directly; these keep them on the Tapiz tokens. */

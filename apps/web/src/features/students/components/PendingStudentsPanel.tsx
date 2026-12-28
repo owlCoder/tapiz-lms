@@ -1,4 +1,4 @@
-import { Checkbox, Clock, Panel, EmptyState } from "@tapizlabs/ui";
+import { Checkbox, Clock, Panel, EmptyState } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SkeletonRows } from "../../../shared/components/ui/skeleton/SkeletonLoaderRows";
 import { usePendingSelection } from "../hooks/usePendingSelection";

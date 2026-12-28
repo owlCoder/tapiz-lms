@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FlashcardSetCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { FlashcardSetCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: FlashcardSetCreateRequest = {
     name,

@@ -48,7 +48,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmActivateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -107,7 +107,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmActivateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -165,7 +165,7 @@ const { status, data } = await apiInstance.fmActivateStudent(
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -221,7 +221,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmAssignAssistantToChairRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -280,7 +280,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmAssignSubjectDepartmentRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -338,7 +338,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmCreateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -394,7 +394,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmCreateChairRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -449,7 +449,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmCreateDepartmentRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -504,7 +504,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmCreateStudyProgramRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -558,7 +558,7 @@ const { status, data } = await apiInstance.fmCreateStudyProgram(
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -613,7 +613,7 @@ const { status, data } = await apiInstance.fmDeleteChair(
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -668,7 +668,7 @@ const { status, data } = await apiInstance.fmDeleteDepartment(
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -715,7 +715,7 @@ This endpoint does not have any parameters.
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -770,7 +770,7 @@ const { status, data } = await apiInstance.fmGetAssistantById(
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -825,7 +825,7 @@ const { status, data } = await apiInstance.fmGetAssistantSubjects(
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -872,7 +872,7 @@ This endpoint does not have any parameters.
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -919,7 +919,7 @@ This endpoint does not have any parameters.
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -973,7 +973,7 @@ const { status, data } = await apiInstance.fmGetChairs(
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1020,7 +1020,7 @@ This endpoint does not have any parameters.
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1074,7 +1074,7 @@ const { status, data } = await apiInstance.fmGetDepartmentSubjects(
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1121,7 +1121,7 @@ This endpoint does not have any parameters.
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1168,7 +1168,7 @@ This endpoint does not have any parameters.
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1215,7 +1215,7 @@ This endpoint does not have any parameters.
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1263,7 +1263,7 @@ This endpoint does not have any parameters.
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1318,7 +1318,7 @@ const { status, data } = await apiInstance.fmGetStudentById(
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1365,7 +1365,7 @@ This endpoint does not have any parameters.
 import {
     FacultyManagerApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1413,7 +1413,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmActivateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1472,7 +1472,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmUnassignAssistantFromChairRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1531,7 +1531,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmUpdateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1591,7 +1591,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmUpdateDepartmentRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1650,7 +1650,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmUpdateDepartmentRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
@@ -1709,7 +1709,7 @@ import {
     FacultyManagerApi,
     Configuration,
     FmUpdateStudyProgramRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);

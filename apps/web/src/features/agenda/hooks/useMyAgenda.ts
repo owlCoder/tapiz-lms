@@ -1,6 +1,6 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { agendaService } from "@tapizlabs/sdk/agenda";
-import type { AgendaDto } from "@tapizlabs/sdk/contracts";
+import { agendaService } from "@stative/sdk/agenda";
+import type { AgendaDto } from "@stative/sdk/contracts";
 import { qk } from "@/shared/queryKeys";
 
 export function useMyAgenda() {

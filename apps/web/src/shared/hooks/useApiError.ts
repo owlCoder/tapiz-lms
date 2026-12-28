@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import type { ApiErrorBody } from "@tapizlabs/sdk/contracts";
+import type { ApiErrorBody } from "@stative/sdk/contracts";
 
 /**
  * Shape of an axios-style error carrying a Tapiz API error body (plan 07).

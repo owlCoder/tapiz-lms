@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SisConnectorTestRequest } from '@tapizlabs/sdk-generated-ts';
+import { SisConnectorTestRequest } from '@stative/sdk-generated-ts';
 
 const instance: SisConnectorTestRequest = {
     csv,

@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { HealthStatus200ResponseComponents } from '@tapizlabs/sdk-generated-ts';
+import { HealthStatus200ResponseComponents } from '@stative/sdk-generated-ts';
 
 const instance: HealthStatus200ResponseComponents = {
     api,

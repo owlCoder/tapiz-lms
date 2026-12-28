@@ -1,4 +1,4 @@
-import type { AgendaItemDto } from "@tapizlabs/sdk/contracts";
+import type { AgendaItemDto } from "@stative/sdk/contracts";
 import type { DayEvent, DayEventKind } from "../../../shared/models/dayEvents";
 import { startOfDay } from "../../../shared/models/days";
 import { agendaTargetPath } from "../../agenda";

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ScoresheetVersionList200ResponseInnerSnapshot } from '@tapizlabs/sdk-generated-ts';
+import { ScoresheetVersionList200ResponseInnerSnapshot } from '@stative/sdk-generated-ts';
 
 const instance: ScoresheetVersionList200ResponseInnerSnapshot = {
 };

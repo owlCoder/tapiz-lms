@@ -15,7 +15,7 @@ import { AuditService } from "../../../Application/services/audit/AuditService";
 import { DraftService } from "../../../Application/services/draft/DraftService";
 import { OfficeHoursService } from "../../../Application/services/officeHours/OfficeHoursService";
 import { FacultyAnalyticsService } from "../../../Application/services/analytics/FacultyAnalyticsService";
-import { HttpFileStorageService } from "../../storage/HttpFileStorageService";
+import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type { SubjectScopeResolver } from "../../storage/SubjectScopeResolver";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { AppRepositories } from "../repositories";
@@ -24,7 +24,7 @@ import type { AppServices } from "../services";
 export function buildContentServices(
   r: AppRepositories,
   logger: ILogger,
-  storageService: HttpFileStorageService,
+  storageService: IFileStorageProvider,
   scopeResolver: SubjectScopeResolver,
 ): Pick<
   AppServices,

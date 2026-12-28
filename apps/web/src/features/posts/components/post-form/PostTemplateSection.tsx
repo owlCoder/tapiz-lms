@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { postService } from "@tapizlabs/sdk/posts";
-import { ActionMenu, Button, Check, ConfirmDialog, Ellipsis, FormError, Input, Plus, Select, Trash, X } from "@tapizlabs/ui";
+import { postService } from "@stative/sdk/posts";
+import { ActionMenu, Button, Check, ConfirmDialog, Ellipsis, FormError, Input, Plus, Select, Trash, X } from "@stative/ui";
 import type { PostTemplateDto } from "../../models/PostTemplateDto";
 
 interface PostTemplateSectionProps {

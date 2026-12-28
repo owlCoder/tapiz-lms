@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuditGetAll200ResponseDataInner } from '@tapizlabs/sdk-generated-ts';
+import { AuditGetAll200ResponseDataInner } from '@stative/sdk-generated-ts';
 
 const instance: AuditGetAll200ResponseDataInner = {
     id,

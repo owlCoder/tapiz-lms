@@ -1,7 +1,7 @@
 // Desktop table showing saved sheet versions with diff-select and vs-current support.
-import { Trash, Compare, GitCompare } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
-import { DataTable, type Column } from "@tapizlabs/ui";
+import { Trash, Compare, GitCompare } from "@stative/ui";
+import { Button } from "@stative/ui";
+import { DataTable, type Column } from "@stative/ui";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
 import { useNamespace } from "../../../../i18n/useNamespace";
 

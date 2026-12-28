@@ -1,13 +1,13 @@
 # Tapiz LMS — setup baze i servisa od nule
 
-Uputstvo za podizanje kompletnog sistema (LMS API + baza + storage servis) na potpuno praznoj MySQL 8.4 bazi — npr. nova dev instanca, lokalni Docker (`ops/local-mysql`) ili nov Aiven MySQL servis. Ne pretpostavlja da bilo šta već postoji.
+Uputstvo za podizanje kompletnog sistema (LMS API + baza + skladište fajlova) na potpuno praznoj MySQL 8.4 bazi — npr. nova dev instanca, lokalni Docker (`ops/local-mysql`) ili nov Aiven MySQL servis. Ne pretpostavlja da bilo šta već postoji.
 
 ## 1. Preduslovi
 
 - Node.js 20+ i npm
 - MySQL 8.4 instanca (Aiven/lokalni Docker) — prazna baza, samo `CREATE DATABASE` urađen sa `utf8mb4` / `utf8mb4_0900_bin` (razlikuje velika/mala slova i akcente, kao nekadašnji PostgreSQL)
 - Redis/Valkey instanca (može i lokalni Docker) — opciono, API radi i bez cache-a ali sporije
-- (Opciono, samo ako uključuješ storage servis) druga (PostgreSQL) baza za `tapiz-services/storage` — **odvojena baza od LMS-a**, storage servis ima svoju šemu
+- (Opciono, samo ako ti treba upload fajlova) S3-kompatibilan bucket — Cloudflare R2 ili lokalni MinIO
 
 ## 2. LMS API — baza od nule
 
@@ -34,7 +34,7 @@ Popuni bar ove obavezne varijable pre prvog pokretanja:
 | `PORT` | npr. `4000` |
 | `CLIENT_URL` | URL frontenda, npr. `http://localhost:5173` |
 
-Sve ostalo (`MAIL_SERVICE_URL`, `STORAGE_SERVICE_URL`, itd.) može ostati prazno dok se ti servisi ne povežu — API radi bez njih, samo te funkcionalnosti (email, file upload) neće raditi dok se ne popune.
+Sve ostalo (`MAIL_SERVICE_URL`, `STORAGE_S3_*`, itd.) može ostati prazno dok se ti servisi ne povežu — API radi bez njih, samo te funkcionalnosti (email, file upload) neće raditi dok se ne popune.
 
 ### 2.2 Kreiranje šeme — verzionisane migracije
 
@@ -95,66 +95,30 @@ npm run dev        # ili: npm run dev:local (lokalni MySQL iz ops/local-mysql)
 
 API treba da startuje na `PORT` iz `.env` bez grešaka o konekciji na bazu. Prijavi se kao super admin, kreiraj bar jedan univerzitet + fakultet kroz admin panel da imaš gde da testiraš ostatak sistema (licenca, predmeti, itd.).
 
-## 3. Storage servis od nule (opciono — samo ako ti treba file upload)
+## 3. Skladište fajlova (opciono — samo ako ti treba file upload)
 
-Sve u `tapiz-services/storage/`. **Ovo je potpuno odvojena baza od LMS-a.**
+Fajlove čuva sam API: sadržaj ide u jedan S3-kompatibilan bucket, a podaci o fajlovima u LMS bazu (tabele `storage_*`, pravi ih migracija iz koraka 2.2). Nema posebnog servisa ni druge baze.
 
-### 3.1 Env fajl
-
-```bash
-cp .env.example .env
+U `apps/api/.env`:
+```
+FILE_STORAGE_ENABLED=true                    # bez ovoga je rad sa fajlovima isključen (503)
+STORAGE_S3_ENDPOINT=http://127.0.0.1:19000   # R2: https://<account id>.r2.cloudflarestorage.com
+STORAGE_S3_BUCKET=tapiz-local
+STORAGE_S3_REGION=us-east-1                  # R2: auto
+STORAGE_S3_ACCESS_KEY_ID=<ključ>
+STORAGE_S3_SECRET_ACCESS_KEY=<tajni ključ>
 ```
 
-Za lokalni razvoj najlakše je Docker Compose (već postoji `docker-compose.yml` u `tapiz-services/` sa lokalnim Postgres + Redis + MinIO) — tada `DATABASE_URL`/`REDIS_URL`/`MINIO_LOCAL_*` default vrednosti iz `.env.example` rade bez izmene.
-
-Za pravu (Neon/Aiven) bazu, popuni `DATABASE_URL` sa tvojom konekcijom.
-
-**Obavezno popuni i:**
-- `STORAGE_LMS_JWT_SECRET` — mora biti **identičan** LMS-ovom `JWT_SECRET` iz koraka 2.1 (deljeni HS256 secret, ne JWKS)
-- `STORAGE_SERVICE_SECRET` — proizvoljan nasumičan string, mora se poklapati sa `STORAGE_SERVICE_SECRET` u LMS `.env`
-- `INTERNAL_HMAC_SECRET`, `CRON_SECRET` — nasumični stringovi
-- **`PROVIDER_CREDENTIALS_ENCRYPTION_KEY`** — 32 bajta base64 (npr. `openssl rand -base64 32`), obavezan tek kad se prvi put koristi BYOS (opt-in bring-your-own-storage) — bez njega BYOS enable poziv puca, ali sve ostalo u storage servisu radi normalno bez ove varijable
-
-### 3.2 Kreiranje šeme
-
-```bash
-npm run db:push   # drizzle-kit push — čita src/db/schema.ts, kreira sve tabele odjednom
-```
-
-Za razliku od LMS-a (ručni numerisani SQL fajlovi), storage servis koristi Drizzle Kit `push` — jedna komanda kreira kompletnu šemu (uključujući `provider_scope_bindings` i BYOS kolone iz ovog zadatka, pošto su već deo `src/db/schema.ts`).
-
-### 3.3 Seed podatke (bar jedan default provider)
-
-```bash
-node scripts/seed-local.mjs   # lokalni MinIO provider + osnovne quota/policy vrednosti
-```
-
-Bez ovoga nema nijednog `storage_providers` reda sa `is_default = true`, i svaki upload će pući sa "No default storage provider configured".
-
-### 3.4 Pokretanje
-
-```bash
-npm install
-npm run dev
-```
-
-### 3.5 Poveži LMS sa storage servisom
-
-U LMS `.env` (`apps/api/.env`), popuni:
-```
-STORAGE_SERVICE_URL=http://localhost:3005   # ili gde god storage servis sluša
-STORAGE_SERVICE_SECRET=<isti string kao STORAGE_SERVICE_SECRET u storage/.env>
-```
+Bucket mora već da postoji (`ops/local-mysql` ga pravi sam). Ako web direktno sa bucket-a čita slike, bucket mora da dozvoli `GET` i `HEAD` sa adrese weba (CORS). Ograničenja (10 GB, 1M klasa A, 10M klasa B operacija mesečno, na 90%), kvote i dozvoljeni tipovi fajlova podešavaju se u admin panelu.
 
 ## 4. Redosled provere da je sve povezano
 
 1. LMS API startuje bez grešaka, `GET /api/health` vraća 200.
 2. Prijava kao super admin radi.
-3. Kreiranje univerziteta/fakulteta kroz admin panel upisuje redove (proveri `SELECT * FROM universities` — treba da postoji i da ima `byos_storage_enabled = false` po defaultu).
-4. (Ako je storage servis podignut) Upload materijala/dokumenta sa nekog predmeta uspeva — ovo potvrđuje LMS↔storage vezu.
-5. (Opciono, samo za BYOS testiranje) Idi u Settings → Account kao faculty_manager na `institution` planu — treba da se pojavi nova "Skladište" kartica sa opcijom da poveže sopstveni bucket.
+3. Kreiranje univerziteta/fakulteta kroz admin panel upisuje redove (proveri `SELECT * FROM universities`).
+4. (Ako je skladište uključeno) Upload materijala/dokumenta sa nekog predmeta uspeva — ovo potvrđuje vezu sa bucket-om.
 
 ## 5. Ono što OVO uputstvo ne pokriva
 
-- Mail servis (`tapiz-services/mail`), Mailbox servis, PDF/Excel servisi — svaki ima sopstveni `.env.example` i `CLAUDE.md`, poveži ih po istom principu (URL + shared secret) tek kad ti zaista zatrebaju.
+- Mail servis (`services/mail`), PDF/Excel servisi — svaki ima sopstveni `.env.example` i `CLAUDE.md`, poveži ih po istom principu (URL + shared secret) tek kad ti zaista zatrebaju.
 - Produkcijski deploy (Vercel env vars, domain setup) — ovo uputstvo je za razvoj/testiranje od nule, ne za prvi produkcijski deploy.

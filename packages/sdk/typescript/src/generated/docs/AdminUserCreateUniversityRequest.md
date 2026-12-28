@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AdminUserCreateUniversityRequest } from '@tapizlabs/sdk-generated-ts';
+import { AdminUserCreateUniversityRequest } from '@stative/sdk-generated-ts';
 
 const instance: AdminUserCreateUniversityRequest = {
     name,

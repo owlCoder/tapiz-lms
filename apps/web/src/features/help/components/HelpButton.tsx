@@ -1,7 +1,7 @@
 import { Suspense, useCallback, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
-import { HelpCircle } from "@tapizlabs/ui";
+import { HelpCircle } from "@stative/ui";
 import { pageHelp } from "../models/pageHelp";
 import { PageGuide } from "./PageGuide";
 import "./help.css";

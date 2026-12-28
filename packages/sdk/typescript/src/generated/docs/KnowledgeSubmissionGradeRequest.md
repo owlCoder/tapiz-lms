@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeSubmissionGradeRequest } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeSubmissionGradeRequest } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeSubmissionGradeRequest = {
     score,

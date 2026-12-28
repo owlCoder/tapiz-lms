@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, FileText, InfoBanner } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, FileText, InfoBanner } from "@stative/ui";
 import { env } from "../../../lib/env";
 import { ALL_SCOPES, SCOPE_ENDPOINTS } from "../scopes";
 

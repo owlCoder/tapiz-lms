@@ -21,7 +21,7 @@ All URIs are relative to */api*
 import {
     ApiUsageApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ApiUsageApi(configuration);
@@ -75,7 +75,7 @@ const { status, data } = await apiInstance.apiUsageAlertAcknowledge(
 import {
     ApiUsageApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ApiUsageApi(configuration);
@@ -132,7 +132,7 @@ const { status, data } = await apiInstance.apiUsageAlerts(
 import {
     ApiUsageApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ApiUsageApi(configuration);
@@ -209,7 +209,7 @@ import {
     ApiUsageApi,
     Configuration,
     ApiUsageQuotaUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ApiUsageApi(configuration);
@@ -267,7 +267,7 @@ const { status, data } = await apiInstance.apiUsageQuotaUpdate(
 import {
     ApiUsageApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ApiUsageApi(configuration);
@@ -339,7 +339,7 @@ const { status, data } = await apiInstance.apiUsageSeries(
 import {
     ApiUsageApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ApiUsageApi(configuration);

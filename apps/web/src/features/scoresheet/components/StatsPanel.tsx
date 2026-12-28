@@ -3,7 +3,7 @@ import { SheetFull } from "../../../shared/models/SheetFull";
 import { useScoreDistribution } from "../hooks";
 import { GradeHistogramChart } from "../../analytics";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
-import { BarChart, EmptyState } from "@tapizlabs/ui";
+import { BarChart, EmptyState } from "@stative/ui";
 
 export function StatsPanel({ sheet }: { sheet: SheetFull }) {
   const { t } = useTranslation("scoresheet");

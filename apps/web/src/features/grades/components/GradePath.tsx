@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CheckCircle } from "@tapizlabs/ui";
+import { CheckCircle } from "@stative/ui";
 import { GRADE_THRESHOLDS, SCALE_MAX, gradeFor, type GradeTotal } from "../models/gradePath";
 import "./grade-path.css";
 

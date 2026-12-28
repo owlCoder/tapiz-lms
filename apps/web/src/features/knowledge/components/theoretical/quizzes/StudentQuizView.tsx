@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
-import { quizService } from "@tapizlabs/sdk/knowledge";
+import { quizService } from "@stative/sdk/knowledge";
 import { QuizCard, StudentQuizViewEmpty, StudentQuizViewSkeleton } from "./student-quiz-view";
 import { Pagination } from "../../../../../shared/components/shared/Pagination";
 

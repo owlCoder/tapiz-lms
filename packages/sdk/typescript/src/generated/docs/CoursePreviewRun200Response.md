@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CoursePreviewRun200Response } from '@tapizlabs/sdk-generated-ts';
+import { CoursePreviewRun200Response } from '@stative/sdk-generated-ts';
 
 const instance: CoursePreviewRun200Response = {
     subject,

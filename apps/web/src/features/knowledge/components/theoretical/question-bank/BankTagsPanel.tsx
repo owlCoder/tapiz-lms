@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { bankService } from "@tapizlabs/sdk/knowledge";
-import { Button, Check, ConfirmDialog, Edit, Plus, Trash, X } from "@tapizlabs/ui";
+import { bankService } from "@stative/sdk/knowledge";
+import { Button, Check, ConfirmDialog, Edit, Plus, Trash, X } from "@stative/ui";
 import { qk } from "../../../../../shared/queryKeys";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import type { QuestionTagDto } from "../../../models/QuestionBank";

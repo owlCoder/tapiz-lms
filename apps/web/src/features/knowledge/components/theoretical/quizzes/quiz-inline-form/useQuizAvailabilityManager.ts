@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { quizService } from "@tapizlabs/sdk/knowledge";
-import type { QuizTeamWindowListDto } from "@tapizlabs/sdk/contracts";
+import { quizService } from "@stative/sdk/knowledge";
+import type { QuizTeamWindowListDto } from "@stative/sdk/contracts";
 import { useTeams } from "../../../../../teams";
 import { qk } from "../../../../../../shared/queryKeys";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../../../../utils/date";

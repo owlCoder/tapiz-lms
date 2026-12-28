@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, ConfirmDialog, EmptyState, OfficeHours, Plus, Select, StatusBadge, Trash } from "@tapizlabs/ui";
-import type { SlotDto } from "@tapizlabs/sdk/office-hours";
+import { Button, ConfirmDialog, EmptyState, OfficeHours, Plus, Select, StatusBadge, Trash } from "@stative/ui";
+import type { SlotDto } from "@stative/sdk/office-hours";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { ListDetail } from "../../../shared/components/ui/ListDetail";
 import { SelectList } from "../../../shared/components/ui/SelectList";

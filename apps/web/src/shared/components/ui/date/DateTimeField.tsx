@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { Button, Calendar, Check } from "@tapizlabs/ui";
+import { Button, Calendar, Check } from "@stative/ui";
 import { dateLocale } from "../../../../utils/date";
 import { CalendarMonth } from "./CalendarMonth";
 import { TimeEntry } from "./TimeEntry";

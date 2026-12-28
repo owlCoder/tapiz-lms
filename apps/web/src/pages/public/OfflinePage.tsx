@@ -1,7 +1,7 @@
 // Full-screen page shown while the browser has no network connection.
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { WifiOff } from "@tapizlabs/ui";
+import { WifiOff } from "@stative/ui";
 import { CometDodge } from "../../features/offline";
 
 export default function OfflinePage() {

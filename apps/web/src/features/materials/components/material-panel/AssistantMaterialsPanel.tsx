@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Button, ConfirmDialog, EmptyState, Layers, Plus, Trash } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, Layers, Plus, Trash } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import { FileStorageNotice } from "../../../../shared/components/shared/FileStorageNotice";
 import { ListDetail } from "../../../../shared/components/ui/ListDetail";
 import { ScreenTitle } from "../../../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
@@ -46,6 +47,8 @@ export function AssistantMaterialsPanel({ subjectId, subjectName }: AssistantMat
         {count > 0 && <DownloadArchiveButton subjectId={subjectId} />}
         {add}
       </ScreenTitle>
+
+      <FileStorageNotice />
 
       {panel.isLoading ? (
         <PageLoadingState />

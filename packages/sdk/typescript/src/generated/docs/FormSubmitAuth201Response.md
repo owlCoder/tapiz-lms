@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormSubmitAuth201Response } from '@tapizlabs/sdk-generated-ts';
+import { FormSubmitAuth201Response } from '@stative/sdk-generated-ts';
 
 const instance: FormSubmitAuth201Response = {
     message,

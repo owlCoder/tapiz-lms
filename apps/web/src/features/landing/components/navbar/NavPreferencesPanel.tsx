@@ -1,6 +1,6 @@
 import { Suspense, useState } from "react";
 import { Link } from "react-router-dom";
-import { Accessibility, Activity, ChevronRight, Languages, Spinner } from "@tapizlabs/ui";
+import { Accessibility, Activity, ChevronRight, Languages, Spinner } from "@stative/ui";
 import { AccountAccentRow } from "../../../../shared/components/layout/shell/AccountAccentRow";
 import { AccountLanguages } from "../../../../shared/components/layout/shell/AccountLanguages";
 import { AccountRow } from "../../../../shared/components/layout/shell/AccountRow";

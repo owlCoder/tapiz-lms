@@ -1,5 +1,5 @@
-import type { ContentLibraryTaxonomy } from "@tapizlabs/sdk/content-library";
-import { Button, ChevronDown, ChevronUp, Tag, Trash } from "@tapizlabs/ui";
+import type { ContentLibraryTaxonomy } from "@stative/sdk/content-library";
+import { Button, ChevronDown, ChevronUp, Tag, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { FilterChip } from "../../../shared/components/ui/FilterChip";
 

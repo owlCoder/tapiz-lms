@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
-import { postService } from "@tapizlabs/sdk/posts";
+import { postService } from "@stative/sdk/posts";
 import { PAGE_SIZE } from "./constants";
 
 export function usePostListManager(subjectId: number) {

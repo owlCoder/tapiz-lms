@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, CheckSquare, Checkbox, ConfirmDialog, Panel, UserMinus, UserPlus, Users, X, EmptyState, RotateCcw, Search } from "@tapizlabs/ui";
+import { Button, CheckSquare, Checkbox, ConfirmDialog, Panel, UserMinus, UserPlus, Users, X, EmptyState, RotateCcw, Search } from "@stative/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { SelectionBar } from "../../../shared/components/ui/SelectionBar";
 import { SkeletonRows } from "../../../shared/components/ui/skeleton/SkeletonLoaderRows";

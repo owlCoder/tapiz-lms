@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeQuizAvailabilityList200Response } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeQuizAvailabilityList200Response } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeQuizAvailabilityList200Response = {
     quizId,

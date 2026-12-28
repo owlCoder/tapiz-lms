@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, ConfirmDialog, Edit, Trash } from "@tapizlabs/ui";
-import type { Flashcard } from "@tapizlabs/sdk/flashcards";
+import { Button, ConfirmDialog, Edit, Trash } from "@stative/ui";
+import type { Flashcard } from "@stative/sdk/flashcards";
 import { FlashcardInlineForm } from "./FlashcardInlineForm";
 
 interface FlashcardCardProps {

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, ChevronDown, ChevronUp, Input, Repeat, X } from "@tapizlabs/ui";
+import { Button, ChevronDown, ChevronUp, Input, Repeat, X } from "@stative/ui";
 import { ToolButton } from "../../../../shared/components/ui/ToolButton";
 import type { Slide } from "../../models";
 import { findDeckMatches, replaceAllInText, type DeckMatch } from "./deckFind";

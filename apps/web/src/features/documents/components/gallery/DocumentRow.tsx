@@ -1,4 +1,4 @@
-import { ActionMenu, Edit, Ellipsis, FileText, type ActionMenuItem } from "@tapizlabs/ui";
+import { ActionMenu, Edit, Ellipsis, FileText, type ActionMenuItem } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { timeAgo } from "../../../../utils/date";
 import type { DocumentNodeDto } from "../../models/DocumentDto";

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NotificationSetSnoozeRequest } from '@tapizlabs/sdk-generated-ts';
+import { NotificationSetSnoozeRequest } from '@stative/sdk-generated-ts';
 
 const instance: NotificationSetSnoozeRequest = {
     snoozedUntil,

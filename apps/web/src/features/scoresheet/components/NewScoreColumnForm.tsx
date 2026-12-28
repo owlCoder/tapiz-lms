@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
-import { Button, Check, FormError, Input, Select, X } from "@tapizlabs/ui";
+import { scoreSheetService } from "@stative/sdk/score-sheets";
+import { Button, Check, FormError, Input, Select, X } from "@stative/ui";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { qk } from "../../../shared/queryKeys";
 

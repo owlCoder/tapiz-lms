@@ -14,7 +14,8 @@ import type {
 import type { IPracticalActivityService } from "../../../Domain/services/knowledge/IPracticalActivityService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
-import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
+import { StorageFileNotFoundError } from "../../../Domain/ports/fileStorageErrors";
+import { refusalCode } from "../storage/storageRefusal";
 
 export class PracticalActivityBaseService implements IPracticalActivityService {
   constructor(
@@ -56,6 +57,12 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     const submissionFilesResult = await this.repo.findAllSubmissionFilesByActivity(activityId);
     const hasAttachments = attachResult.ok && attachResult.value.length > 0;
     const hasSubmissionFiles = submissionFilesResult.ok && submissionFilesResult.value.length > 0;
+    if (this.storage.disabled) {
+      // The cascade would delete the file records, the only trace of what students handed in.
+      if (!attachResult.ok) return attachResult;
+      if (!submissionFilesResult.ok) return submissionFilesResult;
+      if (hasAttachments || hasSubmissionFiles) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+    }
     if (hasAttachments || hasSubmissionFiles) {
       const activityResult = await this.repo.findById(activityId);
       if (activityResult.ok && activityResult.value) {
@@ -78,6 +85,8 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     assistantId: number, activityId: number,
     fileName: string, mimeType: string, buffer: Buffer,
   ): Promise<Result<ActivityAttachment>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     if (buffer.byteLength > MAX_TASK_FILE_SIZE) {
       return ErrCode(MessageCode.FILE_TOO_LARGE, { maxMb: 50 });
     }
@@ -95,6 +104,8 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     try {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `assistant:${assistantId}`, `practical-activities/${activityId}`, true);
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       this.logger.error("[PracticalActivityBaseService.uploadAttachment] storage error", { activityId, fileName, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }
@@ -103,6 +114,8 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
   }
 
   async deleteAttachment(assistantId: number, activityId: number, attachmentId: number): Promise<Result<void>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const ownerResult = await this.repo.isOwner(activityId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
@@ -125,6 +138,8 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
   }
 
   async getAttachmentDownloadUrl(attachmentId: number): Promise<Result<string>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const attachResult = await this.repo.findAttachment(attachmentId);
     if (!attachResult.ok) return attachResult;
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
@@ -138,10 +153,10 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
-      if (e instanceof StorageFileNotFoundError) {
-        await this.repo.deleteAttachment(attachmentId);
-        return ErrCode(MessageCode.FILE_NOT_FOUND);
-      }
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
+      // The record stays: a missing object may come back (restored bucket, new key), a row cannot.
+      if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[PracticalActivityBaseService.getAttachmentDownloadUrl] storage error", { attachmentId, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }

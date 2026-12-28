@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Wrench } from "@tapizlabs/ui";
+import { Wrench } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import type { NavItem } from "../../../../types/NavItem";
 import { NavPinButton } from "../../../../features/personalization";

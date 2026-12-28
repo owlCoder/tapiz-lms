@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Avatar } from "@tapizlabs/ui";
+import { ArrowRight, Avatar } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { assistantRoutes } from "../../../app/routing/routeCatalog";
 import type { SubjectRowData } from "../models/overviewData";

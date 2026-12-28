@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SisConnectorDelete200Response } from '@tapizlabs/sdk-generated-ts';
+import { SisConnectorDelete200Response } from '@stative/sdk-generated-ts';
 
 const instance: SisConnectorDelete200Response = {
     deleted,

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, EmptyState, Faculty, FileText, Layers, Plus, Search, Select, X } from "@tapizlabs/ui";
+import { BaseModal, Button, EmptyState, Faculty, FileText, Layers, Plus, Search, Select, X } from "@stative/ui";
 import { FilterChip } from "../../../shared/components/ui/FilterChip";
 import { DOCUMENT_TEMPLATE_ICONS } from "./documentTemplateIcons";
 import {

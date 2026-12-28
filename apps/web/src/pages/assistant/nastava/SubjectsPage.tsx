@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button, CheckCircle, ConfirmDialog, Package, Plus } from "@tapizlabs/ui";
+import { Button, CheckCircle, ConfirmDialog, Package, Plus } from "@stative/ui";
 import {
   SubjectDetailPanel,
   SubjectForm,

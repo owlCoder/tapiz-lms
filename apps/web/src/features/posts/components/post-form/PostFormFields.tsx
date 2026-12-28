@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Input } from "@tapizlabs/ui";
+import { Input } from "@stative/ui";
 import { LazyPostEditor } from "../LazyPostEditor";
 import { POST_LABEL_CLASSNAME } from "./constants";
 

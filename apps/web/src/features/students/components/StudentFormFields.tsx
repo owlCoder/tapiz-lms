@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Input, Select } from "@tapizlabs/ui";
+import { Input, Select } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { YEARS } from "../../../utils/register";
 import type { StudentFields } from "../models/studentForm";

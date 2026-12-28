@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ChevronLeft } from "@tapizlabs/ui";
+import { ChevronLeft } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { AccountRow } from "./AccountRow";
 

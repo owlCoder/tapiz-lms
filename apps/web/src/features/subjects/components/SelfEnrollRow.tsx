@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Check, Copy, RefreshCw, Switch } from "@tapizlabs/ui";
+import { Button, Check, Copy, RefreshCw, Switch } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Subject } from "../../../shared/models/Subject";
 import { useRegenerateEnrollCode } from "../hooks/useSubjectQueries";

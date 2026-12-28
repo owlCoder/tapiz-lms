@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PostListBySubject200Response } from '@tapizlabs/sdk-generated-ts';
+import { PostListBySubject200Response } from '@stative/sdk-generated-ts';
 
 const instance: PostListBySubject200Response = {
     data,

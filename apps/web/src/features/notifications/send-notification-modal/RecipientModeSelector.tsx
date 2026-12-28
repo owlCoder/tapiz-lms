@@ -1,4 +1,4 @@
-import { SegmentedTabs, User, Users } from "@tapizlabs/ui";
+import { SegmentedTabs, User, Users } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { RecipientMode } from "./types";
 

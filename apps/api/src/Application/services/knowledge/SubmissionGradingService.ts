@@ -14,7 +14,8 @@ import type {
 import type { ISubmissionGradingService } from "../../../Domain/services/knowledge/ISubmissionGradingService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
-import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
+import { StorageFileNotFoundError } from "../../../Domain/ports/fileStorageErrors";
+import { refusalCode } from "../storage/storageRefusal";
 
 export class SubmissionGradingService implements ISubmissionGradingService {
   constructor(
@@ -28,6 +29,8 @@ export class SubmissionGradingService implements ISubmissionGradingService {
     studentId: number, activityId: number,
     fileName: string, mimeType: string, buffer: Buffer,
   ): Promise<Result<SubmissionFile>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const activityResult = await this.repo.findById(activityId);
     if (!activityResult.ok) return activityResult;
     if (!activityResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND);
@@ -63,6 +66,8 @@ export class SubmissionGradingService implements ISubmissionGradingService {
       // intentionally public within the subject).
       uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `student:${studentId}`, `submissions/${activityId}/${studentId}`, false);
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       this.logger.error("[SubmissionGradingService.uploadSubmissionFile] storage error", { activityId, studentId, fileName, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }
@@ -71,6 +76,8 @@ export class SubmissionGradingService implements ISubmissionGradingService {
   }
 
   async deleteSubmissionFile(studentId: number, activityId: number, fileId: number): Promise<Result<void>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const activityResult = await this.repo.findById(activityId);
     if (!activityResult.ok) return activityResult;
     if (!activityResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND);
@@ -102,6 +109,8 @@ export class SubmissionGradingService implements ISubmissionGradingService {
   async getSubmissionFileDownloadUrl(
     fileId: number, requesterId: number, requesterRole: "student" | "assistant",
   ): Promise<Result<string>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const fileResult = await this.repo.findSubmissionFile(fileId);
     if (!fileResult.ok) return fileResult;
     if (!fileResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
@@ -128,10 +137,10 @@ export class SubmissionGradingService implements ISubmissionGradingService {
       const url = await this.storage.getDownloadUrl(fileResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
-      if (e instanceof StorageFileNotFoundError) {
-        await this.repo.deleteSubmissionFile(fileId, fileResult.value.submission_id);
-        return ErrCode(MessageCode.FILE_NOT_FOUND);
-      }
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
+      // The record stays: a missing object may come back (restored bucket, new key), a row cannot.
+      if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[SubmissionGradingService.getSubmissionFileDownloadUrl] storage error", { fileId, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }

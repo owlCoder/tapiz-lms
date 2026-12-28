@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Clock, UserCheck } from "@tapizlabs/ui";
+import { Clock, UserCheck } from "@stative/ui";
 import { SessionType, ALL_SESSION_TYPES } from "../../../../constants/SessionTypes";
 import { FilterChip } from "../../../../shared/components/ui/FilterChip";
 

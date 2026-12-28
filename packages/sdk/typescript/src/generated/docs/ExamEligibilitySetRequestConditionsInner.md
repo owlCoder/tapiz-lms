@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExamEligibilitySetRequestConditionsInner } from '@tapizlabs/sdk-generated-ts';
+import { ExamEligibilitySetRequestConditionsInner } from '@stative/sdk-generated-ts';
 
 const instance: ExamEligibilitySetRequestConditionsInner = {
     sheetId,

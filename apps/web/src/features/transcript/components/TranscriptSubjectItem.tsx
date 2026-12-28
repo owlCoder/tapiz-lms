@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { Badge, ChevronRight } from "@tapizlabs/ui";
+import { Badge, ChevronRight } from "@stative/ui";
 import type { TranscriptSubjectRow } from "../models";
 
 /** One line of the record: the subject, its exams, the way to its points and the attendance. */

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { EmptyState, History, Panel } from "@tapizlabs/ui";
+import { EmptyState, History, Panel } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { formatDateLong } from "../../../utils/date";

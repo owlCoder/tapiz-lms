@@ -9,7 +9,9 @@
     "apps/web",
     "packages/ui",
     "packages/sdk/typescript",
-    "packages/sdk/generator"
+    "packages/sdk/generator",
+    "packages/service-kit",
+    "services/*"
   ],
   "scripts": {
     "generate:openapi": "npm run generate:openapi --workspace=apps/api",
@@ -19,7 +21,13 @@
     "generate:contracts": "npm run generate:openapi && npm run generate:sdk",
     "generate:contracts:check": "npm run generate:contracts && node scripts/checkContractsDrift.mjs",
     "generate:contracts:ts": "npm run generate:openapi && npm run generate:sdk:ts",
-    "generate:contracts:ts:check": "npm run generate:contracts:ts && node scripts/checkContractsDrift.mjs --typescript-only"
+    "generate:contracts:ts:check": "npm run generate:contracts:ts && node scripts/checkContractsDrift.mjs --typescript-only",
+    "services:typecheck": "npm run typecheck --workspace=services",
+    "services:build": "npm run build --workspace=services",
+    "services:test": "npm test --workspace=services --if-present",
+    "dev:pdf": "npm run dev --workspace=services/pdf",
+    "dev:excel": "npm run dev --workspace=services/excel",
+    "dev:mail": "npm run dev --workspace=services/mail"
   },
   "overrides": {
     "@tiptap/core": "3.35.3",
@@ -27,7 +35,6 @@
     "@tiptap/react": "3.35.3",
     "@tiptap/starter-kit": "3.35.3",
     "@tiptap/extension-underline": "3.35.3",
-    "@tiptap/extension-color": "3.35.3",
     "@tiptap/extension-highlight": "3.35.3",
     "@tiptap/extension-link": "3.35.3",
     "@tiptap/extension-placeholder": "3.35.3",
@@ -39,14 +46,11 @@
     "@tiptap/extension-table-row": "3.35.3",
     "@tiptap/extension-text-align": "3.35.3",
     "@tiptap/extension-text-style": "3.35.3",
-    "@parcel/watcher": "2.6.0",
     "basic-ftp": "6.2.8",
     "esbuild": "0.28.2",
     "hono": "^4.13.13"
   },
   "allowScripts": {
-    "esbuild@0.18.20": true,
-    "esbuild@0.25.12": true,
     "esbuild@0.28.2": true
   },
   "devDependencies": {

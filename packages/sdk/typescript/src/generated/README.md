@@ -1,4 +1,4 @@
-## @tapizlabs/sdk-generated-ts@0.0.0
+## @stative/sdk-generated-ts@0.0.0
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @tapizlabs/sdk-generated-ts@0.0.0 --save
+npm install @stative/sdk-generated-ts@0.0.0 --save
 ```
 
 _unPublished (not recommended):_
@@ -423,19 +423,6 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeSubmissionsList**](docs/KnowledgeApi.md#knowledgesubmissionslist) | **GET** /knowledge/practical/{activityId}/submissions |
 *KnowledgeApi* | [**knowledgeTagDelete**](docs/KnowledgeApi.md#knowledgetagdelete) | **DELETE** /knowledge/tags/{tagId} |
 *KnowledgeApi* | [**knowledgeTagUpdate**](docs/KnowledgeApi.md#knowledgetagupdate) | **PATCH** /knowledge/tags/{tagId} |
-*MailboxApi* | [**mailboxCreateAccount**](docs/MailboxApi.md#mailboxcreateaccount) | **POST** /mailbox/accounts |
-*MailboxApi* | [**mailboxDeleteAccount**](docs/MailboxApi.md#mailboxdeleteaccount) | **DELETE** /mailbox/accounts/{id} |
-*MailboxApi* | [**mailboxDeleteMessage**](docs/MailboxApi.md#mailboxdeletemessage) | **DELETE** /mailbox/messages/{uid} |
-*MailboxApi* | [**mailboxGetAttachment**](docs/MailboxApi.md#mailboxgetattachment) | **GET** /mailbox/messages/{uid}/attachments/{index} |
-*MailboxApi* | [**mailboxGetMessageBody**](docs/MailboxApi.md#mailboxgetmessagebody) | **GET** /mailbox/messages/{uid}/body |
-*MailboxApi* | [**mailboxListAccounts**](docs/MailboxApi.md#mailboxlistaccounts) | **GET** /mailbox/accounts |
-*MailboxApi* | [**mailboxListFolders**](docs/MailboxApi.md#mailboxlistfolders) | **GET** /mailbox/folders |
-*MailboxApi* | [**mailboxListMessages**](docs/MailboxApi.md#mailboxlistmessages) | **GET** /mailbox/messages |
-*MailboxApi* | [**mailboxPresets**](docs/MailboxApi.md#mailboxpresets) | **GET** /mailbox/presets |
-*MailboxApi* | [**mailboxSend**](docs/MailboxApi.md#mailboxsend) | **POST** /mailbox/send |
-*MailboxApi* | [**mailboxSetFlags**](docs/MailboxApi.md#mailboxsetflags) | **PATCH** /mailbox/messages/{uid}/flags |
-*MailboxApi* | [**mailboxSync**](docs/MailboxApi.md#mailboxsync) | **POST** /mailbox/sync |
-*MailboxApi* | [**mailboxTestConnection**](docs/MailboxApi.md#mailboxtestconnection) | **POST** /mailbox/accounts/test-connection |
 *MaterialsApi* | [**materialCreate**](docs/MaterialsApi.md#materialcreate) | **POST** /materials/subject/{subjectId} |
 *MaterialsApi* | [**materialCreatePublicToken**](docs/MaterialsApi.md#materialcreatepublictoken) | **POST** /materials/{id}/public-token |
 *MaterialsApi* | [**materialDelete**](docs/MaterialsApi.md#materialdelete) | **DELETE** /materials/{id} |
@@ -545,9 +532,16 @@ Class | Method | HTTP request | Description
 *SisSyncApi* | [**sisMappingUpsert**](docs/SisSyncApi.md#sismappingupsert) | **PUT** /sis-sync/connectors/{id}/mappings |
 *SisSyncApi* | [**sisRunGet**](docs/SisSyncApi.md#sisrunget) | **GET** /sis-sync/connectors/{id}/runs/{runId} |
 *SisSyncApi* | [**sisRunList**](docs/SisSyncApi.md#sisrunlist) | **GET** /sis-sync/connectors/{id}/runs |
-*StorageSettingsApi* | [**storageSettingsCurrent**](docs/StorageSettingsApi.md#storagesettingscurrent) | **GET** /storage-settings/current |
-*StorageSettingsApi* | [**storageSettingsDisableByos**](docs/StorageSettingsApi.md#storagesettingsdisablebyos) | **DELETE** /storage-settings/byos |
-*StorageSettingsApi* | [**storageSettingsEnableByos**](docs/StorageSettingsApi.md#storagesettingsenablebyos) | **PUT** /storage-settings/byos |
+*StorageAdminApi* | [**storageAdminAudit**](docs/StorageAdminApi.md#storageadminaudit) | **GET** /storage-admin/audit |
+*StorageAdminApi* | [**storageAdminDeleteFileTypes**](docs/StorageAdminApi.md#storageadmindeletefiletypes) | **DELETE** /storage-admin/file-types |
+*StorageAdminApi* | [**storageAdminDeleteQuota**](docs/StorageAdminApi.md#storageadmindeletequota) | **DELETE** /storage-admin/quotas |
+*StorageAdminApi* | [**storageAdminListFileTypes**](docs/StorageAdminApi.md#storageadminlistfiletypes) | **GET** /storage-admin/file-types |
+*StorageAdminApi* | [**storageAdminListQuotas**](docs/StorageAdminApi.md#storageadminlistquotas) | **GET** /storage-admin/quotas |
+*StorageAdminApi* | [**storageAdminSetFileTypes**](docs/StorageAdminApi.md#storageadminsetfiletypes) | **PUT** /storage-admin/file-types |
+*StorageAdminApi* | [**storageAdminSetLimits**](docs/StorageAdminApi.md#storageadminsetlimits) | **PUT** /storage-admin/limits |
+*StorageAdminApi* | [**storageAdminSetQuota**](docs/StorageAdminApi.md#storageadminsetquota) | **PUT** /storage-admin/quotas |
+*StorageAdminApi* | [**storageAdminStatistics**](docs/StorageAdminApi.md#storageadminstatistics) | **GET** /storage-admin/statistics |
+*StorageAdminApi* | [**storageAdminUsage**](docs/StorageAdminApi.md#storageadminusage) | **GET** /storage-admin/usage |
 *StudentsApi* | [**studentDelete**](docs/StudentsApi.md#studentdelete) | **DELETE** /students/{id} |
 *StudentsApi* | [**studentFilterOptions**](docs/StudentsApi.md#studentfilteroptions) | **GET** /students/filter-options |
 *StudentsApi* | [**studentImportCommit**](docs/StudentsApi.md#studentimportcommit) | **POST** /admin/students/import/commit |
@@ -1013,29 +1007,6 @@ Class | Method | HTTP request | Description
  - [KnowledgeSubmissionGradeRequest](docs/KnowledgeSubmissionGradeRequest.md)
  - [KnowledgeSubmissionsList200ResponseInner](docs/KnowledgeSubmissionsList200ResponseInner.md)
  - [KnowledgeTagUpdateRequest](docs/KnowledgeTagUpdateRequest.md)
- - [MailboxCreateAccount201Response](docs/MailboxCreateAccount201Response.md)
- - [MailboxCreateAccountRequest](docs/MailboxCreateAccountRequest.md)
- - [MailboxGetMessageBody200Response](docs/MailboxGetMessageBody200Response.md)
- - [MailboxGetMessageBody200ResponseAttachmentsInner](docs/MailboxGetMessageBody200ResponseAttachmentsInner.md)
- - [MailboxListAccounts200Response](docs/MailboxListAccounts200Response.md)
- - [MailboxListAccounts200ResponseAccountsInner](docs/MailboxListAccounts200ResponseAccountsInner.md)
- - [MailboxListFolders200Response](docs/MailboxListFolders200Response.md)
- - [MailboxListFolders200ResponseFoldersInner](docs/MailboxListFolders200ResponseFoldersInner.md)
- - [MailboxListMessages200Response](docs/MailboxListMessages200Response.md)
- - [MailboxListMessages200ResponseMessagesInner](docs/MailboxListMessages200ResponseMessagesInner.md)
- - [MailboxPresets200Response](docs/MailboxPresets200Response.md)
- - [MailboxPresets200ResponsePresetsInner](docs/MailboxPresets200ResponsePresetsInner.md)
- - [MailboxSend200Response](docs/MailboxSend200Response.md)
- - [MailboxSendRequest](docs/MailboxSendRequest.md)
- - [MailboxSendRequestAttachmentsInner](docs/MailboxSendRequestAttachmentsInner.md)
- - [MailboxSetFlags200Response](docs/MailboxSetFlags200Response.md)
- - [MailboxSetFlagsRequest](docs/MailboxSetFlagsRequest.md)
- - [MailboxSync200Response](docs/MailboxSync200Response.md)
- - [MailboxSyncRequest](docs/MailboxSyncRequest.md)
- - [MailboxTestConnection200Response](docs/MailboxTestConnection200Response.md)
- - [MailboxTestConnectionRequest](docs/MailboxTestConnectionRequest.md)
- - [MailboxTestConnectionRequestOneOf](docs/MailboxTestConnectionRequestOneOf.md)
- - [MailboxTestConnectionRequestOneOf1](docs/MailboxTestConnectionRequestOneOf1.md)
  - [MaterialCreate201Response](docs/MaterialCreate201Response.md)
  - [MaterialCreatePublicToken201Response](docs/MaterialCreatePublicToken201Response.md)
  - [MaterialCreatePublicTokenRequest](docs/MaterialCreatePublicTokenRequest.md)
@@ -1163,8 +1134,25 @@ Class | Method | HTTP request | Description
  - [SisConnectorTestRequest](docs/SisConnectorTestRequest.md)
  - [SisMappingList200ResponseInner](docs/SisMappingList200ResponseInner.md)
  - [SisMappingUpsertRequest](docs/SisMappingUpsertRequest.md)
- - [StorageSettingsCurrent200Response](docs/StorageSettingsCurrent200Response.md)
- - [StorageSettingsEnableByosRequest](docs/StorageSettingsEnableByosRequest.md)
+ - [StorageAdminAudit200Response](docs/StorageAdminAudit200Response.md)
+ - [StorageAdminAudit200ResponseDataInner](docs/StorageAdminAudit200ResponseDataInner.md)
+ - [StorageAdminDeleteQuota200Response](docs/StorageAdminDeleteQuota200Response.md)
+ - [StorageAdminListFileTypes200ResponseInner](docs/StorageAdminListFileTypes200ResponseInner.md)
+ - [StorageAdminListQuotas200ResponseInner](docs/StorageAdminListQuotas200ResponseInner.md)
+ - [StorageAdminListQuotas200ResponseInnerUsage](docs/StorageAdminListQuotas200ResponseInnerUsage.md)
+ - [StorageAdminSetFileTypesRequest](docs/StorageAdminSetFileTypesRequest.md)
+ - [StorageAdminSetLimits200Response](docs/StorageAdminSetLimits200Response.md)
+ - [StorageAdminSetLimitsRequest](docs/StorageAdminSetLimitsRequest.md)
+ - [StorageAdminSetQuota200Response](docs/StorageAdminSetQuota200Response.md)
+ - [StorageAdminSetQuotaRequest](docs/StorageAdminSetQuotaRequest.md)
+ - [StorageAdminStatistics200Response](docs/StorageAdminStatistics200Response.md)
+ - [StorageAdminStatistics200ResponseTopScopesInner](docs/StorageAdminStatistics200ResponseTopScopesInner.md)
+ - [StorageAdminStatistics200ResponseTrendInner](docs/StorageAdminStatistics200ResponseTrendInner.md)
+ - [StorageAdminUsage200Response](docs/StorageAdminUsage200Response.md)
+ - [StorageAdminUsage200ResponseAccount](docs/StorageAdminUsage200ResponseAccount.md)
+ - [StorageAdminUsage200ResponseBreakdownInner](docs/StorageAdminUsage200ResponseBreakdownInner.md)
+ - [StorageAdminUsage200ResponseMaximums](docs/StorageAdminUsage200ResponseMaximums.md)
+ - [StorageAdminUsage200ResponseStorage](docs/StorageAdminUsage200ResponseStorage.md)
  - [StudentFilterOptions200Response](docs/StudentFilterOptions200Response.md)
  - [StudentImportCommit200Response](docs/StudentImportCommit200Response.md)
  - [StudentImportPreview200Response](docs/StudentImportPreview200Response.md)

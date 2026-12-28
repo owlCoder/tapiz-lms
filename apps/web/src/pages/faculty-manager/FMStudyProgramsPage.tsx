@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Book, Button, ConfirmDialog, EmptyState, Input, Plus } from "@tapizlabs/ui";
+import { Book, Button, ConfirmDialog, EmptyState, Input, Plus } from "@stative/ui";
 import { ScreenTitle } from "../../shared/components/ui/ScreenTitle";
 import { ListSearchInput } from "../../shared/components/ui/ListSearchInput";
 import { FormDialog } from "../../shared/components/ui/FormDialog";

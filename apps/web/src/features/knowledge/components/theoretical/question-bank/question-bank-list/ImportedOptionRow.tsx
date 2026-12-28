@@ -1,4 +1,4 @@
-import { Button, Checkbox, Input, Trash } from "@tapizlabs/ui";
+import { Button, Checkbox, Input, Trash } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import type { ImportedOptionRowProps } from "./types";
 import { ensureValidOptions } from "./utils";

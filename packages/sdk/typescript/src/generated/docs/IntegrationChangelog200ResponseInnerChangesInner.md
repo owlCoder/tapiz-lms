@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { IntegrationChangelog200ResponseInnerChangesInner } from '@tapizlabs/sdk-generated-ts';
+import { IntegrationChangelog200ResponseInnerChangesInner } from '@stative/sdk-generated-ts';
 
 const instance: IntegrationChangelog200ResponseInnerChangesInner = {
     id,

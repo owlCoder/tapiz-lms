@@ -1,4 +1,4 @@
-import type { SystemHealthComponent, SystemHealthStatusData } from "@tapizlabs/sdk/system";
+import type { SystemHealthComponent, SystemHealthStatusData } from "@stative/sdk/system";
 
 export type { SystemHealthComponent, SystemHealthStatusData };
 export type SystemStatusComponentKey = keyof SystemHealthStatusData["components"];

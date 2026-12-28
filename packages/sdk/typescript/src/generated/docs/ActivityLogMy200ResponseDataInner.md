@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ActivityLogMy200ResponseDataInner } from '@tapizlabs/sdk-generated-ts';
+import { ActivityLogMy200ResponseDataInner } from '@stative/sdk-generated-ts';
 
 const instance: ActivityLogMy200ResponseDataInner = {
     id,

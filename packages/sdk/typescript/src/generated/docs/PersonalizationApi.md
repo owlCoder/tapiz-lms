@@ -17,7 +17,7 @@ All URIs are relative to */api*
 import {
     PersonalizationApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PersonalizationApi(configuration);
@@ -64,7 +64,7 @@ import {
     PersonalizationApi,
     Configuration,
     PersonalizationUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new PersonalizationApi(configuration);

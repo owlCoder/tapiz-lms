@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { WebhookEndpointPatchRequest } from '@tapizlabs/sdk-generated-ts';
+import { WebhookEndpointPatchRequest } from '@stative/sdk-generated-ts';
 
 const instance: WebhookEndpointPatchRequest = {
     name,

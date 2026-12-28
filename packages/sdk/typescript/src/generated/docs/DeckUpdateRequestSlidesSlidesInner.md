@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DeckUpdateRequestSlidesSlidesInner } from '@tapizlabs/sdk-generated-ts';
+import { DeckUpdateRequestSlidesSlidesInner } from '@stative/sdk-generated-ts';
 
 const instance: DeckUpdateRequestSlidesSlidesInner = {
     id,

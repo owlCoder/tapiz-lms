@@ -1,4 +1,4 @@
-import { Button, ChevronDown, ChevronUp, Input, Plus, Select, Switch, Trash, X } from "@tapizlabs/ui";
+import { Button, ChevronDown, ChevronUp, Input, Plus, Select, Switch, Trash, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { FormQuestion } from "../models/FormQuestion";
 import type { QuestionConditionOperator, QuestionType } from "../models/question";

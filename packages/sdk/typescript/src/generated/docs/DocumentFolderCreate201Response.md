@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentFolderCreate201Response } from '@tapizlabs/sdk-generated-ts';
+import { DocumentFolderCreate201Response } from '@stative/sdk-generated-ts';
 
 const instance: DocumentFolderCreate201Response = {
     id,

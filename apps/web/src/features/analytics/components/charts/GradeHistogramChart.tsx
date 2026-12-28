@@ -2,7 +2,7 @@
 import { Bar } from "react-chartjs-2";
 import "../../../../lib/chartSetup";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
-import { EmptyState } from "@tapizlabs/ui";
+import { EmptyState } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { ScoreColumnDistribution } from "../../../../shared/models/ScoreDistribution";
 

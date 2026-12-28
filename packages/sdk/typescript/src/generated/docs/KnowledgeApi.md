@@ -63,7 +63,7 @@ All URIs are relative to */api*
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -119,7 +119,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeBankCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -176,7 +176,7 @@ const { status, data } = await apiInstance.knowledgeBankCreate(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -231,7 +231,7 @@ const { status, data } = await apiInstance.knowledgeBankDelete(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -286,7 +286,7 @@ const { status, data } = await apiInstance.knowledgeBankDeleteSummary(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -342,7 +342,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeBankDrawByDistributionRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -400,7 +400,7 @@ const { status, data } = await apiInstance.knowledgeBankDrawByDistribution(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -459,7 +459,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeBankImportRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -516,7 +516,7 @@ const { status, data } = await apiInstance.knowledgeBankImport(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -576,7 +576,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeBankQuestionBulkCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -635,7 +635,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeBankQuestionCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -693,7 +693,7 @@ const { status, data } = await apiInstance.knowledgeBankQuestionCreate(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -752,7 +752,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeBankQuestionUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -813,7 +813,7 @@ const { status, data } = await apiInstance.knowledgeBankQuestionUpdate(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -878,7 +878,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeBankTagCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -936,7 +936,7 @@ const { status, data } = await apiInstance.knowledgeBankTagCreate(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -991,7 +991,7 @@ const { status, data } = await apiInstance.knowledgeBankTagsList(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1049,7 +1049,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeBankCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1107,7 +1107,7 @@ const { status, data } = await apiInstance.knowledgeBankUpdate(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1167,7 +1167,7 @@ const { status, data } = await apiInstance.knowledgeBanksBySubject(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1222,7 +1222,7 @@ const { status, data } = await apiInstance.knowledgeDuplicateGroups(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1268,7 +1268,7 @@ This endpoint does not have any parameters.
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1323,7 +1323,7 @@ const { status, data } = await apiInstance.knowledgeMySubmission(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1381,7 +1381,7 @@ const { status, data } = await apiInstance.knowledgePracticalAttachmentDelete(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1435,7 +1435,7 @@ const { status, data } = await apiInstance.knowledgePracticalAttachmentDownload(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1489,7 +1489,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgePracticalCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1546,7 +1546,7 @@ const { status, data } = await apiInstance.knowledgePracticalCreate(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1601,7 +1601,7 @@ const { status, data } = await apiInstance.knowledgePracticalDelete(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1656,7 +1656,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgePracticalUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1715,7 +1715,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeQuestionBulkTagsSetRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1770,7 +1770,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeQuestionTagsSetRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1828,7 +1828,7 @@ const { status, data } = await apiInstance.knowledgeQuestionTagsSet(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1886,7 +1886,7 @@ const { status, data } = await apiInstance.knowledgeQuizAvailabilityClear(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -1942,7 +1942,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeQuizAvailabilitySetRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2004,7 +2004,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeQuizCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2061,7 +2061,7 @@ const { status, data } = await apiInstance.knowledgeQuizCreate(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2116,7 +2116,7 @@ const { status, data } = await apiInstance.knowledgeQuizDelete(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2170,7 +2170,7 @@ const { status, data } = await apiInstance.knowledgeQuizDetail(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2225,7 +2225,7 @@ const { status, data } = await apiInstance.knowledgeQuizMyAvailability(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2280,7 +2280,7 @@ const { status, data } = await apiInstance.knowledgeQuizQuestionStats(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2335,7 +2335,7 @@ const { status, data } = await apiInstance.knowledgeQuizResults(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2392,7 +2392,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeQuizUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2450,7 +2450,7 @@ const { status, data } = await apiInstance.knowledgeQuizUpdate(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2508,7 +2508,7 @@ const { status, data } = await apiInstance.knowledgeSubmissionFileDelete(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2564,7 +2564,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeSubmissionGradeRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2622,7 +2622,7 @@ const { status, data } = await apiInstance.knowledgeSubmissionGrade(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2677,7 +2677,7 @@ const { status, data } = await apiInstance.knowledgeSubmissionsList(
 import {
     KnowledgeApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);
@@ -2733,7 +2733,7 @@ import {
     KnowledgeApi,
     Configuration,
     KnowledgeTagUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new KnowledgeApi(configuration);

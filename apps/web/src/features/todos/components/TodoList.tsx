@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Check, CheckSquare, EmptyState, Panel } from "@tapizlabs/ui";
+import { Check, CheckSquare, EmptyState, Panel } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import type { TodoSummaryDto } from "../models/TodoDto";

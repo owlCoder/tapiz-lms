@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DeckTree200Response } from '@tapizlabs/sdk-generated-ts';
+import { DeckTree200Response } from '@stative/sdk-generated-ts';
 
 const instance: DeckTree200Response = {
     subjectId,

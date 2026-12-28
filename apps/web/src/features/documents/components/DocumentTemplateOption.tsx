@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Check } from "@tapizlabs/ui";
+import { Check } from "@stative/ui";
 
 interface DocumentTemplateOptionProps {
   name: string;

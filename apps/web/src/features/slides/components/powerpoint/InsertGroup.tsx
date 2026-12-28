@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Circle, Image, Minus, Spinner, Square, Table, Triangle, Type } from "@tapizlabs/ui";
+import { ArrowRight, Circle, Image, Minus, Spinner, Square, Table, Triangle, Type } from "@stative/ui";
 import { RibbonButton } from "../../../../shared/components/ui/ribbon/RibbonButton";
 import { RibbonGroup } from "../../../../shared/components/ui/ribbon/RibbonGroup";
 import { TableSizePicker } from "../../../../shared/components/ui/table/TableSizePicker";

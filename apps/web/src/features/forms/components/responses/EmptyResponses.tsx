@@ -1,4 +1,4 @@
-import { Button, Copy, EmptyState, FormIcon } from "@tapizlabs/ui";
+import { Button, Copy, EmptyState, FormIcon } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function EmptyResponses({ onCopyLink }: { onCopyLink: () => void }) {

@@ -10,7 +10,6 @@ import { facultyAnalyticsService, facultyManagerService } from "./faculty-manage
 import { formService } from "./forms";
 import { bulkGradeImportService } from "./grades";
 import { bankService, practicalService, quizService } from "./knowledge";
-import { mailboxService } from "./mailbox";
 import { materialService } from "./materials";
 import { newsService } from "./news";
 import { notificationService } from "./notifications";
@@ -48,7 +47,6 @@ export * from "./faculty-manager";
 export * from "./forms";
 export * from "./grades";
 export * from "./knowledge";
-export * from "./mailbox";
 export * from "./materials";
 export * from "./news";
 export * from "./notifications";
@@ -89,7 +87,6 @@ export const resources = {
   forms: formService,
   grades: bulkGradeImportService,
   knowledge: { banks: bankService, quizzes: quizService, practical: practicalService },
-  mailbox: mailboxService,
   materials: materialService,
   news: newsService,
   notifications: notificationService,

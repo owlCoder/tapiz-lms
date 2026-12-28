@@ -17,7 +17,7 @@ All URIs are relative to */api*
 import {
     ReportsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ReportsApi(configuration);
@@ -63,7 +63,7 @@ This endpoint does not have any parameters.
 import {
     ReportsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ReportsApi(configuration);

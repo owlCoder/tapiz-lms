@@ -28,7 +28,7 @@ All URIs are relative to */api*
 import {
     DataQualityApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -89,7 +89,7 @@ const { status, data } = await apiInstance.dataQualityExceptionGet(
 import {
     DataQualityApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -165,7 +165,7 @@ import {
     DataQualityApi,
     Configuration,
     DataQualityExceptionPatchRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -230,7 +230,7 @@ const { status, data } = await apiInstance.dataQualityExceptionPatch(
 import {
     DataQualityApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -292,7 +292,7 @@ const { status, data } = await apiInstance.dataQualityExceptionReopen(
 import {
     DataQualityApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -354,7 +354,7 @@ const { status, data } = await apiInstance.dataQualityRemediationApply(
 import {
     DataQualityApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -417,7 +417,7 @@ import {
     DataQualityApi,
     Configuration,
     DataQualityRemediationCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -473,7 +473,7 @@ const { status, data } = await apiInstance.dataQualityRemediationCreate(
 import {
     DataQualityApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -534,7 +534,7 @@ const { status, data } = await apiInstance.dataQualityRemediationGet(
 import {
     DataQualityApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -597,7 +597,7 @@ const { status, data } = await apiInstance.dataQualityRemediationList(
 import {
     DataQualityApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -658,7 +658,7 @@ const { status, data } = await apiInstance.dataQualityRemediationOptions(
 import {
     DataQualityApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -720,7 +720,7 @@ const { status, data } = await apiInstance.dataQualityRemediationRollback(
 import {
     DataQualityApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);
@@ -784,7 +784,7 @@ import {
     DataQualityApi,
     Configuration,
     DataQualityRunStartRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DataQualityApi(configuration);

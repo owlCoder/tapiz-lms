@@ -1,4 +1,4 @@
-import { Button, ConfirmDialog, EmptyState, FormError, Icons, Laptop, LogOut, RefreshCw, Smartphone, WarningTriangle } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, FormError, Icons, Laptop, LogOut, RefreshCw, Smartphone, WarningTriangle } from "@stative/ui";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useNamespace } from "../../../i18n/useNamespace";

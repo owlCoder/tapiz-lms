@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { EmptyState, Users } from "@tapizlabs/ui";
+import { EmptyState, Users } from "@stative/ui";
 import { PageLoadingState } from "../skeleton/PageLoadingState";
 import { DirectoryDetail } from "./DirectoryDetail";
 import { DirectoryTable } from "./DirectoryTable";

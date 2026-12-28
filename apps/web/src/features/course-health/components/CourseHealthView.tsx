@@ -1,4 +1,4 @@
-import { FormError, Info } from "@tapizlabs/ui";
+import { FormError, Info } from "@stative/ui";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useNamespace } from "../../../i18n/useNamespace";

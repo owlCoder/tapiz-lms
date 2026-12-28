@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { ActionMenu, type ActionMenuItem } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { ActionMenu, type ActionMenuItem } from "@stative/ui";
+import * as Icon from "@stative/ui";
 
 interface FormResponsesHeaderActionsProps {
   onCopyLink: () => void;

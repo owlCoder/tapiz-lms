@@ -9,7 +9,6 @@ export interface TapizSdkConfig {
     restApi: string;
     excelApi: string;
     pdfApi: string;
-    storageApi?: string;
     /** Base of the cookie session endpoints when they are served from the web app's own origin. */
     authApi?: string;
     prodUrl?: string;
@@ -54,7 +53,6 @@ export type ResolvedTapizSdkConfig = {
     restApi: string;
     excelApi: string;
     pdfApi: string;
-    storageApi?: string;
     authApi?: string;
     prodUrl?: string;
   };
@@ -153,7 +151,6 @@ export function getTapizSdkConfig(): ResolvedTapizSdkConfig {
       restApi: assertBaseUrl("restApi", baseUrls?.restApi),
       excelApi: assertBaseUrl("excelApi", baseUrls?.excelApi),
       pdfApi: assertBaseUrl("pdfApi", baseUrls?.pdfApi),
-      storageApi: baseUrls?.storageApi,
       authApi: baseUrls?.authApi,
       prodUrl: baseUrls?.prodUrl,
     },

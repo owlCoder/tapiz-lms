@@ -1,4 +1,4 @@
-import { StatusBadge } from "@tapizlabs/ui";
+import { StatusBadge } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { PerTypeData } from "./types";
 

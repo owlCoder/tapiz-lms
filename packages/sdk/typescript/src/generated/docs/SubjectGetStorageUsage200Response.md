@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SubjectGetStorageUsage200Response } from '@tapizlabs/sdk-generated-ts';
+import { SubjectGetStorageUsage200Response } from '@stative/sdk-generated-ts';
 
 const instance: SubjectGetStorageUsage200Response = {
     scope,

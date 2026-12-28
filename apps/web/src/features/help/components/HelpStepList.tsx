@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ChevronRight } from "@tapizlabs/ui";
+import { ChevronRight } from "@stative/ui";
 import type { HelpStep } from "../models/resolveSteps";
 
 export function HelpStepList({ steps, index, onPick }: { steps: readonly HelpStep[]; index: number; onPick: (index: number) => void }) {

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeTagUpdateRequest } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeTagUpdateRequest } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeTagUpdateRequest = {
     name,

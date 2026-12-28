@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExamPaperPackageCreate201ResponseVariantsInner } from '@tapizlabs/sdk-generated-ts';
+import { ExamPaperPackageCreate201ResponseVariantsInner } from '@stative/sdk-generated-ts';
 
 const instance: ExamPaperPackageCreate201ResponseVariantsInner = {
     id,

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CourseDesignSaveDraftRequest } from '@tapizlabs/sdk-generated-ts';
+import { CourseDesignSaveDraftRequest } from '@stative/sdk-generated-ts';
 
 const instance: CourseDesignSaveDraftRequest = {
     baseVersion,

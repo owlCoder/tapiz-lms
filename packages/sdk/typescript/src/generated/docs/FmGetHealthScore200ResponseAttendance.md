@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FmGetHealthScore200ResponseAttendance } from '@tapizlabs/sdk-generated-ts';
+import { FmGetHealthScore200ResponseAttendance } from '@stative/sdk-generated-ts';
 
 const instance: FmGetHealthScore200ResponseAttendance = {
     score,

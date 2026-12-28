@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AttendanceSessionBuffer200ResponseLastFlushError } from '@tapizlabs/sdk-generated-ts';
+import { AttendanceSessionBuffer200ResponseLastFlushError } from '@stative/sdk-generated-ts';
 
 const instance: AttendanceSessionBuffer200ResponseLastFlushError = {
     at,

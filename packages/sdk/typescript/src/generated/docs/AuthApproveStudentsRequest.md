@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthApproveStudentsRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthApproveStudentsRequest } from '@stative/sdk-generated-ts';
 
 const instance: AuthApproveStudentsRequest = {
     studentIds,

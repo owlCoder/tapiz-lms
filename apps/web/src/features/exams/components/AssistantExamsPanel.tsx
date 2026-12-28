@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useTranslation } from "react-i18next";
-import type { ExamTerm } from "@tapizlabs/sdk/exams";
-import { Button, Calendar, ConfirmDialog, EmptyState, Plus, StatusBadge, Trash } from "@tapizlabs/ui";
+import type { ExamTerm } from "@stative/sdk/exams";
+import { Button, Calendar, ConfirmDialog, EmptyState, Plus, StatusBadge, Trash } from "@stative/ui";
 import { ListDetail } from "../../../shared/components/ui/ListDetail";
 import { SelectList } from "../../../shared/components/ui/SelectList";
 import { formatDateTime } from "../../../utils/date";

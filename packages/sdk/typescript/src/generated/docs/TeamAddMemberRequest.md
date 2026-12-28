@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { TeamAddMemberRequest } from '@tapizlabs/sdk-generated-ts';
+import { TeamAddMemberRequest } from '@stative/sdk-generated-ts';
 
 const instance: TeamAddMemberRequest = {
     studentId,

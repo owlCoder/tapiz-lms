@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // Repeated from the base on purpose: the Vercel builder does not follow "extends" when it
+    // looks for these, and without "module" here it switches "strict" off.
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "./dist",
+    "rootDir": "."
+  },
+  "include": ["src/**/*", "api/**/*"],
+  // Tests and dev tooling are typechecked by `npm run typecheck` (which uses tsconfig.test.json)
+  // but never emitted: `dist/` is the deployed artifact and must not carry the suite, its fake
+  // transporter, or the local gallery generator.
+  "exclude": ["node_modules", "dist", "src/**/*.test.ts", "src/test", "src/tools"]
+}

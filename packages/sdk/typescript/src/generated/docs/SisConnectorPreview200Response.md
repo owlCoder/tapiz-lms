@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SisConnectorPreview200Response } from '@tapizlabs/sdk-generated-ts';
+import { SisConnectorPreview200Response } from '@stative/sdk-generated-ts';
 
 const instance: SisConnectorPreview200Response = {
     connectorId,

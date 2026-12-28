@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeQuizUpdateRequest } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeQuizUpdateRequest } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeQuizUpdateRequest = {
     title,

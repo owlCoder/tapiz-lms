@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentAcquireLeaseRequest } from '@tapizlabs/sdk-generated-ts';
+import { DocumentAcquireLeaseRequest } from '@stative/sdk-generated-ts';
 
 const instance: DocumentAcquireLeaseRequest = {
     sessionId,

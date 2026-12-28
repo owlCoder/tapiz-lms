@@ -1,4 +1,4 @@
-import { BookOpen } from "@tapizlabs/ui";
+import { BookOpen } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Subject } from "../../../shared/models/Subject";
 import { FilterChip } from "../../../shared/components/ui/FilterChip";

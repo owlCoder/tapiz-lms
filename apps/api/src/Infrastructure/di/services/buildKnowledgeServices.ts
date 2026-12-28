@@ -7,7 +7,7 @@ import { QuestionBankService } from "../../../Application/services/knowledge/Que
 import { QuestionTagService } from "../../../Application/services/knowledge/QuestionTagService";
 import { PracticalActivityBaseService } from "../../../Application/services/knowledge/PracticalActivityBaseService";
 import { SubmissionGradingService } from "../../../Application/services/knowledge/SubmissionGradingService";
-import { HttpFileStorageService } from "../../storage/HttpFileStorageService";
+import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type { SubjectScopeResolver } from "../../storage/SubjectScopeResolver";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
@@ -44,7 +44,7 @@ interface KnowledgeServices {
 export function buildKnowledgeServices(
   r: KnowledgeRepositories,
   logger: ILogger,
-  storageService: HttpFileStorageService,
+  storageService: IFileStorageProvider,
   activityLogService: IActivityLogService,
   scopeResolver: SubjectScopeResolver,
 ): KnowledgeServices {

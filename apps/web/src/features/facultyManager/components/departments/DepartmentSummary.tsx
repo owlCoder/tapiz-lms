@@ -1,5 +1,5 @@
-import { ActionMenu, Button, ChevronLeft, Edit, Ellipsis, HardDrive, Trash } from "@tapizlabs/ui";
-import type { DepartmentUsageRowDto } from "@tapizlabs/sdk/contracts";
+import { ActionMenu, Button, ChevronLeft, Edit, Ellipsis, HardDrive, Trash } from "@stative/ui";
+import type { DepartmentUsageRowDto } from "@stative/sdk/contracts";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { formatBytes } from "../../../storage-admin";
 import type { FMDepartment } from "./types";

@@ -1,4 +1,4 @@
-import { BaseModal, Button, Check, Edit, Plus, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Check, Edit, Plus, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SubjectFormBody } from "./SubjectFormBody";
 import type { SubjectFormProps } from "./SubjectForm.types";

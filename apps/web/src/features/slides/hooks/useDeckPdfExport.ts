@@ -1,7 +1,8 @@
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { deckService } from "@tapizlabs/sdk/decks";
+import { deckService } from "@stative/sdk/decks";
 import { useToast } from "../../../shared/hooks/useToast";
+import { useStorageErrorText } from "../../../shared/hooks/useStorageErrorText";
 import { DeckExportBlockedError, exportDeckPdf } from "../components/canvas/exportDeckPdf";
 
 interface UseDeckPdfExportResult {
@@ -16,7 +17,7 @@ interface UseDeckPdfExportResult {
  * Client-side raster export, not a server round-trip and not `window.print()` (same rationale as
  * Tapiz Docs — see `DocumentEditor.tsx`'s `onDownloadPdf`): the print dialog cannot produce a
  * one-click download or suppress the browser's own header/footer/margin chrome. The old
- * `deckService.downloadPdf` path went through `tapiz-services/pdf`'s jsPDF generator, which drew a
+ * `deckService.downloadPdf` path went through `services/pdf`'s jsPDF generator, which drew a
  * placeholder box for every image instead of the real image (`drawImagePlaceholder` in
  * `deck.generator.ts`) and is now retired for this feature.
  *
@@ -27,6 +28,7 @@ interface UseDeckPdfExportResult {
 export function useDeckPdfExport(deckId: number | null, title: string): UseDeckPdfExportResult {
   const { t } = useTranslation("slides");
   const { showToast } = useToast();
+  const storageErrorText = useStorageErrorText();
   const [isExporting, setIsExporting] = useState(false);
   const [isExportingArchive, setIsExportingArchive] = useState(false);
 
@@ -52,12 +54,12 @@ export function useDeckPdfExport(deckId: number | null, title: string): UseDeckP
     try {
       await deckService.downloadArchive(deckId, title);
       showToast(t("export.archiveSuccess"), true);
-    } catch {
-      showToast(t("export.archiveError"), false);
+    } catch (error) {
+      showToast(await storageErrorText(error, t("export.archiveError")), false);
     } finally {
       setIsExportingArchive(false);
     }
-  }, [deckId, isExportingArchive, showToast, t, title]);
+  }, [deckId, isExportingArchive, showToast, t, title, storageErrorText]);
 
   return { exportPdf, isExporting, exportArchive, isExportingArchive };
 }

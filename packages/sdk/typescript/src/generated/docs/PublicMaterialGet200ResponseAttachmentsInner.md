@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PublicMaterialGet200ResponseAttachmentsInner } from '@tapizlabs/sdk-generated-ts';
+import { PublicMaterialGet200ResponseAttachmentsInner } from '@stative/sdk-generated-ts';
 
 const instance: PublicMaterialGet200ResponseAttachmentsInner = {
     id,

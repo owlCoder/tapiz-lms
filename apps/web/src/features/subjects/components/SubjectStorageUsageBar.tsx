@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Progress } from "@tapizlabs/ui";
-import type { SubjectStorageUsage } from "@tapizlabs/sdk/subjects";
+import { Progress } from "@stative/ui";
+import type { SubjectStorageUsage } from "@stative/sdk/subjects";
 import { useSubjectStorageUsage } from "../hooks";
 
 interface SubjectStorageUsageBarProps {

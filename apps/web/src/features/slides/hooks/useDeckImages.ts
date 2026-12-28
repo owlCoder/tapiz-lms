@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from "react";
-import { deckService } from "@tapizlabs/sdk/decks";
+import { deckService } from "@stative/sdk/decks";
 import { useInlineImages, type UseInlineImagesResult } from "../../../shared/hooks/useInlineImages";
 import type { DeckContent } from "../models";
 
@@ -8,7 +8,7 @@ import type { DeckContent } from "../models";
  * resolve all URLs when a deck opens, so slides render complete instead of filling in as the user
  * clicks through them.
  */
-function collectDeckImageFileIds(content: DeckContent | undefined): string[] {
+export function collectDeckImageFileIds(content: DeckContent | undefined): string[] {
   const ids: string[] = [];
   for (const slide of content?.slides ?? []) {
     if (slide.background?.type === "image") ids.push(slide.background.fileId);

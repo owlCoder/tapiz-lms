@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
-import { attendanceService } from "@tapizlabs/sdk/attendance";
+import { attendanceService } from "@stative/sdk/attendance";
 import { qk } from "../../../../shared/queryKeys";
 import { useSubjectStudents } from "../../../subjects";
 import { useAttendancesFlat } from "../../hooks/useAttendanceQueries";

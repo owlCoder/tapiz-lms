@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PublicFlashcardSetGet200ResponseCardsInner } from '@tapizlabs/sdk-generated-ts';
+import { PublicFlashcardSetGet200ResponseCardsInner } from '@stative/sdk-generated-ts';
 
 const instance: PublicFlashcardSetGet200ResponseCardsInner = {
     id,

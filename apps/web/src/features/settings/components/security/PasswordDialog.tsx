@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { authService } from "@tapizlabs/sdk/auth";
-import { Input, Lock } from "@tapizlabs/ui";
+import { authService } from "@stative/sdk/auth";
+import { Input, Lock } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { FormDialog } from "../../../../shared/components/ui/FormDialog";
 import { useApiError } from "../../../../shared/hooks/useApiError";

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ScoreSheetUpdateRowRequest } from '@tapizlabs/sdk-generated-ts';
+import { ScoreSheetUpdateRowRequest } from '@stative/sdk-generated-ts';
 
 const instance: ScoreSheetUpdateRowRequest = {
     studentName,

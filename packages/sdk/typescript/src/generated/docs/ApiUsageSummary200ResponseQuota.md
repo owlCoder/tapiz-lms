@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ApiUsageSummary200ResponseQuota } from '@tapizlabs/sdk-generated-ts';
+import { ApiUsageSummary200ResponseQuota } from '@stative/sdk-generated-ts';
 
 const instance: ApiUsageSummary200ResponseQuota = {
     apiKeyId,

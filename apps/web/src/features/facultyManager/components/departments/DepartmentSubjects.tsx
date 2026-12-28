@@ -1,4 +1,4 @@
-import { Book, Button, EmptyState, Panel, Plus } from "@tapizlabs/ui";
+import { Book, Button, EmptyState, Panel, Plus } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { AssignItem } from "./types";
 

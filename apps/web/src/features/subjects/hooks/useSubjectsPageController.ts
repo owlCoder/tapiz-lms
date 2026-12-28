@@ -7,7 +7,7 @@ import type { StudentSubject } from "../../../shared/models/StudentSubject";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiSuccess } from "../../../shared/hooks/useApiSuccess";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
-import { subjectService } from "@tapizlabs/sdk/subjects";
+import { subjectService } from "@stative/sdk/subjects";
 import { mapWithConcurrency } from "../../../utils/concurrency";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import type { AvailableFilters } from "../types";

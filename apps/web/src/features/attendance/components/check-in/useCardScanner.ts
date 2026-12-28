@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { attendanceService } from "@tapizlabs/sdk/attendance";
+import { attendanceService } from "@stative/sdk/attendance";
 import { qk } from "../../../../shared/queryKeys";
 import { getApiErrorCode, useApiError } from "../../../../shared/hooks/useApiError";
 import { readQRFrame } from "../../../../utils/readQRFrame";

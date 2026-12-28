@@ -1,4 +1,4 @@
-import { Button, Input, Trash } from "@tapizlabs/ui";
+import { Button, Input, Trash } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { InspectorSection } from "../../../../shared/components/ui/InspectorSection";
 import type { HeaderConfig } from "../../models/DocumentConfig";

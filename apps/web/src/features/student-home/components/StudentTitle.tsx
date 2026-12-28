@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Button, Calendar, Table } from "@tapizlabs/ui";
+import { Button, Calendar, Table } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { DayTitle } from "../../../shared/components/ui/days/DayTitle";
 

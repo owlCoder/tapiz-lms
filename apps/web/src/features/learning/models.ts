@@ -1,5 +1,5 @@
-import type { ContentCollection } from "@tapizlabs/sdk/content-library";
-import type { FlashcardSet, PublishedFlashcardSet } from "@tapizlabs/sdk/flashcards";
+import type { ContentCollection } from "@stative/sdk/content-library";
+import type { FlashcardSet, PublishedFlashcardSet } from "@stative/sdk/flashcards";
 
 /** Everything a student can study from, as one list. */
 export type LearningItem =

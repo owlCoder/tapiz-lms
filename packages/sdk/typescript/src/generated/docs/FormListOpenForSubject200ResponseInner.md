@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormListOpenForSubject200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { FormListOpenForSubject200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: FormListOpenForSubject200ResponseInner = {
     id,

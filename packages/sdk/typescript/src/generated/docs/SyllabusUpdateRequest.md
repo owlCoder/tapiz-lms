@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SyllabusUpdateRequest } from '@tapizlabs/sdk-generated-ts';
+import { SyllabusUpdateRequest } from '@stative/sdk-generated-ts';
 
 const instance: SyllabusUpdateRequest = {
     weekNumber,

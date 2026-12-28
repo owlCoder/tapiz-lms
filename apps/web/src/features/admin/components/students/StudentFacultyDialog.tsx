@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { BaseModal, Button, Check, FormError, InfoBanner, University, Select, X } from "@tapizlabs/ui";
-import { adminService } from "@tapizlabs/sdk/admin";
+import { BaseModal, Button, Check, FormError, InfoBanner, University, Select, X } from "@stative/ui";
+import { adminService } from "@stative/sdk/admin";
 import { useFacultiesByUniversity, useUniversities } from "../../hooks";
 import type { StudentRow } from "./studentTypes";
 

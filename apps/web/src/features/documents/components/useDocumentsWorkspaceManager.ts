@@ -10,13 +10,14 @@ import type { DocumentNodeDto, SharePermission } from "../models/DocumentDto";
 import type { TiptapDoc } from "../models/DocumentContent";
 import { mergeDocumentTreeBuckets, type DocumentTreeDto } from "../models/DocumentTreeDto";
 import type { FolderNodeDto } from "../models/DocumentFolderDto";
-import { documentService } from "@tapizlabs/sdk/documents";
-import { folderService } from "@tapizlabs/sdk/documents";
+import { documentService } from "@stative/sdk/documents";
+import { folderService } from "@stative/sdk/documents";
 import type { DocumentTreeActions } from "./tree/documentTreeTypes";
 import type { DocumentConfirmDialogState, DocumentNameDialogState } from "./DocumentActionDialogs";
 import { facultyTemplateIdFrom, getDocumentTemplate } from "../templates/documentTemplates";
 import { documentTemplatesKey, fetchDocumentTemplate } from "../hooks/useDocumentTemplates";
 import { getApiErrorStatus } from "../../../shared/hooks/apiErrorDetails";
+import { useStorageErrorText } from "../../../shared/hooks/useStorageErrorText";
 
 /** Share dialog target: a document or a folder, both sharable by the owner. */
 export interface ShareTarget {
@@ -44,6 +45,7 @@ function restoredDocumentId(): number | null {
 export function useDocumentsWorkspaceManager(subjects: Subject[]) {
   const { t } = useTranslation("documents");
   const { showToast } = useToast();
+  const storageErrorText = useStorageErrorText();
   const { runUndoable } = useUndoableAction();
   const qc = useQueryClient();
   const treeQueries = useQueries({
@@ -359,8 +361,14 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
    * The archive is built server-side rather than zipping per-document downloads in the browser: the
    * images each document references live in storage the browser has no direct access to.
    */
-  const downloadAllHere = (ids: number[]) =>
-    run(() => documentService.downloadArchiveBulk(ids), t("toasts.bulkDownloaded"));
+  const downloadAllHere = async (ids: number[]) => {
+    try {
+      await documentService.downloadArchiveBulk(ids);
+      showToast(t("toasts.bulkDownloaded"), true);
+    } catch (error) {
+      showToast(await storageErrorText(error, t("errors.generic")), false);
+    }
+  };
 
   return {
     selectedId: visibleSelectedId, setSelectedId,

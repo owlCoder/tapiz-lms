@@ -3,7 +3,7 @@ import { Node, mergeAttributes, type Editor } from "@tiptap/core";
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {
     storageImage: {
-      /** Inserts an image that lives in the storage service, addressed by its file id. */
+      /** Inserts an image that lives in file storage, addressed by its file id. */
       setStorageImage: (attrs: { fileId: string; width?: number; alt?: string }) => ReturnType;
       /**
        * Toggles an existing image node (targeted by its document position) between inline flow and

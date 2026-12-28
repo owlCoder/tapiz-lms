@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentTemplateGet200ResponseHeaderConfig } from '@tapizlabs/sdk-generated-ts';
+import { DocumentTemplateGet200ResponseHeaderConfig } from '@stative/sdk-generated-ts';
 
 const instance: DocumentTemplateGet200ResponseHeaderConfig = {
     universityName,

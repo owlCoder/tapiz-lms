@@ -1,4 +1,4 @@
-import { FormError, Input, Select, Textarea } from "@tapizlabs/ui";
+import { FormError, Input, Select, Textarea } from "@stative/ui";
 import type { FormQuestion } from "../../models";
 import type { PublicFormAnswer } from "./types";
 

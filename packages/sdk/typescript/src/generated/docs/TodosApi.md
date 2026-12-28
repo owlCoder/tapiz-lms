@@ -20,7 +20,7 @@ import {
     TodosApi,
     Configuration,
     TodoCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TodosApi(configuration);
@@ -74,7 +74,7 @@ const { status, data } = await apiInstance.todoCreate(
 import {
     TodosApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TodosApi(configuration);
@@ -128,7 +128,7 @@ const { status, data } = await apiInstance.todoDelete(
 import {
     TodosApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TodosApi(configuration);
@@ -175,7 +175,7 @@ import {
     TodosApi,
     Configuration,
     TodoUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TodosApi(configuration);

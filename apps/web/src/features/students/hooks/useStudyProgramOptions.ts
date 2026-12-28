@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { facultyManagerService, type StudyProgram } from "@tapizlabs/sdk/faculty-manager";
+import { facultyManagerService, type StudyProgram } from "@stative/sdk/faculty-manager";
 
 /** The faculty's study programmes (smer codes) for pickers; shares its cache with the subjects page. */
 export function useStudyProgramOptions() {

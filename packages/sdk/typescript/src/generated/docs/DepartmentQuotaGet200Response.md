@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DepartmentQuotaGet200Response } from '@tapizlabs/sdk-generated-ts';
+import { DepartmentQuotaGet200Response } from '@stative/sdk-generated-ts';
 
 const instance: DepartmentQuotaGet200Response = {
     departmentId,

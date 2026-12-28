@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActionMenu, Button, ChevronLeft, Download, Ellipsis, FileText, Maximize, Minimize, Pdf, Redo, Save, Search, Undo,
-} from "@tapizlabs/ui";
+} from "@stative/ui";
 import { ToolButton } from "../../../../shared/components/ui/ToolButton";
 
 interface DocumentTitleBarProps {
@@ -17,6 +17,7 @@ interface DocumentTitleBarProps {
   exportingPdf: boolean;
   exportingArchive: boolean;
   pdfDisabled: boolean;
+  archiveDisabled: boolean;
   onBack: () => void;
   onFind: () => void;
   onSave: () => void;
@@ -69,7 +70,7 @@ export function DocumentTitleBar(props: DocumentTitleBarProps) {
           buttonIconOnly
           items={[
             { key: "save", label: `${t("actions.saveNow")} (Ctrl+S)`, icon: <Save size={15} />, disabled: !props.editable, onSelect: props.onSave },
-            { key: "archive", label: t("actions.exportArchive"), icon: <Download size={15} />, loading: props.exportingArchive, onSelect: props.onExportArchive },
+            { key: "archive", label: t("actions.exportArchive"), icon: <Download size={15} />, loading: props.exportingArchive, disabled: props.archiveDisabled, onSelect: props.onExportArchive },
           ]}
         />
       </span>

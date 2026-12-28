@@ -1,4 +1,4 @@
-import { Book, Button, Calendar, Panel, RefreshCw, RotateCcw, UserCheck, EmptyState, Search, UserPlus, Users } from "@tapizlabs/ui";
+import { Book, Button, Calendar, Panel, RefreshCw, RotateCcw, UserCheck, EmptyState, Search, UserPlus, Users } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";

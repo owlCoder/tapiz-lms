@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentCreateRequestContent } from '@tapizlabs/sdk-generated-ts';
+import { DocumentCreateRequestContent } from '@stative/sdk-generated-ts';
 
 const instance: DocumentCreateRequestContent = {
     type,

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Combobox } from "@tapizlabs/ui";
+import { Combobox } from "@stative/ui";
 import type { Subject } from "../../../shared/models/Subject";
 
 interface TemplateSubjectPickerProps {

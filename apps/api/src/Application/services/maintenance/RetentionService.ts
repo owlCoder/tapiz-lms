@@ -9,6 +9,8 @@ import type { IRetentionService, RetentionRunReport } from "../../../Domain/serv
  * - notifications: purged after 12 months by default (reads cascade).
  * - activity_logs: purged after 12 months by default.
  * - audit_logs: purged after 12 months by default (aligned with the other operational logs).
+ * - storage_audit_log: purged after 12 months (no per-university override). Files and their
+ *   records are never purged here.
  * - content_drafts: purged past their own expires_at (7-day TTL set on write).
  * - office_hours_slots: purged 12 months after the slot's start time by default (bookings cascade).
  * - completed practice quiz attempts: only the latest 10 per (student, quiz) are retained;
@@ -90,6 +92,7 @@ export class RetentionService implements IRetentionService {
       notificationsDeleted: 0,
       activityLogsDeleted: 0,
       auditLogsDeleted: 0,
+      storageAuditLogsDeleted: 0,
       draftsDeleted: 0,
       officeHoursSlotsDeleted: 0,
       practiceQuizAttemptsDeleted: 0,
@@ -105,6 +108,7 @@ export class RetentionService implements IRetentionService {
       report.notificationsDeleted = counts.notifications;
       report.activityLogsDeleted = counts.activityLogs;
       report.auditLogsDeleted = counts.auditLogs;
+      report.storageAuditLogsDeleted = counts.storageAuditLogs;
       report.draftsDeleted = counts.expiredDrafts;
       report.officeHoursSlotsDeleted = counts.expiredOfficeHoursSlots;
       report.practiceQuizAttemptsDeleted = counts.practiceQuizAttemptsToDelete;
@@ -133,6 +137,7 @@ export class RetentionService implements IRetentionService {
       && (await drain(() => this.repo.deleteNotificationsBatch(defaults.notifications, BATCH_SIZE), (n) => { report.notificationsDeleted += n; }))
       && (await drain(() => this.repo.deleteActivityLogsBatch(defaults.activityLogs, BATCH_SIZE), (n) => { report.activityLogsDeleted += n; }))
       && (await drain(() => this.repo.deleteAuditLogsBatch(defaults.auditLogs, BATCH_SIZE), (n) => { report.auditLogsDeleted += n; }))
+      && (await drain(() => this.repo.deleteStorageAuditLogsBatch(defaults.auditLogs, BATCH_SIZE), (n) => { report.storageAuditLogsDeleted += n; }))
       && (await drain(() => this.repo.deleteExpiredDraftsBatch(BATCH_SIZE), (n) => { report.draftsDeleted += n; }))
       && (await drain(() => this.repo.deleteExpiredOfficeHoursSlotsBatch(defaults.officeHours, BATCH_SIZE), (n) => { report.officeHoursSlotsDeleted += n; }))
       && (await drain(() => this.repo.deletePracticeQuizAttemptsBatch(defaults.practiceQuizAttemptsKeepCount, BATCH_SIZE), (n) => { report.practiceQuizAttemptsDeleted += n; }))

@@ -18,7 +18,7 @@ All URIs are relative to */api*
 import {
     DepartmentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DepartmentsApi(configuration);
@@ -74,7 +74,7 @@ import {
     DepartmentsApi,
     Configuration,
     DepartmentQuotaUpsertRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DepartmentsApi(configuration);
@@ -133,7 +133,7 @@ const { status, data } = await apiInstance.departmentQuotaUpsert(
 import {
     DepartmentsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DepartmentsApi(configuration);

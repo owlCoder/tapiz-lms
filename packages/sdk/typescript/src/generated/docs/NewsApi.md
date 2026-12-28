@@ -21,7 +21,7 @@ import {
     NewsApi,
     Configuration,
     NewsCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NewsApi(configuration);
@@ -75,7 +75,7 @@ const { status, data } = await apiInstance.newsCreate(
 import {
     NewsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NewsApi(configuration);
@@ -130,7 +130,7 @@ const { status, data } = await apiInstance.newsDelete(
 import {
     NewsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NewsApi(configuration);
@@ -176,7 +176,7 @@ This endpoint does not have any parameters.
 import {
     NewsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NewsApi(configuration);
@@ -221,7 +221,7 @@ import {
     NewsApi,
     Configuration,
     NewsUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new NewsApi(configuration);

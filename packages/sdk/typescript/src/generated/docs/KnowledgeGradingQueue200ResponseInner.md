@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeGradingQueue200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeGradingQueue200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeGradingQueue200ResponseInner = {
     submissionId,

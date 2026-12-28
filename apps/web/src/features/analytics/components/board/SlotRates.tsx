@@ -1,4 +1,4 @@
-import { EmptyState, Grid } from "@tapizlabs/ui";
+import { EmptyState, Grid } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { AttendanceHeatmap } from "../../../../shared/models/AttendanceStats";
 import { dateLocale } from "../../../../utils/date";

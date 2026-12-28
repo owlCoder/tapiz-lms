@@ -352,6 +352,7 @@
     "noSubmissionsHint": "Les résultats apparaissent quand les étudiants rendent le quiz."
   },
   "practical": {
+    "uploadError": "Le fichier n'a pas été envoyé. Veuillez réessayer.",
     "downloadError": "Erreur lors du téléchargement du fichier",
     "allActivities": "Toutes les activités",
     "title": "Activités ({{count}})",

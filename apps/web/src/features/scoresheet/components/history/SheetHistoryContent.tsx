@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { SegmentedTabs } from "@tapizlabs/ui";
+import { SegmentedTabs } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { SheetFull } from "../../../../shared/models/SheetFull";
 import { VersionHistoryContent } from "../VersionHistoryPanel";
 import { ScoreChangeList } from "./ScoreChangeList";
-import { History, Layers } from "@tapizlabs/ui";
+import { History, Layers } from "@stative/ui";
 
 export function SheetHistoryContent({ sheet }: { sheet: SheetFull }) {
   const { t } = useNamespace("scoresheet");

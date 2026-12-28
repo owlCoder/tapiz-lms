@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { CalendarMonth, Database, FileText, HardDrive, Mail, StatusBadge } from "@tapizlabs/ui";
-import type { IntegrationCatalogEntry, IntegrationCatalogProvider } from "@tapizlabs/sdk/integration-catalog";
+import { CalendarMonth, Database, FileText, HardDrive, Mail, StatusBadge } from "@stative/ui";
+import type { IntegrationCatalogEntry, IntegrationCatalogProvider } from "@stative/sdk/integration-catalog";
 import { formatDateTime } from "../../../utils/date";
 
 const icons = { email: Mail, storage: HardDrive, pdf: FileText, excel: Database, calendar: CalendarMonth } as const;

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { EmptyState, FormError, UserCheck } from "@tapizlabs/ui";
+import { EmptyState, FormError, UserCheck } from "@stative/ui";
 import { useSessionRoster } from "../../hooks/useAttendanceQueries";
 import { dateLocale } from "../../../../utils/date";
 import { useApiError } from "../../../../shared/hooks/useApiError";

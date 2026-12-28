@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import { Package, Book, Button, ChevronDown, EmptyState, Plus } from "@tapizlabs/ui";
+import { Package, Book, Button, ChevronDown, EmptyState, Plus } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Subject } from "../../../shared/models/Subject";
 import type { SubjectListPanelProps } from "./SubjectListPanel.types";

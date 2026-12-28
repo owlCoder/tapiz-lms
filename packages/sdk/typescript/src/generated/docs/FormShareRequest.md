@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FormShareRequest } from '@tapizlabs/sdk-generated-ts';
+import { FormShareRequest } from '@stative/sdk-generated-ts';
 
 const instance: FormShareRequest = {
     assistantId,

@@ -1,6 +1,6 @@
-import { StatusBadge } from "@tapizlabs/ui";
+import { StatusBadge } from "@stative/ui";
 import { useTranslation } from "react-i18next";
-import type { CourseHealthSignalStatus } from "@tapizlabs/sdk/course-health";
+import type { CourseHealthSignalStatus } from "@stative/sdk/course-health";
 
 const variants = {
   healthy: "success",

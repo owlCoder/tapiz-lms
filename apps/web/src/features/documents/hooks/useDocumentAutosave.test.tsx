@@ -13,10 +13,10 @@ const update = {
   mockReset() { impl = async () => saved(); calls.length = 0; version = 0; },
   mockImplementation(next: typeof impl) { impl = next; return update; },
 };
-vi.mock("@tapizlabs/sdk/documents", () => ({
+vi.mock("@stative/sdk/documents", () => ({
   documentService: { update: (...args: unknown[]) => { calls.push(args); return impl(...args); } },
 }));
-vi.mock("@tapizlabs/sdk/auth", () => ({ keepTokenFreshForUnload: () => () => {} }));
+vi.mock("@stative/sdk/auth", () => ({ keepTokenFreshForUnload: () => () => {} }));
 
 const draftWith = (text: string) => ({ content: { type: "doc", content: [{ type: "paragraph", text }] } }) as unknown as DocumentDraft;
 

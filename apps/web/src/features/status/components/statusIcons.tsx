@@ -1,4 +1,4 @@
-import { Activity, Calendar, Database, FileText, HardDrive, Mail, Server, Table } from "@tapizlabs/ui";
+import { Activity, Calendar, Database, FileText, HardDrive, Mail, Server, Table } from "@stative/ui";
 import type { ReactNode } from "react";
 import type { SystemStatusComponentKey } from "../models/SystemStatus";
 

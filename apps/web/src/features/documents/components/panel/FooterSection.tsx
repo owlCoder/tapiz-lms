@@ -1,4 +1,4 @@
-import { Button, Checkbox, Input, Select, Trash } from "@tapizlabs/ui";
+import { Button, Checkbox, Input, Select, Trash } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { InspectorSection } from "../../../../shared/components/ui/InspectorSection";
 import type { FooterAlign, FooterConfig, PageNumberFormat } from "../../models/DocumentConfig";

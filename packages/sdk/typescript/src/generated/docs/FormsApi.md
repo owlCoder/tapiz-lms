@@ -35,7 +35,7 @@ import {
     FormsApi,
     Configuration,
     FormCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -89,7 +89,7 @@ const { status, data } = await apiInstance.formCreate(
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -143,7 +143,7 @@ const { status, data } = await apiInstance.formDelete(
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -200,7 +200,7 @@ const { status, data } = await apiInstance.formDeleteResponse(
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -254,7 +254,7 @@ const { status, data } = await apiInstance.formGetForAssistant(
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -308,7 +308,7 @@ const { status, data } = await apiInstance.formGetMyResponse(
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -361,7 +361,7 @@ No authorization required
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -414,7 +414,7 @@ No authorization required
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -468,7 +468,7 @@ const { status, data } = await apiInstance.formGetResponseStats(
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -522,7 +522,7 @@ const { status, data } = await apiInstance.formGetResponses(
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -576,7 +576,7 @@ const { status, data } = await apiInstance.formGetStudentView(
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -622,7 +622,7 @@ This endpoint does not have any parameters.
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -676,7 +676,7 @@ const { status, data } = await apiInstance.formListOpenForSubject(
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -731,7 +731,7 @@ import {
     FormsApi,
     Configuration,
     FormShareRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -789,7 +789,7 @@ import {
     FormsApi,
     Configuration,
     FormSubmitPublicRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -847,7 +847,7 @@ import {
     FormsApi,
     Configuration,
     FormSubmitPublicRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -904,7 +904,7 @@ No authorization required
 import {
     FormsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -962,7 +962,7 @@ import {
     FormsApi,
     Configuration,
     FormUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);
@@ -1020,7 +1020,7 @@ import {
     FormsApi,
     Configuration,
     FormSubmitPublicRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new FormsApi(configuration);

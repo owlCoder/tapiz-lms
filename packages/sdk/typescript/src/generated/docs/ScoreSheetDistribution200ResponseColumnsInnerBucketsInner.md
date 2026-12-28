@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ScoreSheetDistribution200ResponseColumnsInnerBucketsInner } from '@tapizlabs/sdk-generated-ts';
+import { ScoreSheetDistribution200ResponseColumnsInnerBucketsInner } from '@stative/sdk-generated-ts';
 
 const instance: ScoreSheetDistribution200ResponseColumnsInnerBucketsInner = {
     bucketStart,

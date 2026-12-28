@@ -1,4 +1,4 @@
-import { Check, Panel, Progress, StatusBadge } from "@tapizlabs/ui";
+import { Check, Panel, Progress, StatusBadge } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { TypeBadge } from "../../../features/attendance";
 import { dateLocale } from "../../../utils/date";

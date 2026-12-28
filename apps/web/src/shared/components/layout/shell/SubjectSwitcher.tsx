@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from "react";
-import { Check, ChevronDown } from "@tapizlabs/ui";
+import { Check, ChevronDown } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { readSwitcher, setActiveSubjectId, subscribeSwitcher } from "../../../subject-switcher/store";
 import { SearchInput } from "../../shared/SearchInput";

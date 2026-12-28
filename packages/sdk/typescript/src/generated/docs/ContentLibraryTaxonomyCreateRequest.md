@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ContentLibraryTaxonomyCreateRequest } from '@tapizlabs/sdk-generated-ts';
+import { ContentLibraryTaxonomyCreateRequest } from '@stative/sdk-generated-ts';
 
 const instance: ContentLibraryTaxonomyCreateRequest = {
     kind,

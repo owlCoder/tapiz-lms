@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentTemplateGet200ResponsePageConfig } from '@tapizlabs/sdk-generated-ts';
+import { DocumentTemplateGet200ResponsePageConfig } from '@stative/sdk-generated-ts';
 
 const instance: DocumentTemplateGet200ResponsePageConfig = {
     orientation,

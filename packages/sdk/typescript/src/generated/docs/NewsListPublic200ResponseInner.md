@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NewsListPublic200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { NewsListPublic200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: NewsListPublic200ResponseInner = {
     id,

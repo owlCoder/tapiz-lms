@@ -1,4 +1,4 @@
-import { Icons } from "@tapizlabs/ui";
+import { Icons } from "@stative/ui";
 import { useDisclosure } from "../../../../shared/components/layout/shell/useDisclosure";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { NavPreferencesPanel } from "./NavPreferencesPanel";

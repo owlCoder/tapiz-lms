@@ -28,7 +28,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DataQualityExceptionList200ResponseDataInner } from '@tapizlabs/sdk-generated-ts';
+import { DataQualityExceptionList200ResponseDataInner } from '@stative/sdk-generated-ts';
 
 const instance: DataQualityExceptionList200ResponseDataInner = {
     id,

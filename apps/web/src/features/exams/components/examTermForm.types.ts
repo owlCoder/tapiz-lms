@@ -1,4 +1,4 @@
-import type { CompareOp } from "@tapizlabs/sdk/exams";
+import type { CompareOp } from "@stative/sdk/exams";
 
 /** Row being edited - ids and threshold stay unset until the teacher fills them in. */
 export interface EditableCondition {

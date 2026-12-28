@@ -7,7 +7,7 @@ import { DetailModal } from "../../features/forms";
 import { ResponsesTable } from "../../features/forms";
 import { ResponsesStats } from "../../features/forms";
 import { PublicFormLoading, PublicFormUnavailable } from "../../features/forms";
-import { Table, Surface, EmptyState } from "@tapizlabs/ui";
+import { Table, Surface, EmptyState } from "@stative/ui";
 import { LmsMark } from "../../shared/components/ui/LmsMark";
 import { PublicPageShell } from "../../shared/components/ui/PublicPageShell";
 import { InspectorSection } from "../../shared/components/ui/InspectorSection";

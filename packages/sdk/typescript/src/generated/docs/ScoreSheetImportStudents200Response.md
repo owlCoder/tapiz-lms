@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ScoreSheetImportStudents200Response } from '@tapizlabs/sdk-generated-ts';
+import { ScoreSheetImportStudents200Response } from '@stative/sdk-generated-ts';
 
 const instance: ScoreSheetImportStudents200Response = {
     added,

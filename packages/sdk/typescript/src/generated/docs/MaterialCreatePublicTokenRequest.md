@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MaterialCreatePublicTokenRequest } from '@tapizlabs/sdk-generated-ts';
+import { MaterialCreatePublicTokenRequest } from '@stative/sdk-generated-ts';
 
 const instance: MaterialCreatePublicTokenRequest = {
     expiresAt,

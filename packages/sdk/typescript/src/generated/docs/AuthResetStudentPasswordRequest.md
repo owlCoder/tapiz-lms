@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthResetStudentPasswordRequest } from '@tapizlabs/sdk-generated-ts';
+import { AuthResetStudentPasswordRequest } from '@stative/sdk-generated-ts';
 
 const instance: AuthResetStudentPasswordRequest = {
     studentId,

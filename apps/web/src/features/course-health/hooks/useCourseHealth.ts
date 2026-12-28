@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { courseHealthService } from "@tapizlabs/sdk/course-health";
+import { courseHealthService } from "@stative/sdk/course-health";
 
 export function useCourseHealth(subjectId: number | null) {
   return useQuery({

@@ -1,6 +1,6 @@
-import { Button, RefreshCw, Switch } from "@tapizlabs/ui";
+import { Button, RefreshCw, Switch } from "@stative/ui";
 import { useTranslation } from "react-i18next";
-import type { SubjectTemplateCopyOptions, SubjectTemplatePreview } from "@tapizlabs/sdk/subjects";
+import type { SubjectTemplateCopyOptions, SubjectTemplatePreview } from "@stative/sdk/subjects";
 
 interface TemplateCopyOptionsProps {
   options: Required<SubjectTemplateCopyOptions>;

@@ -26,6 +26,8 @@ export interface ParsedArchive {
   payload: TapizArchivePayload;
 }
 
+const STORAGE_IS_FULL: readonly MessageCode[] = [MessageCode.STORAGE_LIMIT_REACHED, MessageCode.STORAGE_QUOTA_EXCEEDED];
+
 /**
  * Reads and writes `.tapizdoc` / `.tapizdeck` archives.
  *
@@ -39,6 +41,11 @@ export class TapizTransferService {
     private readonly images: InlineImageService,
     private readonly logger: ILogger,
   ) {}
+
+  /** An archive that silently lost its pictures would look complete, so it is not built at all. */
+  blockedByStorage(imageFileIds: string[]): boolean {
+    return imageFileIds.length > 0 && this.images.disabled;
+  }
 
   /**
    * Packs content plus its images into an archive.
@@ -158,14 +165,17 @@ export class TapizTransferService {
      * by naming its entry `media/<uuid>`.
      *
      * The re-upload filename needs a real extension, not the bare `media/<uuid>` entry name: the
-     * storage service's file-type gate (`extensionOf`/`checkDeclaredType` in
-     * `tapiz-services/storage`) decides allow/reject from the FILENAME's extension, not the
-     * multipart part's declared Content-Type — an extension-less filename was silently rejected
-     * (415 FILE_TYPE_NOT_ALLOWED) on every archive import, dropping every image without surfacing an
+     * file storage's file-type rule (`isAllowedFile`) checks the bytes against the FILENAME's
+     * extension — an extension-less filename was silently refused on every archive import,
+     * dropping every image without surfacing an
      * error to the user (the "skipped media entry" path below is designed to tolerate a genuinely
      * corrupt/oversized entry, so it swallowed this too). Sniffing here, before the upload call, is
      * what lets the filename carry the extension the gate needs.
      */
+    if (this.images.disabled && Object.keys(entries).some((name) => fileIdFromEntry(name))) {
+      return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+    }
+
     const idMap = new Map<string, string>();
     let mediaCount = 0;
     for (const [entryName, bytes] of Object.entries(entries)) {
@@ -190,8 +200,10 @@ export class TapizTransferService {
         buffer,
       });
       // A rejected image (too large, storage error) must not abort the whole import; the
-      // reference is simply left unmapped and drops out below.
+      // reference is simply left unmapped and drops out below. A full bucket or quota does abort:
+      // every following image would be lost the same way.
       if (uploaded.ok) idMap.set(originalId, uploaded.value.fileId);
+      else if (STORAGE_IS_FULL.includes(uploaded.error.code)) return ErrCode(uploaded.error.code);
       else this.logger.warn("[TapizTransferService.import] skipped media entry", { entryName });
     }
 

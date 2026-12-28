@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AuthListActiveSessions200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { AuthListActiveSessions200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: AuthListActiveSessions200ResponseInner = {
     id,

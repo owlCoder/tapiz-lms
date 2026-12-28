@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, InfoBanner, X, Maximize } from "@tapizlabs/ui";
+import { Button, InfoBanner, X, Maximize } from "@stative/ui";
 
 interface AttemptLockdownBannerProps {
   isFullscreen: boolean;

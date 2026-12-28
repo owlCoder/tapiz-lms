@@ -1,6 +1,6 @@
-import { Bell, FormError, Select, Switch } from "@tapizlabs/ui";
+import { Bell, FormError, Select, Switch } from "@stative/ui";
 // The same list the API validates against, so a new cadence surfaces here by rebuilding the SDK.
-import { DIGEST_CADENCES, type DigestCadence } from "@tapizlabs/sdk/auth";
+import { DIGEST_CADENCES, type DigestCadence } from "@stative/sdk/auth";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useAuth } from "../../../auth";

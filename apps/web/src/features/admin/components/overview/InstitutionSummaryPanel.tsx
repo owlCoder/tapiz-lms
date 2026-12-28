@@ -1,4 +1,4 @@
-import { EmptyState, Panel, University } from "@tapizlabs/ui";
+import { EmptyState, Panel, University } from "@stative/ui";
 import { Link } from "react-router-dom";
 import { adminRoutes } from "../../../../app/routing/routeCatalog";
 import { useNamespace } from "../../../../i18n/useNamespace";

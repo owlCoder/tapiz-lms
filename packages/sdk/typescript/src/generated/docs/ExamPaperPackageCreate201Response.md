@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExamPaperPackageCreate201Response } from '@tapizlabs/sdk-generated-ts';
+import { ExamPaperPackageCreate201Response } from '@stative/sdk-generated-ts';
 
 const instance: ExamPaperPackageCreate201Response = {
     id,

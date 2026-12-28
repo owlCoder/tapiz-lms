@@ -1,5 +1,5 @@
 {
-  "name": "@tapizlabs/sdk",
+  "name": "@stative/sdk",
   "version": "0.1.27",
   "type": "module",
   "private": false,
@@ -86,10 +86,6 @@
     "./knowledge": {
       "types": "./dist/resources/knowledge/index.d.ts",
       "import": "./dist/resources/knowledge/index.js"
-    },
-    "./mailbox": {
-      "types": "./dist/resources/mailbox/index.d.ts",
-      "import": "./dist/resources/mailbox/index.js"
     },
     "./materials": {
       "types": "./dist/resources/materials/index.d.ts",
@@ -178,10 +174,6 @@
     "./storage": {
       "types": "./dist/resources/storage/index.d.ts",
       "import": "./dist/resources/storage/index.js"
-    },
-    "./storage-settings": {
-      "types": "./dist/resources/storageSettings/index.d.ts",
-      "import": "./dist/resources/storageSettings/index.js"
     },
     "./students": {
       "types": "./dist/resources/students/index.d.ts",

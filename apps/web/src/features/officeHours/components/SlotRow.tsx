@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { StatusBadge } from "@tapizlabs/ui";
-import type { SlotDto } from "@tapizlabs/sdk/office-hours";
+import { StatusBadge } from "@stative/ui";
+import type { SlotDto } from "@stative/sdk/office-hours";
 import { dateLocale, formatTime } from "../../../utils/date";
 
 interface SlotRowProps {

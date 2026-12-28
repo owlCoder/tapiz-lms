@@ -9,7 +9,7 @@ the **same managed database** (TiDB), so a switch moves API traffic only; no dat
 is copied. The
 web application always calls whichever runtime is currently authoritative via
 the `LMS_API_BASE_URL`/`VITE_TAPIZ_REST_API_URL` values set for that season —
-never a hardcoded `api.tapiz.site` assumption in new code (see `CRONS.md`).
+never a hardcoded `api.tapizlms.stative.nl` assumption in new code (see `CRONS.md`).
 This stack runs **no database and no Valkey**: it takes the values Vercel uses
 (`DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`, `DB_SSL=true` and the
 service CA in `DB_SSL_CA`; TLS is mandatory for any non-local host), and VPS and
@@ -97,7 +97,7 @@ This stack never connects to the former PostgreSQL host.
 
 ## What remains external initially
 
-Mail, storage, PDF/Excel, mailbox and telemetry are independent service
+Mail, storage and PDF/Excel are independent service
 boundaries. Moving them is not required to remove the LMS API from Vercel and
 should be handled one service at a time after the core cutover is stable. Ably
 has been fully removed from this codebase (not just made optional) — there is

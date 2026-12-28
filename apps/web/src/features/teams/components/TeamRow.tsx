@@ -1,4 +1,4 @@
-import type { Team } from "@tapizlabs/sdk/teams";
+import type { Team } from "@stative/sdk/teams";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface TeamRowProps {

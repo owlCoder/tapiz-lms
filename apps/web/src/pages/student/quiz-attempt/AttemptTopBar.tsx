@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { Button } from "@stative/ui";
+import * as Icon from "@stative/ui";
 import { formatCountdown } from "./quizAttemptUtils";
 
 interface AttemptTopBarProps {

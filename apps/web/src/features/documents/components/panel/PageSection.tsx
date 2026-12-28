@@ -1,4 +1,4 @@
-import { Select } from "@tapizlabs/ui";
+import { Select } from "@stative/ui";
 import { useTranslation } from "react-i18next";
 import { InspectorSection } from "../../../../shared/components/ui/InspectorSection";
 import type { PageConfig, PageMargin, PageOrientation, PageSize } from "../../models/DocumentConfig";

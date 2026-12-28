@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { practicalService } from "@tapizlabs/sdk/knowledge";
-import { ActionMenu, Button, Edit, Ellipsis, StatusBadge, Trash } from "@tapizlabs/ui";
+import { practicalService } from "@stative/sdk/knowledge";
+import { ActionMenu, Button, Edit, Ellipsis, StatusBadge, Trash } from "@stative/ui";
 import { DetailPane } from "../../../../shared/components/ui/DetailPane";
 import { InspectorSection } from "../../../../shared/components/ui/InspectorSection";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";

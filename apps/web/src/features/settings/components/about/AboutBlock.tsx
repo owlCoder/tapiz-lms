@@ -1,4 +1,4 @@
-import { FileText, Globe, Info, Mail, Server } from "@tapizlabs/ui";
+import { FileText, Globe, Info, Mail, Server } from "@stative/ui";
 import { BRAND } from "../../../../config/brand";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { MakerLine } from "../../../../shared/components/ui/MakerLine";

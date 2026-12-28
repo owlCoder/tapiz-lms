@@ -1,5 +1,5 @@
 import { useQueries } from "@tanstack/react-query";
-import { attendanceService, sessionService } from "@tapizlabs/sdk/attendance";
+import { attendanceService, sessionService } from "@stative/sdk/attendance";
 import { qk } from "../../../shared/queryKeys";
 
 const POLL_MS = 60 * 1000;

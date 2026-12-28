@@ -1,11 +1,13 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { materialService } from "@tapizlabs/sdk/materials";
-import type { SyllabusWeek } from "@tapizlabs/sdk/syllabus";
-import { Button, Download, Edit, Layers, Trash } from "@tapizlabs/ui";
+import { materialService } from "@stative/sdk/materials";
+import type { SyllabusWeek } from "@stative/sdk/syllabus";
+import { Button, Download, Edit, Layers, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useToast } from "../../../shared/hooks/useToast";
+import { useFileStorageOff } from "../../../shared/hooks/useFileStorageOff";
+import { FileStorageNotice } from "../../../shared/components/shared/FileStorageNotice";
 import { qk } from "../../../shared/queryKeys";
 
 interface SyllabusWeekListProps {
@@ -29,6 +31,8 @@ export function SyllabusWeekList({ subjectId, weeks, onEdit, onDelete }: Syllabu
     enabled: weeks.some((w) => w.materialIds.length > 0),
   });
   const materialById = useMemo(() => new Map(materials.map((material) => [material.id, material])), [materials]);
+  const storageOff = useFileStorageOff();
+  const hasFiles = weeks.some((week) => week.materialIds.some((id) => materialById.get(id)?.attachments.length));
 
   const download = async (attachmentId: number) => {
     try {
@@ -40,6 +44,8 @@ export function SyllabusWeekList({ subjectId, weeks, onEdit, onDelete }: Syllabu
   };
 
   return (
+    <>
+    {hasFiles && <FileStorageNotice className="m-3" />}
     <ol>
       {weeks.map((week) => (
         <li key={week.id} className="flex items-start gap-3 border-t border-(--tapiz-card-border) px-4 py-3 first:border-t-0">
@@ -56,7 +62,7 @@ export function SyllabusWeekList({ subjectId, weeks, onEdit, onDelete }: Syllabu
                     return <span key={id} className={CHIP}><Layers size={12} className="shrink-0" /><span className="truncate">{material.title}</span></span>;
                   }
                   return material.attachments.map((attachment) => (
-                    <button key={attachment.id} type="button" onClick={() => void download(attachment.id)} className={`${CHIP} min-h-8 cursor-pointer hover:text-txt-1`}>
+                    <button key={attachment.id} type="button" disabled={storageOff} onClick={() => void download(attachment.id)} className={`${CHIP} min-h-8 cursor-pointer hover:text-txt-1 disabled:cursor-not-allowed disabled:opacity-50`}>
                       <Download size={12} className="shrink-0" /><span className="truncate">{material.title}</span>
                     </button>
                   ));
@@ -73,5 +79,6 @@ export function SyllabusWeekList({ subjectId, weeks, onEdit, onDelete }: Syllabu
         </li>
       ))}
     </ol>
+    </>
   );
 }

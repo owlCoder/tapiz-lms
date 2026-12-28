@@ -12,7 +12,7 @@ import { columnStats } from "./columnStats";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { EmptyState, Surface, Table } from "@tapizlabs/ui";
+import { EmptyState, Surface, Table } from "@stative/ui";
 
 const ROW_HEIGHT = 30;
 const OVERSCAN = 10;

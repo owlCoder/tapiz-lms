@@ -10,7 +10,7 @@ import { formService } from "../../../features/forms";
 import { Form } from "../../../features/forms";
 import { useToast } from "../../../shared/hooks/useToast";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
-import { Button, Plus } from "@tapizlabs/ui";
+import { Button, Plus } from "@stative/ui";
 import { FormWorkspace } from "../../../features/forms";
 
 export default function FormsPage() {

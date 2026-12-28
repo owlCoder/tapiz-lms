@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ScoreSheetCopyColumnsRequest } from '@tapizlabs/sdk-generated-ts';
+import { ScoreSheetCopyColumnsRequest } from '@stative/sdk-generated-ts';
 
 const instance: ScoreSheetCopyColumnsRequest = {
     sourceSheetId,

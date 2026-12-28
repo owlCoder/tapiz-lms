@@ -1,13 +1,13 @@
 // The selected form: its responses, their statistics and everything that can be done with it.
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Edit, Eye, EyeOff, StatusBadge, Trash, Users } from "@tapizlabs/ui";
+import { Button, Edit, Eye, EyeOff, StatusBadge, Trash, Users } from "@stative/ui";
 import { DetailPane } from "../../../shared/components/ui/DetailPane";
 import { InspectorSection } from "../../../shared/components/ui/InspectorSection";
 import { dateLocale } from "../../../utils/date";
 import { Form } from "../models/Form";
 import { FormResponsesData } from "../models/FormResponsesData";
-import { formService } from "@tapizlabs/sdk/forms";
+import { formService } from "@stative/sdk/forms";
 import { useAuth } from "../../../features/auth";
 import { exportFormResponsesExcel, exportFormResponsesPdf } from "../hooks/useFormExport";
 import { useToast } from "../../../shared/hooks/useToast";

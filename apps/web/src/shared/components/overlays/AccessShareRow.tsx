@@ -1,4 +1,4 @@
-import { Avatar, Button, X } from "@tapizlabs/ui";
+import { Avatar, Button, X } from "@stative/ui";
 import type { AccessShare } from "./accessShare.types";
 
 interface AccessShareRowProps {

@@ -1,4 +1,4 @@
-import { BaseModal, Button, FormError, Select, Users, X } from "@tapizlabs/ui";
+import { BaseModal, Button, FormError, Select, Users, X } from "@stative/ui";
 import { PageLoadingState } from "../ui/skeleton/PageLoadingState";
 import { AccessShareRow } from "./AccessShareRow";
 import type { AccessShare, AccessShareLabels } from "./accessShare.types";

@@ -3,20 +3,14 @@ import "dotenv/config";
 import type { IncomingMessage, ServerResponse } from "http";
 import { Readable } from "stream";
 import type { Hono } from "hono";
-import { bootstrapTelemetry, reportBootFailure } from "../src/Infrastructure/logging/bootstrapTelemetry";
-
-// Start telemetry before the application module is touched. `../src/app` is loaded
-// lazily below rather than with a static import so that a top-level throw during its
-// evaluation (e.g. a missing required env var in shared/config.ts) is catchable here
-// instead of killing this module too — that failure mode is why the API could return
-// 500 on every route without a single event reaching Sentinel.
-void bootstrapTelemetry();
 
 export const config = {
   runtime: "nodejs",
   api: { bodyParser: false },
 };
 
+// `../src/app` is loaded lazily so that a throw while it is evaluated (e.g. a missing required env
+// var in shared/config.ts) is caught here and logged, instead of killing this module too.
 let appPromise: Promise<Hono> | null = null;
 
 /** Loads the Hono app once per instance. Rejections are handled by the caller. */
@@ -25,11 +19,7 @@ function loadApp(): Promise<Hono> {
   return appPromise;
 }
 
-/**
- * A boot crash repeats on every cold start, so an unguarded capture would flood
- * Sentinel with one duplicate per invocation. Report the first occurrence per
- * instance; the SDK's own fingerprinting groups whatever still gets through.
- */
+/** A boot crash repeats on every request, so it is logged once per instance. */
 let bootFailureReported = false;
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
@@ -43,9 +33,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     if (!bootFailureReported) {
       bootFailureReported = true;
-      await reportBootFailure(error, {
-        context: { route: req.url ?? "unknown", method: req.method ?? "unknown", status: 503 },
-      });
+      console.error(`[boot] ${req.method ?? "?"} ${req.url ?? "?"}: the application failed to load`, error);
     }
 
     res.writeHead(503, { "content-type": "application/json; charset=utf-8" });

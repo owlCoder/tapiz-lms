@@ -9,7 +9,7 @@ interface Options<T> {
   upload: (file: File) => Promise<T>;
   /** Called with the newly created item, so the caller can open it in the editor. */
   onImported: (created: T) => void;
-  onError: () => void;
+  onError: (error: unknown) => void;
 }
 
 interface UseArchiveImportResult {
@@ -46,8 +46,8 @@ export function useArchiveImport<T>({ upload, onImported, onError }: Options<T>)
     setImporting(true);
     try {
       onImported(await upload(file));
-    } catch {
-      onError();
+    } catch (error) {
+      onError(error);
     } finally {
       inFlightRef.current = false;
       setImporting(false);

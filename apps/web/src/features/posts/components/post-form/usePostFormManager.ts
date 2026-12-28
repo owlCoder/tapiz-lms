@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { postService } from "@tapizlabs/sdk/posts";
-import { draftService } from "@tapizlabs/sdk/posts";
+import { postService } from "@stative/sdk/posts";
+import { draftService } from "@stative/sdk/posts";
 import { usePostDraftAutosave } from "../../hooks/usePostDraftAutosave";
+import { useStorageErrorText } from "../../../../shared/hooks/useStorageErrorText";
 import { ALLOWED_MIME_TYPES } from "./constants";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../../utils/date";
 import type { PostFormManager, PostFormProps } from "./types";
@@ -17,6 +18,7 @@ export function usePostFormManager({
 }: Pick<PostFormProps, "subjectId" | "post" | "onDone" | "invalidateKey">): PostFormManager {
   const { t } = useTranslation("subjects");
   const queryClient = useQueryClient();
+  const storageErrorText = useStorageErrorText();
   const isEdit = post != null;
 
   const [title, setTitle] = useState(post?.title ?? "");
@@ -97,7 +99,7 @@ export function usePostFormManager({
       queryClient.invalidateQueries({ queryKey: invalidateKey });
       onDone();
     },
-    onError: (e: Error) => setError(e.message),
+    onError: async (e: Error) => setError(await storageErrorText(e, e.message)),
   });
 
   const handleFilesSelected = async (files: FileList) => {
@@ -116,8 +118,8 @@ export function usePostFormManager({
         const uploadRes = await postService.uploadAttachment(post.id, file);
         setAttachments((prev) => [...prev, uploadRes.data]);
         queryClient.invalidateQueries({ queryKey: invalidateKey });
-      } catch {
-        setError(t("posts.uploadError"));
+      } catch (e) {
+        setError(await storageErrorText(e, t("posts.uploadError")));
       } finally {
         setUploadingFile(false);
       }
@@ -145,8 +147,8 @@ export function usePostFormManager({
     try {
       const urlRes = await postService.getDownloadUrl(attachmentId);
       if (urlRes.data?.url) window.open(urlRes.data.url, "_blank", "noopener");
-    } catch {
-      setError(t("posts.downloadError"));
+    } catch (e) {
+      setError(await storageErrorText(e, t("posts.downloadError")));
     }
   };
 

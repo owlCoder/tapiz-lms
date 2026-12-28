@@ -11,7 +11,6 @@ function getIntEnv(name: string, fallback: number, min = 1): number {
 }
 
 export const MAIL_SERVICE_URL = process.env.MAIL_SERVICE_URL ?? "";
-export const STORAGE_SERVICE_URL = process.env.STORAGE_SERVICE_URL ?? "";
 export const PDF_SERVICE_URL = process.env.PDF_SERVICE_URL ?? "";
 export const EXCEL_SERVICE_URL = process.env.EXCEL_SERVICE_URL ?? "";
 export const INTEGRATION_HEALTH_TIMEOUT_MS = getIntEnv("INTEGRATION_HEALTH_TIMEOUT_MS", 2_000, 100);

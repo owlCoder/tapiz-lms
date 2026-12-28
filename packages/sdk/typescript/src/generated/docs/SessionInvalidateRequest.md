@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SessionInvalidateRequest } from '@tapizlabs/sdk-generated-ts';
+import { SessionInvalidateRequest } from '@stative/sdk-generated-ts';
 
 const instance: SessionInvalidateRequest = {
     sessionId,

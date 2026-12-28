@@ -5,7 +5,7 @@ import {
   type MutableRefObject,
   type SetStateAction,
 } from "react";
-import { DECK_CANVAS_WIDTH, DECK_CANVAS_HEIGHT } from "@tapizlabs/sdk/contracts";
+import { DECK_CANVAS_WIDTH, DECK_CANVAS_HEIGHT } from "@stative/sdk/contracts";
 import type { DeckDraft } from "../../hooks";
 import type { ShapeKind, SlideElement } from "../../models";
 import { newId } from "../../models/geometry";

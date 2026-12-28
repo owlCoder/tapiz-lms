@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { adminService } from "@tapizlabs/sdk/admin";
+import { adminService } from "@stative/sdk/admin";
 import { mapWithConcurrency } from "../../../utils/concurrency";
 import type { Faculty } from "../components/institutions/facultyTypes";
 import type { University } from "../components/institutions/universityTypes";

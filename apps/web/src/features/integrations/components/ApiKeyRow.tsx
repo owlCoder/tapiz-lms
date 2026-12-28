@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Ban, Button, Key, StatusBadge } from "@tapizlabs/ui";
-import type { ApiKey } from "@tapizlabs/sdk/api-keys";
+import { Ban, Button, Key, StatusBadge } from "@stative/ui";
+import type { ApiKey } from "@stative/sdk/api-keys";
 import { formatDate } from "../../../utils/date";
 
 interface ApiKeyRowProps {

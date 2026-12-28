@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Badge, Search, University } from "@tapizlabs/ui";
+import { Badge, Search, University } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockAdminFaculties } from "../../models/mockAdminInstitutions";
 

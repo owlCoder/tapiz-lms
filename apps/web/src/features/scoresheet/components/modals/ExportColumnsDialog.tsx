@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { BaseModal, Button, Download, FieldLabel, Pdf, Switch, X } from "@tapizlabs/ui";
+import { BaseModal, Button, Download, FieldLabel, Pdf, Switch, X } from "@stative/ui";
 import { CheckMark } from "../../../../shared/components/ui/CheckMark";
 import { Column } from "../../../../shared/models/Column";
 

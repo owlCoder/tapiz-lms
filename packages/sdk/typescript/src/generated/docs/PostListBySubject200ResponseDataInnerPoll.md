@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PostListBySubject200ResponseDataInnerPoll } from '@tapizlabs/sdk-generated-ts';
+import { PostListBySubject200ResponseDataInnerPoll } from '@stative/sdk-generated-ts';
 
 const instance: PostListBySubject200ResponseDataInnerPoll = {
     closesAt,

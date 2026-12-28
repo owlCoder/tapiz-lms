@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
-import type { Team } from "@tapizlabs/sdk/teams";
-import { BaseModal, Button, Check, EmptyState, FormError, Input, Plus, Table, UserPlus, X } from "@tapizlabs/ui";
+import type { Team } from "@stative/sdk/teams";
+import { BaseModal, Button, Check, EmptyState, FormError, Input, Plus, Table, UserPlus, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { NewScoreColumnForm, useScoreColumnOptions } from "../../scoresheet";

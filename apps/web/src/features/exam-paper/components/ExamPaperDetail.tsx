@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, Check, StatusBadge } from "@tapizlabs/ui";
+import { Button, Check, StatusBadge } from "@stative/ui";
 import { DetailPane } from "../../../shared/components/ui/DetailPane";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import { useToast } from "../../../shared/hooks/useToast";

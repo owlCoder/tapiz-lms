@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FmCreateDepartmentRequest } from '@tapizlabs/sdk-generated-ts';
+import { FmCreateDepartmentRequest } from '@stative/sdk-generated-ts';
 
 const instance: FmCreateDepartmentRequest = {
     name,

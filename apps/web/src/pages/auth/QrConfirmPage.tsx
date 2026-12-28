@@ -1,7 +1,7 @@
 import { PageLoadingState } from "@/shared/components/ui/skeleton/PageLoadingState";
 import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
-import { authService } from "@tapizlabs/sdk/auth";
+import { authService } from "@stative/sdk/auth";
 import { useNamespace } from "../../i18n/useNamespace";
 import { PoweredBy } from "../../shared/components/ui/PoweredBy";
 import { getApiErrorCode } from "../../shared/hooks/useApiError";

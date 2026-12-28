@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronDown } from "@tapizlabs/ui";
+import { ChevronDown } from "@stative/ui";
 import { ReleaseCard } from "./ReleaseCard";
 import type { ReleaseTimelineProps } from "./types";
 

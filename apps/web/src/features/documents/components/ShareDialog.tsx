@@ -5,7 +5,7 @@ import { AccessShareDialog } from "../../../shared/components/overlays/AccessSha
 import { useToast } from "../../../shared/hooks/useToast";
 import type { SharePermission } from "../models/DocumentDto";
 import type { DocumentShareListItem } from "../models/DocumentDto";
-import { documentService } from "@tapizlabs/sdk/documents";
+import { documentService } from "@stative/sdk/documents";
 
 interface Props {
   open: boolean;

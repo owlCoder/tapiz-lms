@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SisConflictList200ResponseInner } from '@tapizlabs/sdk-generated-ts';
+import { SisConflictList200ResponseInner } from '@stative/sdk-generated-ts';
 
 const instance: SisConflictList200ResponseInner = {
     id,

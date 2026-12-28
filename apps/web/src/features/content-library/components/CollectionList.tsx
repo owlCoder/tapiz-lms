@@ -1,5 +1,5 @@
-import type { ContentCollection } from "@tapizlabs/sdk/content-library";
-import { Search, StatusBadge } from "@tapizlabs/ui";
+import type { ContentCollection } from "@stative/sdk/content-library";
+import { Search, StatusBadge } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface CollectionListProps {

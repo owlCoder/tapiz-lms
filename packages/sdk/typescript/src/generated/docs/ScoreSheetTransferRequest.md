@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ScoreSheetTransferRequest } from '@tapizlabs/sdk-generated-ts';
+import { ScoreSheetTransferRequest } from '@stative/sdk-generated-ts';
 
 const instance: ScoreSheetTransferRequest = {
     sourceSheetId,

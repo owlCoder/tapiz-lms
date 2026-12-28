@@ -1,7 +1,7 @@
 import type { AppRepositories } from "./repositories";
 import type { Db } from "../db/index";
 import { HttpEmailService }              from "../email/HttpEmailService";
-import { HttpFileStorageService }        from "../storage/HttpFileStorageService";
+import { buildStorageServices }          from "./services/buildStorageServices";
 import { SubjectScopeResolver }          from "../storage/SubjectScopeResolver";
 import { getAppLogger }                  from "../logging/appLogger";
 import type { ILogger }                  from "../../Domain/ports/ILogger";
@@ -67,8 +67,6 @@ import type { InlineImageService } from "../../Application/services/media/Inline
 import type { TapizTransferService } from "../../Application/services/transfer/TapizTransferService";
 import type { IDeckFolderService } from "../../Domain/services/decks/IDeckFolderService";
 import { buildInfraServices, type InfraServices } from "./services/buildInfraServices";
-import type { IMailboxServiceClient } from "../../Domain/ports/IMailboxServiceClient";
-import { HttpMailboxServiceClient } from "../mailbox/HttpMailboxServiceClient";
 import { buildPlanningServices, type PlanningServices } from "./services/buildPlanningServices";
 import { buildCalendarServices, type CalendarServices } from "./services/buildCalendarServices";
 import { buildContentLibraryServices, type ContentLibraryServices } from "./services/buildContentLibraryServices";
@@ -148,7 +146,6 @@ export interface AppServices extends PlanningServices, CalendarServices, Content
   /** Shared by Decks and Docs — inline image upload / signed-URL resolution. */
   inlineImageService:      InlineImageService;
   tapizTransferService:    TapizTransferService;
-  mailboxClient:           IMailboxServiceClient;
   apiContractService:      IApiContractService;
   dataQualityService:      IDataQualityService;
   dataQualityRemediationService: IDataQualityRemediationService;
@@ -163,25 +160,18 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     baseUrl: process.env.MAIL_SERVICE_URL    ?? "",
     secret:  process.env.MAIL_SERVICE_SECRET ?? "",
   });
-  const storageService = new HttpFileStorageService({
-    baseUrl: process.env.STORAGE_SERVICE_URL    ?? "",
-    secret:  process.env.STORAGE_SERVICE_SECRET ?? "",
-  });
-  const mailboxClient = new HttpMailboxServiceClient({
-    baseUrl: process.env.MAILBOX_SERVICE_URL    ?? "",
-    secret:  process.env.MAILBOX_SERVICE_SECRET ?? "",
-  });
+  const { fileStorage, objectStore, storageAdminService } = buildStorageServices(r, logger);
   const auth = buildAuthServices(r, logger, emailService);
   const scopeResolver = new SubjectScopeResolver(db);
-  const subject = buildSubjectServices(r, scopeResolver, logger);
+  const subject = buildSubjectServices(r, scopeResolver, fileStorage, storageAdminService);
   const academic = buildAcademicServices(r, logger, emailService);
-  const content = buildContentServices(r, logger, storageService, scopeResolver);
+  const content = buildContentServices(r, logger, fileStorage, scopeResolver);
   const { subjectTemplateService } = buildSubjectTemplateServices(subject.subjectService, r.subjectTemplateRepo);
-  const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService, scopeResolver);
+  const knowledge = buildKnowledgeServices(r, logger, fileStorage, content.activityLogService, scopeResolver);
   const admin = buildAdminServices(r, logger, emailService);
-  const documents = buildDocumentServices(r, logger, storageService, scopeResolver);
-  const decks = buildDeckServices(r, logger, storageService, scopeResolver);
-  const infra = buildInfraServices(r, logger, admin.reportService, emailService, db);
+  const documents = buildDocumentServices(r, logger, fileStorage, scopeResolver);
+  const decks = buildDeckServices(r, logger, fileStorage, scopeResolver);
+  const infra = buildInfraServices(r, logger, admin.reportService, emailService, db, { fileStorage, objectStore, storageAdminService });
   const apiUsageCounters = new ApiUsageCounterStore();
   const studentApprovalService = new StudentApprovalService(r.studentRepo, content.auditService);
 
@@ -199,7 +189,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...documents,
     ...decks,
     ...infra,
-    mailboxClient,
     ...buildPlanningServices(r),
     ...buildCalendarServices(r),
     ...buildContentLibraryServices(r),

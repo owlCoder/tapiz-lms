@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FormResponseStatsDto } from "../../../models/FormResponseStats";
-import { formService } from "@tapizlabs/sdk/forms";
+import { formService } from "@stative/sdk/forms";
 
 export function useFormResponseStats(formId: number) {
   const [stats, setStats] = useState<FormResponseStatsDto | null>(null);

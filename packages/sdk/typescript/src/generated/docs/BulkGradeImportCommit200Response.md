@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { BulkGradeImportCommit200Response } from '@tapizlabs/sdk-generated-ts';
+import { BulkGradeImportCommit200Response } from '@stative/sdk-generated-ts';
 
 const instance: BulkGradeImportCommit200Response = {
     applied,

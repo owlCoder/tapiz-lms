@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { OfficeHoursBookSlotRequest } from '@tapizlabs/sdk-generated-ts';
+import { OfficeHoursBookSlotRequest } from '@stative/sdk-generated-ts';
 
 const instance: OfficeHoursBookSlotRequest = {
     note,

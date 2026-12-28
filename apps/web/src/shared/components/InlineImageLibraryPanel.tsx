@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, ConfirmDialog, EmptyState, Input } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
-import type { InlineImageLibraryItemDto } from "@tapizlabs/sdk/contracts";
+import { BaseModal, Button, ConfirmDialog, EmptyState, Input } from "@stative/ui";
+import * as Icon from "@stative/ui";
+import type { InlineImageLibraryItemDto } from "@stative/sdk/contracts";
+import { useFileStorageOff } from "../hooks/useFileStorageOff";
+import { FileStorageNotice } from "./shared/FileStorageNotice";
 
 interface InlineImageLibraryPanelProps {
   isOpen: boolean;
@@ -55,6 +57,7 @@ export function InlineImageLibraryPanel({
   onClose,
 }: InlineImageLibraryPanelProps) {
   const { t } = useTranslation("common");
+  const storageOff = useFileStorageOff();
   const [items, setItems] = useState<InlineImageLibraryItemDto[]>([]);
   const [urls, setUrls] = useState<Record<string, string>>({});
   const [search, setSearch] = useState("");
@@ -82,10 +85,10 @@ export function InlineImageLibraryPanel({
 
   /* eslint-disable react-hooks/set-state-in-effect -- opening the remote library starts one bounded load. */
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || storageOff) return;
     setSearch("");
     void reload();
-  }, [isOpen, reload]);
+  }, [isOpen, reload, storageOff]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
@@ -154,7 +157,7 @@ export function InlineImageLibraryPanel({
         closeLabel={t("common.close")}
         size="xl"
         xShown
-        footer={canEdit ? (
+        footer={canEdit && !storageOff ? (
           <Button
             type="button"
             variant="primary"
@@ -182,7 +185,7 @@ export function InlineImageLibraryPanel({
             </div>
           ) : null}
 
-          {loading ? (
+          {storageOff ? <FileStorageNotice /> : loading ? (
             <div className="flex min-h-48 items-center justify-center text-sm text-txt-3">
               {t("common.loading")}
             </div>

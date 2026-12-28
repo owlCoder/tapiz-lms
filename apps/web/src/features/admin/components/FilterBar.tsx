@@ -1,5 +1,5 @@
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Input, Select } from "@tapizlabs/ui";
+import { Input, Select } from "@stative/ui";
 
 interface FilterBarProps {
   universities: { id: number; name: string; shortName: string }[];

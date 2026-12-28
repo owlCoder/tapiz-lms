@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Bell, Button, MessageSquare, Upload } from "@tapizlabs/ui";
+import { Bell, Button, MessageSquare, Upload } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { DayTitle } from "../../../shared/components/ui/days/DayTitle";
 import { assistantRoutes } from "../../../app/routing/routeCatalog";

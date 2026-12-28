@@ -1,6 +1,6 @@
-import { CalendarMonth, StatusBadge } from "@tapizlabs/ui";
+import { CalendarMonth, StatusBadge } from "@stative/ui";
 import { useTranslation } from "react-i18next";
-import type { CourseHealthResult } from "@tapizlabs/sdk/course-health";
+import type { CourseHealthResult } from "@stative/sdk/course-health";
 import { dateLocale, formatTime } from "../../../utils/date";
 import { HealthColumn } from "./HealthColumn";
 

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AgendaMy200ResponseItemsInnerTarget } from '@tapizlabs/sdk-generated-ts';
+import { AgendaMy200ResponseItemsInnerTarget } from '@stative/sdk-generated-ts';
 
 const instance: AgendaMy200ResponseItemsInnerTarget = {
     type,

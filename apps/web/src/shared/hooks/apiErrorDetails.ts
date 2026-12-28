@@ -1,4 +1,4 @@
-import type { ApiErrorBody } from "@tapizlabs/sdk/contracts";
+import type { ApiErrorBody } from "@stative/sdk/contracts";
 
 // The SDK throws TapizApiError (`status`, `code`, `details`); `response` covers plain axios errors.
 interface ApiErrorLike { status?: number; code?: string; message?: string; details?: unknown; response?: { status?: number; data?: ApiErrorBody }; }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight } from "@tapizlabs/ui";
+import { ChevronRight } from "@stative/ui";
 
 export interface SubjectSection {
   id: string;

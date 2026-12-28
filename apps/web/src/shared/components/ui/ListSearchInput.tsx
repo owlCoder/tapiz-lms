@@ -1,4 +1,4 @@
-import { Search, X } from "@tapizlabs/ui";
+import { Search, X } from "@stative/ui";
 
 interface ListSearchInputProps {
   value: string;

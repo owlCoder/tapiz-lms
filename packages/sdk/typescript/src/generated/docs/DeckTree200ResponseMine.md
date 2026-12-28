@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DeckTree200ResponseMine } from '@tapizlabs/sdk-generated-ts';
+import { DeckTree200ResponseMine } from '@stative/sdk-generated-ts';
 
 const instance: DeckTree200ResponseMine = {
     folders,

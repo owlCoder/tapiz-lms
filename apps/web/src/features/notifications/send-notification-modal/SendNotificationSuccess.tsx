@@ -1,4 +1,4 @@
-import { CheckCircle, EmptyState } from "@tapizlabs/ui";
+import { CheckCircle, EmptyState } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface SendNotificationSuccessProps {

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { apiKeyService, type CreateApiKeyPayload } from "@tapizlabs/sdk/api-keys";
+import { apiKeyService, type CreateApiKeyPayload } from "@stative/sdk/api-keys";
 
 export function useApiKeys() {
   const qc = useQueryClient();

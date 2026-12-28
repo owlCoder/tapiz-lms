@@ -38,7 +38,7 @@ import {
     AdminUserApi,
     Configuration,
     FmActivateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -97,7 +97,7 @@ import {
     AdminUserApi,
     Configuration,
     FmActivateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -156,7 +156,7 @@ import {
     AdminUserApi,
     Configuration,
     FmActivateAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -215,7 +215,7 @@ import {
     AdminUserApi,
     Configuration,
     AdminUserCreateManagerRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -270,7 +270,7 @@ import {
     AdminUserApi,
     Configuration,
     AdminUserCreateUniversityRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -324,7 +324,7 @@ const { status, data } = await apiInstance.adminUserCreateUniversity(
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -379,7 +379,7 @@ const { status, data } = await apiInstance.adminUserDeleteFacultyLogo(
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -434,7 +434,7 @@ const { status, data } = await apiInstance.adminUserDeleteManager(
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -490,7 +490,7 @@ const { status, data } = await apiInstance.adminUserDeleteUniversity(
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -545,7 +545,7 @@ const { status, data } = await apiInstance.adminUserGetAssistant(
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -599,7 +599,7 @@ const { status, data } = await apiInstance.adminUserGetManagersByFaculty(
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -653,7 +653,7 @@ const { status, data } = await apiInstance.adminUserGetUniversity(
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -719,7 +719,7 @@ const { status, data } = await apiInstance.adminUserListAssistants(
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -773,7 +773,7 @@ const { status, data } = await apiInstance.adminUserListFaculties(
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -819,7 +819,7 @@ This endpoint does not have any parameters.
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -888,7 +888,7 @@ const { status, data } = await apiInstance.adminUserListStudents(
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -934,7 +934,7 @@ This endpoint does not have any parameters.
 import {
     AdminUserApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -990,7 +990,7 @@ import {
     AdminUserApi,
     Configuration,
     AssistantUpdateMyInstitutionRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -1049,7 +1049,7 @@ import {
     AdminUserApi,
     Configuration,
     AdminUserUpdateManagerRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -1108,7 +1108,7 @@ import {
     AdminUserApi,
     Configuration,
     AdminUserUpdateStudentFacultyRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -1167,7 +1167,7 @@ import {
     AdminUserApi,
     Configuration,
     AdminUserUpdateUniversityRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);
@@ -1226,7 +1226,7 @@ import {
     AdminUserApi,
     Configuration,
     AdminUserUploadFacultyLogoRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new AdminUserApi(configuration);

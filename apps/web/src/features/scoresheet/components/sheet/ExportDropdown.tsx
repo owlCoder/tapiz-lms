@@ -5,7 +5,7 @@ import {
   Download,
   Pdf,
   Table,
-} from "@tapizlabs/ui";
+} from "@stative/ui";
 
 interface ExportDropdownProps {
   onExcelExport: () => void;

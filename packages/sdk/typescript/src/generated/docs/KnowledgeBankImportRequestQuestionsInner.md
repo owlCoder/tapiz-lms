@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { KnowledgeBankImportRequestQuestionsInner } from '@tapizlabs/sdk-generated-ts';
+import { KnowledgeBankImportRequestQuestionsInner } from '@stative/sdk-generated-ts';
 
 const instance: KnowledgeBankImportRequestQuestionsInner = {
     text,

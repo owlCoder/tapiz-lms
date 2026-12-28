@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SubjectGetStudents200ResponseInnerStudent } from '@tapizlabs/sdk-generated-ts';
+import { SubjectGetStudents200ResponseInnerStudent } from '@stative/sdk-generated-ts';
 
 const instance: SubjectGetStudents200ResponseInnerStudent = {
     id,

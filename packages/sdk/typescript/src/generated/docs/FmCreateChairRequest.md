@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FmCreateChairRequest } from '@tapizlabs/sdk-generated-ts';
+import { FmCreateChairRequest } from '@stative/sdk-generated-ts';
 
 const instance: FmCreateChairRequest = {
     departmentId,

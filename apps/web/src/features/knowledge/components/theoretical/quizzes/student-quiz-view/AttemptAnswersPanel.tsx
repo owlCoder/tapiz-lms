@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Check, EmptyState, FileText, StatusBadge, X } from "@tapizlabs/ui";
+import { Check, EmptyState, FileText, StatusBadge, X } from "@stative/ui";
 import { MathText } from "../../../shared/MathText";
 import type { AttemptResultDto } from "../../../../models/Quiz";
 

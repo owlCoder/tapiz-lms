@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { adminService } from "@tapizlabs/sdk/admin";
-import { Ban, Button, Edit, EmptyState, Layers, Panel, Plus, RefreshCw, StatusBadge, Users } from "@tapizlabs/ui";
+import { adminService } from "@stative/sdk/admin";
+import { Ban, Button, Edit, EmptyState, Layers, Panel, Plus, RefreshCw, StatusBadge, Users } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { EntityRow } from "../../../../shared/components/ui/EntityRow";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";

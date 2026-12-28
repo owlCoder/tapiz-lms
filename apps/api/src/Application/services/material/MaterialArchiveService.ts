@@ -9,6 +9,7 @@ import type { SubjectScopeResolver } from "../../../Infrastructure/storage/Subje
 import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
+import { refusalCode } from "../storage/storageRefusal";
 
 /** Hard cap for the summed attachment bytes — the whole archive is built in memory. */
 const MAX_ARCHIVE_BYTES = 200 * 1024 * 1024;
@@ -54,6 +55,8 @@ export class MaterialArchiveService implements IMaterialArchiveService {
   }
 
   async buildSubjectArchive(subjectId: number, requester: ArchiveRequester): Promise<Result<SubjectArchive>> {
+    if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
+
     const accessResult = await this.assertSubjectAccess(subjectId, requester);
     if (!accessResult.ok) return accessResult;
 
@@ -87,6 +90,8 @@ export class MaterialArchiveService implements IMaterialArchiveService {
         files[entryName] = body;
       });
     } catch (e) {
+      const refused = refusalCode(e);
+      if (refused) return ErrCode(refused);
       this.logger.error("[MaterialArchiveService] storage download failed", { subjectId, error: e });
       return ErrCode(MessageCode.INTERNAL_ERROR);
     }

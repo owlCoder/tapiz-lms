@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CourseDesignGet200ResponseEdgesInner } from '@tapizlabs/sdk-generated-ts';
+import { CourseDesignGet200ResponseEdgesInner } from '@stative/sdk-generated-ts';
 
 const instance: CourseDesignGet200ResponseEdgesInner = {
     from,

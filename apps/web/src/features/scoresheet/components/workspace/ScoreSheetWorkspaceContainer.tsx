@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BaseModal, Book, Button, EmptyState, History, Plus, Table } from "@tapizlabs/ui";
-import { quizService } from "@tapizlabs/sdk/knowledge";
+import { BaseModal, Book, Button, EmptyState, History, Plus, Table } from "@stative/ui";
+import { quizService } from "@stative/sdk/knowledge";
 import { BulkGradeImportDialog } from "../../../grades/components/BulkGradeImportDialog";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { qk } from "../../../../shared/queryKeys";

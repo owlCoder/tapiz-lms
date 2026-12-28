@@ -1,5 +1,4 @@
-import { startSpan } from "@tapizlabs/telemetry";
-import { BaseModal, Button, EmptyState, FileText, FormError, Repeat } from "@tapizlabs/ui";
+import { BaseModal, Button, EmptyState, FileText, FormError, Repeat } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useMonthlyReport, useWeeklyReport } from "../../hooks/useReportQueries";
@@ -23,7 +22,7 @@ export function ReportDialog({ period, onClose }: { period: ReportPeriod; onClos
       title={t(period === "weekly" ? "board.weeklyReport" : "board.monthlyReport")}
       subtitle={t(period === "weekly" ? "board.lastWeek" : "board.lastMonth")}
       icon={<FileText size={18} />}
-      footer={<Button variant="secondary" icon={<Repeat size={14} />} loading={query.isFetching} onClick={() => { void startSpan(`analytics-report:${period}`, () => query.refetch()); }}>{t("reports.refresh")}</Button>}
+      footer={<Button variant="secondary" icon={<Repeat size={14} />} loading={query.isFetching} onClick={() => { void query.refetch(); }}>{t("reports.refresh")}</Button>}
     >
       {query.isError ? <FormError message={t("reportsLoadError")} />
         : query.isPending ? <PageLoadingState />

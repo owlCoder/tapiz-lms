@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AttendanceHeatmap200ResponseCellsInner } from '@tapizlabs/sdk-generated-ts';
+import { AttendanceHeatmap200ResponseCellsInner } from '@stative/sdk-generated-ts';
 
 const instance: AttendanceHeatmap200ResponseCellsInner = {
     dayOfWeek,

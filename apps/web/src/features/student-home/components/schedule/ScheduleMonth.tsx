@@ -1,4 +1,4 @@
-import { Button, ChevronLeft, ChevronRight } from "@tapizlabs/ui";
+import { Button, ChevronLeft, ChevronRight } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { dateLocale } from "../../../../utils/date";
 import { addDays, isSameDay, mondayOf } from "../../../../shared/models/days";

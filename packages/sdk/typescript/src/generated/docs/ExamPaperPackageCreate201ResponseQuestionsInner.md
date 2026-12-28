@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExamPaperPackageCreate201ResponseQuestionsInner } from '@tapizlabs/sdk-generated-ts';
+import { ExamPaperPackageCreate201ResponseQuestionsInner } from '@stative/sdk-generated-ts';
 
 const instance: ExamPaperPackageCreate201ResponseQuestionsInner = {
     id,

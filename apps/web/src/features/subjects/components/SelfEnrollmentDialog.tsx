@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BaseModal, BookOpen, Button, EmptyState, FormError, Input, Key, UserPlus } from "@tapizlabs/ui";
+import { BaseModal, BookOpen, Button, EmptyState, FormError, Input, Key, UserPlus } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";
 import type { Subject } from "../../../shared/models/Subject";

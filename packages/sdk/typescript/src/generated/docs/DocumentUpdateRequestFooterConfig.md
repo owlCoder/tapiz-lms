@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentUpdateRequestFooterConfig } from '@tapizlabs/sdk-generated-ts';
+import { DocumentUpdateRequestFooterConfig } from '@stative/sdk-generated-ts';
 
 const instance: DocumentUpdateRequestFooterConfig = {
     customText,

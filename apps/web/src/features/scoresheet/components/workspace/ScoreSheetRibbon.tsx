@@ -1,6 +1,6 @@
 import {
   BarChart, Copy, Edit, Eye, FileUpload, Funnel, History, Lock, Plus, Redo, Repeat, Save, Shield, Table, Trash, Undo, Unlock, UserPlus,
-} from "@tapizlabs/ui";
+} from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Ribbon } from "../../../../shared/components/ui/ribbon/Ribbon";
 import { RibbonButton } from "../../../../shared/components/ui/ribbon/RibbonButton";

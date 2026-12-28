@@ -11,7 +11,7 @@ let acquireQueue: Call[] = [];
 let refreshQueue: Call[] = [];
 let acquireCalls = 0;
 let refreshCalls = 0;
-vi.mock("@tapizlabs/sdk/decks", () => ({
+vi.mock("@stative/sdk/decks", () => ({
   deckService: {
     acquireLease: () => { acquireCalls++; return (acquireQueue.shift() ?? ok)(); },
     refreshLease: () => { refreshCalls++; return (refreshQueue.shift() ?? ok)(); },

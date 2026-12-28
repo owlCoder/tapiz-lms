@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BaseModal, Button, Calendar, CheckSquare, ConfirmDialog, EmptyState, Printer, Select, Trash, Users } from "@tapizlabs/ui";
+import { BaseModal, Button, Calendar, CheckSquare, ConfirmDialog, EmptyState, Printer, Select, Trash, Users } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { dateLocale } from "../../../../utils/date";
 import type { Session } from "../../../../shared/models/Session";

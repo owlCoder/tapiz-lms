@@ -3,7 +3,7 @@ import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { ScreenTitle } from "../../../shared/components/ui/ScreenTitle";
-import { EmptyState, Table } from "@tapizlabs/ui";
+import { EmptyState, Table } from "@stative/ui";
 import { useStudentScoreSubjects } from "../../../features/scoresheet";
 import { SubjectSection } from "../../../features/grades";
 import { PageLoadingState } from "../../../shared/components/ui/skeleton/PageLoadingState";

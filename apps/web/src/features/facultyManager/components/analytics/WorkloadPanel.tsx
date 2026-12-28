@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Panel, StatusBadge, Users } from "@tapizlabs/ui";
+import { Panel, StatusBadge, Users } from "@stative/ui";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import { useAssistantWorkload } from "../../hooks/useFacultyAnalytics";
 import { median } from "./median";

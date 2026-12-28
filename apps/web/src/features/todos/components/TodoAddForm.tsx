@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Button, Input, Plus } from "@tapizlabs/ui";
+import { Button, Input, Plus } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 export function TodoAddForm({ onCreate }: { onCreate: (content: string) => void }) {

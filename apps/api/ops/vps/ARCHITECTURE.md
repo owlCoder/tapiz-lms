@@ -93,8 +93,9 @@ Splitting by container, not just by load-balancer weight, is what makes login
 isolation a structural guarantee: `auth-api-*` at 100% CPU cannot affect
 `scan-api`'s process or its health endpoint.
 
-Mail, PDF/Excel, storage, mailbox and telemetry services stay external and do
-not use the LMS database. MySQL is the system of record; Valkey remains required
+Mail and PDF/Excel services stay external and do
+not use the LMS database; file contents are in an S3-compatible bucket, their
+metadata in MySQL. MySQL is the system of record; Valkey remains required
 for atomic scan operations, deduplication, pending attendance/quiz writes and
 security locks and is not a throwaway cache (`VALKEY-CONFIG.md`).
 
@@ -172,10 +173,9 @@ Writing these down is not authorization to run them.
 - Preserve authentication secrets (JWT, refresh, `CRON_SECRET`)
   verbatim between runtimes; rotating any logs out every session
   clients. Rotate later, deliberately.
-- Before moving `api.tapiz.site` or `LMS_API_BASE_URL`, verify on a temporary
-  hostname: health, login, refresh, QR scan, quiz flush, CORS origins
-  (`CLIENT_URL`), external-service
-  endpoints and public TLS through Caddy.
+- Before moving `api.tapizlms.stative.nl` or `LMS_API_BASE_URL`, verify on a
+  temporary hostname: health, login, refresh, QR scan, quiz flush, CORS origins
+  (`CLIENT_URL`), external-service endpoints and public TLS through Caddy.
 - Schema changes are a separate, approved step (`npm run db:migrate` from
   `apps/api`); never run them as part of a season switch. Migrate first, then
   deploy code that needs it, so both runtimes stay compatible with the one

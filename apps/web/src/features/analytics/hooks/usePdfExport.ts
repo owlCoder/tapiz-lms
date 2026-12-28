@@ -29,7 +29,7 @@ export interface RosterSession {
 }
 
 async function callPdfApiBlob(endpoint: string, payload: unknown): Promise<Blob> {
-  return fetchExportBlob(`${PDF_API}/api/pdf/${endpoint}`, payload, `pdf-export:${endpoint}`);
+  return fetchExportBlob(`${PDF_API}/api/pdf/${endpoint}`, payload);
 }
 
 async function callPdfApi(endpoint: string, payload: unknown, filename: string) {

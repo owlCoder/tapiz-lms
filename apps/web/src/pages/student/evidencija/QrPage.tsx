@@ -1,7 +1,7 @@
 // Attendance by QR for students: the camera, and a floating button that shows their own code.
 import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, QrCode } from "@tapizlabs/ui";
+import { ArrowLeft, QrCode } from "@stative/ui";
 import { MyCodeDialog, ScanViewfinder, useQrScanner } from "../../../features/attendance";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { useNamespace } from "../../../i18n/useNamespace";

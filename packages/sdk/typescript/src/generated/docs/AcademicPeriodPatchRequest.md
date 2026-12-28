@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AcademicPeriodPatchRequest } from '@tapizlabs/sdk-generated-ts';
+import { AcademicPeriodPatchRequest } from '@stative/sdk-generated-ts';
 
 const instance: AcademicPeriodPatchRequest = {
     academicYear,

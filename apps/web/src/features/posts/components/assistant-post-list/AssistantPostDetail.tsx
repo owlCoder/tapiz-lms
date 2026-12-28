@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { postService } from "@tapizlabs/sdk/posts";
-import { ActionMenu, Button, Edit, Ellipsis, Eye, EyeOff, Pin, PinOff, StatusBadge, Trash } from "@tapizlabs/ui";
+import { postService } from "@stative/sdk/posts";
+import { ActionMenu, Button, Edit, Ellipsis, Eye, EyeOff, Pin, PinOff, StatusBadge, Trash } from "@stative/ui";
 import { DetailPane } from "../../../../shared/components/ui/DetailPane";
 import { useApiError } from "../../../../shared/hooks/useApiError";
+import { useFileStorageOff } from "../../../../shared/hooks/useFileStorageOff";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { qk } from "../../../../shared/queryKeys";
 import { dateLocale, timeAgo } from "../../../../utils/date";
@@ -17,6 +18,7 @@ export function AssistantPostDetail({ post, opening, onBack, onEdit, onDelete, o
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
+  const storageOff = useFileStorageOff();
   const scheduled = post.publishAt && new Date(post.publishAt) > new Date() ? new Date(post.publishAt) : null;
 
   const { data: detail } = useQuery({
@@ -71,7 +73,7 @@ export function AssistantPostDetail({ post, opening, onBack, onEdit, onDelete, o
         ? <LazyPostEditor key={detail.updatedAt} content={detail.content} onChange={() => {}} readOnly />
         : <p className="text-sm text-txt-2">{post.contentPreview}</p>}
       {post.poll && <div className="max-w-xl"><PostPollBlock postId={post.id} poll={post.poll} canVote={false} /></div>}
-      <PostAttachmentList attachments={detail?.attachments ?? post.attachments} onDownload={(id) => void download(id)} />
+      <PostAttachmentList attachments={detail?.attachments ?? post.attachments} onDownload={(id) => void download(id)} disabled={storageOff} />
     </DetailPane>
   );
 }

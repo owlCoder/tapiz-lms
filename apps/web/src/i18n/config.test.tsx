@@ -9,7 +9,7 @@ describe("on-demand translations", () => {
     await i18nReady;
     expect(i18n.hasResourceBundle("sr", "common")).toBe(true);
     expect(i18n.hasResourceBundle("sr", "misc")).toBe(true);
-    for (const ns of ["landing", "auth", "mail", "admin", "analytics"]) {
+    for (const ns of ["landing", "auth", "forms", "admin", "analytics"]) {
       expect(i18n.hasResourceBundle("sr", ns)).toBe(false);
     }
   });
@@ -27,12 +27,12 @@ describe("on-demand translations", () => {
   });
 
   it("loads only requested namespaces when changing language and retains Serbian fallback", async () => {
-    await ensureNamespace("mail");
+    await ensureNamespace("forms");
     await loadAndSwitch("en");
     expect(i18n.language).toBe("en");
     expect(i18n.t("auth:login.title")).toBe("Sign in");
-    expect(i18n.hasResourceBundle("en", "mail")).toBe(true);
-    expect(i18n.hasResourceBundle("sr", "mail")).toBe(true);
+    expect(i18n.hasResourceBundle("en", "forms")).toBe(true);
+    expect(i18n.hasResourceBundle("sr", "forms")).toBe(true);
     expect(i18n.hasResourceBundle("en", "analytics")).toBe(false);
     expect(i18n.hasResourceBundle("en", "landing")).toBe(false);
   });

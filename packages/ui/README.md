@@ -1,11 +1,11 @@
-# @tapizlabs/ui
+# @stative/ui
 
 The design system of Tapiz LMS: theme tokens, fonts and the React components the web app uses.
 It is a workspace of this repository, used only by `apps/web`, and it is not published.
 
 ```bash
-npm run build --workspace=@tapizlabs/ui      # tsup, theme files and fonts into dist/
-npm run typecheck --workspace=@tapizlabs/ui
+npm run build --workspace=@stative/ui      # tsup, theme files and fonts into dist/
+npm run typecheck --workspace=@stative/ui
 ```
 
 | Path | Content |

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { materialService } from "@tapizlabs/sdk/materials";
-import { draftService } from "@tapizlabs/sdk/drafts";
-import { startSpan } from "@tapizlabs/telemetry";
+import { materialService } from "@stative/sdk/materials";
+import { draftService } from "@stative/sdk/drafts";
 import { useToast } from "../../../../shared/hooks/useToast";
+import { useStorageErrorText } from "../../../../shared/hooks/useStorageErrorText";
 import { useDraftAutosave } from "../../../drafts/useDraftAutosave";
 import { ALLOWED_MIME_TYPES } from "./constants";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../../utils/date";
@@ -20,6 +20,7 @@ export function useMaterialFormManager({
   const { t } = useTranslation("subjects");
   const queryClient = useQueryClient();
   const { showToast } = useToast();
+  const storageErrorText = useStorageErrorText();
   const isEdit = material != null;
 
   const [title, setTitle] = useState(material?.title ?? "");
@@ -46,7 +47,7 @@ export function useMaterialFormManager({
   });
 
   const saveMutation = useMutation({
-    mutationFn: async () => startSpan("material-save", async () => {
+    mutationFn: async () => {
       if (!title.trim()) throw new Error(t("materials.titleRequired"));
       if (publishAt && expiresAt && new Date(expiresAt) <= new Date(publishAt)) {
         throw new Error(t("materials.expiryBeforePublish"));
@@ -75,11 +76,13 @@ export function useMaterialFormManager({
         for (const file of pendingFiles) {
           await materialService.uploadAttachment(newId, file);
         }
-      } catch {
-        showToast(t("materialsPage.fileNotUploaded"), false);
+      } catch (e) {
+        // The reason goes after the fact that the material itself was saved.
+        const reason = await storageErrorText(e, "");
+        showToast([t("materialsPage.fileNotUploaded"), reason].filter(Boolean).join(" "), false);
       }
       draftService.delete("material", null).catch(() => undefined);
-    }),
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: invalidateKey });
       onDone();
@@ -103,8 +106,8 @@ export function useMaterialFormManager({
         const uploaded = await materialService.uploadAttachment(material.id, file);
         setAttachments((prev) => [...prev, uploaded.data]);
       }
-    } catch {
-      setError(t("materials.uploadError"));
+    } catch (e) {
+      setError(await storageErrorText(e, t("materials.uploadError")));
     } finally {
       setUploadingFile(false);
       queryClient.invalidateQueries({ queryKey: invalidateKey });
@@ -128,8 +131,8 @@ export function useMaterialFormManager({
     try {
       const urlRes = await materialService.getDownloadUrl(attachmentId);
       if (urlRes.data?.url) window.open(urlRes.data.url, "_blank", "noopener");
-    } catch {
-      setError(t("materials.downloadError"));
+    } catch (e) {
+      setError(await storageErrorText(e, t("materials.downloadError")));
     }
   };
 

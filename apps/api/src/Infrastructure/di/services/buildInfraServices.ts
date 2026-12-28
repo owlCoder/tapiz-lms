@@ -3,21 +3,21 @@ import { PUBLIC_CLIENT_URL } from "../../../shared/config";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { IReportBaseService } from "../../../Domain/services/report/IReportBaseService";
 import type { IEmailService } from "../../../Domain/ports/IEmailService";
-import type { IStorageSettingsService } from "../../../Domain/services/storageSettings/IStorageSettingsService";
+import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+import type { IObjectStore } from "../../../Domain/ports/IObjectStore";
+import type { IStorageAdminService } from "../../../Domain/services/storage/IStorageAdminService";
 import type { IRetentionService } from "../../../Domain/services/maintenance/IRetentionService";
-import { StorageSettingsService } from "../../../Application/services/storageSettings/StorageSettingsService";
 import { RetentionService } from "../../../Application/services/maintenance/RetentionService";
 import { StorageQuotaAlertService } from "../../../Application/services/storage/StorageQuotaAlertService";
 import { StorageQuotaAlertMailClient } from "../../../Application/services/storage/StorageQuotaAlertMailClient";
 import { WeeklyDigestService } from "../../../Application/services/report/WeeklyDigestService";
 import { DigestService } from "../../../Application/services/report/DigestService";
-import { HttpStorageAdminClient } from "../../storage/HttpStorageAdminClient";
 import type { Db } from "../../db/index";
 import { createIntegrationHealthService } from "../../health/createIntegrationHealthService";
 import type { IntegrationHealthService } from "../../../Application/services/system/IntegrationHealthService";
 
 export interface InfraServices {
-  storageSettingsService: IStorageSettingsService;
+  storageAdminService: IStorageAdminService;
   storageQuotaAlertService: StorageQuotaAlertService;
   retentionService: IRetentionService;
   weeklyDigestService: WeeklyDigestService;
@@ -26,8 +26,8 @@ export interface InfraServices {
 }
 
 /**
- * Storage-admin, retention and digest services, grouped because they share the same
- * `HttpStorageAdminClient` and env-driven mail clients.
+ * Storage-alert, retention and digest services, grouped because they share the env-driven mail
+ * clients.
  */
 export function buildInfraServices(
   r: AppRepositories,
@@ -35,9 +35,9 @@ export function buildInfraServices(
   reportService: IReportBaseService,
   emailService: IEmailService,
   db: Db,
+  storage: { fileStorage: IFileStorageProvider; objectStore: IObjectStore | null; storageAdminService: IStorageAdminService },
 ): InfraServices {
-  const storageAdminClient = new HttpStorageAdminClient({ baseUrl: process.env.STORAGE_SERVICE_URL ?? "" });
-  const storageSettingsService = new StorageSettingsService(r.facultyRepo, r.universityRepo, storageAdminClient, logger);
+  const { fileStorage, objectStore, storageAdminService } = storage;
   const retentionService = new RetentionService(r.retentionRepo, logger);
 
   const storageQuotaAlertMailClient = new StorageQuotaAlertMailClient({
@@ -45,7 +45,8 @@ export function buildInfraServices(
     secret: process.env.MAIL_SERVICE_SECRET ?? "",
   });
   const storageQuotaAlertService = new StorageQuotaAlertService(
-    storageAdminClient,
+    fileStorage,
+    storageAdminService,
     r.storageQuotaAlertRepo,
     r.facultyRepo,
     r.facultyManagerRepo,
@@ -69,10 +70,10 @@ export function buildInfraServices(
     logger,
     digestPreferencesUrl,
   );
-  const integrationHealthService = createIntegrationHealthService(db);
+  const integrationHealthService = createIntegrationHealthService(db, objectStore);
 
   return {
-    storageSettingsService,
+    storageAdminService,
     storageQuotaAlertService,
     retentionService,
     weeklyDigestService,

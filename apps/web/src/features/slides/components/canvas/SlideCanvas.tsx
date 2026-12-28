@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts";
+import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@stative/sdk/contracts";
 import type { Slide, SlideElement } from "../../models";
 import { ElementContextMenu } from "./ElementContextMenu";
 import { SlideElementLayer } from "./SlideElementLayer";

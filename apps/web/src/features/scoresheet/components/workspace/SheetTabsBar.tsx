@@ -1,4 +1,4 @@
-import { Plus, Table } from "@tapizlabs/ui";
+import { Plus, Table } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { SheetSummary } from "../../../../shared/models/SheetSummary";
 

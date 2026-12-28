@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, ChevronDown, ChevronUp, EmptyState, Panel, Progress, UserCheck, WarningTriangle } from "@tapizlabs/ui";
-import type { AtRiskStudentKpi } from "@tapizlabs/sdk/faculty-manager";
+import { Button, ChevronDown, ChevronUp, EmptyState, Panel, Progress, UserCheck, WarningTriangle } from "@stative/ui";
+import type { AtRiskStudentKpi } from "@stative/sdk/faculty-manager";
 
 const SHOWN = 5;
 

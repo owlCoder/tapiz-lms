@@ -1,5 +1,5 @@
-import { Button } from "@tapizlabs/ui";
-import { Check, Edit, Trash } from "@tapizlabs/ui";
+import { Button } from "@stative/ui";
+import { Check, Edit, Trash } from "@stative/ui";
 import { QuestionTagSelector } from "../QuestionTagSelector";
 // Direct path, not the feature barrel: this is a sibling module inside the same feature, and
 // importing through `features/knowledge` would make the barrel depend on its own children.

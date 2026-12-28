@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Button, Copy, Edit, EmptyState, Folder, FolderPlus, Plus, Presentation, Search, Users, Trash, Upload, type ActionMenuItem,
-} from "@tapizlabs/ui";
+} from "@stative/ui";
+import { FileStorageNotice } from "../../../../shared/components/shared/FileStorageNotice";
 import { LibraryFrame } from "../../../../shared/components/ui/LibraryFrame";
 import { ListSearchInput } from "../../../../shared/components/ui/ListSearchInput";
 import { ScreenTitle } from "../../../../shared/components/ui/ScreenTitle";
@@ -72,6 +73,8 @@ export function DeckGallery({ subject, wm, folderId, importing, creating, onCrea
           <Button variant="primary" icon={<Plus size={16} />} onClick={() => onCreate(current?.id ?? null)}>{t("list.create")}</Button>
         </div>
       </ScreenTitle>
+
+      <FileStorageNotice />
 
       <NewDeckStrip
         busy={creating}

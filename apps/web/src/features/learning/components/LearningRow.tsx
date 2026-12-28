@@ -1,4 +1,4 @@
-import { ActionMenu, ChevronRight, Ellipsis, Folder, Layers, Trash } from "@tapizlabs/ui";
+import { ActionMenu, ChevronRight, Ellipsis, Folder, Layers, Trash } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { LearningItem } from "../models";
 

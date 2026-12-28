@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Grid, Plus, Spinner } from "@tapizlabs/ui";
+import { Grid, Plus, Spinner } from "@stative/ui";
 import { DOCUMENT_TEMPLATE_ICONS } from "../documentTemplateIcons";
 import { DocumentTemplatePreview } from "../DocumentTemplatePreview";
 import { DOCUMENT_TEMPLATES } from "../../templates/documentTemplates";

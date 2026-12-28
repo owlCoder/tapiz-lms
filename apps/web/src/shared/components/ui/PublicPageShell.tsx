@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Home } from "@tapizlabs/ui";
+import { Home } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { LmsMark } from "./LmsMark";

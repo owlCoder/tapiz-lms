@@ -41,7 +41,7 @@ All URIs are relative to */api*
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -98,7 +98,7 @@ import {
     SubjectsApi,
     Configuration,
     SubjectAddAssistantRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -158,7 +158,7 @@ import {
     SubjectsApi,
     Configuration,
     SubjectCreateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -215,7 +215,7 @@ import {
     SubjectsApi,
     Configuration,
     SubjectCreateFromTemplateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -271,7 +271,7 @@ const { status, data } = await apiInstance.subjectCreateFromTemplate(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -327,7 +327,7 @@ import {
     SubjectsApi,
     Configuration,
     SubjectEnrollByCodeRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -384,7 +384,7 @@ import {
     SubjectsApi,
     Configuration,
     AuthResetStudentPasswordRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -444,7 +444,7 @@ import {
     SubjectsApi,
     Configuration,
     SubjectEnrollStudentsBulkRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -502,7 +502,7 @@ const { status, data } = await apiInstance.subjectEnrollStudentsBulk(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -548,7 +548,7 @@ This endpoint does not have any parameters.
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -601,7 +601,7 @@ const { status, data } = await apiInstance.subjectGetAssistants(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -670,7 +670,7 @@ const { status, data } = await apiInstance.subjectGetAvailableStudents(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -717,7 +717,7 @@ This endpoint does not have any parameters.
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -763,7 +763,7 @@ This endpoint does not have any parameters.
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -809,7 +809,7 @@ This endpoint does not have any parameters.
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -855,7 +855,7 @@ This endpoint does not have any parameters.
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -909,7 +909,7 @@ const { status, data } = await apiInstance.subjectGetStorageUsage(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -962,7 +962,7 @@ const { status, data } = await apiInstance.subjectGetStudents(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -1030,7 +1030,7 @@ const { status, data } = await apiInstance.subjectGetStudentsPaged(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -1084,7 +1084,7 @@ const { status, data } = await apiInstance.subjectRegenerateEnrollCode(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -1143,7 +1143,7 @@ import {
     SubjectsApi,
     Configuration,
     SubjectReorderRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -1197,7 +1197,7 @@ const { status, data } = await apiInstance.subjectReorder(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -1253,7 +1253,7 @@ const { status, data } = await apiInstance.subjectSelfEnroll(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -1308,7 +1308,7 @@ const { status, data } = await apiInstance.subjectSelfUnenroll(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -1366,7 +1366,7 @@ const { status, data } = await apiInstance.subjectTemplatePreview(
 import {
     SubjectsApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);
@@ -1425,7 +1425,7 @@ import {
     SubjectsApi,
     Configuration,
     SubjectUpdateRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new SubjectsApi(configuration);

@@ -1,4 +1,4 @@
-import { Button, Palette, Pin, SegmentedTabs, Select, Switch } from "@tapizlabs/ui";
+import { Button, Palette, Pin, SegmentedTabs, Select, Switch } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useAccessibility, type A11yFontScale } from "../../../../shared/hooks/useAccessibility";
 import { useLanguage, type Language } from "../../../../shared/hooks/useLanguage";

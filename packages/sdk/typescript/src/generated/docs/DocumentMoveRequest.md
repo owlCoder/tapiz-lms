@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DocumentMoveRequest } from '@tapizlabs/sdk-generated-ts';
+import { DocumentMoveRequest } from '@stative/sdk-generated-ts';
 
 const instance: DocumentMoveRequest = {
     subjectId,

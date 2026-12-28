@@ -1,4 +1,6 @@
-import type { HttpStorageAdminClient, StorageQuotaRow } from "../../../Infrastructure/storage/HttpStorageAdminClient";
+import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+import type { IStorageAdminService } from "../../../Domain/services/storage/IStorageAdminService";
+import type { StorageQuotaWithUsage } from "../../../Domain/dto/storage/storageDtos";
 import type { IStorageQuotaAlertRepository } from "../../../Domain/repositories/storage/IStorageQuotaAlertRepository";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
@@ -19,7 +21,8 @@ const FACULTY_SCOPE_RE = /^lms\/faculty:(\d+)(?:\/|$)/;
  */
 export class StorageQuotaAlertService {
   constructor(
-    private readonly storageAdminClient: HttpStorageAdminClient,
+    private readonly fileStorage: Pick<IFileStorageProvider, "disabled">,
+    private readonly storageAdminService: Pick<IStorageAdminService, "listQuotas">,
     private readonly alertRepo: IStorageQuotaAlertRepository,
     private readonly facultyRepo: IFacultyRepository,
     private readonly facultyManagerRepo: IFacultyManagerRepository,
@@ -28,27 +31,25 @@ export class StorageQuotaAlertService {
   ) {}
 
   async checkAndSendAlerts(): Promise<Result<number>> {
-    if (!this.mailClient?.isEnabled()) return Ok(0);
+    if (!this.mailClient?.isEnabled() || this.fileStorage.disabled) return Ok(0);
 
-    let quotas: StorageQuotaRow[];
-    try {
-      quotas = await this.storageAdminClient.listQuotas();
-    } catch (err) {
-      this.logger.error("Greška pri učitavanju kvota za upozorenje o skladištu", err);
+    const quotas = await this.storageAdminService.listQuotas();
+    if (!quotas.ok) {
+      this.logger.error("Greška pri učitavanju kvota za upozorenje o skladištu", quotas.error);
       return Ok(0);
     }
 
     // Each scope's alert check/send is independent — Promise.allSettled instead of a
     // sequential for-await so one slow/failing scope doesn't serialize the rest.
-    const results = await Promise.allSettled(quotas.map((quota) => this.processQuota(quota)));
+    const results = await Promise.allSettled(quotas.value.map((quota) => this.processQuota(quota)));
     const sent = results.filter((r) => r.status === "fulfilled" && r.value).length;
     return Ok(sent);
   }
 
-  private async processQuota(quota: StorageQuotaRow): Promise<boolean> {
-    if (!quota.usage || quota.usage.state === "ok") {
+  private async processQuota(quota: StorageQuotaWithUsage): Promise<boolean> {
+    if (quota.usage.state === "ok") {
       // Back under threshold — reset so a future re-crossing alerts again.
-      if (quota.usage?.state === "ok") await this.alertRepo.setLastState(quota.scope, "ok");
+      await this.alertRepo.setLastState(quota.scope, "ok");
       return false;
     }
 

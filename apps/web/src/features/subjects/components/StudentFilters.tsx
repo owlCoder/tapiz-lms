@@ -1,4 +1,4 @@
-import { Book, Calendar, RotateCcw } from "@tapizlabs/ui";
+import { Book, Calendar, RotateCcw } from "@stative/ui";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { FilterChip } from "../../../shared/components/ui/FilterChip";
 import { useNamespace } from "../../../i18n/useNamespace";

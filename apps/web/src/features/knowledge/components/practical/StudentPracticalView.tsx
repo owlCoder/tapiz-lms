@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
-import { practicalService } from "@tapizlabs/sdk/knowledge";
+import { practicalService } from "@stative/sdk/knowledge";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import {
   ActivityItem,

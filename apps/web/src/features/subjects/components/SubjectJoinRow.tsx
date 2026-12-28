@@ -1,4 +1,4 @@
-import { Button, Check, Plus, X } from "@tapizlabs/ui";
+import { Button, Check, Plus, X } from "@stative/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Subject } from "../../../shared/models/Subject";
 

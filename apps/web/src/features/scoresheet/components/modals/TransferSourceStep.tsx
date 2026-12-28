@@ -1,4 +1,4 @@
-import { ArrowRight, Select } from "@tapizlabs/ui";
+import { ArrowRight, Select } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 import type { Column } from "../../../../shared/models/Column";

@@ -2,8 +2,8 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import QRCode from "qrcode-generator";
-import { Check, Copy, Shield, X, ArrowRight } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Check, Copy, Shield, X, ArrowRight } from "@stative/ui";
+import { Button } from "@stative/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { PageLoadingState } from "../../../../shared/components/ui/skeleton/PageLoadingState";
 

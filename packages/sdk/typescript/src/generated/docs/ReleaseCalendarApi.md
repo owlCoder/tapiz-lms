@@ -19,7 +19,7 @@ All URIs are relative to */api*
 import {
     ReleaseCalendarApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ReleaseCalendarApi(configuration);
@@ -80,7 +80,7 @@ import {
     ReleaseCalendarApi,
     Configuration,
     ReleaseCalendarScheduleRequest
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ReleaseCalendarApi(configuration);
@@ -136,7 +136,7 @@ const { status, data } = await apiInstance.releaseCalendarSchedule(
 import {
     ReleaseCalendarApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ReleaseCalendarApi(configuration);
@@ -190,7 +190,7 @@ void (empty response body)
 import {
     ReleaseCalendarApi,
     Configuration
-} from '@tapizlabs/sdk-generated-ts';
+} from '@stative/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ReleaseCalendarApi(configuration);

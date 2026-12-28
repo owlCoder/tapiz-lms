@@ -89,7 +89,7 @@ node ops/local-mysql/init-env.mjs          # once: passwords for Docker
 node ops/local-mysql/init-api-env.mjs      # once: ops/local-mysql/api.env with fresh secrets
 docker compose --env-file ops/local-mysql/.env -f ops/local-mysql/compose.yaml up -d
 (cd apps/api && set -a && . ../../ops/local-mysql/api.env && set +a && npm run db:migrate && npm run seed:demo)
-npm run build --workspace=@tapizlabs/ui && npm run build --workspace=@tapizlabs/sdk
+npm run build --workspace=@stative/ui && npm run build --workspace=@stative/sdk
 npm run dev:local --workspace=apps/api     # API on http://localhost:3001
 npm run dev:local --workspace=apps/web     # web on http://localhost:5173
 ```
@@ -114,6 +114,8 @@ stack, including file storage: [ops/local-mysql/README.md](ops/local-mysql/READM
 | `apps/android`, `apps/android-admin` | Android clients in Kotlin and Compose. |
 | `packages/ui` | Design system. |
 | `packages/sdk` | API client generated from the OpenAPI contract, and its generator. |
+| `services/pdf`, `services/excel`, `services/mail` | Companion services, one deployment each. File storage is part of `apps/api`. |
+| `packages/service-kit` | Code the companion services share. |
 
 The web app calls the API only through the SDK. API contracts are the source of
 truth for routing, OpenAPI and the SDK; generated code is never edited by hand.
@@ -123,7 +125,7 @@ Start with [MAP.md](MAP.md).
 
 ```sh
 npm run typecheck --workspace=apps/api && npm run lint --workspace=apps/api && npm test --workspace=apps/api
-npm test --workspace=@tapizlabs/sdk
+npm test --workspace=@stative/sdk
 npm run lint --workspace=apps/web && npm run typecheck --workspace=apps/web && npm test --workspace=apps/web
 npm run audit:locales --workspace=apps/web && npm run audit:cycles --workspace=apps/web
 npm run generate:contracts:ts:check        # OpenAPI and SDK match the contracts
@@ -156,9 +158,9 @@ jobs (attendance and quiz flush, digests, retention) are run by the workflows in
 `CRON_SECRET`.
 
 **Companion services.** Storing uploaded files, documents and slides, sending
-email, the webmail inside the product and PDF and Excel export are done by
-separate services that are **not published yet**. Without them the rest of the
-product works.
+email and PDF and Excel export are done by separate services in
+[`services/`](services/). Each one is deployed on its own, and the rest of the
+product works without them.
 
 **Personal data.** Whoever runs an instance decides what happens with the data in
 it. Before you open it to students, replace the privacy policy and the terms of
@@ -171,8 +173,8 @@ Bug reports, ideas and pull requests are welcome. Start with
 described in [SECURITY.md](SECURITY.md). Changes are listed in the
 [changelog](CHANGELOG.md).
 
-The `@tapizlabs/*` package names, the `rs.tapizlabs.*` application ids and the
-current domains are technical identifiers kept from the earlier name.
+The `rs.tapizlabs.*` application ids are technical identifiers kept from the
+earlier name.
 
 ## License
 

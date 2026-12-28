@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MaterialReorderRequest } from '@tapizlabs/sdk-generated-ts';
+import { MaterialReorderRequest } from '@stative/sdk-generated-ts';
 
 const instance: MaterialReorderRequest = {
     orderedIds,

@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AcademicCalendarList200ResponsePeriodsInner } from '@tapizlabs/sdk-generated-ts';
+import { AcademicCalendarList200ResponsePeriodsInner } from '@stative/sdk-generated-ts';
 
 const instance: AcademicCalendarList200ResponsePeriodsInner = {
     id,

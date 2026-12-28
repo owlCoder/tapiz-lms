@@ -1,5 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check } from "@tapizlabs/ui";
+import { Check } from "@stative/ui";
 
 interface RegisterSidePanelProps {
   step: number;

@@ -11,8 +11,7 @@ const UNIVERSITIES_KEY = "institutions:universities";
 const facultiesKey = (universityId: number) => `institutions:faculties:${universityId}`;
 
 // Best-effort warm-instance memo in front of the Valkey read, mirroring planCache.ts: institution
-// listing is read from LicenseService/StorageQuotaAlertService/StorageSettingsService in addition
-// to InstitutionService itself, so shaving the Valkey round-trip matters under concurrent load.
+// listing is read from other services in addition to InstitutionService itself, so shaving the Valkey round-trip matters under concurrent load.
 // Correctness never depends on this memo — a write invalidates Valkey immediately, but a warm
 // instance holding a stale memo can serve it for up to 60s, acceptable given the low change rate.
 const MEMO_TTL_MS = 60_000;

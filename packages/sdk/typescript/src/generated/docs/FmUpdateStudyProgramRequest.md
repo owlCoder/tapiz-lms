@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FmUpdateStudyProgramRequest } from '@tapizlabs/sdk-generated-ts';
+import { FmUpdateStudyProgramRequest } from '@stative/sdk-generated-ts';
 
 const instance: FmUpdateStudyProgramRequest = {
     name,
