@@ -14,7 +14,6 @@ import { sessionsRouter } from "./routes/sessionsRoute";
 import { questionBankRouter } from "./routes/questionBankRoute";
 import { quizScoresRouter } from "./routes/quizScoresRoute";
 import { teamsRouter } from "./routes/teamsRoute";
-import { invoiceRouter } from "./routes/invoiceRoute";
 import { transcriptRouter } from "./routes/transcriptRoute";
 import { timetableRouter } from "./routes/timetableRoute";
 import { roomOccupancyRouter } from "./routes/roomOccupancyRoute";
@@ -49,7 +48,6 @@ mountExport("/api/pdf/quiz-scores",   staffOnly,   quizScoresRouter);
 mountExport("/api/pdf/teams",         staffOnly,   teamsRouter);
 
 app.route("/api/pdf/transcript",        transcriptRouter);
-app.route("/api/pdf/invoice",           invoiceRouter);
 app.route("/api/pdf/timetable",         timetableRouter);
 app.route("/api/pdf/room-occupancy",    roomOccupancyRouter);
 app.route("/api/pdf/academic-calendar", academicCalendarRouter);

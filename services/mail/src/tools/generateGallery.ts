@@ -17,10 +17,6 @@ import { join } from "node:path";
 import { EMAIL_LOCALES, type EmailLocale } from "../core/i18n";
 import {
   alertTemplate,
-  invoiceReminderTemplate,
-  invoiceTemplate,
-  licenseExpiryReminderTemplate,
-  licenseKeyTemplate,
   newSignInTemplate,
   passwordResetTemplate,
   resourceBookingNoticeTemplate,
@@ -120,57 +116,6 @@ const ENTRIES: GalleryEntry[] = [
         l,
       ),
   },
-  { id: "license", label: "License key", render: (l) => licenseKeyTemplate("TPZ-4K7M-9QX2-BW3H-RT8N-VZ5C", "institution", "2027-01-31T00:00:00.000Z", false, APP, l) },
-  { id: "license-trial", label: "License key (trial)", render: (l) => licenseKeyTemplate("TPZ-4K7M-9QX2-BW3H-RT8N-VZ5C", "pro", "2026-08-29T00:00:00.000Z", true, APP, l) },
-  { id: "license-perpetual", label: "License key (no expiry)", render: (l) => licenseKeyTemplate("TPZ-4K7M-9QX2-BW3H-RT8N-VZ5C", "starter", null, false, APP, l) },
-  { id: "license-expiry-1", label: "License expiry (1 day)", render: (l) => licenseExpiryReminderTemplate("TPZ-4K7M-9QX2-BW3H-RT8N-VZ5C", "institution", "2026-07-31T00:00:00.000Z", 1, APP, l) },
-  { id: "license-expiry-21", label: "License expiry (21 days)", render: (l) => licenseExpiryReminderTemplate("TPZ-4K7M-9QX2-BW3H-RT8N-VZ5C", "pro", "2026-08-20T00:00:00.000Z", 21, APP, l) },
-  {
-    id: "invoice",
-    label: "Invoice",
-    render: (l) =>
-      invoiceTemplate({
-        number: "2026-0042",
-        buyerName: "Univerzitet u Novom Sadu",
-        totalMinor: 1_250_050,
-        currency: "RSD",
-        dueDate: "2026-08-15T00:00:00.000Z",
-        appName: APP,
-        locale: l,
-      }),
-  },
-  {
-    id: "credit-note",
-    label: "Credit note",
-    render: (l) =>
-      invoiceTemplate({
-        number: "2026-0043",
-        buyerName: "Univerzitet u Novom Sadu",
-        totalMinor: -45_000,
-        currency: "EUR",
-        isCreditNote: true,
-        appName: APP,
-        locale: l,
-      }),
-  },
-  ...[1, 2, 3].map((stage) => ({
-    id: `invoice-reminder-${stage}`,
-    label: `Invoice reminder (stage ${stage})`,
-    render: (l: EmailLocale) =>
-      invoiceReminderTemplate(
-        {
-          number: "2026-0042",
-          buyerName: "Univerzitet u Novom Sadu",
-          totalMinor: 1_250_050,
-          currency: "RSD",
-          dueDate: "2026-07-15T00:00:00.000Z",
-          daysOverdue: stage === 1 ? 1 : stage === 2 ? 5 : 22,
-          stage,
-        },
-        APP,
-        l,
-      ),
-  })),
   { id: "storage-warning", label: "Storage quota (warning)", render: (l) => storageQuotaAlertTemplate(FACULTY, 87.4, "warning", APP, l) },
   { id: "storage-exceeded", label: "Storage quota (exceeded)", render: (l) => storageQuotaAlertTemplate(FACULTY, 103, "exceeded", APP, l) },
   {

@@ -7,7 +7,7 @@ import { asciiFilename } from "../helpers/text";
 export const timetableRouter = new Hono();
 
 // Server-to-server only (called from apps/api's TimetablePdfClient), same x-api-secret
-// convention as invoiceRoute.ts.
+// convention as transcriptRoute.ts.
 timetableRouter.post("/", async (c: Context) => {
   const secret = process.env.PDF_SERVICE_SECRET;
   const provided = c.req.header("x-api-secret");

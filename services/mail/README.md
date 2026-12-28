@@ -31,7 +31,7 @@ src/
 │   ├── mailer.ts               # Nodemailer transporter singleton + SMTP_FROM
 │   ├── emailLayout.ts          # Shared inline-styled shell (header, footer, button, …)
 │   ├── emailTemplates.ts       # Barrel re-exporting every template + its plaintext twin
-│   ├── templates/              # One file per email use case (16 templates)
+│   ├── templates/              # One file per email use case (12 templates)
 │   ├── i18n/                   # Message catalogues + locale-aware formatting
 │   │   ├── index.ts            #   messagesFor / localeAndMessages
 │   │   ├── format.ts           #   dates, times, money, plural rules

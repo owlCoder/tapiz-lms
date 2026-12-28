@@ -1,17 +1,15 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { EMAIL_LOCALES, messagesFor, resolveEmailLocale, type EmailLocale } from "./index.js";
-import { formatMinorAmount, pluralize } from "./format.js";
+import { pluralize } from "./format.js";
 import { twoFactorTemplate, twoFactorText } from "../templates/twoFactorTemplate.js";
 import { passwordResetTemplate } from "../templates/passwordResetTemplate.js";
-import { invoiceReminderTemplate, invoiceReminderText } from "../templates/invoiceReminderTemplate.js";
 import { staffDigestTemplate, staffDigestText } from "../templates/staffDigestTemplate.js";
 import { studentDigestTemplate } from "../templates/studentDigestTemplate.js";
 
 /**
- * Locale coverage for the three template families that carry the most locale-sensitive content:
- * security (2FA / password reset), billing (invoice reminder — money, dates, day counts) and
- * digests (plurals, deadline stamps).
+ * Locale coverage for the two template families that carry the most locale-sensitive content:
+ * security (2FA / password reset) and digests (plurals, deadline stamps).
  *
  * The assertions are deliberately about *behaviour under a locale* rather than exact sentences: a
  * test that pins the French wording would have to be rewritten every time the copy is polished, and
@@ -137,84 +135,6 @@ describe("security templates — all locales", () => {
     // The route resolves first, so this is what a bad `locale` on the wire actually produces.
     const viaBadValue = twoFactorTemplate(CODE, "Tapiz", resolveEmailLocale("klingon"));
     assert.equal(viaBadValue, twoFactorTemplate(CODE, "Tapiz", "sr"));
-  });
-});
-
-describe("billing templates — all locales", () => {
-  const data = {
-    number: "2026-0042",
-    buyerName: "Univerzitet u Novom Sadu",
-    totalMinor: 125_050,
-    currency: "RSD",
-    dueDate: "2026-07-15T00:00:00.000Z",
-    daysOverdue: 5,
-    stage: 1,
-  };
-
-  test("invoice reminder renders in every locale at every stage", () => {
-    for (const locale of LOCALES) {
-      for (const stage of [1, 2, 3]) {
-        const html = invoiceReminderTemplate({ ...data, stage }, "Tapiz", locale);
-        assertRenders(html, locale, `invoiceReminderTemplate stage ${stage}`);
-
-        const t = messagesFor(locale);
-        const expected =
-          stage === 1 ? t.invoiceReminder.stage1 : stage === 2 ? t.invoiceReminder.stage2 : t.invoiceReminder.stage3;
-        assert.ok(html.includes(expected.badge), `${locale} stage ${stage}: wrong badge`);
-        assert.ok(html.includes(expected.warning), `${locale} stage ${stage}: wrong warning`);
-      }
-    }
-  });
-
-  test("buyer name and invoice number are never translated", () => {
-    for (const locale of LOCALES) {
-      const html = invoiceReminderTemplate(data, "Tapiz", locale);
-      assert.ok(html.includes(data.buyerName), `${locale}: buyer name must pass through verbatim`);
-      assert.ok(html.includes(data.number), `${locale}: invoice number must pass through verbatim`);
-    }
-  });
-
-  test("amounts follow each locale's number conventions", () => {
-    // 1250.50 — the grouping and decimal separators differ, the currency code does not.
-    const sr = formatMinorAmount(125_050, "RSD", "sr");
-    const en = formatMinorAmount(125_050, "RSD", "en");
-    const fr = formatMinorAmount(125_050, "RSD", "fr");
-
-    for (const [locale, formatted] of [["sr", sr], ["en", en], ["fr", fr]] as const) {
-      assert.ok(formatted.endsWith(" RSD"), `${locale}: currency code must be kept`);
-    }
-    assert.ok(sr.includes(","), "Serbian uses a comma as the decimal separator");
-    assert.ok(en.includes("."), "English uses a dot as the decimal separator");
-    assert.notEqual(sr, en, "sr and en must not format the same amount identically");
-  });
-
-  test("due dates are rendered per locale, never as the raw ISO string", () => {
-    for (const locale of LOCALES) {
-      const html = invoiceReminderTemplate(data, "Tapiz", locale);
-      assert.ok(
-        !html.includes("2026-07-15T00:00:00.000Z"),
-        `${locale}: the raw ISO timestamp leaked into the mail`,
-      );
-      assert.ok(html.includes("2026"), `${locale}: the year should still be visible`);
-    }
-  });
-
-  test("a missing due date degrades to a placeholder, not to 'Invalid Date'", () => {
-    for (const locale of LOCALES) {
-      for (const dueDate of [null, undefined, "not-a-date"]) {
-        const html = invoiceReminderTemplate({ ...data, dueDate }, "Tapiz", locale);
-        assert.doesNotMatch(html, /Invalid Date/, `${locale}: unparsed date leaked`);
-        assert.doesNotMatch(html, /NaN/, `${locale}: NaN leaked`);
-      }
-    }
-  });
-
-  test("plaintext reminder is localized and markup-free", () => {
-    for (const locale of LOCALES) {
-      const text = invoiceReminderText(data, "Tapiz", locale);
-      assert.ok(!text.includes("<"), `${locale}: plaintext must not carry markup`);
-      assert.ok(text.includes(data.number));
-    }
   });
 });
 

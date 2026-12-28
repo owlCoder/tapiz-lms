@@ -11,7 +11,7 @@ const STAFF_EXPORTS = [
   "sessions", "question-bank", "quiz-scores", "teams",
 ].map((name) => `/api/pdf/${name}`);
 const TRANSCRIPT = "/api/pdf/transcript";
-const SERVER_ONLY = ["transcript", "invoice", "timetable", "room-occupancy", "academic-calendar"].map(
+const SERVER_ONLY = ["transcript", "timetable", "room-occupancy", "academic-calendar"].map(
   (name) => `/api/pdf/${name}`,
 );
 

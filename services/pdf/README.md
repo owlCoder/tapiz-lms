@@ -96,7 +96,7 @@ This project is designed for Vercel serverless deployment — no build step is n
 
 ## API Reference
 
-Every generating endpoint requires authentication: `Authorization: Bearer <LMS access token>`, verified with `PDF_LMS_JWT_SECRET`. Transcript, invoice, timetable, room-occupancy and academic-calendar are server-to-server and take `x-api-secret` (`PDF_SERVICE_SECRET`) instead; `x-api-secret` also opens the other routes, which are for staff. The transcript is server-to-server so that a student cannot decide what it says.
+Every generating endpoint requires authentication: `Authorization: Bearer <LMS access token>`, verified with `PDF_LMS_JWT_SECRET`. Transcript, timetable, room-occupancy and academic-calendar are server-to-server and take `x-api-secret` (`PDF_SERVICE_SECRET`) instead; `x-api-secret` also opens the other routes, which are for staff. The transcript is server-to-server so that a student cannot decide what it says.
 
 All endpoints are prefixed with `/api`. A health check is available at:
 

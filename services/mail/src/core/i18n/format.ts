@@ -1,8 +1,8 @@
 import type { EmailLocale } from "../emailLayout";
 
 /**
- * Locale-aware formatting for the parts of an email that are data, not copy: dates, times, money
- * and the day counts that reminder templates put in a sentence.
+ * Locale-aware formatting for the parts of an email that are data, not copy: dates, times and
+ * the day counts that templates put in a sentence.
  *
  * These live apart from the message catalogue because they are not translations — they are the same
  * value rendered under a different set of conventions, and getting them wrong is what makes a
@@ -40,13 +40,6 @@ export function intlTag(locale: EmailLocale): string {
 function toDate(value: string | Date): Date | null {
   const date = value instanceof Date ? value : new Date(value);
   return Number.isNaN(date.getTime()) ? null : date;
-}
-
-/** Long date, e.g. `31. decembar 2026.` / `31 December 2026` / `2026. december 31.`. */
-export function formatLongDate(value: string | Date, locale: EmailLocale): string | null {
-  const date = toDate(value);
-  if (!date) return null;
-  return new Intl.DateTimeFormat(intlTag(locale), { dateStyle: "long", timeZone: TIMEZONE }).format(date);
 }
 
 /** Numeric date, e.g. `31.12.2026.` / `31/12/2026`. Used where space is tight. */
@@ -100,24 +93,6 @@ export function formatDayMonthTime(value: string | Date, locale: EmailLocale, at
   }).format(date);
   const time = formatTime(date, locale) ?? "";
   return atWord.startsWith("-") ? `${dayMonth} ${time}${atWord}` : `${dayMonth} ${atWord} ${time}`;
-}
-
-/**
- * Amount held in minor units, rendered with the currency code.
- *
- * Deliberately not `style: "currency"`: that would resolve `RSD` to a localized symbol and reorder
- * it per locale, and these amounts appear on invoices next to a PDF that always prints the ISO code.
- * The number itself still follows the locale's grouping and decimal separators, which is the part a
- * recipient actually reads.
- */
-export function formatMinorAmount(minorValue: number, currency: string, locale: EmailLocale): string {
-  const negative = minorValue < 0;
-  const amount = Math.abs(minorValue) / 100;
-  const formatted = new Intl.NumberFormat(intlTag(locale), {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-  return `${negative ? "-" : ""}${formatted} ${currency}`;
 }
 
 /**

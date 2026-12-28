@@ -103,15 +103,13 @@ export function drawHeaderBrand(doc: jsPDF, rightX: number, centerY: number): vo
 }
 
 /**
- * Footer on every page. `lead` is the product name, or the seller on an invoice. Also records the
- * product in the document properties.
+ * Footer on every page. Also records the product in the document properties.
  */
-export function drawFooter(doc: jsPDF, lead: string = BRAND.product): void {
+export function drawFooter(doc: jsPDF): void {
   const totalPages = (doc.internal as unknown as { getNumberOfPages: () => number }).getNumberOfPages();
   const pageH = doc.internal.pageSize.getHeight();
   const pageW = doc.internal.pageSize.getWidth();
-  const poweredBy = lead.includes(BRAND.company) ? null : BRAND.poweredBy;
-  const footerText = [lead, poweredBy, BRAND.websiteLabel, formatDateTime(new Date().toISOString())]
+  const footerText = [BRAND.product, BRAND.poweredBy, BRAND.websiteLabel, formatDateTime(new Date().toISOString())]
     .filter(Boolean)
     .join(" · ");
 

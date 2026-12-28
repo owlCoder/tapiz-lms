@@ -6,7 +6,7 @@ caller:
 - **Browser-called exports** (`apps/web`) are mounted through `mountExport` in
   `src/app.ts` with the roles the LMS UI offers them to (`src/middleware/lmsAuth.ts`,
   LMS user token). `x-api-secret` is also accepted there.
-- **Server-to-server routes** (transcript, invoice, timetable, room-occupancy,
+- **Server-to-server routes** (transcript, timetable, room-occupancy,
   academic-calendar) check `x-api-secret` inline and accept no user token.
 - `PDF_AUTH_MODE=report` only logs rejections of browser routes; it is for the
   rollout and must not stay set.
@@ -18,7 +18,7 @@ When adding a route, mount it one of these two ways and add it to
 - Validate external input with Zod where schemas exist; add route-local schema if input is unsafe and missing validation.
 - Keep generators/helpers (`src/generators/`, `src/helpers/pdf/`) focused and named by output/use case.
 - No `any` for request payloads.
-- Do not change request/response contract without checking callers in `tapiz-lms/apps/api` (invoice route) and `tapiz-lms/apps/web` (browser-called exports).
+- Do not change request/response contract without checking callers in `apps/api` (server-to-server routes) and `apps/web` (browser-called exports).
 - Do not expose technical error details to users.
 - Prefer small targeted edits over broad rewrites.
 
