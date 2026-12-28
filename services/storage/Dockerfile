@@ -1,15 +1,19 @@
-FROM node:20-alpine AS builder
+# Build from the repository root: docker build -f services/storage/Dockerfile .
+FROM node:24-alpine AS builder
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-RUN npm run build
+COPY package.json package-lock.json ./
+COPY services/tsconfig.base.json services/
+COPY services/storage services/storage
+RUN npm ci --workspace=services/storage --include-workspace-root=false
+RUN npm run build --workspace=services/storage
 
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production
-COPY package*.json ./
-RUN npm install --omit=dev
-COPY --from=builder /app/dist ./dist
+COPY package.json package-lock.json ./
+COPY services/storage/package.json services/storage/
+RUN npm ci --workspace=services/storage --include-workspace-root=false --omit=dev --ignore-scripts
+COPY --from=builder /app/services/storage/dist services/storage/dist
+WORKDIR /app/services/storage
 EXPOSE 3005
 CMD ["node", "dist/src/index.js"]
