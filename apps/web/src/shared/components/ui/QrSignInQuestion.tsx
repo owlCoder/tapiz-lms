@@ -1,4 +1,4 @@
-import { Button } from "@tapizlabs/ui";
+import { Button, Check, X } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 /**
@@ -14,8 +14,8 @@ export function QrSignInQuestion({ onConfirm, onCancel }: { onConfirm: () => voi
         <p className="mt-2 text-sm text-txt-2">{t("login.qr.askBody")}</p>
       </div>
       <div className="flex w-full flex-col gap-2">
-        <Button variant="secondary" fullWidth size="lg" onClick={onCancel}>{t("login.qr.askCancel")}</Button>
-        <Button variant="primary" fullWidth size="lg" onClick={onConfirm}>{t("login.qr.askConfirm")}</Button>
+        <Button variant="secondary" fullWidth size="lg" icon={<X size={16} />} onClick={onCancel}>{t("login.qr.askCancel")}</Button>
+        <Button variant="primary" fullWidth size="lg" icon={<Check size={16} />} onClick={onConfirm}>{t("login.qr.askConfirm")}</Button>
       </div>
     </div>
   );
