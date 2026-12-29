@@ -9,6 +9,8 @@ import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { AppRepositories } from "../repositories";
 import type { AppServices } from "../services";
 
+import { RefreshTokenService } from "../../../Application/services/auth/token/RefreshTokenService";
+
 export function buildAdminServices(
   r: AppRepositories,
   logger: ILogger,
@@ -19,7 +21,7 @@ export function buildAdminServices(
 > {
   const reportService = new ReportBaseService(r.subjectAssistantRepo, r.attendanceQueryRepo, logger);
   const institutionService = new InstitutionService(r.universityRepo, r.facultyRepo, r.departmentRepo, r.chairRepo);
-  const adminService = new AdminService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.facultyRepo);
+  const adminService = new AdminService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.facultyRepo, new RefreshTokenService(r.refreshTokenRepo));
   const fmService = new FacultyManagerService(
     r.facultyManagerRepo,
     r.assistantRepo,

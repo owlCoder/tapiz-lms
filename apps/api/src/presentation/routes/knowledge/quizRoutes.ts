@@ -45,11 +45,12 @@ export function createQuizRouter(
   // so this stays on the legacy hand-written handler. See migration report for details.
   r.get("/subject/:subjectId", authenticate, async (c) => {
     const user = c.get("user");
+    const caller = { id: user.sub, role: user.role };
     const { subjectId } = parseParams(c, subjectIdParamSchema);
     const { page, limit } = parseQuery(c, pageQuerySchema);
 
     if (user.role === "student") {
-      const result = await quizService.getQuizzes(subjectId);
+      const result = await quizService.getQuizzes(subjectId, caller);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
 
       const visibleQuizzes = result.value.filter(
@@ -68,7 +69,7 @@ export function createQuizRouter(
       });
     }
 
-    const result = await quizService.getQuizzesPaged(subjectId, { page, limit });
+    const result = await quizService.getQuizzesPaged(subjectId, { page, limit }, caller);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
 
     return c.json(result.value);
@@ -83,7 +84,7 @@ export function createQuizRouter(
 
   mountContractRouter(r, quizContractManifest, {
     knowledgeQuizDetail: async (c, { params }) => {
-      const result = await quizService.getQuizDetail(params.quizId);
+      const result = await quizService.getQuizDetail(params.quizId, { id: c.get("user").sub, role: c.get("user").role });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, quizDetailContract, 200, result.value);
     },

@@ -21,6 +21,8 @@ import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { AppRepositories } from "../repositories";
 import type { AppServices } from "../services";
 
+import { SubjectAccessGuard } from "../../../Application/services/shared/SubjectAccessGuard";
+
 export function buildContentServices(
   r: AppRepositories,
   logger: ILogger,
@@ -44,9 +46,10 @@ export function buildContentServices(
 > {
   const notificationService = new NotificationBaseService(r.notificationRepo, r.enrollmentQueryRepo, r.subjectAssistantRepo, r.enrollmentChecker);
   const activityLogService = new ActivityLogService(r.activityLogRepo);
+  const subjectAccess = new SubjectAccessGuard(r.subjectAssistantRepo, r.enrollmentChecker);
   const postService = new PostService(
-    new PostBaseService(r.postRepo, r.subjectAssistantRepo),
-    new PostAttachmentService(r.postRepo, r.postAttachmentRepo, storageService, logger, scopeResolver),
+    new PostBaseService(r.postRepo, r.subjectAssistantRepo, subjectAccess),
+    new PostAttachmentService(r.postRepo, r.postAttachmentRepo, storageService, logger, scopeResolver, subjectAccess),
     notificationService,
     activityLogService,
   );

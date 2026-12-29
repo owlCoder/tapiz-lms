@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { Ok, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
+import type { SubjectAccessGuard } from "../shared/SubjectAccessGuard";
+import { hasVisibilityStarted } from "../../../shared/visibility";
 import type { SubmissionFile } from "../../../Domain/models/attendance/SubmissionFile";
 import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/practical/IPracticalActivityRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
@@ -23,6 +25,7 @@ export class SubmissionGradingService implements ISubmissionGradingService {
     private readonly storage: IFileStorageProvider,
     private readonly logger: ILogger,
     private readonly scopeResolver: SubjectScopeResolver,
+    private readonly access: SubjectAccessGuard,
   ) {}
 
   async uploadSubmissionFile(
@@ -37,6 +40,10 @@ export class SubmissionGradingService implements ISubmissionGradingService {
 
     const activity = activityResult.value;
     const now = new Date();
+
+    const allowed = await this.access.ensure(activity.subject_id, { id: studentId, role: "student" });
+    if (!allowed.ok) return allowed;
+    if (!hasVisibilityStarted(activity.visibleFrom, now)) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND);
 
     if (activity.uploadsOpenAt && now < activity.uploadsOpenAt)
       return ErrCode(MessageCode.UPLOAD_NOT_OPEN);

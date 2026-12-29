@@ -24,6 +24,12 @@ export class FormBaseService implements IFormBaseService {
     // No question in a create payload has a real id yet, so no condition can validly
     // reference one — see validateFormConditions' doc comment.
     if (dto.questions?.some((q) => q.condition)) return ErrCode(MessageCode.FORM_CONDITION_INVALID);
+    // `subjectId` comes from the client: a form shows up for that subject's students.
+    if (dto.subjectId != null) {
+      const access = await this.subjectAssistantRepo.hasAccess(assistantId, dto.subjectId);
+      if (!access.ok) return access;
+      if (!access.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
+    }
     return this.formBaseRepo.create(assistantId, dto);
   }
 

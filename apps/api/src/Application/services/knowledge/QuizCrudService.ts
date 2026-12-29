@@ -8,6 +8,9 @@ import type { IQuestionBankReadRepository } from "../../../Domain/repositories/k
 import type { QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizCrudService } from "../../../Domain/services/knowledge/IQuizCrudService";
 import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
+import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
+import type { SubjectAccessGuard, SubjectCaller } from "../shared/SubjectAccessGuard";
+import { assertColumnInSubject } from "../shared/assertColumnInSubject";
 import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import { QUIZ_CACHE_TTL_S, quizDetailKey, quizQuestionsKey } from "../../../Infrastructure/cache/quizCacheKeys";
@@ -19,13 +22,24 @@ export class QuizCrudService implements IQuizCrudService {
     private readonly quizWriteRepo: IQuizWriteRepository,
     private readonly bankReadRepo: IQuestionBankReadRepository,
     private readonly scoreColumnRepo: IScoreColumnRepository,
+    private readonly questionRepo: Pick<IQuestionRepository, "findBankIdsByQuestionIds">,
+    private readonly access: SubjectAccessGuard,
   ) {}
 
-  /** Submissions write into the linked column, so it has to belong to the quiz's own subject. */
-  private async validateScoreColumn(subjectId: number, scoreColumnId: number): Promise<Result<void>> {
-    const column = await this.scoreColumnRepo.findColumnById(scoreColumnId);
-    if (!column.ok) return column;
-    if (column.value?.sheet?.subject?.id !== subjectId) return ErrCode(MessageCode.COLUMN_NOT_FOUND);
+  /**
+   * Question ids are sequential, so a teacher may only use questions from banks of subjects
+   * they teach. Anything else would hand them another course's exam and its answers.
+   */
+  private async validateQuestions(assistantId: number, questionIds: number[]): Promise<Result<void>> {
+    if (questionIds.length === 0) return Ok(undefined);
+    const bankIds = await this.questionRepo.findBankIdsByQuestionIds(questionIds);
+    if (!bankIds.ok) return bankIds;
+    // Same rule as opening the bank itself: otherwise a quiz hands out its questions and answers.
+    for (const bankId of bankIds.value) {
+      const owner = await this.bankReadRepo.isOwner(bankId, assistantId);
+      if (!owner.ok) return owner;
+      if (!owner.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND_OR_FORBIDDEN);
+    }
     return Ok(undefined);
   }
 
@@ -38,26 +52,36 @@ export class QuizCrudService implements IQuizCrudService {
     return Ok(undefined);
   }
 
-  getQuizzes(subjectId: number): Promise<Result<QuizSummaryDto[]>> {
+  async getQuizzes(subjectId: number, caller: SubjectCaller): Promise<Result<QuizSummaryDto[]>> {
+    const allowed = await this.access.ensure(subjectId, caller);
+    if (!allowed.ok) return allowed;
     return this.quizReadRepo.findBySubject(subjectId);
   }
 
-  getQuizzesPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuizSummaryDto>>> {
+  async getQuizzesPaged(subjectId: number, query: PageQuery, caller: SubjectCaller): Promise<Result<PageResult<QuizSummaryDto>>> {
+    const allowed = await this.access.ensure(subjectId, caller);
+    if (!allowed.ok) return allowed;
     return this.quizReadRepo.findBySubjectPaged(subjectId, query);
   }
 
-  async getQuizDetail(quizId: number): Promise<Result<QuizDetailDto>> {
+  async getQuizDetail(quizId: number, caller: SubjectCaller): Promise<Result<QuizDetailDto>> {
     const result = await this.quizReadRepo.findById(quizId);
     if (!result.ok) return result;
     if (!result.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND);
+    const allowed = await this.access.ensure(result.value.subject_id, caller);
+    if (!allowed.ok) return allowed;
     return Ok(result.value);
   }
 
   async createQuiz(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>> {
+    const allowed = await this.access.ensure(subjectId, { id: assistantId, role: "assistant" });
+    if (!allowed.ok) return allowed;
+    const questionResult = await this.validateQuestions(assistantId, dto.drawMode === "bank" ? [] : dto.questionIds ?? []);
+    if (!questionResult.ok) return questionResult;
     const drawModeResult = await this.validateDrawMode(assistantId, dto);
     if (!drawModeResult.ok) return drawModeResult;
     if (!dto.isPractice && dto.scoreColumnId) {
-      const columnResult = await this.validateScoreColumn(subjectId, dto.scoreColumnId);
+      const columnResult = await assertColumnInSubject(this.scoreColumnRepo, subjectId, dto.scoreColumnId);
       if (!columnResult.ok) return columnResult;
     }
     const questionIds = dto.drawMode === "bank" ? [] : dto.questionIds;
@@ -79,6 +103,14 @@ export class QuizCrudService implements IQuizCrudService {
     if (!drawModeResult.ok) return drawModeResult;
     const questionIds = dto.drawMode === "bank" ? [] : dto.questionIds;
     const patch = dto.drawMode !== undefined ? { ...dto, questionIds } : { ...dto };
+    if (patch.questionIds && patch.questionIds.length > 0) {
+      const current = await this.quizReadRepo.findById(quizId);
+      if (!current.ok) return current;
+      // Questions already on the quiz stay usable; only newly added ones are checked.
+      const linked = new Set(current.value?.questionIds ?? []);
+      const questionResult = await this.validateQuestions(assistantId, patch.questionIds.filter((id) => !linked.has(id)));
+      if (!questionResult.ok) return questionResult;
+    }
     // Switching a graded quiz to practice must also clear the link, even when this patch never
     // mentions scoreColumnId — otherwise the column stays attached and keeps receiving grades.
     if (dto.isPractice === true) patch.scoreColumnId = null;
@@ -88,7 +120,7 @@ export class QuizCrudService implements IQuizCrudService {
       if (!quiz.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND);
       // Only a new link is checked, so editing an older quiz that already carries one still saves.
       if (patch.scoreColumnId !== quiz.value.scoreColumnId) {
-        const columnResult = await this.validateScoreColumn(quiz.value.subject_id, patch.scoreColumnId);
+        const columnResult = await assertColumnInSubject(this.scoreColumnRepo, quiz.value.subject_id, patch.scoreColumnId);
         if (!columnResult.ok) return columnResult;
       }
     }

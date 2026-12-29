@@ -30,7 +30,7 @@ export interface IAssistantAccountService {
   updateProfile(assistantId: number, dto: UpdateAssistantProfileDto): Promise<Result<void>>;
   deactivate(assistantId: number, password: string): Promise<Result<void>>;
   requestPasswordReset(email: string): Promise<Result<void>>;
-  confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>>;
+  confirmPasswordReset(token: string, newPassword: string): Promise<Result<{ userId: number }>>;
   getEmailPreferences(assistantId: number): Promise<Result<AssistantEmailPreferencesDto>>;
   updateEmailPreferences(assistantId: number, dto: Partial<AssistantEmailPreferencesDto>): Promise<Result<void>>;
   getSessionLock(assistantId: number): Promise<Result<AssistantSessionLockDto>>;

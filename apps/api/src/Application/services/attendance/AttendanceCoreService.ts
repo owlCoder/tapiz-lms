@@ -68,7 +68,13 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     ]);
     if (!attendancesResult.ok) return attendancesResult;
     if (!sessionsResult.ok) return sessionsResult;
-    return Ok({ attendances: attendancesResult.value, totalSessions: new Set(sessionsResult.value.map(session => `${session.sessionType}:${session.sessionNumber}`)).size });
+    // The session's current QR token stays server-side: a student who already signed in could
+    // otherwise keep reading the rotating code and pass it to someone who is not in the room.
+    const attendances = attendancesResult.value.map((attendance) => ({
+      ...attendance,
+      session: attendance.session && { ...attendance.session, qrToken: "" },
+    }));
+    return Ok({ attendances, totalSessions: new Set(sessionsResult.value.map(session => `${session.sessionType}:${session.sessionNumber}`)).size });
   }
 
   async getMyAllAttendance(studentId: number) {

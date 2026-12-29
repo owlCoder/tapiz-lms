@@ -10,6 +10,7 @@ import type { IQuizService, QuestionStatsDto } from "../../../Domain/services/kn
 import type { IQuizCrudService } from "../../../Domain/services/knowledge/IQuizCrudService";
 import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
 import type { IQuizAnalyticsService } from "../../../Domain/services/knowledge/IQuizAnalyticsService";
+import type { SubjectCaller } from "../shared/SubjectAccessGuard";
 import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
 import { runInBackground } from "../../../Infrastructure/background/backgroundTask";
 
@@ -21,9 +22,9 @@ export class QuizService implements IQuizService {
     private readonly activityLog?: IActivityLogService,
   ) {}
 
-  getQuizzes(subjectId: number): Promise<Result<QuizSummaryDto[]>> { return this.crud.getQuizzes(subjectId); }
-  getQuizzesPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuizSummaryDto>>> { return this.crud.getQuizzesPaged(subjectId, query); }
-  getQuizDetail(quizId: number): Promise<Result<QuizDetailDto>> { return this.crud.getQuizDetail(quizId); }
+  getQuizzes(subjectId: number, caller: SubjectCaller): Promise<Result<QuizSummaryDto[]>> { return this.crud.getQuizzes(subjectId, caller); }
+  getQuizzesPaged(subjectId: number, query: PageQuery, caller: SubjectCaller): Promise<Result<PageResult<QuizSummaryDto>>> { return this.crud.getQuizzesPaged(subjectId, query, caller); }
+  getQuizDetail(quizId: number, caller: SubjectCaller): Promise<Result<QuizDetailDto>> { return this.crud.getQuizDetail(quizId, caller); }
 
   async createQuiz(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>> {
     const result = await this.crud.createQuiz(assistantId, subjectId, dto);
@@ -47,7 +48,7 @@ export class QuizService implements IQuizService {
   }
 
   async deleteQuiz(assistantId: number, quizId: number): Promise<Result<void>> {
-    const existing = await this.crud.getQuizDetail(quizId);
+    const existing = await this.crud.getQuizDetail(quizId, { id: assistantId, role: "assistant" });
     const result = await this.crud.deleteQuiz(assistantId, quizId);
     if (result.ok) {
       const subjectId = existing.ok ? existing.value.subject_id : undefined;

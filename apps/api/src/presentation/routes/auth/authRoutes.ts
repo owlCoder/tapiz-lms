@@ -166,13 +166,13 @@ export function createAuthRouter(
     },
 
     authChangePassword: async (c, { body }) => {
-      const result = await svc.changeStudentPassword(c.get("user").sub, body);
+      const result = await svc.changeStudentPassword(c.get("user").sub, body, c.get("user").sessionFamilyId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return sendSuccess(c, SuccessCode.PASSWORD_CHANGED);
     },
 
     authChangePasswordAssistant: async (c, { body }) => {
-      const result = await svc.changeAssistantPassword(c.get("user").sub, body);
+      const result = await svc.changeAssistantPassword(c.get("user").sub, body, c.get("user").sessionFamilyId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return sendSuccess(c, SuccessCode.PASSWORD_CHANGED);
     },

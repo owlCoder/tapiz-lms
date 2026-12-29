@@ -24,6 +24,8 @@ import type { IScoreCellRepository } from "../../../Domain/repositories/scoreshe
 import type { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 import type { buildKnowledgeRepositories } from "../repositories/buildKnowledgeRepositories";
 
+import { SubjectAccessGuard } from "../../../Application/services/shared/SubjectAccessGuard";
+
 type KnowledgeRepositories = ReturnType<typeof buildKnowledgeRepositories> & {
   subjectAssistantRepo: ISubjectAssistantBaseRepository;
   columnRepo: IScoreColumnRepository;
@@ -48,8 +50,9 @@ export function buildKnowledgeServices(
   activityLogService: IActivityLogService,
   scopeResolver: SubjectScopeResolver,
 ): KnowledgeServices {
+  const subjectAccess = new SubjectAccessGuard(r.subjectAssistantRepo, r.enrollmentChecker);
   const bankService = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionRepo, r.subjectAssistantRepo);
-  const quizCrudService = new QuizCrudService(r.quizReadRepo, r.quizWriteRepo, r.questionBankRepo, r.columnRepo);
+  const quizCrudService = new QuizCrudService(r.quizReadRepo, r.quizWriteRepo, r.questionBankRepo, r.columnRepo, r.questionRepo, subjectAccess);
   // Per-team availability windows (#52): the window repo is passed into the attempt service so
   // quiz start enforces the student's EFFECTIVE window server-side, and reused by the
   // assistant-facing availability service so both read the same resolution rule.
@@ -57,8 +60,8 @@ export function buildKnowledgeServices(
   const quizAvailabilityService = new QuizAvailabilityService(r.quizReadRepo, r.quizTeamWindowRepo);
   const quizAnalyticsSvc = new QuizAnalyticsService(r.quizReadRepo, r.quizAttemptRepo);
   const quizService = new QuizService(quizCrudService, quizAttemptService, quizAnalyticsSvc, activityLogService);
-  const practicalService = new PracticalActivityBaseService(r.practicalRepo, storageService, logger, scopeResolver);
-  const submissionService = new SubmissionGradingService(r.practicalRepo, storageService, logger, scopeResolver);
+  const practicalService = new PracticalActivityBaseService(r.practicalRepo, storageService, logger, scopeResolver, subjectAccess, r.columnRepo);
+  const submissionService = new SubmissionGradingService(r.practicalRepo, storageService, logger, scopeResolver, subjectAccess);
   const questionTagService = new QuestionTagService(r.questionBankRepo, r.questionTagRepo, r.questionRepo);
 
   return { quizService, quizAvailabilityService, bankService, practicalService, submissionService, questionTagService };

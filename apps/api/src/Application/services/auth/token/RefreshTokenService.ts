@@ -155,11 +155,7 @@ export class RefreshTokenService {
     const claimed = await this.repo.markUsed(jti, successor, new Date());
     if (!claimed) {
       // Lost the race, or presented a token that was already spent. Both are reuse.
-      const families = await this.repo.listActiveFamilies(identity.userId, identity.role, new Date());
-      await this.repo.revokeAllForUser(identity.userId, identity.role, new Date());
-      await Promise.all([stored.familyId, ...families.map((f) => f.id)]
-        .filter((id, i, all) => all.indexOf(id) === i)
-        .map((id) => markSessionFamilyRevoked(identity.userId, identity.role, id)));
+      await this.revokeAll(identity, [stored.familyId]);
       return { ok: false, reason: "reused", identity };
     }
 
@@ -189,6 +185,15 @@ export class RefreshTokenService {
     const revoked = await this.repo.revokeFamily(identity.userId, identity.role, familyId, new Date());
     if (revoked) await markSessionFamilyRevoked(identity.userId, identity.role, familyId);
     return revoked;
+  }
+
+  /** Ends every session of one account: after a password reset, or when a token is replayed. */
+  async revokeAll(identity: RefreshIdentity, alsoFamilyIds: string[] = []): Promise<void> {
+    if (!this.repo) return;
+    const families = await this.repo.listActiveFamilies(identity.userId, identity.role, new Date());
+    await this.repo.revokeAllForUser(identity.userId, identity.role, new Date());
+    await Promise.all([...new Set([...alsoFamilyIds, ...families.map((family) => family.id)])]
+      .map((id) => markSessionFamilyRevoked(identity.userId, identity.role, id)));
   }
 
   async revokeOtherSessions(identity: RefreshIdentity, currentFamilyId: string): Promise<number> {

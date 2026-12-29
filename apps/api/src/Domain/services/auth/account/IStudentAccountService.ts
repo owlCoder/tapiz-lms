@@ -14,7 +14,7 @@ export interface IStudentAccountService {
   updateProfile(studentId: number, dto: UpdateStudentProfileDto): Promise<Result<void>>;
   deactivate(studentId: number, password: string): Promise<Result<void>>;
   requestPasswordReset(email: string): Promise<Result<void>>;
-  confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>>;
+  confirmPasswordReset(token: string, newPassword: string): Promise<Result<{ userId: number }>>;
   getEmailPreferences(studentId: number): Promise<Result<StudentEmailPreferencesDto>>;
   updateEmailPreferences(studentId: number, dto: Partial<StudentEmailPreferencesDto>): Promise<Result<void>>;
 }

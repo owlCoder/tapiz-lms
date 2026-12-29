@@ -11,6 +11,9 @@ import type { SubjectScopeResolver } from "../../../Infrastructure/storage/Subje
 import { StorageFileNotFoundError } from "../../../Domain/ports/fileStorageErrors";
 import { refusalCode } from "../storage/storageRefusal";
 
+import type { SubjectAccessGuard, SubjectCaller } from "../shared/SubjectAccessGuard";
+import { isVisibleNow } from "../../../shared/visibility";
+
 export class PostAttachmentService implements IPostAttachmentService {
   constructor(
     private readonly postRepo: IPostRepository,
@@ -18,6 +21,7 @@ export class PostAttachmentService implements IPostAttachmentService {
     private readonly storage: IFileStorageProvider,
     private readonly logger: ILogger,
     private readonly scopeResolver: SubjectScopeResolver,
+    private readonly access: SubjectAccessGuard,
   ) {}
 
   async upload(
@@ -106,7 +110,7 @@ export class PostAttachmentService implements IPostAttachmentService {
     return Ok(undefined);
   }
 
-  async getDownloadUrl(attachmentId: number): Promise<Result<string>> {
+  async getDownloadUrl(attachmentId: number, caller: SubjectCaller): Promise<Result<string>> {
     if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
 
     const attachResult = await this.attachmentRepo.findById(attachmentId);
@@ -116,7 +120,12 @@ export class PostAttachmentService implements IPostAttachmentService {
     const postResult = await this.postRepo.findById(attachResult.value.post_id, null);
     if (!postResult.ok) return postResult;
     if (!postResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
-    const scope = await this.scopeResolver.resolveSubjectScope(postResult.value.subject_id);
+    // The link this returns works without signing in, so access is decided before it is made.
+    const post = postResult.value;
+    const readable = await this.access.ensure(post.subject_id, caller);
+    if (!readable.ok) return ErrCode(MessageCode.FILE_NOT_FOUND);
+    if (caller.role === "student" && !(post.isPublished && isVisibleNow(post.publishAt, post.expiresAt))) return ErrCode(MessageCode.FILE_NOT_FOUND);
+    const scope = await this.scopeResolver.resolveSubjectScope(post.subject_id);
 
     try {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);

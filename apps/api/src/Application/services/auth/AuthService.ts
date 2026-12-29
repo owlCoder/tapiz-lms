@@ -12,7 +12,7 @@ import type { IAssistantAccountService } from "../../../Domain/services/auth/acc
 import type { IStudentAccountService } from "../../../Domain/services/auth/account/IStudentAccountService";
 import type { ITwoFactorService, TotpSetupResult, TwoFactorMethod } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { IAdminAuthService } from "./AdminAuthService";
-import { RefreshTokenService } from "./token/RefreshTokenService";
+import { RefreshTokenService, type RefreshIdentity } from "./token/RefreshTokenService";
 import { ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ActiveSessionDto } from "../../../Domain/dto/auth/ActiveSessionDto";
@@ -148,15 +148,25 @@ export class AuthService implements IAuthService {
   }
 
   async resetStudentPassword(studentId: number, actorFacultyId: number): Promise<Result<{ temporaryPassword: string }>> {
-    return this.studentAccountService.resetPasswordByFaculty(studentId, actorFacultyId);
+    const result = await this.studentAccountService.resetPasswordByFaculty(studentId, actorFacultyId);
+    if (result.ok) await this.refreshTokenService.revokeAll({ userId: studentId, role: "student" });
+    return result;
   }
 
-  changeStudentPassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.studentAccountService.changePassword(studentId, dto); }
+  async changeStudentPassword(studentId: number, dto: ChangePasswordDto, currentFamilyId?: string): Promise<Result<void>> {
+    const result = await this.studentAccountService.changePassword(studentId, dto);
+    if (result.ok) await this.endSessionsAfterPasswordChange({ userId: studentId, role: "student" }, currentFamilyId);
+    return result;
+  }
   getStudentProfile(studentId: number): Promise<Result<StudentProfileDto>> { return this.studentAccountService.getProfile(studentId); }
   updateStudentProfile(studentId: number, dto: UpdateStudentProfileDto): Promise<Result<void>> { return this.studentAccountService.updateProfile(studentId, dto); }
   deactivateStudent(studentId: number, password: string): Promise<Result<void>> { return this.studentAccountService.deactivate(studentId, password); }
 
-  changeAssistantPassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.assistantAccountService.changePassword(assistantId, dto); }
+  async changeAssistantPassword(assistantId: number, dto: ChangePasswordDto, currentFamilyId?: string): Promise<Result<void>> {
+    const result = await this.assistantAccountService.changePassword(assistantId, dto);
+    if (result.ok) await this.endSessionsAfterPasswordChange({ userId: assistantId, role: "assistant" }, currentFamilyId);
+    return result;
+  }
   getAssistantProfile(assistantId: number): Promise<Result<AssistantProfileDto>> { return this.assistantAccountService.getProfile(assistantId); }
   updateAssistantProfile(assistantId: number, dto: UpdateAssistantProfileDto): Promise<Result<void>> { return this.assistantAccountService.updateProfile(assistantId, dto); }
   deactivateAssistant(assistantId: number, password: string): Promise<Result<void>> { return this.assistantAccountService.deactivate(assistantId, password); }
@@ -180,9 +190,21 @@ export class AuthService implements IAuthService {
   }
 
   async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
-    const studentResult = await this.studentAccountService.confirmPasswordReset(token, newPassword);
-    if (studentResult.ok) return studentResult;
-    return this.assistantAccountService.confirmPasswordReset(token, newPassword);
+    const student = await this.studentAccountService.confirmPasswordReset(token, newPassword);
+    if (student.ok) {
+      await this.refreshTokenService.revokeAll({ userId: student.value.userId, role: "student" });
+      return { ok: true, value: undefined };
+    }
+    const assistant = await this.assistantAccountService.confirmPasswordReset(token, newPassword);
+    if (!assistant.ok) return assistant;
+    await this.refreshTokenService.revokeAll({ userId: assistant.value.userId, role: "assistant" });
+    return { ok: true, value: undefined };
+  }
+
+  /** A new password signs out every other device; the one it was changed on stays in. */
+  private async endSessionsAfterPasswordChange(identity: RefreshIdentity, currentFamilyId?: string): Promise<void> {
+    if (currentFamilyId) await this.refreshTokenService.revokeOtherSessions(identity, currentFamilyId);
+    else await this.refreshTokenService.revokeAll(identity);
   }
 
   getAdminProfile(userId: number, role: "super_admin" | "faculty_manager"): Promise<Result<AdminProfileDto>> {

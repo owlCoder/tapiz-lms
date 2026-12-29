@@ -13,12 +13,15 @@ import { MessageCode } from "../../../shared/errorCode";
 import { Result, Ok, ErrCode } from "../../../shared/result";
 import { PageQuery } from "../../../shared/pagination";
 
+import type { RefreshTokenService } from "../auth/token/RefreshTokenService";
+
 export class AdminService implements IAdminService {
   constructor(
     private readonly facultyManagerRepo: IFacultyManagerRepository,
     private readonly assistantRepo: IAssistantRepository,
     private readonly studentRepo: IStudentBaseRepository,
     private readonly facultyRepo: IFacultyRepository,
+    private readonly sessions?: Pick<RefreshTokenService, "revokeAll">,
   ) {}
 
   // ── Faculty Managers ────────────────────────────────────────────────────────
@@ -63,6 +66,7 @@ export class AdminService implements IAdminService {
     const passwordHash = await bcrypt.hash(temporaryPassword, SALT_ROUNDS);
     const updateResult = await this.facultyManagerRepo.updatePassword(id, passwordHash);
     if (!updateResult.ok) return updateResult;
+    await this.sessions?.revokeAll({ userId: id, role: "faculty_manager" });
 
     return Ok({ temporaryPassword });
   }

@@ -28,7 +28,7 @@ export function buildPlanningServices(r: AppRepositories): PlanningServices {
       r.enrollmentChecker,
       studentSheetQuery,
     ),
-    teamService:     new TeamService(r.teamRepo, r.subjectAssistantRepo, r.enrollmentChecker),
+    teamService:     new TeamService(r.teamRepo, r.subjectAssistantRepo, r.enrollmentChecker, r.columnRepo),
     syllabusService: new SyllabusService(r.syllabusRepo, r.subjectAssistantRepo, r.enrollmentChecker),
   };
 }

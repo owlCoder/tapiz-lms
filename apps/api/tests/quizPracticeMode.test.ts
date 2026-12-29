@@ -37,6 +37,8 @@ async function buildCrudService(captured: { create?: CreateQuizDto; update?: Upd
     } as never,
     { isOwner: async () => ({ ok: true, value: true }) } as never,
     { findColumnById: async () => ({ ok: true, value: { sheet: { subject: { id: 3 } } } }) } as never,
+    { findBankIdsByQuestionIds: async () => ({ ok: true, value: [1] }) },
+    { ensure: async () => ({ ok: true, value: undefined }) } as never,
   );
 }
 

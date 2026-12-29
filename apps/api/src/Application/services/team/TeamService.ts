@@ -28,11 +28,15 @@ function nextTeamNumber(names: string[], prefix: string): number {
   return Math.max(0, ...used) + 1;
 }
 
+import { assertColumnInSubject } from "../shared/assertColumnInSubject";
+import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
+
 export class TeamService implements ITeamService {
   constructor(
     private readonly repo: ITeamRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly enrollmentChecker: IEnrollmentChecker,
+    private readonly scoreColumnRepo: IScoreColumnRepository,
   ) {}
 
   private async assertAssistantAccess(assistantId: number, subjectId: number): Promise<Result<void>> {
@@ -51,6 +55,10 @@ export class TeamService implements ITeamService {
   async create(assistantId: number, subjectId: number, name: string, scoreColumnId?: number | null): Promise<Result<TeamDto>> {
     const access = await this.assertAssistantAccess(assistantId, subjectId);
     if (!access.ok) return access;
+    if (scoreColumnId) {
+      const column = await assertColumnInSubject(this.scoreColumnRepo, subjectId, scoreColumnId);
+      if (!column.ok) return column;
+    }
     return this.repo.create(subjectId, name, scoreColumnId);
   }
 
@@ -59,6 +67,10 @@ export class TeamService implements ITeamService {
     if (!team.ok) return team;
     const access = await this.assertAssistantAccess(assistantId, team.value.subjectId);
     if (!access.ok) return access;
+    if (data.scoreColumnId && data.scoreColumnId !== team.value.scoreColumnId) {
+      const column = await assertColumnInSubject(this.scoreColumnRepo, team.value.subjectId, data.scoreColumnId);
+      if (!column.ok) return column;
+    }
     return this.repo.update(teamId, data);
   }
 

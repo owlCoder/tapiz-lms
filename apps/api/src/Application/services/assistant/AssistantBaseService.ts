@@ -5,6 +5,9 @@ import type { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionL
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IAssistantService } from "../../../Domain/services/assistant/IAssistantService";
 
+import { ErrCode, Ok } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+
 export class AssistantBaseService implements IAssistantService {
   constructor(private readonly assistantRepo: IAssistantRepository) {}
 
@@ -16,7 +19,12 @@ export class AssistantBaseService implements IAssistantService {
     return this.assistantRepo.getProfile(id);
   }
 
+  /** Self-service: repeating the current link is accepted, changing it is an administrator's job. */
   async updateInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>> {
-    return this.assistantRepo.updateInstitution(id, data);
+    const current = await this.assistantRepo.findById(id);
+    if (!current.ok) return current;
+    const links = ["universityId", "facultyId", "departmentId", "chairId"] as const;
+    if (links.some((link) => data[link] !== undefined && data[link] !== current.value[link])) return ErrCode(MessageCode.ACCESS_DENIED);
+    return Ok(undefined);
   }
 }

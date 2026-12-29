@@ -38,13 +38,13 @@ export function createPostRouter(postService: IPostService, postTemplateService:
       const user          = c.get("user");
       const publishedOnly = user.role === "student";
       const requesterStudentId = user.role === "student" ? user.sub : null;
-      const result = await postService.getBySubject(params.subjectId, publishedOnly, query.page, query.limit, requesterStudentId);
+      const result = await postService.getBySubject(params.subjectId, publishedOnly, query.page, query.limit, requesterStudentId, { id: user.sub, role: user.role });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, postListBySubjectContract, 200, result.value);
     },
 
     postAttachmentDownload: async (c, { params }) => {
-      const result = await postService.getAttachmentDownloadUrl(params.attachmentId);
+      const result = await postService.getAttachmentDownloadUrl(params.attachmentId, { id: c.get("user").sub, role: c.get("user").role });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, postAttachmentDownloadContract, 200, { url: result.value });
     },
@@ -76,7 +76,7 @@ export function createPostRouter(postService: IPostService, postTemplateService:
     postGetById: async (c, { params }) => {
       const user = c.get("user");
       const requesterStudentId = user.role === "student" ? user.sub : null;
-      const result = await postService.getById(params.id, requesterStudentId);
+      const result = await postService.getById(params.id, requesterStudentId, { id: user.sub, role: user.role });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       if (
         c.get("user").role === "student" &&
@@ -159,7 +159,7 @@ export function createPostRouter(postService: IPostService, postTemplateService:
       const studentId = c.get("user").sub;
       const voteResult = await postService.votePoll(studentId, params.id, body.optionId);
       if (!voteResult.ok) return sendError(c, voteResult.error, voteResult.statusCode);
-      const freshResult = await postService.getById(params.id, studentId);
+      const freshResult = await postService.getById(params.id, studentId, { id: studentId, role: "student" });
       if (!freshResult.ok) return sendError(c, freshResult.error, freshResult.statusCode);
       return respond(c, postVotePollContract, 200, freshResult.value.poll ?? { closesAt: null, options: [], myVote: null });
     },

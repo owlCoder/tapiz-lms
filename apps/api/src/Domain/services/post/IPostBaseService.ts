@@ -1,3 +1,4 @@
+import type { SubjectCaller } from "../../../Application/services/shared/SubjectAccessGuard";
 import type { Result } from "../../../shared/result";
 import type { Post } from "../../models/Post";
 import type { PostDetailDto } from "../../dto/posts/PostDetailDto";
@@ -6,8 +7,8 @@ import type { CreatePostDto } from "../../dto/posts/CreatePostDto";
 import type { UpdatePostDto } from "../../dto/posts/UpdatePostDto";
 
 export interface IPostBaseService {
-  getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number, requesterStudentId: number | null): Promise<Result<PostPage>>;
-  getById(id: number, requesterStudentId: number | null): Promise<Result<PostDetailDto>>;
+  getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number, requesterStudentId: number | null, caller: SubjectCaller): Promise<Result<PostPage>>;
+  getById(id: number, requesterStudentId: number | null, caller: SubjectCaller): Promise<Result<PostDetailDto>>;
   create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>>;
   update(assistantId: number, id: number, dto: UpdatePostDto): Promise<Result<Post>>;
   delete(assistantId: number, id: number): Promise<Result<void>>;

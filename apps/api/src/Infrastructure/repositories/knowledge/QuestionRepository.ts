@@ -182,6 +182,19 @@ export class QuestionRepository implements IQuestionRepository {
     }
   }
 
+  /** The subjects whose banks hold these questions, for authorization. */
+  async findBankIdsByQuestionIds(ids: number[]): Promise<Result<number[]>> {
+    if (ids.length === 0) return Ok([]);
+    try {
+      const rows = await this.db.selectDistinct({ bankId: questions.bank_id }).from(questions)
+        .where(inArray(questions.id, ids));
+      return Ok(rows.map((row) => row.bankId));
+    } catch (err) {
+      this.logger.error("[QuestionRepository.findBankIdsByQuestionIds]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
+    }
+  }
+
   /**
    * Bank-scoped variant of `findQuestionsByIds`. The `bank_id` predicate is the security
    * boundary, not an optimization: it is what stops a caller who owns one bank from reading

@@ -10,10 +10,6 @@ import { getReadyValkeyClient } from "../../Infrastructure/cache/valkeyClient";
  *
  * The check is OFF until `ALTCHA_HMAC_KEY` is set, so deploying this code changes nothing by
  * itself. Turn it on only after the web app that sends the solution is live.
- *
- * The Android apps cannot solve a challenge yet, so requests that declare themselves as one of
- * them (and carry no browser `Origin`) are let through unless `ALTCHA_ANDROID_EXEMPT=off`. A
- * script can imitate that header; switch the exemption off once the apps send a solution.
  */
 export const BOT_CHECK_HEADER = "x-tapiz-altcha";
 
@@ -84,15 +80,9 @@ async function isValidSolution(payload: string): Promise<boolean> {
   }
 }
 
-function isExemptApp(c: Context): boolean {
-  if (process.env.ALTCHA_ANDROID_EXEMPT === "off") return false;
-  const client = c.req.header("x-tapiz-client");
-  return (client === "android" || client === "android-admin") && !c.req.header("origin");
-}
-
-/** True when the request may go on: the check is off, the caller is exempt, or it solved one. */
+/** True when the request may go on: the check is off, or the caller solved a challenge. */
 export async function passesBotCheck(c: Context): Promise<boolean> {
-  if (!botCheckEnabled() || isExemptApp(c)) return true;
+  if (!botCheckEnabled()) return true;
   const payload = c.req.header(BOT_CHECK_HEADER);
   return payload !== undefined && (await isValidSolution(payload));
 }

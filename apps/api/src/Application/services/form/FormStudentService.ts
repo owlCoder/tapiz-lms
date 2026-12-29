@@ -16,7 +16,10 @@ export class FormStudentService implements IFormStudentService {
     private readonly enrollment: ISubjectEnrollmentRepository,
   ) {}
 
-  listOpenForSubject(subjectId: number, studentId: number): Promise<Result<StudentFormSummaryDto[]>> {
+  async listOpenForSubject(subjectId: number, studentId: number): Promise<Result<StudentFormSummaryDto[]>> {
+    const enrolled = await this.enrollment.findEnrollment(studentId, subjectId);
+    if (!enrolled.ok) return enrolled;
+    if (!enrolled.value) return ErrCode(MessageCode.NOT_ENROLLED);
     return this.repo.listOpenForSubject(subjectId, studentId);
   }
 

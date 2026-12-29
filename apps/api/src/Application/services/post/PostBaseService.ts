@@ -9,24 +9,38 @@ import type { IPostRepository } from "../../../Domain/repositories/post/IPostRep
 import type { IPostBaseService } from "../../../Domain/services/post/IPostBaseService";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 
+import type { SubjectAccessGuard, SubjectCaller } from "../shared/SubjectAccessGuard";
+import { isVisibleNow } from "../../../shared/visibility";
+
 export class PostBaseService implements IPostBaseService {
   constructor(
     private readonly postRepo: IPostRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
+    private readonly access: SubjectAccessGuard,
   ) {}
 
-  getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number, requesterStudentId: number | null): Promise<Result<PostPage>> {
+  async getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number, requesterStudentId: number | null, caller: SubjectCaller): Promise<Result<PostPage>> {
+    const allowed = await this.access.ensure(subjectId, caller);
+    if (!allowed.ok) return allowed;
     return this.postRepo.findBySubject(subjectId, publishedOnly, page, limit, requesterStudentId);
   }
 
-  async getById(id: number, requesterStudentId: number | null): Promise<Result<PostDetailDto>> {
+  async getById(id: number, requesterStudentId: number | null, caller: SubjectCaller): Promise<Result<PostDetailDto>> {
     const result = await this.postRepo.findById(id, requesterStudentId);
     if (!result.ok) return result;
     if (!result.value) return ErrCode(MessageCode.POST_NOT_FOUND);
+    const allowed = await this.access.ensure(result.value.subject_id, caller);
+    if (!allowed.ok) return allowed;
+    // A student gets what the listing shows them: no drafts and nothing scheduled or expired.
+    if (caller.role === "student" && !(result.value.isPublished && isVisibleNow(result.value.publishAt, result.value.expiresAt))) {
+      return ErrCode(MessageCode.POST_NOT_FOUND);
+    }
     return Ok(result.value);
   }
 
-  votePoll(studentId: number, postId: number, optionId: number): Promise<Result<void>> {
+  async votePoll(studentId: number, postId: number, optionId: number): Promise<Result<void>> {
+    const post = await this.getById(postId, studentId, { id: studentId, role: "student" });
+    if (!post.ok) return post;
     return this.postRepo.votePoll(postId, studentId, optionId);
   }
 

@@ -51,7 +51,7 @@ for (const allowed of [false, true]) {
     } as unknown as IPracticalActivityRepository;
     const storage = { disabled: false, delete: async (id: string) => { removed.push(id); } } as unknown as IFileStorageProvider;
     const resolver = { resolveSubjectScope: async () => ({}) } as unknown as SubjectScopeResolver;
-    const result = await new PracticalActivityBaseService(repo, storage, {} as ILogger, resolver).deleteActivity(7, 99);
+    const result = await new PracticalActivityBaseService(repo, storage, {} as ILogger, resolver, {} as never, {} as never).deleteActivity(7, 99);
     assert.equal(result.ok, allowed);
     assert.deepEqual(removed, allowed ? ["a", "b"] : []);
   });

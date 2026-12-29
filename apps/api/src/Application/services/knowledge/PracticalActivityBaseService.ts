@@ -15,6 +15,10 @@ import type { IPracticalActivityService } from "../../../Domain/services/knowled
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
 import { StorageFileNotFoundError } from "../../../Domain/ports/fileStorageErrors";
+import type { SubjectAccessGuard, SubjectCaller } from "../shared/SubjectAccessGuard";
+import { assertColumnInSubject } from "../shared/assertColumnInSubject";
+import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
+import { hasVisibilityStarted } from "../../../shared/visibility";
 import { refusalCode } from "../storage/storageRefusal";
 
 export class PracticalActivityBaseService implements IPracticalActivityService {
@@ -23,20 +27,36 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     private readonly storage: IFileStorageProvider,
     private readonly logger: ILogger,
     private readonly scopeResolver: SubjectScopeResolver,
+    private readonly access: SubjectAccessGuard,
+    private readonly scoreColumnRepo: IScoreColumnRepository,
   ) {}
 
-  getActivities(subjectId: number, visibleOnly: boolean): Promise<Result<PracticalActivitySummaryDto[]>> {
+  async getActivities(subjectId: number, visibleOnly: boolean, caller: SubjectCaller): Promise<Result<PracticalActivitySummaryDto[]>> {
+    const allowed = await this.access.ensure(subjectId, caller);
+    if (!allowed.ok) return allowed;
     return this.repo.findBySubject(subjectId, visibleOnly);
   }
 
-  async getActivity(activityId: number): Promise<Result<PracticalActivityDetailDto>> {
+  async getActivity(activityId: number, caller: SubjectCaller): Promise<Result<PracticalActivityDetailDto>> {
     const result = await this.repo.findById(activityId);
     if (!result.ok) return result;
     if (!result.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND);
+    const allowed = await this.access.ensure(result.value.subject_id, caller);
+    if (!allowed.ok) return allowed;
+    // A task that has not opened yet must not be readable by guessing its id.
+    if (caller.role === "student" && !hasVisibilityStarted(result.value.visibleFrom, new Date())) {
+      return ErrCode(MessageCode.ACTIVITY_NOT_FOUND);
+    }
     return Ok(result.value);
   }
 
   async createActivity(assistantId: number, subjectId: number, dto: CreatePracticalActivityDto): Promise<Result<PracticalActivity>> {
+    const allowed = await this.access.ensure(subjectId, { id: assistantId, role: "assistant" });
+    if (!allowed.ok) return allowed;
+    if (dto.scoreColumnId) {
+      const column = await assertColumnInSubject(this.scoreColumnRepo, subjectId, dto.scoreColumnId);
+      if (!column.ok) return column;
+    }
     return this.repo.create(assistantId, subjectId, { ...dto, title: dto.title.trim() });
   }
 
@@ -44,6 +64,16 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     const ownerResult = await this.repo.isOwner(activityId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
+    if (dto.scoreColumnId) {
+      const activity = await this.repo.findById(activityId);
+      if (!activity.ok) return activity;
+      if (!activity.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND);
+      // Only a new link is checked, so editing an older activity that already carries one still saves.
+      if (dto.scoreColumnId !== activity.value.scoreColumnId) {
+        const column = await assertColumnInSubject(this.scoreColumnRepo, activity.value.subject_id, dto.scoreColumnId);
+        if (!column.ok) return column;
+      }
+    }
     return this.repo.update(activityId, assistantId, dto);
   }
 
@@ -132,7 +162,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     return this.repo.deleteAttachment(attachmentId);
   }
 
-  async getAttachmentDownloadUrl(attachmentId: number): Promise<Result<string>> {
+  async getAttachmentDownloadUrl(attachmentId: number, caller: SubjectCaller): Promise<Result<string>> {
     if (this.storage.disabled) return ErrCode(MessageCode.FILE_STORAGE_UNAVAILABLE);
 
     const attachResult = await this.repo.findAttachment(attachmentId);
@@ -142,6 +172,8 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     const activityResult = await this.repo.findById(attachResult.value.activity_id);
     if (!activityResult.ok) return activityResult;
     if (!activityResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
+    const readable = await this.getActivity(activityResult.value.id, caller);
+    if (!readable.ok) return ErrCode(MessageCode.FILE_NOT_FOUND);
     const scope = await this.scopeResolver.resolveSubjectScope(activityResult.value.subject_id);
 
     try {

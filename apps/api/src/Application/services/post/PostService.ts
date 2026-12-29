@@ -12,6 +12,8 @@ import type { INotificationBaseService } from "../../../Domain/services/notifica
 import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
 import { isVisibleNow } from "../../../shared/visibility";
 
+import type { SubjectCaller } from "../shared/SubjectAccessGuard";
+
 export class PostService implements IPostService {
   constructor(
     private readonly base: IPostBaseService,
@@ -20,8 +22,8 @@ export class PostService implements IPostService {
     private readonly activityLog?: IActivityLogService,
   ) {}
 
-  getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number, requesterStudentId: number | null): Promise<Result<PostPage>> { return this.base.getBySubject(subjectId, publishedOnly, page, limit, requesterStudentId); }
-  getById(id: number, requesterStudentId: number | null): Promise<Result<PostDetailDto>> { return this.base.getById(id, requesterStudentId); }
+  getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number, requesterStudentId: number | null, caller: SubjectCaller): Promise<Result<PostPage>> { return this.base.getBySubject(subjectId, publishedOnly, page, limit, requesterStudentId, caller); }
+  getById(id: number, requesterStudentId: number | null, caller: SubjectCaller): Promise<Result<PostDetailDto>> { return this.base.getById(id, requesterStudentId, caller); }
   votePoll(studentId: number, postId: number, optionId: number): Promise<Result<void>> { return this.base.votePoll(studentId, postId, optionId); }
 
   async create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> {
@@ -52,7 +54,7 @@ export class PostService implements IPostService {
   }
 
   async delete(assistantId: number, id: number): Promise<Result<void>> {
-    const existing = await this.base.getById(id, null);
+    const existing = await this.base.getById(id, null, { id: assistantId, role: "assistant" });
     // The file list has to be read before the DB delete (the cascade removes the attachment rows),
     // but the files are removed only once the row is gone, so a refused delete keeps them.
     const cleanup = await this.attachment.prepareFileCleanup(id);
@@ -70,5 +72,5 @@ export class PostService implements IPostService {
 
   uploadAttachment(assistantId: number, postId: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<PostAttachment>> { return this.attachment.upload(assistantId, postId, fileName, mimeType, buffer); }
   deleteAttachment(assistantId: number, postId: number, attachmentId: number): Promise<Result<void>> { return this.attachment.delete(assistantId, postId, attachmentId); }
-  getAttachmentDownloadUrl(attachmentId: number): Promise<Result<string>> { return this.attachment.getDownloadUrl(attachmentId); }
+  getAttachmentDownloadUrl(attachmentId: number, caller: SubjectCaller): Promise<Result<string>> { return this.attachment.getDownloadUrl(attachmentId, caller); }
 }

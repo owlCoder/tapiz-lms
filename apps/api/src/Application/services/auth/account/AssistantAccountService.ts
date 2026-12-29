@@ -59,8 +59,10 @@ export class AssistantAccountService implements IAssistantAccountService {
         return ErrCode(MessageCode.EMAIL_ALREADY_IN_USE);
       assistant.email = dto.email.trim();
     }
-    if (dto.universityId !== undefined) assistant.universityId = dto.universityId;
-    if (dto.facultyId !== undefined) assistant.facultyId = dto.facultyId;
+    // An administrator links an account to a faculty. A self-service move would put it in reach
+    // of that faculty's staff, who can reset its password.
+    if (dto.universityId !== undefined && dto.universityId !== assistant.universityId) return ErrCode(MessageCode.ACCESS_DENIED);
+    if (dto.facultyId !== undefined && dto.facultyId !== assistant.facultyId) return ErrCode(MessageCode.ACCESS_DENIED);
     const updateResult = await this.assistantRepo.update(assistant);
     if (!updateResult.ok) return updateResult;
     return Ok(undefined);
@@ -142,7 +144,7 @@ export class AssistantAccountService implements IAssistantAccountService {
     return Ok(undefined);
   }
 
-  async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
+  async confirmPasswordReset(token: string, newPassword: string): Promise<Result<{ userId: number }>> {
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
     if (!raw) return ErrCode(MessageCode.INVALID_TOKEN);
@@ -165,6 +167,6 @@ export class AssistantAccountService implements IAssistantAccountService {
     assistant.passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
     const updateResult = await this.assistantRepo.update(assistant);
     if (!updateResult.ok) return updateResult;
-    return Ok(undefined);
+    return Ok({ userId: assistant.id });
   }
 }

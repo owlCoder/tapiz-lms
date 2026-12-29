@@ -136,8 +136,10 @@ export class StudentAccountService implements IStudentAccountService {
         return ErrCode(MessageCode.GROUP_RANGE_INVALID);
       student.grupa = dto.grupa;
     }
-    if (dto.universityId !== undefined) student.universityId = dto.universityId;
-    if (dto.facultyId !== undefined) student.facultyId = dto.facultyId;
+    // An administrator links an account to a faculty. A self-service move would put it in reach
+    // of that faculty's staff, who can reset its password.
+    if (dto.universityId !== undefined && dto.universityId !== student.universityId) return ErrCode(MessageCode.ACCESS_DENIED);
+    if (dto.facultyId !== undefined && dto.facultyId !== student.facultyId) return ErrCode(MessageCode.ACCESS_DENIED);
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
     return Ok(undefined);
@@ -174,7 +176,7 @@ export class StudentAccountService implements IStudentAccountService {
     return Ok(undefined);
   }
 
-  async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
+  async confirmPasswordReset(token: string, newPassword: string): Promise<Result<{ userId: number }>> {
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
     if (!raw) return ErrCode(MessageCode.INVALID_TOKEN);
@@ -197,7 +199,7 @@ export class StudentAccountService implements IStudentAccountService {
     student.passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
-    return Ok(undefined);
+    return Ok({ userId: student.id });
   }
 
   async getEmailPreferences(studentId: number): Promise<Result<StudentEmailPreferencesDto>> {

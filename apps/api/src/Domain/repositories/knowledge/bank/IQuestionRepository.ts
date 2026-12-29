@@ -13,6 +13,7 @@ export interface IQuestionRepository {
   updateQuestion(bankId: number, questionId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>>;
   deleteQuestion(bankId: number, questionId: number): Promise<Result<boolean>>;
   findQuestionsByIds(ids: number[]): Promise<Result<QuestionDetailDto[]>>;
+  findBankIdsByQuestionIds(ids: number[]): Promise<Result<number[]>>;
   /**
    * Like `findQuestionsByIds`, but additionally constrained to one bank.
    *

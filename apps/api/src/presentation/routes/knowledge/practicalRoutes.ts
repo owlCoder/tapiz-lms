@@ -29,13 +29,13 @@ export function createPracticalRouter(practicalService: IPracticalActivityServic
   mountContractRouter(r, practicalContractManifest, {
     knowledgePracticalBySubject: async (c, { params }) => {
       const visibleOnly = c.get("user").role === "student";
-      const result = await practicalService.getActivities(params.subjectId, visibleOnly);
+      const result = await practicalService.getActivities(params.subjectId, visibleOnly, { id: c.get("user").sub, role: c.get("user").role });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, practicalBySubjectContract, 200, result.value);
     },
 
     knowledgePracticalDetail: async (c, { params }) => {
-      const result = await practicalService.getActivity(params.activityId);
+      const result = await practicalService.getActivity(params.activityId, { id: c.get("user").sub, role: c.get("user").role });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, practicalDetailContract, 200, result.value);
     },
@@ -71,7 +71,7 @@ export function createPracticalRouter(practicalService: IPracticalActivityServic
     },
 
     knowledgePracticalAttachmentDownload: async (c, { params }) => {
-      const result = await practicalService.getAttachmentDownloadUrl(params.attachmentId);
+      const result = await practicalService.getAttachmentDownloadUrl(params.attachmentId, { id: c.get("user").sub, role: c.get("user").role });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, practicalAttachmentDownloadContract, 200, { url: result.value });
     },
